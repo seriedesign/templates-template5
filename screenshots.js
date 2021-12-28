@@ -17,7 +17,7 @@ const options = {
 	}
 };
 
-const storeUrl = 'https://template1.vnda.dev/';
+const storeUrl = 'https://template5.vnda.dev/';
 
 const items = [
   [storeUrl, '01-geral'],
