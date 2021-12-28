@@ -1,0 +1,86 @@
+{% assign html_fullbanner = '' %}
+
+{% if language == "en" %}
+  {% assign position = position | append: "_en" %}
+{% endif %}
+
+{% load_banners position: position %}
+{% for banner in loaded_banners %}
+  {% assign target = '' %}
+  {% if banner.external %}
+    {% assign target = 'target="_blank"' %}
+  {% endif %}
+
+  {% assign text_btn = banner.subtitle %}
+  {% assign position_text = 'center-center' %}
+  {% if banner.subtitle contains '|' %}
+    {% assign parts = banner.subtitle | split: '|' %}
+    {% assign text_btn = parts[0] %}
+    {% assign position_text = parts[1] %}
+    {% assign background = parts[2] %}
+  {% endif %} 
+
+  {% assign color = '#272727' %}
+  {% if banner.color != blank %}
+    {% assign color = banner.color %}
+  {% endif %}
+
+  {% if banner.url contains "youtube" or banner.url contains "vimeo" %}
+    {% assign is_video = true %}
+  {% else %}
+    {% assign is_video = nil %}
+  {% endif %}
+
+  {% capture html_fullbanner %}
+    {{ html_fullbanner }}
+    <div class="swiper-slide">
+      {% if is_video %}
+        {% if banner.url contains "youtube" %}
+          {% assign video_address = banner.url | split: "?v=" | last %}
+          {% assign video_code = video_address | split: '&' | first | strip %}
+
+          {% assign video_url = video_code | prepend: "https://www.youtube.com/embed/" | append: "?autoplay=1&rel=0&mute=1&muted=1" %}
+        {% elsif banner.url contains "vimeo" %}
+          {% assign video_code = banner.url | split: "/" | last | strip %}
+
+          {% assign video_url = video_code | prepend: "https://player.vimeo.com/video/" | append: "?autoplay=0&title=0&byline=0&portrait=0&&loop=1&background=1&muted=1" %}
+        {% endif %}
+
+        {% if video_url %}
+          <div class="video-wrapper">
+            <iframe class="lazy" data-src="{{ video_url }}" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="skeleton"></div>
+          </div>
+        {% endif %}
+      {% else %}
+        <a href="{{ banner.url }}" {{ target }}>
+          <figure>
+            <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ banner.title }}" />
+            <div class="skeleton"></div>
+          </figure>
+          {% if banner.description != blank or text_btn != blank %}
+            <div class="content {{ position_text }}" style="color: {{ color }}">
+              {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<h1', '<h2 class="title"' | replace: '<p', '<p class="subtitle"' }}
+              {% if text_btn != blank %}
+                <span class="btn">{{ text_btn }}</span>
+              {% endif %} 
+            </div>
+          {% endif %}
+        </a>
+      {% endif %}
+    </div>
+  {% endcapture %}
+{% endfor %}
+
+{% if html_fullbanner != blank %}
+  <div class="fullbanner {{ position }} {{ resolution }}" data-fullbanner style="background-color: {{ background }}">
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {{ html_fullbanner }}
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+{% endif %}

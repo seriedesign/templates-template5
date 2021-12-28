@@ -1,0 +1,21 @@
+{% assign banner_position = menu.title | downcase | replace: " ", "-" | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ã", "a" | replace: "ẽ", "e" | replace: "ç", "c" | prepend: "geral-menu-" %}
+
+{% load_banners position: banner_position limit: 3 %}
+{% if loaded_banners.size > 0 %}
+  <section class="banners">
+    {% for banner in loaded_banners %}
+      <div class="banner">
+        <a href="{{ banner.url }}" {% if banner.external %}target="_blank"{% endif %}>
+          <figure>
+            <div class="image">
+              <img src="{{ banner.file_url }}" alt="{{ banner.title }}" />
+            </div>
+            <figcaption>
+              {{ banner.description }}
+            </figcaption>
+          </figure>
+        </a>
+      </div>
+    {% endfor %}
+  </section>
+{% endif %}

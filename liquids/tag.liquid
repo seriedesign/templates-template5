@@ -1,0 +1,61 @@
+{% head %}
+  {% opengraphfor tag %}
+  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+{% endhead %}
+
+{% assign per_page = 24 %}
+
+{% getparam 'sort' as params_sort %}
+
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort %}
+
+{% capture html_products %}
+  {% for product in products %}
+    {% render 'partials/common/product_block', product: product %}
+  {% endfor %}
+{% endcapture %}
+
+{% capture tag_description_html %}
+  <div class="tag-header">
+    <div class="container-fluid">
+      <div class="text">
+        <h1 class="title">{{ tag.title }}</h1>
+        {% if tag.description != blank %}
+          <div class="subtitle">
+            {{ tag.description }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endcapture %}
+
+{% if tag.subtitle == blank or tag.subtitle == 'posicao-superior' %}
+  {{ tag_description_html }}
+{% endif %}
+
+<div class="section-list-products">
+  <div class="container-fluid">
+    {% render "partials/tag/filter", tag: tag, aggregations: aggregations, sort_options: sort_options, current_shop: current_shop %}
+    <div class="product-list-content">
+      <div class="products-wrapper">
+        <div class="list-products">
+          {{ html_products }}
+          {% if html_products == blank %}
+            <p class="without-products">
+              Não encontramos nenhum produto.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+      {% if pagination.total_pages > 1 %}
+        {% render 'partials/tag/pagination', pagination: pagination %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if tag.subtitle == 'posicao-inferior' %}
+  {{ tag_description_html }}
+{% endif %}

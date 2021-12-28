@@ -1,0 +1,44 @@
+{% getparam 'q' as params_q %}
+
+{% head %}
+  <title>Busca por {{ params_q }} - {{ current_shop.name }}</title>
+  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
+{% endhead %}
+
+{% assign per_page = 24 %}
+
+{% load_products q: params_q per_page: per_page %}
+
+{% capture html_products %}
+  {% for product in products %}
+    {% render 'partials/common/product_block', product: product %}
+  {% endfor %}
+{% endcapture %}
+
+<div class="tag-header">
+  <div class="container-fluid">
+    <div class="text">
+      <h1 class="title">Busca por: "{{ params_q }}"</h1>
+    </div>
+  </div>
+</div>
+
+<div class="section-list-products">
+  <div class="container-fluid">
+    <div class="product-list-content">
+      <div class="products-wrapper">
+        <div class="list-products">
+          {{ html_products }}
+          {% if html_products == blank %}
+            <p class="without-products">
+              Não encontramos nenhum produto.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+      {% if pagination.total_pages > 1 %}
+        {% render 'partials/tag/pagination', pagination: pagination %}
+      {% endif %}
+    </div>
+  </div>
+</div>

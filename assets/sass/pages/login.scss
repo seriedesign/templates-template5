@@ -1,0 +1,165 @@
+@import "../base/variables";
+@import "../base/mixins";
+
+.page-login {
+  .login-header {
+    padding-top: 2.857rem;
+    padding-bottom: 2.857rem;
+    margin-bottom: 2.214rem;
+    text-align: center;
+  }
+
+  @include media("sm") {
+    .title-login {
+      font-size: 1.714rem;
+    }
+  }
+
+  .login-body {
+    position: relative;
+    margin-bottom: 100px;
+
+    .title-form {
+      margin: 0;
+      margin-bottom: 2.143rem;
+      color: #000;
+      font-size: 1.143rem;
+      line-height: 1.2em;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+
+    .form {
+      .field {
+        input {
+          width: 100%;
+        }
+      }
+    }
+
+    /* .box-login {
+      margin-bottom: 4.286rem;
+    } */
+
+    @include media("xs") {
+      .box-login {
+        margin-bottom: 4.286rem;
+      }
+    }
+
+    .box-register {
+    }
+
+    .form.form-recover {
+      display: none;
+    }
+
+    .box-register,
+    .box-login {
+      width: 100%;
+    }
+
+    @include media("sm") {
+      .box-register,
+      .box-login {
+        width: 50%;
+        max-width: 400px;
+      }
+    }
+
+    .form {
+      .field {
+        &.field-submit {
+          display: block;
+          padding-top: 0.714rem;
+          float: right;
+          width: 50%;
+          clear: none;
+          text-align: right;
+
+          .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: $color-background;
+            background: $color-text;
+            transition: 0.3s;
+            padding: 13px;
+            border: 0;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+
+            &:hover {
+              background: $color-accent;
+            }
+          }
+        }
+
+        &.field-submit.login-with-facebook {
+          width: 100%;
+        }
+
+        @include media("sm") {
+          &.field-confirm-password,
+          &.field-password {
+            width: 50%;
+            float: left;
+          }
+
+          &.field-password {
+            padding-right: 1.071rem;
+          }
+
+          &.field-confirm-password {
+            padding-left: 1.071rem;
+          }
+        }
+
+        label {
+          text-transform: uppercase;
+          font-size: $font-size-small;
+          color: $color-text;
+          line-height: 1.143rem;
+          margin-bottom: 0.643rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"] {
+          width: 100%;
+          border: 1px solid $color-text;
+          padding: 13px;
+          display: block;
+          font-size: 13px;
+          text-transform: none;
+          margin-bottom: 1.929rem;
+        }
+
+        &.field-forget-password {
+          text-align: left;
+          font-size: 0.857rem;
+          letter-spacing: 0.05em;
+          width: 50%;
+          float: left;
+          margin-top: 1.571rem;
+
+          .fa,
+          .svg-inline--fa {
+            margin-right: 0.357rem;
+          }
+
+          a {
+            color: black;
+            text-transform: lowercase;
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+}

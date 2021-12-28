@@ -1,0 +1,73 @@
+<div class="info-block">
+  <div class="main-infos">
+    <div class="name-price">
+      <h1 class="title product-name">
+        {{ product.name }}
+      </h1>
+      <p class="reference">
+        {{ product.reference }}
+      </p>
+      
+      <span style="display: none" data-id-product="{{ product.id }}"></span>
+
+      <div class="wrapper-price">
+        {% component_price
+          version: "v3"
+          product_id: product.id
+          show_installments_without_interest: true
+          show_installments_with_interest: true
+        %}
+      </div>
+    </div>
+
+    <div
+      class="infos-compra"
+      data-product-id="{{ product.id }}"
+      data-box-produto>
+
+      <form
+        action="{{ cart_item_url }}"
+        class="form-product"
+        enctype="multipart/form-add"
+        method="post"
+        data-form-product>
+
+        <div class="attributes" data-product-attributes>
+          {% render 'partials/product/variants/variants', product: product %}
+        </div>
+
+        <div class="msg-response">
+          <span class="msg"></span>
+        </div>
+
+        <div class="actions">
+          <label for="quantity" class="label-quantity" data-quantity-selector>
+            <div class="wrap-quantity wrap-qty">
+              <button type="button" class="minus qty-control qty-min" data-action="minus-quantity" data-minus-quantity>&minus;</button>
+              <input type="tel" id="quantity" name="quantity" class="option-qty quantity-toggle input-quantity" readonly value="1">
+              <button type="button" class="plus qty-control qty-plus" data-action="plus-quantity" data-plus-quantity>&plus;</button>
+            </div>
+          </label>
+          <button
+            type="submit"
+            class="add-to-cart-button"
+            data-text-available="<span>comprar</span>"
+            data-text-unavailable="<span>produto indisponível</span>"
+            data-action="add-cart"
+            data-event="addToCart"
+            data-event-json='{% gtm item: product %}'>
+            <span>Comprar</span>
+          </button>
+        </div>
+      </form>
+      
+      {% render 'partials/product/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
+    </div>
+
+    <div class="secondary-infos">
+      {% render 'partials/product/secondary_infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_part %}
+    </div>
+  </div>
+</div>
+
+

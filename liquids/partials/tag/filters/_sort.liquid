@@ -1,0 +1,34 @@
+<div class="filter sort">
+  <h4 class="filter-heading">Ordenar</h4>
+  <ul>
+    {% for option in sort_options %}
+      {% assign class_selected = '' %}
+      {% assign attr_selected = '' %}
+      {% if option.value != '' %}
+        {% if params.sort contains option.value %}
+          {% assign class_selected = 'selected' %}
+          {% assign attr_selected = 'checked' %}
+        {% endif %}
+      {% endif %}
+      {% if params.sort == nil or params.sort == '' %}
+        {% if option.value == '' %}
+          {% assign class_selected = 'selected' %}
+          {% assign attr_selected = 'checked' %}
+        {% endif %}
+      {% endif %}
+      <li  data-test='{{ params }}'>
+        <input
+          type="radio"
+          name="sort"
+          value="{{ option.value }}"
+          id="sort_{{ forloop.index0 }}"
+          onChange="this.form.submit()"
+          {{ attr_selected }} >
+        <label for="sort_{{ forloop.index0 }}">
+          <div class="mark"></div>
+          {{ option.label }}
+        </label>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

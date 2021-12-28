@@ -1,0 +1,107 @@
+@import "../base/variables";
+@import "../base/mixins";
+
+@import "../vendor/zoom/zoom";
+@import "../components/list_products";
+
+.mz-zoom-window {
+  z-index: 0 !important;
+}
+
+.popup-guia-medidas {
+  .table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1.071rem;
+    background-color: $color-background;
+    text-align: center;
+    border-collapse: collapse;
+    font-size: 1.143rem;
+    border-bottom: 1px solid $color-text;
+
+    td {
+      padding: 0.357rem;
+      vertical-align: top;
+      border-top: 1px solid $color-text;
+    }
+
+    thead th {
+      padding: 0.357rem;
+      vertical-align: bottom;
+      border-bottom: 1px solid $color-text;
+    }
+
+    tbody + tbody {
+      border-top: (2 * 1px) solid $color-text;
+    }
+
+    .table {
+      background-color: $color-background;
+    }
+
+    tbody {
+      tr:first-child {
+        td {
+          border-top: 0;
+        }
+      }
+
+      tr {
+        td:first-child {
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .image {
+    padding-right: 0.714rem;
+    width: 50%;
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+  }
+
+  .text {
+    padding-left: 0.714rem;
+    width: 50%;
+  }
+
+  @include media("xs") {
+    .popup-wrapper {
+      padding: 1.786rem;
+    }
+
+    .close {
+      top: 0.357rem;
+      right: 0.357rem;
+    }
+
+    .content {
+      padding: 0;
+    }
+
+    .image {
+      width: 100%;
+      margin-bottom: 1.786rem;
+      padding-right: 0;
+    }
+
+    .text {
+      width: 100%;
+      padding-left: 0;
+    }
+  }
+}

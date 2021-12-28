@@ -1,0 +1,9 @@
+@import "../base/variables";
+@import "../base/mixins";
+
+@import "../components/list_products";
+
+.page-search {
+  @import "../components/tag/filters";
+  @import "../components/pagination";
+}

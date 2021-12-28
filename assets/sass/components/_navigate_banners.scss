@@ -1,0 +1,93 @@
+.navigate-banners {
+  .nav-title {
+    text-align: center;
+    font-size: 1.571rem;
+    font-weight: bold;
+    margin-bottom: 0.714rem;
+  }
+  .nav-head {
+    margin-bottom: 1.429rem;
+    .links {
+      display: flex;
+      justify-content: space-around;
+      font-size: 1.143rem;
+      @extend ._arial-title;
+      cursor: pointer;
+      > div {
+        margin: 0.357rem;
+        &.active {
+          font-weight: bold;
+          border-bottom: 1px solid $color0;
+        }
+      }
+    }
+  }
+  .nav-body {
+    position: relative;
+    > .navigate-buttons {
+      width: min-content;
+      height: min-content;
+      border: 1px solid;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 3px 4px;
+      top: 50%;
+      position: absolute;
+      z-index: 10;
+      border-color: $color0;
+      &.nav-button-disabled {
+        border-color: $color0;
+      }
+      &:focus {
+        outline: none;
+      }
+      &.navigate-next {
+        right: 0;
+        transform: translateX(10px);
+      }
+      &.navigate-prev {
+        transform: rotate(180deg) translateX(10px);
+      }
+      > svg {
+        max-width: 0.857rem;
+        max-height: 1.214rem;
+      }
+    }
+    .nav-container {
+      &:not(.active) {
+        display: none;
+        transform: translateY(10px);
+        opacity: 0;
+      }
+      > .nav-wrapper {
+        display: grid;
+        @include media("sm") {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        @include media("xs") {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        grid-gap: 0.714rem;
+        > .nav-banner {
+          > a {
+            text-decoration: none;
+            &:hover {
+              > .description {
+                opacity: 1;
+              }
+            }
+            > .description,
+            > img {
+              transition: all 1s;
+              width: 100%;
+            }
+            > .description {
+              // display:none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

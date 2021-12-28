@@ -1,0 +1,261 @@
+@import "../../base/variables",
+        "../../base/mixins";
+
+.page-header.with-cover{
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+}
+
+.page-content{
+  max-width: 810px;
+  padding: 3.571rem 0;
+}
+
+.content-details {
+  text-align: justify;
+  border-bottom: 1px solid $color-text;
+  h2 {
+    position: relative;
+    font-family: $font-family-title;
+    font-size: 1rem;
+    line-height: 1.357rem;
+    font-weight: bolder;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    padding: 1.214rem 0;
+    margin: 0;
+
+    a {
+      display: block;
+      text-decoration: none;
+
+
+      &::after {
+        color: $color-text;
+        content: "+";
+        top: 50%;
+        transform: translateY(-50%) rotate(0);
+        position: absolute;
+        right: 0;
+        transition: transform 200ms ease;
+      }
+    }
+
+    &.active {
+      a {
+        &::after {
+          transform: translateY(-50%) rotate(180deg) ;
+          content: "–";
+        }
+      }
+    }
+  }
+
+  .section-content {
+    display: none;
+    text-align: justify;
+    margin-bottom: 1.429rem;
+
+    p{
+      margin: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.content-form {
+  margin-bottom: 3.571rem;
+  
+  .title{
+    text-align: center;
+    margin-bottom: 1.214rem;
+  }
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    .field {
+      margin-bottom: 1.071rem;
+      width: calc(50% - 10px);
+
+      &.field-mensagem, &.field-submit{
+        width: 100%;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="password"] {
+        border: 1px solid black;
+        border-radius: 0;
+        padding: 0.357rem 15px;
+        line-height: 1.4em;
+        width: 100%;
+        font-weight: 400;
+        font-size: 1.143rem;
+        color: #000;
+        font-family: $font-family-body;
+        background-color: transparent;
+        height: 2.857rem;
+      }
+
+      textarea {
+        border: 1px solid black;
+        padding: 0.357rem 0;
+        border-radius: 0;
+        line-height: 1.4em;
+        width: 100%;
+        font-weight: 400;
+        font-size: 1.143rem;
+        color: #000;
+        height: 2.857rem * 3;
+        display: block;
+        font-family: $font-family-body;
+        background-color: transparent;
+        resize: none;
+      }
+
+      &[data-label-input] {
+        label.valid {
+          .label {
+            color: #387b39;
+          }
+  
+          input,
+          textarea {
+            border-color: #58c55a;
+          }
+        }
+
+        label.invalid {
+          .label {
+            color: #a7403e;
+          }
+  
+          input,
+          textarea {
+            border-color: #ff7370;
+          }
+        }
+
+        label {
+        }
+
+        .label {
+          text-transform: uppercase;
+          font-size: $font-size-small;
+          color: $color-text;
+          line-height: 1.143rem;
+          margin-bottom: 0.643rem;
+        }
+
+        input {
+          height: 3.214rem;
+        }
+  
+        input,
+        textarea {
+          width: 100%;
+          border: 1px solid $color-text;
+          padding: 13px;
+          display: block;
+          font-size: 13px;
+          text-transform: none;
+          margin-bottom: 1.929rem;
+        }
+      }
+    }
+
+    .field.field-submit {
+      .btn-submit {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin-left: auto;
+        font-size: 1rem;
+        text-transform: uppercase;
+        color: $color-background;
+        background: $color-text;
+        transition: .3s;
+        padding: 13px 88px;
+        border: 0;
+        cursor: pointer;
+
+        &:hover {
+          background: $color-accent;
+        }
+      }
+    }
+
+    .msg-retorno {
+      clear: both;
+    
+      & > div {
+        &:not(:empty) {
+          display: block;
+          float: left;
+          width: 100%;
+          clear: both;
+          margin-top: 1.071rem;
+        }
+    
+        &:empty {
+          display: none;
+        }
+    
+        &.msg-success,
+        &.msg-error {
+          padding: 0;
+          margin-top: 0;
+          opacity: 0;
+          visibility: hidden;
+          overflow: hidden;
+          display: none;
+    
+          &.visible {
+            opacity: 1;
+            visibility: visible;
+            height: auto;
+            display: block;
+            margin-top: 0.714rem;
+            margin-bottom: 0.714rem;
+          }
+        }
+      }
+    
+      .msg {
+        display: block;
+        font-size: 13px;
+        text-align: center;
+        letter-spacing: 0.05em;
+        color: black;
+        line-height: 1.5em;
+        padding: 0.357rem;
+        margin-top: 0.357rem;
+        background-color: #696969;
+        border: 1px solid #f1f1f1;
+        font-weight: 600;
+        font-family: $font-family-body;
+    
+        &.error {
+          border: 1px solid rgba(255, 0, 0, 0.2);
+          background-color: rgba(255, 0, 0, 0.5);
+          color: black;
+        }
+    
+        &:empty {
+          display: none;
+        }
+      }
+    }
+  }
+}

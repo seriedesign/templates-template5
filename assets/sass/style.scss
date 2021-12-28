@@ -1,0 +1,21 @@
+/* ==========================================================================
+  Estilos bases ou helpers
+========================================================================== */
+@import "base/variables";
+@import "base/mixins";
+@import "fonts";
+
+/* ==========================================================================
+  Componentes da loja
+========================================================================== */
+@import "components/buttons";
+@import "components/form";
+@import "components/popup";
+@import "components/popup_newsletter";
+
+/* ==========================================================================
+  Códigos Communs para todas as páginas
+========================================================================== */
+
+@import "common/footer";
+@import "./assets.scss";

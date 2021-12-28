@@ -1,0 +1,3 @@
+[submodule "template1.wiki"]
+	path = template1.wiki
+	url = ../../setup/template1.wiki.git

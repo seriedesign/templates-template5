@@ -1,0 +1,29 @@
+@import "../base/variables";
+@import "../base/mixins";
+
+.page-product {
+  @import "../components/attributes";
+
+  .product-section {
+    width: 100%;
+    margin-bottom: 5.357rem;
+    padding-top: 3.214rem;
+
+    @include media("xs") {
+      padding-top: 0;
+      margin-bottom: 0;
+    }
+
+    .product-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @import "../components/product/images";
+    @import "../components/product/infos";
+    @import "../components/form_notify";
+  }
+}

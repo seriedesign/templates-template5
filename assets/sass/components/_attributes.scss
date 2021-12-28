@@ -1,0 +1,134 @@
+.attributes {
+  .prod-option {
+    margin-bottom: 1.071rem;
+
+    .option-title {
+      font-size: 1rem;
+      line-height: 1.357rem;
+      color: $color-text;
+      margin-bottom: 0.714rem;
+    }
+
+    .inner {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+
+      @include media("xxs") {
+        justify-content: center;
+      }
+    }
+  }
+
+  .prod-option {
+    input[type="radio"] {
+      display: none;
+    }
+
+    input[type="radio"]:checked + .label,
+    .label:hover {
+      .color,
+      .text {
+        color: $color-details;
+        border-color: $color-details;
+      }
+    }
+
+    .label {
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+
+      &.unavailable,
+      &.disable {
+        opacity: 0.5;
+
+        .text,
+        .color {
+          background: linear-gradient(45deg, rgba(0,0,0,0) 48%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 52%);
+        }
+      }
+
+      .text {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 40px;
+        border: 2px solid lighten($color-text, 10%);
+        min-width: 3rem;
+        text-align: center;
+        transition: all 200ms ease;
+      }
+
+      .color {
+        display: inline-block;
+        width: 100%;
+        height: 2rem;
+        width: 2rem;
+        border-radius: 50%;
+        position: relative;
+        border: 2px solid white;
+        box-shadow: 0 0 5px #d1d1d1;
+        transition: all 200ms ease;
+
+        &.is-white {
+          border-color: #bfbebe;
+        }
+
+        .tooltip {
+          position: absolute;
+          white-space: nowrap;
+          bottom: 120%;
+          left: 50%;
+          transform: translateX(-50%) scale(0.8);
+          background-color: $color-text;
+          border-radius: 4px;
+          padding: 2px 6px;
+          font-size: 0.7rem;
+          color: white;
+          opacity: 0;
+          transition: all 200ms ease;
+        }
+
+        &:hover .tooltip {
+          opacity: 1;
+          transform: translateX(-50%);
+        }
+
+        &.many-colors {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: row;
+          overflow: hidden;
+
+          & > .part-color {
+            height: 100%;
+            display: block;
+          }
+
+          &.w-2-colors {
+            & > .part-color {
+              width: 50%;
+            }
+          }
+
+          &.w-3-colors {
+            & > .part-color {
+              width: 33.3333333%;
+            }
+          }
+
+          &.w-4-colors {
+            flex-wrap: wrap;
+
+            & > .part-color {
+              width: 50%;
+              height: 50%;
+            }
+          }
+        }
+      }
+    }
+  }
+}

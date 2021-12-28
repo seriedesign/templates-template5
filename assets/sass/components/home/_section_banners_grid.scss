@@ -1,0 +1,78 @@
+.section-banners-grid {
+  .banners-wrapper {
+    margin-left: -5px;
+    margin-right: -5px;
+
+    @include media("xs") {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 4.286rem;
+    flex-direction: column;
+
+    @include media("xs") {
+      margin-bottom: 1.071rem;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .image {
+      background-image: none;
+      width: 100%;
+
+      figure {
+        padding-bottom: 54.5%;
+        position: relative;
+      }
+
+      img {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .content {
+      position: static;
+      width: 100%;
+      padding: 0 15px;
+
+      @include media("xs") {
+        padding: 1.071rem 0;
+      }
+    }
+  }
+
+  @include media("xs") {
+    .banner {
+      flex-direction: column;
+    }
+  }
+
+  @include media("sm") {
+    .banner {
+      flex-direction: row;
+
+      &:nth-child(2n) {
+        flex-direction: row-reverse;
+      }
+
+      .image {
+        width: 66.6666666666%;
+      }
+
+      .content {
+        width: calc(33.33% - 100px);
+      }
+    }
+  }
+}

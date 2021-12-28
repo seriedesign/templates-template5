@@ -1,0 +1,60 @@
+.notify-when-arrives {
+  &:not(.active) {
+    overflow: hidden;
+    height: 0;
+  }
+  .form-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  label {
+    font-size: 13px;
+    line-height: 13px;
+    margin-bottom: 1.429rem;
+    width: 100%;
+    margin-top: 2.857rem;
+  }
+
+  input {
+    line-height: 1rem;
+    padding: 0.357rem 10px;
+    background: 0 0;
+    transition: 0.3s;
+    width: calc(100% - 105px);
+    margin-right: 5%;
+    font-size: 1rem;
+    border: 1px solid #000;
+  }
+
+  .btn {
+    margin-top: 0;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    font-size: 0.857rem;
+    font-family: ArcherPro Book, serif;
+    background-color: #ccc;
+    border: 0 solid;
+  }
+
+  [data-msg-retorno] {
+    [data-msg-success],
+    [data-msg-error] {
+      display: none;
+      text-align: left;
+      border-radius: 3px;
+      width: 100%;
+      p {
+        font-size: 0.857rem;
+        line-height: 0.857rem;
+      }
+      &.visible {
+        display: block;
+      }
+    }
+  }
+}

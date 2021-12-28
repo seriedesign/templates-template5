@@ -1,0 +1,17 @@
+@import "../base/variables";
+@import "../base/mixins";
+
+@import "../components/list_products";
+
+.page-tag {
+  @import "../components/tag/filters";
+}
+
+.page-search {
+  .section-list-products .list-products .product-block {
+    width: 25%;
+    @include media("xs") {
+      width: 50%;
+    }
+  }
+}

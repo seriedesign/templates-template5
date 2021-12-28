@@ -1,0 +1,21 @@
+{% head %}
+  {% if tag != blank %}
+    <meta property="og:description" content="{{ tag.description }}">
+    <meta property="og:image" content="{{ tag.image_url }}"/>
+    <meta property="og:url" content="{{ home_url }}"/>
+    <meta name="description" content="{{ tag.description }}">
+    <meta name="image" content="{{ tag.image_url }}"/>
+    <meta meta="url" content="{{ home_url }}"/>
+    <title>{{ tag.title }}</title>
+  {% endif %}
+
+  <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
+  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+{% endhead %}
+
+{% render 'partials/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}
+{% render 'partials/home/fullbanner', position: 'home-banner-principal-mobile' resolution: 'mobile' %}
+{% render 'partials/home/section_banners_apoio', position: 'home-banner-apoio' %}
+{% render 'partials/home/section_banners_grid', position: 'home-banner-grid' %}
+{% render 'partials/home/section_products', tag_type: 'home-produtos' %}
+{% render 'partials/home/instagram', position: 'home-texto-instagram', environment: environment %}

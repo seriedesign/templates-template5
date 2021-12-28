@@ -1,0 +1,224 @@
+.product-infos {
+  width: 100%;
+
+  @include media ("sm") {
+    width: calc(50% - 3.5rem);
+    padding-top: 0;
+    margin-left: 3.5rem;
+  }
+
+  .info-block {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    .main-infos {
+      position: relative;
+      min-width: 22.857rem;
+      max-width: 29.286rem;
+    }
+  }
+
+  .product-name {
+    margin-bottom: 0;
+  }
+
+  .reference {
+    margin: 0;
+    margin-bottom: 1.714rem;
+    font-size: $font-size-small;
+    color: $color-text;
+    opacity: 0.57;
+  }
+
+  .cmp-price-container {
+    margin-bottom: 1.714rem;
+
+    .cmp-price-original-price-prefix,
+    .cmp-price-sale-price-prefix {
+      display: none
+    }
+
+    .cmp-price-sale-price {
+      display: inline-block;
+      margin-left: 0.5rem;
+    }
+
+    .cmp-price-original-price {
+      opacity: .7;
+      font-size: 0.857rem;
+      text-decoration: line-through;
+    }
+
+    .cmp-price-installments {
+      font-size: $font-size-small;
+    }
+  }
+
+  .btn-medidas {
+    font-size: 1rem;
+    line-height: 1.357rem;
+    color: $color-text;
+    margin-bottom: 0.714rem;
+    margin-top: 1.429rem;
+    text-decoration: underline;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  .actions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2.143rem;
+
+    .label-quantity {
+      width: calc(45% - 9px);
+
+    }
+
+    .wrap-qty {
+      display: inline-flex;
+      width: 100%;
+      justify-content: center;
+      border-radius: 0;
+      padding: 11px 8px;
+      background-color: #F5F5F5;
+
+      .qty-control {
+        appearance: none;
+        border-radius: 0;
+        border: none;
+        background: transparent;
+        font-size: 1.143rem;
+        cursor: pointer;
+
+      }
+
+      .option-qty {
+        appearance: none;
+        font-size: 1.143rem;
+        text-align: center;
+        border: none;
+        background: transparent;
+        width: auto;
+        display: inline;
+        min-width: 0;
+      }
+    }
+  }
+
+  .add-to-cart-button {
+    width: 55%;
+    background-color: $color-text;
+    border: none;
+    color: $color-background;
+    padding: 13px 10px;
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 1rem;
+    transition: all 300ms ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: lighten($color-accent, 10%);
+      transition: all 300ms ease;
+    }
+
+    &.unavailable {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+
+  .attributes {
+    .other-products {
+      border-bottom: 1px solid $color-details;
+      padding-bottom: 1.071rem;
+    }
+  }
+
+  .secondary-infos {
+    margin-top: 2.071rem;
+
+    & > div {
+      margin-bottom: 1.786rem;
+
+      ul,
+      ol {
+        padding-left: 0;
+        list-style: none;
+        margin-top: 0;
+
+
+        li {
+          font-size: 0.857rem;
+          color: #888;
+          font-family: $font-family-body;
+          letter-spacing: 0.05em;
+          line-height: 1.4em;
+        }
+      }
+
+      p {
+        font-size: 1rem;
+        color: $color-text;
+        font-family: $font-family-body;
+        margin-top: 0;
+        line-height: 1.429rem;
+      }
+
+      h4 {
+        letter-spacing: 0.15em;
+        font-size: 0.857rem;
+        color: $color-text;
+        margin: 0 0 5px;
+        font-family: $font-family-title;
+      }
+    }
+  }
+
+  @include media ("xs") {
+    padding-left: 0;
+    padding-right: 0;
+
+    padding-top: 2.143rem;
+
+    .info-block {
+      margin-right: 0;
+      margin-top: 0;
+
+      .main-infos {
+        min-width: initial;
+        text-align: center;
+
+        &::before {
+          top: -15px;
+        }
+      }
+    }
+
+    .product-name {
+      padding: 0;
+      margin-left: 0;
+    }
+
+    .price {
+      justify-content: center;
+    }
+
+    .attributes {
+      .prod-option {
+        flex-direction: column;
+      }
+    }
+
+    .secondary-infos {
+      & > div {
+        text-align: left;
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{% head %}
+  <title>Entrar - {{ current_shop.name }}</title>
+  <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
+  <link rel="stylesheet" href="pages/login.css" inline />
+{% endhead %}
+
+<div class="login-header">
+  <div class="container-fluid">
+    <h1 class="title">
+      Conecte-se aqui
+    </h1>
+  </div>
+</div>
+
+<div class="login-body" data-content-login>
+  <div class="container">
+    <div class="login-body-wrapper flex align-v-start align-h-space-between flex-wrap">
+      <div class="box-login">
+        <h2 class="title-form">
+          Já sou cliente
+        </h2>
+        
+        <form class="wrapper-form-login form-login form" action="{{ login_url }}" method="post" id="form_login" data-form-login>
+          <input type="hidden" name="_method" value="put">
+          <input type="hidden" name="redirect_to" value="account">
+
+          <div class="field">
+            <label for="login-email">email</label>
+            <input type="email" name="email" id="login-email">
+          </div>
+
+          <div class="field">
+            <label for="login-email">senha</label>
+            <input type="password" name="password" id="login-senha">
+          </div>
+
+          <div class="field field-forget-password">
+            <a href="#" data-forget-password class="forget-password">
+              <i class="fa fa-unlock-alt" aria-hidden="true"></i>Esqueci minha senha
+            </a>
+          </div>
+
+          <div class="field field-submit text-center">
+            <button class="btn-action btn-submit" type="submit">
+              Entrar
+            </button>
+          </div>
+          
+          <div class="msg-retorno" data-msg-retorno>
+            <div data-msg></div>
+          </div>
+
+          <div class="field field-submit login-with-facebook">
+            <a href="{{ facebook_connect_url }}" class="btn-fb">
+              <span class="text-btn">Entrar com Facebook</span>
+            </a>
+          </div>
+        </form>
+
+        <form class="wrapper-form-recover form-recover form" action="{{ recover_password_url }}" method="post" id="form-recover" data-form-recover>
+          <div class="field">
+            <label for="recover-email">email</label>
+            <input type="email" name="email" id="recover-email">
+          </div>
+          <div class="field field-forget-password forgot-password-back text-center">
+            <a href="#" data-forget-password-back class="forget-password">
+              <i class="fa fa-arrow-left" aria-hidden="true"></i> Voltar para o login
+            </a>
+          </div>
+
+          <div class="field field-submit">
+            <button class="btn-action btn-submit" type="submit">
+              Recuperar senha
+            </button>
+          </div>
+
+          <div class="msg-retorno" data-msg-retorno>
+            <div data-msg></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="box-register">
+        <h2 class="title-form">
+          Ainda não tenho cadastro
+        </h2>
+
+        <form class="form-register form" action="{{ login_url }}" method="post" id="form-register" data-form-register>
+          <input type="hidden" name="new_client[terms]" value="on">
+          <input type="hidden" name="redirect_to" value="account">
+          <input type="hidden" name="terms" value="true">
+
+          <div class="field">
+            <label for="register-first-name">Nome</label>
+            <input type="text" id="register-first-name" name="first_name">
+          </div>
+          <div class="field">
+            <label for="register-last-name">Sobrenome</label>
+            <input type="text" id="register-last-name" name="last_name">
+          </div>
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" name="email">
+          </div>
+          <div class="field field-password">
+            <label for="register-password">Senha</label>
+            <input type="password" id="register-password" name="password">
+          </div>
+          <div class="field field-confirm-password">
+            <label for="register-confirm-password">Confirme a senha</label>
+            <input type="password" id="register-confirm-password" name="password_confirmation">
+          </div>
+          
+          <div class="msg-retorno" data-msg-retorno>
+            <div data-msg></div>
+          </div>
+
+          <div class="field field-submit">
+            <button class="btn-action btn-submit" type="submit">
+              Entrar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
