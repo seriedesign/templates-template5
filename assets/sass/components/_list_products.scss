@@ -3,7 +3,7 @@
     text-align: center;
     .title {
       margin-bottom: 3.571rem;
-      @include media("xs") {
+      @include media("sm") {
         margin-bottom: 1.071rem;
       }
     }
@@ -15,14 +15,14 @@
 
   .swiper-button-prev {
     left: -45px;
-    @include media("xs") {
+    @include media("sm") {
       left: -20px;
     }
   }
 
   .swiper-button-next {
     right: -45px;
-    @include media("xs") {
+    @include media("sm") {
       right: -20px;
     }
   }
@@ -66,7 +66,7 @@
       padding: 10.5px;
     }
 
-    @include media("xs") {
+    @include media("sm") {
       .product-block {
         width: 50%;
       }

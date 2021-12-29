@@ -1,22 +1,26 @@
 @mixin media($point) {
-  @if $point == "sm" {
-    @media (min-width: 768px) {
-      @content;
-    }
-  } @else if $point == "md" {
-    @media (min-width: 992px) {
+  @if $point == "md" {
+    @media (min-width: $md-media-query) {
       @content;
     }
   } @else if $point == "lg" {
-    @media (min-width: 1200px) {
+    @media (min-width: $lg-media-query) {
+      @content;
+    }
+  } @else if $point == "xlg" {
+    @media (min-width: $xlg-media-query) {
+      @content;
+    }
+  } @else if $point == "sm" {
+    @media (max-width: $sm-media-query) {
       @content;
     }
   } @else if $point == "xs" {
-    @media (max-width: 767px) {
+    @media (max-width: $xs-media-query) {
       @content;
     }
   } @else if $point == "xxs" {
-    @media (max-width: 425px) {
+    @media (max-width: $xxs-media-query) {
       @content;
     }
   }
@@ -68,7 +72,7 @@
   height: 100%;
   overflow: hidden;
   z-index: 0;
-  
+
   &::after {
     content: "";
     position: absolute;

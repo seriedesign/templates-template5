@@ -1,7 +1,7 @@
 .product-infos {
   width: 100%;
 
-  @include media ("sm") {
+  @include media ("md") {
     width: calc(50% - 3.5rem);
     padding-top: 0;
     margin-left: 3.5rem;
@@ -180,7 +180,7 @@
     }
   }
 
-  @include media ("xs") {
+  @include media ("sm") {
     padding-left: 0;
     padding-right: 0;
 

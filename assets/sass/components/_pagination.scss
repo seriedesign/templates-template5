@@ -34,7 +34,7 @@
     text-decoration: underline;
   }
 
-  @include media("xs") {
+  @include media("sm") {
     .pagination-wrapper {
       justify-content: center;
     }

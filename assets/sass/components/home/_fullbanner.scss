@@ -1,7 +1,7 @@
 .fullbanner {
   margin-bottom: 4.286rem;
 
-  @include media("xs") {
+  @include media("sm") {
     margin-bottom: 1.071rem;
   }
 
@@ -12,7 +12,7 @@
   &.mobile {
     display: none;
 
-    @include media("xs") {
+    @include media("sm") {
       display: block;
     }
   }
@@ -23,7 +23,7 @@
       object-fit: cover;
     }
 
-    @include media("xs") {
+    @include media("sm") {
       display: none;
     }
   }
@@ -52,7 +52,7 @@
     flex-direction: column;
     box-sizing: border-box;
 
-    @include media("xs") {
+    @include media("sm") {
       padding: 5%;
       opacity: 1;
       transform: translateY(0px);

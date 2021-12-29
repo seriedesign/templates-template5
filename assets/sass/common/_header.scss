@@ -1,32 +1,18 @@
 .header {
-  z-index: 50;
   background-color: white;
-  border-bottom: 1px solid #efeaea;
-  box-shadow: 0 0 20px #00000017;
   letter-spacing: 0.5px;
-  position: sticky;
-  top: 0;
+  min-height: 3.571rem;
+  margin-top: 2.0834rem;
 
   .header-wrapper {
-    @include media("xs") {
+    display: flex;
+    justify-content: space-between;
+    align-content: space-between;
+    flex-wrap: wrap;
+
+    @include media("sm") {
       position: relative;
       padding: 0.714rem 0;
-    }
-  }
-
-  .header-topo {
-    min-height: 3.571rem;
-
-    @include media("xs") {
-      justify-content: center;
-      padding: 0;
-      margin: 0;
-    }
-  }
-
-  .wrapper-center {
-    @include media("sm") {
-      padding-top: 0.5rem;
     }
   }
 
@@ -36,7 +22,7 @@
       display: block;
       margin: 0 auto;
 
-      @include media("xs") {
+      @include media("sm") {
         max-width: 9.286rem;
       }
 
@@ -47,7 +33,7 @@
   }
 
   .box-open-menu {
-    @include media("xs") {
+    @include media("sm") {
       position: absolute;
       left: 1.071rem;
       top: 50%;
@@ -57,11 +43,6 @@
 
   .box-shortcuts {
     @include media("sm") {
-      position: absolute;
-      right: 5%;
-    }
-
-    @include media("xs") {
       position: absolute;
       right: 1.071rem;
       top: 50%;
@@ -85,7 +66,7 @@
         color: $color-accent;
       }
 
-      @include media("xs") {
+      @include media("sm") {
         font-size: 0;
       }
 
@@ -114,7 +95,7 @@
     }
 
     .box-account {
-      &>a {
+      & > a {
         margin-right: 0.357rem;
 
         &:last-child {

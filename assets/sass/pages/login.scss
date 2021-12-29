@@ -9,7 +9,7 @@
     text-align: center;
   }
 
-  @include media("sm") {
+  @include media("md") {
     .title-login {
       font-size: 1.714rem;
     }
@@ -41,7 +41,7 @@
       margin-bottom: 4.286rem;
     } */
 
-    @include media("xs") {
+    @include media("sm") {
       .box-login {
         margin-bottom: 4.286rem;
       }
@@ -59,7 +59,7 @@
       width: 100%;
     }
 
-    @include media("sm") {
+    @include media("md") {
       .box-register,
       .box-login {
         width: 50%;
@@ -103,7 +103,7 @@
           width: 100%;
         }
 
-        @include media("sm") {
+        @include media("md") {
           &.field-confirm-password,
           &.field-password {
             width: 50%;

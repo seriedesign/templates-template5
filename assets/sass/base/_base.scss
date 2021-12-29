@@ -38,11 +38,11 @@ a {
   padding-right: 0.714rem;
   width: 100%;
 
-  @include media("sm") {
+  @include media("md") {
     width: 53.571rem;
   }
 
-  @include media("md") {
+  @include media("lg") {
     width: 70rem;
   }
 }
@@ -95,7 +95,7 @@ a {
   padding-bottom: 2.143rem;
   margin-bottom: 2.143rem;
 
-  @include media("xs") {
+  @include media("sm") {
     padding-bottom: 0;
     margin-bottom: 0;
   }
@@ -131,13 +131,13 @@ a {
 .visible-xs {
   display: none !important;
 
-  @include media("xs") {
+  @include media("sm") {
     display: block !important;
   }
 }
 
 .hidden-xs {
-  @include media("xs") {
+  @include media("sm") {
     display: none !important;
   }
 }
@@ -149,7 +149,7 @@ a {
   margin-bottom: 1.286rem;
   margin-top: 0;
 
-  @include media("xs") {
+  @include media("sm") {
     font-size: 1.786rem;
     line-height: 2.5rem;
   }

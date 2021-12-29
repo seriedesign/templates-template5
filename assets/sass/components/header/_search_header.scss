@@ -1,13 +1,8 @@
 .box-search {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: absolute;
-  left: 5%;
-
   .form-search {
     border-bottom: 1px solid $color-text;
     position: relative;
+
     input {
       height: 1.786rem;
       padding: 0;

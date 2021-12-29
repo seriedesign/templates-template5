@@ -3,7 +3,7 @@
   display: none;
   position: relative;
   top: 0.714rem;
-  @include media("xs") {
+  @include media("sm") {
     display: block;
   }
 }
@@ -195,7 +195,7 @@ html.mm-opened {
 .hamburger {
   cursor: pointer;
   display: none;
-  @include media("xs") {
+  @include media("sm") {
     display: inline-block;
   }
   transition-property: opacity, filter;
