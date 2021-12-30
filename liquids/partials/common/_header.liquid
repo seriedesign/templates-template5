@@ -1,119 +1,50 @@
-{% assign img_logo = 'https://via.placeholder.com/220x40' %} {% load_shop_images
-  position: "logo" %} {% if loaded_shop_images.size > 0 %} {% assign img_logo =
-  loaded_shop_images | first | map: 'url' | first %} {% endif %} {% assign
-  html_menu_desktop = '' %} {% assign html_menu_mobile = '' %} {% load_menus
-  position: 'principal' %} {% for menu in loaded_menus %} {% if menu.title ==
-  blank %} {% continue %} {% endif %} {% capture html_menu_desktop %}
-  {{ html_menu_desktop }}
-  {% render 'partials/header/menu_principal', menu: menu %} {% endcapture %} {%
-  capture html_menu_mobile %}
-  {{ html_menu_mobile }}
-  <li>
-    <a
-      href="{{ menu.url }}"
-      {%
-      if
-      menu.external
-      %}
-      target="_blank"
-      {%
-      endif
-      %}
-      alt="{{ menu.title }}"
-      >{{ menu.title }}</a
-    >
-    {% if menu.children %}
-    <ul>
-      {% for sub_item in menu.children %}
-      <li>
-        <a
-          href="{{ sub_item.url }}"
-          {%
-          if
-          sub_item.external
-          %}
-          target="_blank"
-          {%
-          endif
-          %}
-          alt="{{ sub_item.title }}"
-          >{{ sub_item.title }}</a
-        >
-        {% if sub_item.children %}
-        <ul>
-          {% for subsub_item in sub_item.children %}
-          <li>
-            <a
-              href="{{ subsub_item.url }}"
-              {%
-              if
-              subsub_item.external
-              %}
-              target="_blank"
-              {%
-              endif
-              %}
-              alt="{{ subsub_item.title }}"
-              >{{ subsub_item.title }}</a
-            >
-          </li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </li>
-  {% endcapture %} {% endfor %}
+{% assign img_logo = 'https://via.placeholder.com/220x40' %} 
+
+{% load_shop_images  position: "logo" %} 
+
+{% if loaded_shop_images.size > 0 %} 
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %} 
+{% endif %} 
+
+
+{% load_menus position: 'principal' %} 
   
-  <header class="header" id="header">
-    <div class="header-wrapper">
-      {% render "partials/header/box_logo", 
-        current_shop: current_shop, 
-        img_logo: img_logo, 
-        template: template 
-      %}
-      
-      {% render "partials/header/box_search", 
-        search_url: search_url 
-      %}
-  
-      <div class="box-nav hidden-xs">
-        <nav class="main-nav">
-          <ul class="menu">
-            {{
-              html_menu_desktop
-            }}
-          </ul>
-        </nav>
-      </div>
-  
-      <div class="box-open-menu visible-xs">
-        <button class="open-menu-mobile hamburger" data-action="open-menu-mobile">
-          <span class="hamburger-box">
-            <span class="hamburger-inner"></span>
-          </span>
-        </button>
-      </div>
-  
-      {% render "partials/header/menu_mobile", 
-        home_url: home_url, 
-        template: template, 
-        search_url: search_url, 
-        account_url: account_url, 
-        logout_url: logout_url, 
-        cart_url: cart_url, 
-        current_shop: current_shop,
-        html_menu_mobile: html_menu_mobile 
-      %} 
-  
-      {% render
-      "partials/header/box_actions", 
-        account_url: account_url, 
-        logout_url: logout_url, 
-        cart_url: cart_url 
-      %}
-    </div>
-  </header>
+<header class="header" id="header">
+  <div class="header-first-content">
+    {% render "partials/components/header/box_open_menu" %}
+    
+    {% render "partials/components/header/box_logo", 
+      current_shop: current_shop, 
+      img_logo: img_logo, 
+      template: template 
+    %}
+    
+    {% render "partials/components/header/box_search", 
+      search_url: search_url 
+    %}
+
+    {% render
+    "partials/components/header/box_actions", 
+      account_url: account_url, 
+      logout_url: logout_url, 
+      cart_url: cart_url 
+    %}
+  </div>
+  <div class="header-second-content">
+    {% render "partials/components/header/box_nav", 
+      loaded_menus: loaded_menus 
+    %}
+
+    {% render "partials/components/header/menu_mobile", 
+      home_url: home_url, 
+      template: template, 
+      search_url: search_url, 
+      account_url: account_url, 
+      logout_url: logout_url, 
+      cart_url: cart_url, 
+      current_shop: current_shop,
+      loaded_menus: loaded_menus 
+    %} 
+  </div>
+</header>
   

@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
-{% render 'partials/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}
-{% render 'partials/home/fullbanner', position: 'home-banner-principal-mobile' resolution: 'mobile' %}
-{% render 'partials/home/section_banners_apoio', position: 'home-banner-apoio' %}
-{% render 'partials/home/section_banners_grid', position: 'home-banner-grid' %}
-{% render 'partials/home/section_products', tag_type: 'home-produtos' %}
-{% render 'partials/home/instagram', position: 'home-texto-instagram', environment: environment %}
+{% render 'partials/components/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}
+{% render 'partials/components/home/fullbanner', position: 'home-banner-principal-mobile' resolution: 'mobile' %}
+{% render 'partials/components/home/section_banners_apoio', position: 'home-banner-apoio' %}
+{% render 'partials/components/home/section_banners_grid', position: 'home-banner-grid' %}
+{% render 'partials/components/home/section_products', tag_type: 'home-produtos' %}
+{% render 'partials/components/home/instagram', position: 'home-texto-instagram', environment: environment %}

@@ -10,17 +10,13 @@
 }
 
 .main-nav .menu {
-  justify-content: flex-start;
-  margin-left: -15px;
-  margin-right: -15px;
-
   & > li {
     margin: 0 10px;
     z-index: 1;
 
     > a,
     > h2 {
-      padding: 1rem 5px;
+      padding: 0 5px;
     }
 
     &:hover {
@@ -60,6 +56,19 @@
       visibility: visible;
       transition: all 300ms ease;
       pointer-events: all;
+    }
+
+    > .arrow {
+      &::after {
+        content: "";
+        border: solid $color-text;
+        border-width: 0 1px 1px 0;
+        display: inline-block;
+        padding: 4px;
+        transform: rotate(45deg);
+        -webkit-transform: rotate(45deg);
+        margin: 5px;
+      }
     }
 
     > .submenu {

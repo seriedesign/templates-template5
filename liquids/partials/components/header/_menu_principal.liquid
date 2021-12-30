@@ -3,7 +3,7 @@
     {% if menu.url == "#" %}
       <h2>{{ menu.title }}</h2>
     {% else %}
-      <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>{{ menu.title }}</a>
+      <a class="arrow" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>{{ menu.title }}</a>
     {% endif %}
 
     <div class="submenu flex flex-wrap">
@@ -37,7 +37,7 @@
         {% endfor %}
       </ul>
       
-      {% render "partials/header/banners_by_menu", menu: menu %}
+      {% render "partials/components/header/banners_by_menu", menu: menu %}
     </div>
   </li>
 {% else %}

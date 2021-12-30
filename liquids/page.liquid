@@ -1,124 +1,121 @@
-{% head %}
-  {% opengraphfor page %}
-  <link rel="stylesheet" type="text/css" href="/pages/pages_above.css" inline>
-{% endhead %}
+{% head %} {% opengraphfor page %}
+<link rel="stylesheet" type="text/css" href="/pages/pages_above.css" inline />
+{% endhead %} {% if page.slug == "onde-encontrar" %} {% head %}
+<link
+  rel="stylesheet"
+  href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}"
+  media="print"
+  onload="this.media='all'"
+/>
+{% endhead %} {% body %}
+<script src="{{ 'vue.min.js' | javascript_path }}"></script>
+<script src="{{ 'find.js' | javascript_path }}"></script>
+{% endbody %} {% render "partials/pages/lojas", page: page %} {% else %} {%
+assign header_banner = page.slug | append: '-titulo' %} {% assign page_header =
+'' %} {% load_banners position: header_banner %} {% for banner in loaded_banners
+limit: 1 %} {% capture page_header %}
+{{ page_header }}
 
-{% if page.slug == "onde-encontrar" %}
-  {% head %}
-    <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-  {% endhead %}  
+{% assign class_background = 'without-cover' %} {% if banner.file_url != blank
+%}
+<style>
+  #banner-{{ banner.id }} {
+    background-image: url('{{ banner.file_url }}');
+  }
 
-  {% body %}
-    <script src="{{ 'vue.min.js' | javascript_path }}"></script>
-    <script src="{{ 'find.js' | javascript_path }}"></script>
-  {% endbody %}  
+  {% if banner.color != blank %}
+    #banner-{{ banner.id }} .page-title,
+    #banner-{{ banner.id }} .description {
+      color: {{ banner.color }};
+    }
+  {% endif %}
+</style>
 
-  {% render "partials/pages/lojas", page: page %}
-{% else %}
-  {% assign header_banner = page.slug | append: '-titulo' %}
-  {% assign page_header = '' %}
+{% assign class_background = 'with-cover' %} {% endif %}
 
-  {% load_banners position: header_banner %}
-  {% for banner in loaded_banners limit: 1 %}
-    {% capture page_header %}
-      {{ page_header }}
-
-      {% assign class_background = 'without-cover' %}
-
-      {% if banner.file_url != blank %}
-        <style>
-          #banner-{{ banner.id }} {
-            background-image: url('{{ banner.file_url }}');
-          }
-
-          {% if banner.color != blank %}
-            #banner-{{ banner.id }} .page-title,
-            #banner-{{ banner.id }} .description {
-              color: {{ banner.color }};
-            }
-          {% endif %}
-        </style>
-
-        {% assign class_background = 'with-cover' %}
-      {% endif %}
-
-      <header class="page-header {{ class_background }}" id="banner-{{ banner.id }}">
-        <div class="container-fluid">
-          {% if banner.subtitle != blank %}
-            <h1 class="title" {% if banner.color %}style="color: {{ banner.color }}"{% endif %}>{{ banner.subtitle }}</h1>
-          {% else %}
-            <h1 class="title">{{ page.title }}</h1>
-          {% endif %}
-
-          {% if banner.description != blank %}
-            <div class="description">
-              {{ banner.description }}
-            </div>
-          {% endif %}
-        </div>
-      </header>
-    {% endcapture %}
-  {% endfor %}
-  
-  <div class="custom-page">
-    {% if page_header != blank %}
-      {{ page_header }}
+<header class="page-header {{ class_background }}" id="banner-{{ banner.id }}">
+  <div class="container-fluid">
+    {% if banner.subtitle != blank %}
+    <h1
+      class="title"
+      {%
+      if
+      banner.color
+      %}style="color: {{ banner.color }}"
+      {%
+      endif
+      %}
+    >
+      {{ banner.subtitle }}
+    </h1>
     {% else %}
-      <header class="page-header">
-        <div class="container-fluid">
-          <h1 class="title">{{ page.title }}</h1>
-        </div>
-      </header>
+    <h1 class="title">{{ page.title }}</h1>
+    {% endif %} {% if banner.description != blank %}
+    <div class="description">
+      {{ banner.description }}
+    </div>
     {% endif %}
+  </div>
+</header>
+{% endcapture %} {% endfor %}
 
+<div class="custom-page">
+  {% if page_header != blank %}
+  {{ page_header }}
+  {% else %}
+  <header class="page-header">
     <div class="container-fluid">
-      <div class="page-content">
-        {% if page.slug == "atendimento" %}
-          {% head %}
-            <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}" />
-          {% endhead %}
+      <h1 class="title">{{ page.title }}</h1>
+    </div>
+  </header>
+  {% endif %}
 
-          {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
+  <div class="container-fluid">
+    <div class="page-content">
+      {% if page.slug == "atendimento" %} {% head %}
+      <link
+        rel="stylesheet"
+        type="text/css"
+        href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}"
+      />
+      {% endhead %} {% render "partials/pages/atendimento", page: page,
+      current_shop: current_shop %} {% body %}
+      <script type="text/javascript">
+        $('[data-action="toggle-content"]').on('click', function (event) {
+          event.preventDefault();
 
-          {% body %}
-            <script type="text/javascript">
-              $('[data-action="toggle-content"]').on('click', function(event) {
-                event.preventDefault();
+          $('.section-content').slideUp();
 
-                $('.section-content').slideUp();
+          var parent = $(this).parent('h2'),
+            answer = parent.siblings('.section-content');
 
-                var parent = $(this).parent('h2'),
-                    answer = parent.siblings('.section-content');
+          if (parent.hasClass('active')) {
+            parent.removeClass('active');
+            answer.slideUp();
+          } else {
+            $('h2').removeClass('active');
+            answer.slideDown();
+            parent.addClass('active');
+          }
+        });
 
-                if(parent.hasClass('active')) {
-                  parent.removeClass('active');
-                  answer.slideUp();
-                } else {
-                  $('h2').removeClass('active');
-                  answer.slideDown();
-                  parent.addClass('active');
-                }
-              });
+        $(document).ready(function () {
+          if (location.hash != null && location.hash != '') {
+            $('.section-content').slideUp();
 
-              $(document).ready(function () {
-                if(location.hash != null && location.hash != "") {
-                  $('.section-content').slideUp();
-
-                  $('h2').removeClass('active');
-                  $(location.hash).addClass('active');
-                  $(location.hash).siblings('.section-content').slideDown();
-                }
-              });
-            </script>
-          {% endbody %}
-
-        {% else %}
-          {{ page.body }}
-        {% endif %}
-      </div>
+            $('h2').removeClass('active');
+            $(location.hash).addClass('active');
+            $(location.hash).siblings('.section-content').slideDown();
+          }
+        });
+      </script>
+      {% endbody %} {% else %}
+      {{ page.body }}
+      {% endif %}
     </div>
   </div>
+</div>
 
-  {% assign position_grid = '-banner-grid' | prepend: page.slug %}
-  {% render 'partials/home/section_banners_grid', position: position_grid %}
-{% endif %}
+{% assign position_grid = '-banner-grid' | prepend: page.slug %} {% render
+'partials/components/home/section_banners_grid', position: position_grid %} {%
+endif %}

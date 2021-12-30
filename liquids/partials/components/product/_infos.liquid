@@ -33,7 +33,7 @@
         data-form-product>
 
         <div class="attributes" data-product-attributes>
-          {% render 'partials/product/variants/variants', product: product %}
+          {% render 'partials/components/product/variants/variants', product: product %}
         </div>
 
         <div class="msg-response">
@@ -61,11 +61,11 @@
         </div>
       </form>
       
-      {% render 'partials/product/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
+      {% render 'partials/components/product/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
     </div>
 
     <div class="secondary-infos">
-      {% render 'partials/product/secondary_infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_part %}
+      {% render 'partials/components/product/secondary_infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_part %}
     </div>
   </div>
 </div>

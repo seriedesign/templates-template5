@@ -1,7 +1,5 @@
 {% load_posts from: 'instagram' %}
 
-{% comment %} <script>console.log({{ loaded_posts | json }})</script> {% endcomment %}
-
 {% capture html_instagram_posts %}
   {% assign count_posts = 0 %}
   {% for post in loaded_posts %}    

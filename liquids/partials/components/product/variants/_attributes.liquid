@@ -90,7 +90,7 @@
             data-attribute-value="{{ attribute }}">
 
             {% if attribute contains '|' and attribute contains '#' %}
-              {% render 'partials/components/check_color', color: attribute %}
+              {% render 'partials/components/components/check_color', color: attribute %}
             {% else %}
               <span class="text">{{ attribute }}</span>
             {% endif %}

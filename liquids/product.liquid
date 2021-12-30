@@ -46,14 +46,14 @@
   <div class="product-section" data-section-product>
     <div class="product-wrap">
       <div class="product-images" data-product-images>
-        {% render 'partials/product/images/images', product: product %}
+        {% render 'partials/components/product/images/images', product: product %}
       </div>
 
       <div class="product-infos">
-        {% render 'partials/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop %}
+        {% render 'partials/components/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop %}
       </div>
     </div>
   </div>
 
-  {% render 'partials/product/section_related', current_product: current_product %}
+  {% render 'partials/components/product/section_related', current_product: current_product %}
 </div>

@@ -2,13 +2,25 @@
   background-color: white;
   letter-spacing: 0.5px;
   min-height: 3.571rem;
-  margin-top: 2.0834rem;
+  margin: 2.0834rem 0;
 
-  .header-wrapper {
+  > div {
+    margin: 2.085rem 0;
+  }
+
+  .header-first-content {
     display: flex;
     justify-content: space-between;
-    align-content: space-between;
-    flex-wrap: wrap;
+
+    @include media("sm") {
+      position: relative;
+      padding: 0.714rem 0;
+    }
+  }
+
+  .header-second-content {
+    display: flex;
+    justify-content: center;
 
     @include media("sm") {
       position: relative;
@@ -79,7 +91,6 @@
         font-size: 0.7rem;
         color: $color-background;
         border-radius: 50%;
-        margin-left: 0.643rem;
         line-height: 1.429rem;
         text-align: center;
         font-weight: bold;
@@ -87,7 +98,7 @@
     }
 
     & > div {
-      margin-right: 3.571rem;
+      margin-right: 1.1rem;
 
       &:last-child {
         margin-right: 0;

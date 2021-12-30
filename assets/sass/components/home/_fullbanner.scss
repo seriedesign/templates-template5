@@ -1,4 +1,6 @@
 .fullbanner {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   margin-bottom: 4.286rem;
 
   @include media("sm") {
