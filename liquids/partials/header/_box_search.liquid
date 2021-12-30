@@ -1,5 +1,10 @@
-<div class="box-search" data-box-search>
-  <svg class="icon">
-    <use xlink:href="#icon-search" />
-  </svg>
+<div class="box-search">
+  <form action="{{ search_url }}" class="form-search">
+    <button class="box-icon" data-action="show-form-search">
+      <svg class="svg-icon">
+        <use xlink:href="#icon-search"></use>
+      </svg>
+    </button>
+    <input type="search" name="q" id="input-search-header" required placeholder="Buscar"/>
+  </form>
 </div>

@@ -1,10 +1,11 @@
 .box-search {
-  .form-search {
-    border-bottom: 1px solid $color-text;
-    position: relative;
+  border: 1px solid $color-text;
+  border-radius: 0.2rem;
+  align-self: center;
 
+  .form-search {
     input {
-      height: 1.786rem;
+      height: 1.2rem;
       padding: 0;
       line-height: 1.1em;
       border: 0 solid transparent;
@@ -38,9 +39,8 @@
   .box-icon {
     border: 0;
     background: transparent;
-    padding: 0;
+    padding: 0.5rem;
     vertical-align: middle;
-    position: absolute;
     top: 0;
     right: 0;
     height: 1.786rem;
