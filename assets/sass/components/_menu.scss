@@ -3,6 +3,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
+  align-items: center;
 
   &.menu-vertical {
     flex-direction: column;
@@ -67,7 +68,7 @@
         padding: 4px;
         transform: rotate(45deg);
         -webkit-transform: rotate(45deg);
-        margin: 5px;
+        margin: 3px;
       }
     }
 

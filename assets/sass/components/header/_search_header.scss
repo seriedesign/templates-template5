@@ -1,7 +1,13 @@
 .box-search {
-  border: 1px solid $color-text;
+  border: 1px solid $color-primary;
   border-radius: 0.2rem;
   align-self: center;
+
+  @include media("sm") {
+    order: 4;
+    flex: 1 0 100%;
+    margin-top: 3.14rem;
+  }
 
   .form-search {
     input {
@@ -15,18 +21,13 @@
       box-shadow: 0 2px 0 transparent;
       transition: all 500ms ease;
       font-weight: 500;
+      background-color: transparent;
 
       &:focus {
         outline: none;
-        background: #f1f1f1;
-        box-shadow: 0 2px 0 $color-text;
-
-        &::placeholder {
-          color: $color-accent;
-        }
 
         & + .box-icon .svg-icon {
-          stroke: $color-accent;
+          stroke: $color-primary;
         }
       }
 

@@ -1,9 +1,4 @@
 .header {
-  background-color: white;
-  letter-spacing: 0.5px;
-  min-height: 3.571rem;
-  margin: 2.0834rem 0;
-
   > div {
     margin: 2.085rem 0;
   }
@@ -13,8 +8,8 @@
     justify-content: space-between;
 
     @include media("sm") {
-      position: relative;
-      padding: 0.714rem 0;
+      flex-wrap: wrap;
+      flex-direction: row;
     }
   }
 
@@ -23,7 +18,8 @@
     justify-content: center;
 
     @include media("sm") {
-      position: relative;
+      flex-wrap: wrap;
+      flex-direction: row;
       padding: 0.714rem 0;
     }
   }
@@ -31,7 +27,6 @@
   .box-logo {
     .logo {
       max-width: 15rem;
-      display: block;
       margin: 0 auto;
 
       @include media("sm") {
@@ -44,23 +39,7 @@
     }
   }
 
-  .box-open-menu {
-    @include media("sm") {
-      position: absolute;
-      left: 1.071rem;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-  }
-
   .box-shortcuts {
-    @include media("sm") {
-      position: absolute;
-      right: 1.071rem;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
     a,
     span {
       font-family: $font-family-body;
@@ -75,11 +54,7 @@
       transition: 0.3s;
 
       &:hover {
-        color: $color-accent;
-      }
-
-      @include media("sm") {
-        font-size: 0;
+        color: $color-primary;
       }
 
       .count {
@@ -87,7 +62,7 @@
         height: 1.429rem;
         display: inline-block;
         text-align: center;
-        background-color: $color-accent;
+        background-color: $color-primary;
         font-size: 0.7rem;
         color: $color-background;
         border-radius: 50%;
