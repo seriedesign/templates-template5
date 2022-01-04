@@ -1,50 +1,28 @@
-{% assign img_logo = 'https://via.placeholder.com/220x40' %} 
 
-{% load_shop_images  position: "logo" %} 
-
-{% if loaded_shop_images.size > 0 %} 
-  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %} 
-{% endif %} 
 
 
 {% load_menus position: 'principal' %} 
   
 <header class="header" id="header">
-  <div class="header-first-content">
-    {% render "partials/components/header/box_open_menu" %}
-    
-    {% render "partials/components/header/box_logo", 
-      current_shop: current_shop, 
-      img_logo: img_logo, 
-      template: template 
-    %}
-    
-    {% render "partials/components/header/box_search", 
-      search_url: search_url 
-    %}
+  {% render "partials/components/header/box_content",
+    current_shop: current_shop, 
+    load_shop_images: load_shop_images, 
+    template: template,
+    search_url: search_url,
+    account_url: account_url, 
+    cart_url: cart_url 
+  %}
+  
+  {% render "partials/components/header/box_menu", 
+    loaded_menus: loaded_menus,
+    home_url: home_url, 
+    template: template, 
+    search_url: search_url, 
+    account_url: account_url, 
+    logout_url: logout_url, 
+    cart_url: cart_url, 
+    current_shop: current_shop,
+  %}
 
-    {% render
-    "partials/components/header/box_actions", 
-      account_url: account_url, 
-      logout_url: logout_url, 
-      cart_url: cart_url 
-    %}
-  </div>
-  <div class="header-second-content">
-    {% render "partials/components/header/box_nav", 
-      loaded_menus: loaded_menus 
-    %}
-
-    {% render "partials/components/header/menu_mobile", 
-      home_url: home_url, 
-      template: template, 
-      search_url: search_url, 
-      account_url: account_url, 
-      logout_url: logout_url, 
-      cart_url: cart_url, 
-      current_shop: current_shop,
-      loaded_menus: loaded_menus 
-    %} 
-  </div>
 </header>
   

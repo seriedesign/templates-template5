@@ -1,15 +1,7 @@
 <div class="box-account">
-  {% if logged_in %}
-    <a href="{{ account_url }}" class="box-icon link-account">
-      Minha conta
-    </a>
-
-    <a href="{{ logout_url }}" class="box-icon link-logout">
-      Sair
-    </a>
-    {% else %}
-    <a href="{{ account_url }}" class="box-icon link-login">
-      Minha conta
-    </a>  
-  {% endif %}
+  <a href="{{ account_url }}">
+    <svg class="icon">
+      <use xlink:href="#icon-account"/>
+    </svg>
+  </a>    
 </div>

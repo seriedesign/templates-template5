@@ -6,8 +6,7 @@
       <a class="arrow" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>{{ menu.title }}</a>
     {% endif %}
 
-    <div class="submenu flex flex-wrap">
-      <hr/>
+    <div class="submenu">
       <ul class="submenu-items">
         {% for sub_item in menu.children %}
           {% if sub_item.children.size > 0 %}

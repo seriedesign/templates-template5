@@ -25,31 +25,17 @@
 
       &:focus {
         outline: none;
-
-        & + .box-icon .svg-icon {
-          stroke: $color-primary;
-        }
       }
 
       &::placeholder {
-        color: $color-text;
+        color: $color-secondary;
       }
     }
   }
 
   .box-icon {
-    border: 0;
-    background: transparent;
     padding: 0.5rem;
     vertical-align: middle;
-    top: 0;
-    right: 0;
     height: 1.786rem;
-    
-    .svg-icon {
-      stroke: $color-text;
-      width: 1rem;
-      height: 1rem;
-    }
   }
 }

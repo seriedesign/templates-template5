@@ -3,7 +3,7 @@
     margin: 2.085rem 0;
   }
 
-  .header-first-content {
+  .content {
     display: flex;
     justify-content: space-between;
 
@@ -13,7 +13,7 @@
     }
   }
 
-  .header-second-content {
+  .header-menu {
     display: flex;
     justify-content: center;
 
@@ -79,18 +79,9 @@
         margin-right: 0;
       }
     }
-
-    .box-account {
-      & > a {
-        margin-right: 0.357rem;
-
-        &:last-child {
-          margin-right: 0;
-        }
-      }
-    }
   }
 
   @import "../components/header/cart_header";
   @import "../components/header/search_header";
+  @import "../components/header/account_header";
 }

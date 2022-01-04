@@ -1,6 +1,6 @@
 {% assign banner_position = menu.title | downcase | replace: " ", "-" | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ã", "a" | replace: "ẽ", "e" | replace: "ç", "c" | prepend: "geral-menu-" %}
 
-{% load_banners position: banner_position limit: 3 %}
+{% load_banners position: banner_position limit: 1 %}
 {% if loaded_banners.size > 0 %}
   <section class="banners">
     {% for banner in loaded_banners %}

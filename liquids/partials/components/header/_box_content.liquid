@@ -1,0 +1,27 @@
+{% assign img_logo = 'https://via.placeholder.com/220x40' %} 
+
+{% load_shop_images  position: "logo" %} 
+
+{% if loaded_shop_images.size > 0 %} 
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %} 
+{% endif %} 
+
+<div class="content">
+  {% render "partials/components/header/box_open_menu" %}
+  
+  {% render "partials/components/header/box_logo", 
+    current_shop: current_shop, 
+    img_logo: img_logo, 
+    template: template 
+  %}
+  
+  {% render "partials/components/header/box_search", 
+    search_url: search_url 
+  %}
+
+  {% render
+  "partials/components/header/box_actions", 
+    account_url: account_url, 
+    cart_url: cart_url 
+  %}
+</div>

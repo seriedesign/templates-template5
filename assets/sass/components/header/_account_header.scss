@@ -1,0 +1,9 @@
+.box-account {
+  & > a {
+    margin-right: 0.357rem;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}

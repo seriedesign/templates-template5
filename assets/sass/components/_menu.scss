@@ -30,8 +30,7 @@
     font-family: $font-family-body;
     font-size: 1rem;
     line-height: 1.357rem;
-    color: $color-text;
-    display: inline-block;
+    color: $color-primary;
   }
 
   li > a,
@@ -62,7 +61,7 @@
     > .arrow {
       &::after {
         content: "";
-        border: solid $color-text;
+        border: solid $color-primary;
         border-width: 0 1px 1px 0;
         display: inline-block;
         padding: 4px;
@@ -73,6 +72,10 @@
     }
 
     > .submenu {
+      display: flex;
+      flex-direction: row;
+      padding: 4rem;
+
       position: absolute;
       left: 0;
       width: 100%;
@@ -86,57 +89,27 @@
       padding-right: 5%;
       padding-left: 5%;
 
-      &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: -14px;
-        height: 1rem;
-        background-color: rgba(0, 0, 0, 0);
-        width: 100%;
-      }
-
-      hr {
-        border-color: #efeaea;
-        width: 100%;
-        display: block;
-      }
-
       > .submenu-items {
+        display: flex;
+        width: 75%;
+
         margin: 0;
         list-style: none;
-        position: relative;
-        padding: 4rem 0 4rem;
-
-        display: flex;
-        align-items: flex-start;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        flex-direction: column;
         min-width: 140px;
-        width: 20%;
 
         & > li {
           width: 100%;
-          display: block;
-          margin-bottom: 1rem;
 
           & > a,
           & > h2 {
-            white-space: nowrap;
-            display: block;
-            position: relative;
             font-weight: bold;
+            margin-bottom: 1.5rem;
           }
         }
       }
 
       > .banners {
-        width: 80%;
-        display: grid;
-        grid-gap: 2rem;
-        grid-template-columns: repeat(3, 1fr);
-        padding: 2rem 0 4rem;
+        width: 25%;
 
         .banner {
           text-align: center;
@@ -179,8 +152,6 @@
       }
 
       .has-submenu {
-        position: static;
-
         &:hover {
           & > a {
             &::after {
@@ -193,21 +164,8 @@
           }
         }
 
-        & > a {
-          &::after {
-            content: "";
-            position: absolute;
-            right: -15px;
-            top: 50%;
-            border-bottom: 0.357rem solid transparent;
-            border-left: 0.357rem solid transparent;
-            border-right: 0.357rem solid white;
-            border-top: 0.357rem solid transparent;
-            border-width: 0.357rem;
-            transform: translateY(-50%);
-            opacity: 0;
-            transition: all 300ms ease;
-          }
+        li {
+          margin-bottom: 1rem;
         }
       }
 
