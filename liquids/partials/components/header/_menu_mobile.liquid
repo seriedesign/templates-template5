@@ -77,18 +77,9 @@
         </form>
       </li>
       {{ html_menu_mobile }}
-      {% if logged_in %}
-        <li>
-          <a href="{{ account_url }}" class="item link-account" alt="Minha conta">Minha conta</a>
-        </li>
-        <li>
-          <a href="{{ logout_url }}" class="item link-account" alt="Sair">Sair</a>
-        </li>
-      {% else %}
-        <li>
-          <a href="{{ account_url }}" class="item link-login" alt="Entrar">Entrar</a>
-        </li>
-      {% endif %}
+      <li>
+        <a href="{{ account_url }}" class="item link-login" alt="Entrar">Entrar</a>
+      </li>
     </ul> 
   </nav>
 {% endif %}

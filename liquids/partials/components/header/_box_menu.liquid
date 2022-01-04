@@ -16,9 +16,8 @@
   <div class="box-nav hidden-xs">
     <nav class="main-nav">
       <ul class="menu">
-        {{
-          html_menu_desktop
-        }}
+        {% render 'partials/components/header/box_menu_all', loaded_menus: loaded_menus %} 
+        {{ html_menu_desktop }}
       </ul>
     </nav>
   </div>

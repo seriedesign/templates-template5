@@ -1,12 +1,8 @@
 {% head %} {% opengraphfor page %}
 <link rel="stylesheet" type="text/css" href="/pages/pages_above.css" inline />
 {% endhead %} {% if page.slug == "onde-encontrar" %} {% head %}
-<link
-  rel="stylesheet"
-  href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}"
-  media="print"
-  onload="this.media='all'"
-/>
+<link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print"
+  onload="this.media='all'" />
 {% endhead %} {% body %}
 <script src="{{ 'vue.min.js' | javascript_path }}"></script>
 <script src="{{ 'find.js' | javascript_path }}"></script>
@@ -19,16 +15,46 @@ limit: 1 %} {% capture page_header %}
 {% assign class_background = 'without-cover' %} {% if banner.file_url != blank
 %}
 <style>
-  #banner-{{ banner.id }} {
+  #banner- {
+      {
+      banner.id
+    }
+  }
+
+    {
     background-image: url('{{ banner.file_url }}');
   }
 
-  {% if banner.color != blank %}
-    #banner-{{ banner.id }} .page-title,
-    #banner-{{ banner.id }} .description {
-      color: {{ banner.color }};
+    {
+    % if banner.color !=blank %
+  }
+
+  #banner- {
+      {
+      banner.id
     }
-  {% endif %}
+  }
+
+  .page-title,
+  #banner- {
+      {
+      banner.id
+    }
+  }
+
+  .description {
+    color: {
+        {
+        banner.color
+      }
+    }
+
+    ;
+  }
+
+    {
+    % endif %
+  }
 </style>
 
 {% assign class_background = 'with-cover' %} {% endif %}
@@ -36,16 +62,7 @@ limit: 1 %} {% capture page_header %}
 <header class="page-header {{ class_background }}" id="banner-{{ banner.id }}">
   <div class="container-fluid">
     {% if banner.subtitle != blank %}
-    <h1
-      class="title"
-      {%
-      if
-      banner.color
-      %}style="color: {{ banner.color }}"
-      {%
-      endif
-      %}
-    >
+    <h1 class="title" {% if banner.color %}style="color: {{ banner.color }}" {% endif %}>
       {{ banner.subtitle }}
     </h1>
     {% else %}
@@ -73,11 +90,7 @@ limit: 1 %} {% capture page_header %}
   <div class="container-fluid">
     <div class="page-content">
       {% if page.slug == "atendimento" %} {% head %}
-      <link
-        rel="stylesheet"
-        type="text/css"
-        href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}"
-      />
+      <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}" />
       {% endhead %} {% render "partials/pages/atendimento", page: page,
       current_shop: current_shop %} {% body %}
       <script type="text/javascript">
