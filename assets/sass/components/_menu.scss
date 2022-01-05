@@ -58,6 +58,25 @@
       pointer-events: all;
     }
 
+    .submenu-all {
+      width: 25%;
+
+      li {
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .bold {
+      font-weight: bold;
+
+      &.arrow {
+        &::after {
+          border-width: 0 2px 2px 0;
+        }
+      }
+    }
+
     > .arrow {
       &::after {
         content: "";
@@ -83,7 +102,6 @@
       border-bottom: 1px solid #efeaea;
       pointer-events: none;
       padding: 4rem 5%;
-      
 
       .arrow {
         font-size: 0.75rem;
@@ -113,6 +131,14 @@
           list-style: none;
           min-width: 140px;
 
+          ul {
+            margin-top: 1rem;
+          }
+
+          li {
+            margin-bottom: 1rem;
+          }
+
           & > li {
             width: 100%;
 
@@ -124,17 +150,6 @@
 
             .arrow {
               font-size: 0.75rem;
-
-              &::after {
-                content: "";
-                border: solid $color-primary;
-                border-width: 0 1px 1px 0;
-                display: inline-block;
-                padding: 4px;
-                transform: rotate(-45deg);
-                -webkit-transform: rotate(-45deg);
-                margin: 3px 3px 1px 8px;
-              }
             }
           }
         }
@@ -181,17 +196,6 @@
             > .arrow {
               font-size: 0.75rem;
               padding-top: 1.25rem;
-
-              &::after {
-                content: "";
-                border: solid $color-primary;
-                border-width: 0 1px 1px 0;
-                display: inline-block;
-                padding: 4px;
-                transform: rotate(-45deg);
-                -webkit-transform: rotate(-45deg);
-                margin: 3px 3px 1px 8px;
-              }
             }
           }
         }

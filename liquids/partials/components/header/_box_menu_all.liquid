@@ -1,11 +1,11 @@
 <li class="has-submenu">
-  <a class="arrow">
+  <a class="bold arrow">
     Todas as categorias
   </a>
 
   <div class="submenu-content">
     <div class="submenu">
-      <ul>
+      <ul class="submenu-all">
         {% for menu in loaded_menus %}
           <li class="has-submenu">  
             <a 
@@ -82,6 +82,13 @@
 
       {% render "partials/components/header/banners_by_menu", menu: loaded_menus.first %}
     </div>
+
+    <a 
+      class="arrow" 
+      href="{{ menu.url }}" 
+    >
+      TODOS OS PRODUTOS
+    </a>
   </div>
 </li>
 
