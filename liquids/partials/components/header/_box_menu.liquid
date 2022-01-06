@@ -7,7 +7,9 @@
   {% endif %} 
 
   {% capture html_menu_desktop %}
+  
     {{ html_menu_desktop }}
+
     {% render 'partials/components/header/menu_principal', menu: menu %} 
   {% endcapture %} 
 {% endfor %}
@@ -23,13 +25,10 @@
   </div>
 
   {% render "partials/components/header/menu_mobile", 
-    home_url: home_url, 
-    template: template, 
     search_url: search_url, 
     account_url: account_url, 
-    logout_url: logout_url, 
-    cart_url: cart_url, 
-    current_shop: current_shop,
-    loaded_menus: loaded_menus 
+    loaded_menus: loaded_menus,
+    img_logo: img_logo,
+    template: template
   %} 
 </div>

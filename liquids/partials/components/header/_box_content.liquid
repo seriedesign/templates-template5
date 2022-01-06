@@ -1,11 +1,3 @@
-{% assign img_logo = 'https://via.placeholder.com/220x40' %} 
-
-{% load_shop_images  position: "logo" %} 
-
-{% if loaded_shop_images.size > 0 %} 
-  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %} 
-{% endif %} 
-
 <div class="content">
   {% render "partials/components/header/box_open_menu" %}
   

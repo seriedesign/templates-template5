@@ -2,7 +2,15 @@
 
 
 {% load_menus position: 'principal' %} 
-  
+
+{% assign img_logo = 'https://via.placeholder.com/220x40' %} 
+
+{% load_shop_images  position: "logo" %} 
+
+{% if loaded_shop_images.size > 0 %} 
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %} 
+{% endif %} 
+
 <header class="header" id="header">
   {% render "partials/components/header/box_content",
     current_shop: current_shop, 
@@ -10,7 +18,8 @@
     template: template,
     search_url: search_url,
     account_url: account_url, 
-    cart_url: cart_url 
+    cart_url: cart_url,
+    img_logo: img_logo
   %}
   
   {% render "partials/components/header/box_menu", 
@@ -22,6 +31,7 @@
     logout_url: logout_url, 
     cart_url: cart_url, 
     current_shop: current_shop,
+    img_logo: img_logo
   %}
 
 </header>

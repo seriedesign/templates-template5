@@ -5,7 +5,12 @@
   <section class="banners">
     {% for banner in loaded_banners %}
       <div class="banner">
-        <a href="{{ banner.url }}" {% if banner.external %}target="_blank"{% endif %}>
+        <a 
+          href="{{ banner.url }}" 
+          {% if banner.external %}
+            target="_blank"
+          {% endif %}
+        >
           <figure>
             <div class="image">
               <img src="{{ banner.file_url }}" alt="{{ banner.title }}" />
