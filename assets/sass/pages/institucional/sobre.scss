@@ -2,7 +2,6 @@
 @import "../../base/mixins";
 
 .wrapper-page.sobre-nos {
-
   .section-content {
     position: relative;
     height: auto;
@@ -24,7 +23,8 @@
       background-repeat: no-repeat;
       background-position: 0 83px;
       padding-left: 215px;
-      @include media('xs'){
+
+      @include media("xs") {
         padding: 120px 15px 15px 50px;
       }
 
@@ -32,7 +32,7 @@
         text-align: left;
       }
 
-      .title{
+      .title {
         margin-bottom: 1.214rem;
       }
 
@@ -44,7 +44,7 @@
     }
   }
 
-  @include media ('xs') {
+  @include media("xs") {
     .content-wrapper {
       justify-content: center;
     }

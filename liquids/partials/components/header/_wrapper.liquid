@@ -1,0 +1,21 @@
+<header class="header" id="header">
+  <div class="content">
+    {% render "partials/components/menu/icon" %}
+    
+    {% render "partials/components/header/content/logo", 
+      current_shop: current_shop, 
+      img_logo: img_logo, 
+      template: template 
+    %}
+    
+    {% render "partials/components/header/content/search", 
+      search_url: search_url 
+    %}
+
+    {% render "partials/components/header/content/actions", 
+      account_url: account_url, 
+      cart_url: cart_url 
+    %}
+  </div>
+</header>
+  

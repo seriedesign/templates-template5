@@ -66,9 +66,9 @@
 {% endfor %}
 
 {% if html_menu_mobile and html_menu_mobile != "" %}
-  <nav id="menu-mobile">
-    <ul class="list-mobile">
-      <li class="box-logo-mobile">
+  <nav class="menu-mobile">
+    <ul class="list">
+      <li class="logo">
         {% if template == 'home' %}
           <h1 class="logo">
             <a href="/">
@@ -91,25 +91,30 @@
       </li>      
 
       <li class="search">
-        <form action="{{ search_url }}">
-          <input required type="search" name="q" id="search" placeholder="Buscar" autocomplete="off">
+        <form action="{{ search_url }}" >
+          <button class="search-icon" data-action="show-form-search">
+            <svg class="icon">
+              <use xlink:href="#icon-search"></use>
+            </svg>
+          </button>
+          <input type="search" name="q" required placeholder="Buscar" autocomplete="off" />
         </form>
       </li>
 
       {{ html_menu_mobile }}  
 
       {% for menu in loaded_menus limit: 1 %} 
-        {% render "partials/components/header/banner_by_menu_mobile", 
+        {% render "partials/components/banners/mobile", 
             menu: menu
         %}
       {% endfor %}
 
       <div class="line"></div>
       
-      <li class="box-actions-mobile">
+      <li class="action">
         <a id="bt-drawer">
           <button
-            class="box-cart"
+            class="cart"
             type="button"
             aria-label="Abrir carrinho"
           >
@@ -124,7 +129,7 @@
         </a>
       </li>   
 
-      <li class="box-actions-mobile">
+      <li class="action">
         <a href="{{ account_url }}">
           <svg class="icon">
             <use xlink:href="#icon-account"/>

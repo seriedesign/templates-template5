@@ -1,0 +1,38 @@
+{% load_menus position: 'principal' %} 
+
+{% assign html_menu_desktop = '' %}
+
+{% for menu in loaded_menus %} 
+  {% if menu.title == blank %} 
+    {% continue %} 
+  {% endif %} 
+
+  {% capture html_menu_desktop %}
+  
+    {{ html_menu_desktop }}
+
+    {% render 'partials/components/menu/content/desktop', menu: menu %} 
+  {% endcapture %} 
+{% endfor %}
+
+<div class="menu">
+  <nav>
+    <ul class="list">
+      {% render 'partials/components/menu/content/all', 
+        loaded_menus: loaded_menus 
+      %} 
+
+      {{ html_menu_desktop }}
+    </ul>
+  </nav>
+</div>
+
+
+{% render "partials/components/menu/content/mobile", 
+  search_url: search_url, 
+  account_url: account_url, 
+  loaded_menus: loaded_menus,
+  img_logo: img_logo,
+  template: template
+%} 
+

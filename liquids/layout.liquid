@@ -30,18 +30,57 @@
   </head>
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}
+
+  {% assign img_logo = 'https://via.placeholder.com/220x40' %} 
+
+  {% load_shop_images  position: "logo" %} 
+
+  {% if loaded_shop_images.size > 0 %} 
+    {% assign img_logo = loaded_shop_images | first | map: 'url' | first %} 
+  {% endif %} 
+
   <body class="{{ template_class }}" data-page="{{ template }}">
 
     <div class="wrapper" id="wrapper">
-      {% render 'partials/common/top_bar' %}
-      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop %}
+      {% render 'partials/components/top_bar' %}
+
+      {% render 'partials/components/header/wrapper', 
+        home_url: home_url, 
+        template: template, 
+        search_url: search_url, 
+        account_url: account_url, 
+        logout_url: logout_url, 
+        cart_url: cart_url, 
+        current_shop: current_shop,
+        img_logo: img_logo
+      %}
+
+      {% render 'partials/components/menu/wrapper', 
+        home_url: home_url, 
+        template: template, 
+        search_url: search_url, 
+        account_url: account_url, 
+        logout_url: logout_url, 
+        cart_url: cart_url, 
+        current_shop: current_shop 
+        img_logo: img_logo
+      %}
+
       <main>
         {{ yield }}
       </main>
-      {% render 'partials/common/footer', current_shop: current_shop %}
-      {% render 'partials/common/newsletter', current_shop: current_shop %}
-      {% render 'partials/common/cart_drawer' %}
-      {% render 'partials/common/icons' %}
+
+      {% render 'partials/components/footer', 
+        current_shop: current_shop 
+      %}
+
+      {% render 'partials/components/newsletter', 
+        current_shop: current_shop 
+      %}
+
+      {% render 'partials/components/cart_drawer' %}
+
+      {% render 'partials/components/icons' %}
     </div>
 
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>

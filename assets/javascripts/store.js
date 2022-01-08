@@ -619,7 +619,7 @@ window.template_store = {
     });
   },
   setMenuMobile: function () {
-    $('#menu-mobile').mmenu(
+    $('.menu-mobile').mmenu(
       {
         slidingSubmenus: false,
         offCanvas: {
@@ -636,12 +636,12 @@ window.template_store = {
         },
       }
     );
-    var mmenu = $('#menu-mobile').data('mmenu');
+    var mmenu = $('.menu-mobile').data('mmenu');
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
-      if ($('#menu-mobile').hasClass('mm-opened') || 
-        $('#menu-mobile').hasClass('mm-menu_opened')) {
+      if ($('<div className=""></div>menu-mobile').hasClass('mm-opened') || 
+        $('.menu-mobile').hasClass('mm-menu_opened')) {
         mmenu.close();
       } else {
         mmenu.open();

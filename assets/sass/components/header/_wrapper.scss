@@ -1,0 +1,21 @@
+.header {
+  > div {
+    margin: 2.085rem 0;
+  }
+
+  .content {
+    display: flex;
+    justify-content: space-between;
+
+    @include media("sm") {
+      flex-wrap: wrap;
+      flex-direction: row;
+    }
+
+    @import "./content/logo";
+    @import "./content/search";
+    @import "./content/actions";
+    @import "./content/account";
+    @import "./content/cart";
+  }
+}
