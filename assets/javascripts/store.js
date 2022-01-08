@@ -640,7 +640,7 @@ window.template_store = {
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
-      if ($('<div className=""></div>menu-mobile').hasClass('mm-opened') || 
+      if ($('.menu-mobile').hasClass('mm-opened') || 
         $('.menu-mobile').hasClass('mm-menu_opened')) {
         mmenu.close();
       } else {
