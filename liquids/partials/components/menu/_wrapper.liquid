@@ -1,20 +1,5 @@
 {% load_menus position: 'principal' %} 
 
-{% assign html_menu_desktop = '' %}
-
-{% for menu in loaded_menus %} 
-  {% if menu.title == blank %} 
-    {% continue %} 
-  {% endif %} 
-
-  {% capture html_menu_desktop %}
-  
-    {{ html_menu_desktop }}
-
-    {% render 'partials/components/menu/content/desktop', menu: menu %} 
-  {% endcapture %} 
-{% endfor %}
-
 <div class="menu">
   <nav>
     <ul class="list">
@@ -22,7 +7,13 @@
         loaded_menus: loaded_menus 
       %} 
 
-      {{ html_menu_desktop }}
+      {% for menu in loaded_menus %} 
+        {% if menu.title == blank %} 
+          {% continue %} 
+        {% endif %} 
+
+        {% render 'partials/components/menu/content/desktop', menu: menu %} 
+      {% endfor %}
     </ul>
   </nav>
 </div>
