@@ -9,7 +9,7 @@
     margin-bottom: 5.357rem;
     padding-top: 3.214rem;
 
-    @include media("xs") {
+    @include media("sm") {
       padding-top: 0;
       margin-bottom: 0;
     }

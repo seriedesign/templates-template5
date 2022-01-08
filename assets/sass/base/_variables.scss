@@ -1,12 +1,15 @@
 // Cores
-$color-text: #363636; // texto corrido
-$color-accent: #434d55; // links e botões
-$color-details: #000fff; // hovers, bordas, sombras e detalhes
+$color-text: #9499b3; // texto corrido
+$color-accent: #312f4f; // links e botões
+$color-details: #696d8c; // hovers, bordas, sombras e detalhes
 $color-background: #ffffff; // fundos
 
+$color-primary: #312f4f;
+$color-secondary: #696d8c;
+
 // Fontes
-$font-family-body: "Roboto", sans-serif; // texto corrido
-$font-family-title: "Berkshire Swash", cursive; // títulos
+$font-family-body: "Montserrat", sans-serif; // texto corrido
+$font-family-title: "Montserrat", cursive; // títulos
 
 $font-size-base: 14px;
 
@@ -16,3 +19,12 @@ $font-size-title: 2.9rem;
 
 $font-line-height: 1.5;
 $font-weight-base: 500;
+
+$xlg-media-query: 1920px;
+$lg-media-query: 1440px;
+$md-media-query: 1024px;
+$sm-media-query: 768px;
+$xs-media-query: 375px;
+$xxs-media-query: 320px;
+
+$--menu-tooltip: $color-primary;

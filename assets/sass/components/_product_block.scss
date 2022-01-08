@@ -92,7 +92,7 @@
     }
   }
 
-  @include media("sm") {
+  @include media("md") {
     .product-name {
       font-size: 1.286rem;
     }

@@ -63,7 +63,7 @@
       position: relative;
       text-align: left;
 
-      @include media("xs") {
+      @include media("sm") {
         flex-direction: column;
       }
 
@@ -87,7 +87,7 @@
     background-color: rgba($color-background, 0.15);
   }
 
-  @include media("xs") {
+  @include media("sm") {
     .contnet {
       .text {
         h2 {

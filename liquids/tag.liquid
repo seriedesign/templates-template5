@@ -12,7 +12,7 @@
 
 {% capture html_products %}
   {% for product in products %}
-    {% render 'partials/common/product_block', product: product %}
+    {% render 'partials/components/common/product_block', product: product %}
   {% endfor %}
 {% endcapture %}
 
@@ -37,7 +37,7 @@
 
 <div class="section-list-products">
   <div class="container-fluid">
-    {% render "partials/tag/filter", tag: tag, aggregations: aggregations, sort_options: sort_options, current_shop: current_shop %}
+    {% render "partials/components/tag/filter", tag: tag, aggregations: aggregations, sort_options: sort_options, current_shop: current_shop %}
     <div class="product-list-content">
       <div class="products-wrapper">
         <div class="list-products">
@@ -50,7 +50,7 @@
         </div>
       </div>
       {% if pagination.total_pages > 1 %}
-        {% render 'partials/tag/pagination', pagination: pagination %}
+        {% render 'partials/components/tag/pagination', pagination: pagination %}
       {% endif %}
     </div>
   </div>

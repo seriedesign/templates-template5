@@ -10,7 +10,7 @@
 .page-search {
   .section-list-products .list-products .product-block {
     width: 25%;
-    @include media("xs") {
+    @include media("sm") {
       width: 50%;
     }
   }

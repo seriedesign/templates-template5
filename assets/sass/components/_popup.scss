@@ -71,7 +71,7 @@
     padding: 1.786rem;
   }
 
-  @include media("xs") {
+  @include media("sm") {
     padding: 1.429rem 25px 25px;
 
     .popup-wrapper {

@@ -1,0 +1,44 @@
+.actions {
+  display: flex;
+  align-items: center;
+
+  a,
+  span {
+    font-family: $font-family-body;
+    font-size: $font-size-small;
+    line-height: 1.429rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: $color-background;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    .count {
+      width: 1.429rem;
+      height: 1.429rem;
+      display: inline-block;
+      text-align: center;
+      background-color: $color-primary;
+      font-size: 0.7rem;
+      color: $color-background;
+      border-radius: 50%;
+      line-height: 1.429rem;
+      text-align: center;
+      font-weight: bold;
+    }
+  }
+
+  & > div {
+    margin-right: 1.1rem;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}

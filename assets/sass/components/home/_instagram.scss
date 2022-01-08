@@ -3,7 +3,7 @@
     text-align: center;
     padding: 1.786rem 0;
 
-    @include media("xs") {
+    @include media("sm") {
       padding-bottom: 0;
     }
   }
@@ -13,14 +13,14 @@
     align-items: center;
     justify-content: center;
 
-    @include media("xs") {
+    @include media("sm") {
       flex-wrap: wrap;
     }
 
     .image {
       flex: 1;
 
-      @include media("xs") {
+      @include media("sm") {
         flex: auto;
         width: 33.33%;
       }

@@ -62,10 +62,10 @@
       }
       > .nav-wrapper {
         display: grid;
-        @include media("sm") {
+        @include media("md") {
           grid-template-columns: repeat(4, 1fr);
         }
-        @include media("xs") {
+        @include media("sm") {
           grid-template-columns: repeat(2, 1fr);
         }
         grid-gap: 0.714rem;

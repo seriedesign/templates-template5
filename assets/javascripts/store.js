@@ -619,13 +619,16 @@ window.template_store = {
     });
   },
   setMenuMobile: function () {
-    $('#menu-mobile').mmenu(
+    $('.menu-mobile').mmenu(
       {
-        slidingSubmenus: true,
-        extensions: ['pagedim-black', 'position-front'],
-        navbar: {
-          add: true,
+        slidingSubmenus: false,
+        offCanvas: {
+          use: false,
         },
+        navbar: {
+          add: false,
+        },
+        extensions: ['pagedim-black', 'position-front'],
       },
       {
         offCanvas: {
@@ -633,10 +636,12 @@ window.template_store = {
         },
       }
     );
-    var mmenu = $('#menu-mobile').data('mmenu');
+    var mmenu = $('.menu-mobile').data('mmenu');
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
-      if ($('#menu-mobile').hasClass('mm-opened')) {
+
+      if ($('<div className=""></div>menu-mobile').hasClass('mm-opened') || 
+        $('.menu-mobile').hasClass('mm-menu_opened')) {
         mmenu.close();
       } else {
         mmenu.open();
@@ -924,7 +929,7 @@ window.template_store = {
           watchOverflow: true,
           navigation: {
             nextEl: next,
-            prevEl: prev
+            prevEl: prev,
           },
           pagination: {
             el: pagination,
@@ -1036,7 +1041,7 @@ window.template_store = {
       this.sliderProduct.push(gallery);
 
       $(document).on('click', '[data-image-thumb]:visible', function () {
-        gallery.slideTo($(this).index('[data-image-thumb]:visible'))
+        gallery.slideTo($(this).index('[data-image-thumb]:visible'));
       });
     },
     setQuantityProduct: function () {
@@ -1342,5 +1347,5 @@ $(function () {
 
 console.info(
   '%cVnda - Tecnologia em Ecommerce',
-  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;',
+  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
 );

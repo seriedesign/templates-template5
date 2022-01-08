@@ -3,7 +3,7 @@
     margin-left: -5px;
     margin-right: -5px;
 
-    @include media("xs") {
+    @include media("sm") {
       margin-left: 0;
       margin-right: 0;
     }
@@ -14,7 +14,7 @@
     margin-bottom: 4.286rem;
     flex-direction: column;
 
-    @include media("xs") {
+    @include media("sm") {
       margin-bottom: 1.071rem;
     }
 
@@ -46,19 +46,19 @@
       width: 100%;
       padding: 0 15px;
 
-      @include media("xs") {
+      @include media("sm") {
         padding: 1.071rem 0;
       }
     }
   }
 
-  @include media("xs") {
+  @include media("sm") {
     .banner {
       flex-direction: column;
     }
   }
 
-  @include media("sm") {
+  @include media("md") {
     .banner {
       flex-direction: row;
 

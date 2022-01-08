@@ -11,7 +11,7 @@
 
 {% capture html_products %}
   {% for product in products %}
-    {% render 'partials/common/product_block', product: product %}
+    {% render 'partials/components/common/product_block', product: product %}
   {% endfor %}
 {% endcapture %}
 
@@ -37,7 +37,7 @@
         </div>
       </div>
       {% if pagination.total_pages > 1 %}
-        {% render 'partials/tag/pagination', pagination: pagination %}
+        {% render 'partials/components/tag/pagination', pagination: pagination %}
       {% endif %}
     </div>
   </div>

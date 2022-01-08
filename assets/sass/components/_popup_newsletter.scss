@@ -45,7 +45,7 @@
   padding: 2.429rem;
   border: 1px solid #000;
 
-  @include media("xs") {
+  @include media("sm") {
     min-width: 250px;
   }
 
@@ -67,7 +67,7 @@
     transition: 0.5s;
     font-size: 1.429rem;
 
-    @include media("xs") {
+    @include media("sm") {
       width: 1.786rem;
       height: 1.786rem;
       font-size: 1.571rem;

@@ -72,7 +72,7 @@
     }
   }
 
-  @include media('md') {
+  @include media('lg') {
     display: flex;
     .left, .right {
       margin-bottom: 1.786rem;
