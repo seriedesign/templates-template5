@@ -21,6 +21,11 @@
     text-transform: uppercase;
     margin-bottom: 1rem;
 
+    .arrow {
+      &:after {
+        display: none;
+      }
+    }
   }
 
   ul {
@@ -33,5 +38,51 @@
 
   @include media("sm") {
     flex-direction: column;
+    justify-content: initial;
+    border-bottom: 2px solid;
+
+    .close {
+      ul {
+        display: none;
+      }
+
+      .arrow {
+        &:after {
+          display: inline-block;
+          transform: rotate(45deg);
+          -webkit-transform: rotate(45deg);
+        }
+      }
+    }
+
+    .category {
+      cursor: pointer;
+    }
+
+    ul {
+      margin-bottom: 2.2rem;
+
+      :last-child {
+        margin-top: 1.5rem;
+      }
+    }
+
+    h3 {
+      z-index: 10;
+      
+      a {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .arrow {
+        &:after {
+          display: inline-block;
+          transform: rotate(225deg);
+          -webkit-transform: rotate(225deg);
+        }
+      }
+    }
   }
 }

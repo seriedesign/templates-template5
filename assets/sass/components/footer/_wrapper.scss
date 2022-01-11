@@ -30,7 +30,7 @@
       'payment payment'
       'signature signature';
 
-      grid-template-rows: 0.8fr 0.3fr 0.5fr 2fr 0.3fr 0fr;
+      grid-template-rows: 1fr 0.5fr 0.5fr auto 0.5fr 0fr;;
       grid-template-columns: 1.5fr 0.5fr;
     }
 
@@ -44,7 +44,7 @@
       'payment'
       'signature';
 
-      grid-template-rows: 0fr 0.8fr 0.3fr 0.5fr 2fr 0.3fr 0fr;
+      grid-template-rows: 0fr 0.8fr 0.3fr 0.5fr auto 0.3fr 0fr;
       grid-template-columns: 1fr;
     }
 

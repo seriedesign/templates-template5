@@ -25,6 +25,10 @@
         fill: $color-accent;
       }
     }
+
+    @include media("xs") {
+      margin-top: 1rem;
+    }
   }
 
   @include media("xs") {

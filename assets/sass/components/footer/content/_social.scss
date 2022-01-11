@@ -8,6 +8,10 @@
     display: flex;
     width: 25%;
     justify-content: space-around;
+
+    @include media("xs") {
+      margin-top: 1rem;
+    }
   }
 
   svg {
@@ -29,6 +33,6 @@
 
   @include media("xs") {
     flex-direction: column;
-    align-items:flex-start;
+    align-items: flex-start;
   }
 }

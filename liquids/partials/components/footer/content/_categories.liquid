@@ -2,20 +2,15 @@
 
 <div class="categories">
   {% for menu in loaded_menus %}
-    <div class="category">
+    <div class="category close">
       <h3>
-        <a 
-          href="{{ menu.url }}" 
-          {% if menu.external %} 
-            rel="external" 
-            target="_blank" 
-          {% endif %}
-        >
+        <a>
           {{ menu.title }}
+          <div class="arrow"></div>
         </a>
       </h3>
 
-      <ul>
+      <ul class="close">
         {% for menu in menu.children %}
           <li>
             <a 
@@ -29,18 +24,19 @@
             </a>
           </li>
         {% endfor %}
+        <li>
+          <a 
+            href="{{ menu.url }}" 
+            {% if menu.external %} 
+              rel="external" 
+              target="_blank" 
+            {% endif %}
+            class="arrow"
+          >
+            VEJA MAIS
+          </a>
+        </li>
       </ul>
-
-      <a 
-        href="{{ menu.url }}" 
-        {% if menu.external %} 
-          rel="external" 
-          target="_blank" 
-        {% endif %}
-        class="arrow"
-      >
-        VEJA MAIS
-      </a>
     </div>
   {% endfor %}
 </div>

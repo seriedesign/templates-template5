@@ -407,9 +407,7 @@ window.store = {
           _$form
             .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
-          _$form
-            .find('[data-msg-return] [data-msg-error]')
-            .addClass('visible');
+          _$form.find('[data-msg-return] [data-msg-error]').addClass('visible');
           _$form.find('button[type=submit]').text('Falha ao enviar');
 
           setTimeout(function () {
@@ -640,8 +638,10 @@ window.template_store = {
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
-      if ($('.menu-mobile').hasClass('mm-opened') || 
-        $('.menu-mobile').hasClass('mm-menu_opened')) {
+      if (
+        $('.menu-mobile').hasClass('mm-opened') ||
+        $('.menu-mobile').hasClass('mm-menu_opened')
+      ) {
         mmenu.close();
       } else {
         mmenu.open();
@@ -1187,7 +1187,7 @@ window.template_store = {
             .animate({ height: 'toggle' }, 500);
         });
 
-        $(el).on('click', '[data-forget-password-back]', function (event) {
+        $(el).on('click', '[data-forget-password-back]', function (event) { 
           event.preventDefault();
           $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
           $(el)
@@ -1236,6 +1236,15 @@ window.template_store = {
       });
     },
   },
+  handleFooterCategories: function () {
+    $('.footer .categories .category').each(function (index, element) {
+      $(element).on('click', 'h3', function (event) {
+        event.preventDefault();
+
+        $(element).toggleClass('close');
+      });
+    });
+  },
   init: function () {
     var _this = this;
 
@@ -1245,6 +1254,7 @@ window.template_store = {
     store.getCartCount();
     store.getPriceProd();
     _this.headerCart.initDrawer();
+    _this.handleFooterCategories();
 
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
       var $field = $(this).closest('[data-label-input]');
