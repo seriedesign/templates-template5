@@ -1,0 +1,17 @@
+.paragraph {
+  display: flex;
+  grid-area: paragraph;
+  flex-direction: column;
+  border-right: 2px solid;
+  font-size: 0.75rem;
+
+  h4, p, strong {
+    width: 90%;
+    margin-bottom: 1rem;
+  }
+
+  @include media("sm") {
+    border-right: 0;
+    border-bottom: 2px solid;
+  }
+}

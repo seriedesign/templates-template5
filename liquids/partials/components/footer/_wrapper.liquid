@@ -1,0 +1,26 @@
+<footer class="footer">
+  <div class="content">
+    {% render "partials/components/footer/content/banner" %}
+
+    {% render "partials/components/footer/content/newsletter" %}
+
+    {% render "partials/components/footer/content/social",
+      current_shop: current_shop
+    %}
+
+    {% render "partials/components/footer/content/paragraph",
+      load_menus: load_menus
+    %}
+
+    {% render "partials/components/footer/content/categories",
+      load_menus: load_menus
+    %}
+
+    {% render "partials/components/footer/content/payment",
+      load_menus: load_menus
+    %}
+
+    {% render "partials/components/footer/content/signature",
+        load_banners: load_banners
+    %}
+</footer>

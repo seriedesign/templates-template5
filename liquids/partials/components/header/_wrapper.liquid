@@ -1,12 +1,14 @@
 <header class="header" id="header">
   <div class="content">
-    {% render "partials/components/menu/icon" %}
-    
-    {% render "partials/components/header/content/logo", 
-      current_shop: current_shop, 
-      img_logo: img_logo, 
-      template: template 
-    %}
+    <div class="hamburger-logo">
+      {% render "partials/components/menu/icon" %}
+      
+      {% render "partials/components/header/content/logo", 
+        current_shop: current_shop, 
+        img_logo: img_logo, 
+        template: template 
+      %}
+    </div>
     
     {% render "partials/components/header/content/search", 
       search_url: search_url 

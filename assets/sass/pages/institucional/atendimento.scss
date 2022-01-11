@@ -1,5 +1,5 @@
-@import "../../base/variables",
-        "../../base/mixins";
+@import "../../configs/variables",
+        "../../configs/mixins";
 
 .page-header.with-cover{
   padding-top: 0;
@@ -196,7 +196,7 @@
       }
     }
 
-    .msg-retorno {
+    .msg-return {
       clear: both;
     
       & > div {

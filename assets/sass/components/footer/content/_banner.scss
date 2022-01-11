@@ -1,0 +1,23 @@
+.banner {
+  position: absolute;
+  grid-area: banner;
+  width: 25%;
+  height: 20%;
+  left: 4rem;
+  top: -2rem;
+
+  @include media("sm") {
+    right: 2rem;
+    left: auto;
+    top: -1rem;
+    width: 35%;
+  }
+
+  @include media("xs") {
+    top: -2rem;
+    width: 90%;
+    left: 5%;
+    height: 10%;
+    position: absolute;
+  }
+}

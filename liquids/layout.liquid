@@ -6,9 +6,11 @@
     <meta content="initial-scale=1, width=device-width, maximum-scale=1" name="viewport" />
 
     {% assign server = 'b' %}
+
     {% if environment != 'staging' %}
       {% assign server = 'a' %}
     {% endif %}
+    
     {% for i in (0..4) %}
       <link href="https://{{ server }}{{ i }}.vnda.com.br" rel="preconnect" />
     {% endfor %}
@@ -31,7 +33,7 @@
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}
 
-  {% assign img_logo = 'https://via.placeholder.com/220x40' %} 
+  {% assign img_logo = 'https://via.placeholder.com/410x210' %} 
 
   {% load_shop_images  position: "logo" %} 
 
@@ -70,12 +72,9 @@
         {{ yield }}
       </main>
 
-      {% render 'partials/components/footer', 
-        current_shop: current_shop 
-      %}
-
-      {% render 'partials/components/newsletter', 
-        current_shop: current_shop 
+      {% render 'partials/components/footer/wrapper', 
+        current_shop: current_shop,
+        img_logo: img_logo
       %}
 
       {% render 'partials/components/cart_drawer' %}

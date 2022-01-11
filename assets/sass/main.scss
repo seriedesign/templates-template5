@@ -2,23 +2,17 @@
   Estilos bases ou helpers
 ========================================================================== */
 
-@import "base/normalize";
-@import "base/variables";
-@import "base/mixins";
-@import "base/base";
-
-/* ==========================================================================
-  Componentes da loja
-========================================================================== */
+@import "configs/normalize";
+@import "configs/variables";
+@import "configs/mixins";
+@import "configs/base";
 
 @import "components/top_bar";
 @import "components/header/wrapper";
 @import "components/menu/wrapper";
+@import "components/footer/wrapper";
+
 @import "components/product_block";
 @import "components/product/tag_flag";
-
-/* ==========================================================================
-  Códigos Communs para todas as páginas
-========================================================================== */
 
 @import "common/cart_drawer";

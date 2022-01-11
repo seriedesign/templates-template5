@@ -1,5 +1,5 @@
-@import "../base/variables";
-@import "../base/mixins";
+@import "../configs/variables";
+@import "../configs/mixins";
 
 .page-home {
   margin : auto;
@@ -27,8 +27,4 @@
   @import "../components/home/section_products";
   @import "../components/list_products";
   @import "../components/home/instagram";
-
-  .footer {
-    padding-top: 0;
-  }
 }

@@ -1,0 +1,10 @@
+{% load_banners position: 'loja-logo' limit: 1 %}
+
+{% for banner in loaded_banners %}
+  <div class="banner">
+    <a href="{{ banner.file_url }}">
+      <img src="{{ banner.file_url }}" alt="{{ banner.title }}" />
+    </a>
+  </div>
+{% endfor %}
+
