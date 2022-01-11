@@ -158,8 +158,6 @@
             }
           }
   
-          @import '../../banners/desktop';
-  
           .has-submenu {
             &:hover {
               & > a {
@@ -181,6 +179,8 @@
           .submenu-content {
             font-weight: normal;
           }
+
+          @import 'components/banners/menu/desktop';
         }
       }
     }

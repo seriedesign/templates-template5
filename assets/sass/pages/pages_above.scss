@@ -1,6 +1,6 @@
-@import "../configs/variables", "../configs/mixins";
+@import "configs/variables", "configs/mixins";
 
-@import "../components/home/section_banners_grid";
+@import "components/home/section_banners_grid";
 
 .section-banners-grid {
   margin-top: 2.857rem;
@@ -37,9 +37,6 @@
       position: relative;
       z-index: 1;
     }
-  }
-
-  &.without-cover {
   }
 
   .title {

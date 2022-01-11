@@ -1,5 +1,4 @@
-@import "../configs/variables";
-@import "../configs/mixins";
+@import "configs/variables", "configs/mixins";
 
 .page-home {
   margin : auto;
@@ -24,7 +23,7 @@
     max-width: calc(100vw - 32px);
   }
 
-  @import "../components/home/section_products";
-  @import "../components/list_products";
-  @import "../components/home/instagram";
+  @import "components/home/section_products";
+  @import "components/list_products";
+  @import "components/home/instagram";
 }

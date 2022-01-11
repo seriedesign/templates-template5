@@ -1,8 +1,7 @@
-@import "../configs/variables";
-@import "../configs/mixins";
+@import "configs/variables", "configs/mixins";
 
 .page-product {
-  @import "../components/attributes";
+  @import "components/attributes";
 
   .product-section {
     width: 100%;
@@ -22,8 +21,6 @@
       flex-wrap: wrap;
     }
 
-    @import "../components/product/images";
-    @import "../components/product/infos";
-    @import "../components/form_notify";
+    @import "components/product/images", "components/product/infos", "components/form_notify";
   }
 }

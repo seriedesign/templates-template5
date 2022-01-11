@@ -1,9 +1,7 @@
-@import "../configs/variables";
-@import "../configs/mixins";
+@import "configs/variables", "configs/mixins";
 
-@import "../components/list_products";
+@import "components/list_products";
 
 .page-search {
-  @import "../components/tag/filters";
-  @import "../components/pagination";
+  @import "components/tag/filters", "components/pagination";
 }
