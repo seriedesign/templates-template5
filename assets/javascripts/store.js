@@ -290,16 +290,16 @@ window.store = {
     }
 
     _$parent
-      .find('[data-msg-retorno]')
+      .find('[data-msg-return]')
       .removeClass('success')
       .removeClass('warning')
       .removeClass('error');
 
-    _$parent.find('[data-msg-retorno] [data-msg]').empty();
+    _$parent.find('[data-msg-return] [data-msg]').empty();
 
     if (_type != 'clear') {
-      _$parent.find('[data-msg-retorno]').addClass(_type);
-      _$parent.find('[data-msg-retorno] [data-msg]').html(_msg);
+      _$parent.find('[data-msg-return]').addClass(_type);
+      _$parent.find('[data-msg-return] [data-msg]').html(_msg);
     }
   },
   updateCartCount: function (_itemsCount) {
@@ -383,10 +383,10 @@ window.store = {
           // store.setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
           _$form.addClass('sended');
           _$form
-            .find('[data-msg-retorno] [data-msg-success]')
+            .find('[data-msg-return] [data-msg-success]')
             .addClass('visible');
           _$form
-            .find('[data-msg-retorno] [data-msg-error]')
+            .find('[data-msg-return] [data-msg-error]')
             .removeClass('visible');
           _$form.find('button[type=submit]').text('Enviado');
 
@@ -405,10 +405,10 @@ window.store = {
           // console.info('foi, mas deu ruim');
           _$form.addClass('error');
           _$form
-            .find('[data-msg-retorno] [data-msg-success]')
+            .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
           _$form
-            .find('[data-msg-retorno] [data-msg-error]')
+            .find('[data-msg-return] [data-msg-error]')
             .addClass('visible');
           _$form.find('button[type=submit]').text('Falha ao enviar');
 

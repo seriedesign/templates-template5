@@ -1,0 +1,34 @@
+.social {
+  grid-area: social;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .social-icons {
+    display: flex;
+    width: 25%;
+    justify-content: space-around;
+  }
+
+  svg {
+    width: 1.071rem;
+    height: 1.071rem;
+    fill: $color-text;
+    transition: 0.3s;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      svg {
+        fill: $color-accent;
+      }
+    }
+  }
+
+  @include media("xs") {
+    flex-direction: column;
+    align-items:flex-start;
+  }
+}

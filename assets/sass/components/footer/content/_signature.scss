@@ -1,0 +1,30 @@
+.signature {
+  display: flex;
+  justify-content: space-between;
+  grid-area: signature;
+  opacity: 0.7;
+  font-size: $font-size-small;
+
+  p {
+    opacity: 0.7;
+    font-size: $font-size-small;
+  }
+
+  :last-child {
+    text-align: right;
+    margin: 0;
+
+    @include media("sm") {
+      text-align: center;
+    }
+  }
+
+  @include media("sm") {
+    flex-direction: column;
+    text-align: center;
+
+    p {
+      margin-bottom: 1rem;
+    }
+  }
+}

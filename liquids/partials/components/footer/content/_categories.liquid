@@ -1,0 +1,46 @@
+{% load_menus position: 'footer' %}
+
+<div class="categories">
+  {% for menu in loaded_menus %}
+    <div class="category">
+      <h3>
+        <a 
+          href="{{ menu.url }}" 
+          {% if menu.external %} 
+            rel="external" 
+            target="_blank" 
+          {% endif %}
+        >
+          {{ menu.title }}
+        </a>
+      </h3>
+
+      <ul>
+        {% for menu in menu.children %}
+          <li>
+            <a 
+              href="{{ menu.url }}" 
+              {% if menu.external %} 
+                rel="external"  
+                target="_blank" 
+              {% endif %}
+            >
+              {{ menu.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <a 
+        href="{{ menu.url }}" 
+        {% if menu.external %} 
+          rel="external" 
+          target="_blank" 
+        {% endif %}
+        class="arrow"
+      >
+        VEJA MAIS
+      </a>
+    </div>
+  {% endfor %}
+</div>
