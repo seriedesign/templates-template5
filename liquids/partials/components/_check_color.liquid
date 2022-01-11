@@ -2,12 +2,6 @@
 {% assign color_name = color | split: '|' | first %}
 {% assign color_hexa = color | split: '|' | last | downcase %}
 
-
-{% comment %} 
-
-  - Caso a cor seja branca adiciona uma classe para colocar uma borda
-
-{% endcomment %}
 {% assign color_white = '' %}
 {% if color_hexa contains '#fff' %}
   {% assign color_white = 'is-white' %}
