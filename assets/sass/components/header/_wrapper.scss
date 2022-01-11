@@ -10,6 +10,12 @@
     @include media("sm") {
       flex-wrap: wrap;
       flex-direction: row;
+      align-items: center;
+
+      .hamburger-logo {
+        display: flex;
+        flex-direction: row;
+      }
     }
 
     @import "./content/logo";
