@@ -37,7 +37,7 @@
     &::after {
       width: 1.786rem;
       height: 1px;
-      background-color: black;
+      background-color: $color-black;
       border-radius: 0;
       position: absolute;
       transition-property: transform;
