@@ -915,18 +915,19 @@ window.template_store = {
     },
   },
   home: {
-    setFullbanner: function () {
-      const fullbannerSections = document.querySelectorAll('[data-fullbanner]');
-      fullbannerSections.forEach((section) => {
+    setBannerBackground: function () {
+      const bannerBackgroundSections = document.querySelectorAll('[data-banner-background]');
+      bannerBackgroundSections.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
         const next = section.querySelector('.swiper-button-next');
         const prev = section.querySelector('.swiper-button-prev');
 
-        const newFullbanner = new Swiper(carousel, {
+        const bannerBackground = new Swiper(carousel, {
           slidesPerView: 1,
           spaceBetween: 0,
           watchOverflow: true,
+          autoHeight: true,
           navigation: {
             nextEl: next,
             prevEl: prev,
@@ -941,7 +942,7 @@ window.template_store = {
     },
     init: function () {
       var _this = this;
-      _this.setFullbanner();
+      _this.setBannerBackground();
     },
   },
   product: {

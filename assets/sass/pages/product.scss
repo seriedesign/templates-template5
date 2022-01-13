@@ -1,8 +1,7 @@
-@import "../configs/variables";
-@import "../configs/mixins";
+@import "configs/variables", "configs/mixins";
 
-@import "../vendor/zoom/zoom";
-@import "../components/list_products";
+@import "vendor/zoom/zoom";
+@import "components/list_products";
 
 .mz-zoom-window {
   z-index: 0 !important;

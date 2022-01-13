@@ -1,6 +1,5 @@
-@import "../configs/variables";
-@import "../configs/mixins";
+@import "configs/variables", "configs/mixins";
 
 .page-tag {
-  @import "../components/pagination";
+  @import "components/pagination";
 }

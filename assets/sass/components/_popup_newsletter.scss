@@ -1,5 +1,4 @@
-@import "../configs/mixins";
-@import "../configs/variables";
+@import "configs/variables", "configs/mixins";
 
 .popup-newsletter {
   width: 100%;

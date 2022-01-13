@@ -1,0 +1,62 @@
+&.mobile {
+  display: none;
+
+  .card {
+    width: auto;
+    position: inherit;
+    text-align: center;
+    left: 0;
+    top: 0;
+
+    .content {
+      padding: 3rem 0;
+      line-height: normal;
+
+      .description {
+        margin-bottom: 2.35rem;
+      }
+
+      h2 {
+        text-transform: uppercase;
+        max-width: auto;
+        margin-bottom: 1.25rem;
+      }
+
+      a {
+        margin: auto;
+        width: 9rem;
+        height: 2.9rem;
+        background-color: $color-primary;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        border-radius: 4px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        color: $color-primary;
+        margin-bottom: 1.25rem;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .swiper-button-next {
+    top: 35%;
+  }
+
+  .swiper-button-prev {
+    top: 35%;
+  }
+
+  .swiper-slide {
+    &.card {
+      min-height: 420px;
+    }
+  }
+
+  @include media("xs") {
+    display: block;
+  }
+}

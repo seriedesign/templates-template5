@@ -1,12 +1,9 @@
-
-@import "../sass/configs/variables";
-@import "../sass/configs/mixins";
+@import "configs/variables", "configs/mixins";
 
 @import "../../node_modules/mmenu-js/src/mmenu.scss";
 
-$themeColor: #434D55;
-$colors: ("white" : white, "black" : #000000);
-
+$themeColor: $color-primary;
+$colors: ("white" : white, "black" : $color-primary);
 @import "../../node_modules/swiper/swiper.scss";
 @import "../../node_modules/swiper/modules/navigation/navigation.scss";
 @import "../../node_modules/swiper/modules/pagination/pagination.scss";
@@ -14,5 +11,5 @@ $colors: ("white" : white, "black" : #000000);
 
 .swiper-button-next,
 .swiper-button-prev {
-  --swiper-navigation-size: 2.143rem;
+  --swiper-navigation-size: 0.5rem;
 }

@@ -1,0 +1,102 @@
+&.desktop {
+  margin-bottom: 5.5rem;
+
+  .card {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: start;
+    justify-content: center;
+    background: white;
+
+    height: 50%;
+    left: 5%;
+    top: 25%;
+    width: 48%;
+
+    .content {
+      padding: 4.3rem;
+      line-height: normal;
+
+      .description {
+        margin-bottom: 2.35rem;
+      }
+
+      h1 {
+        font-size: 2.9rem;
+        color: $color-primary;
+        margin-bottom: 1.25rem;
+        font-weight: 700;
+      }
+
+      h2 {
+        text-transform: uppercase;
+        max-width: auto;
+        margin-bottom: 1.25rem;
+      }
+
+      a {
+        width: 9rem;
+        height: 2.9rem;
+        background-color: $color-primary;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        border-radius: 4px;
+      }
+    }
+  }
+
+  img {
+    min-height: 100vh;
+    object-fit: cover;
+  }
+
+  @include media("sm") {
+    .card {
+      width: 350px;
+
+      .content {
+        padding: 2.9rem;
+      }
+    }
+
+    .swiper-button-next {
+      right: 2rem;
+    }
+
+    .swiper-button-prev {
+      left: 2rem;
+    }
+  }
+
+  @include media("md") {
+    .card {
+      width: 36%;
+    }
+  }
+
+  @include media("lg") {
+    .card {
+      left: 15%;
+
+      .content {
+        padding: 3.3rem;
+      }
+    }
+
+    .swiper-button-next {
+      right: 10rem;
+    }
+
+    .swiper-button-prev {
+      left: 10rem;
+    }
+  }
+
+  @include media("xs") {
+    display: none;
+  }
+}
