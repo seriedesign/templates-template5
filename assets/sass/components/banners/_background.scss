@@ -4,6 +4,8 @@
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
 
+  @import "./background/desktop", "./background/mobile";
+
   .swiper-button-next {
     right: 1rem;
   }
@@ -20,56 +22,7 @@
     bottom: auto;
   }
 
-  &.desktop {
-    margin-bottom: 5.5rem;
-
-    img {
-      min-height: 100vh;
-      object-fit: cover;
-    }
-
-    @include media("xs") {
-      display: none;
-    }
-  }
-
-  &.mobile {
-    display: none;
-
-    .card {
-      width: auto;
-      position: inherit;
-      text-align: center;
-      left: 0;
-      top: 0;
-
-      .content {
-        padding: 3rem 0;
-
-        a {
-          margin: auto;
-        }
-
-        h1 {
-          font-size: 2.5rem;
-        }
-      }
-    }
-
-    .swiper-button-next {
-      top: 25%;
-    }
-
-    .swiper-button-prev {
-      top: 25%;
-    }
-
-    @include media("xs") {
-      display: block;
-    }
-  }
-
-  .video-wrapper {
+  .video {
     padding: 41.65% 0 0;
     position: relative;
 
@@ -79,96 +32,6 @@
       left: 0;
       width: 100%;
       height: 100%;
-    }
-  }
-
-  .card {
-    position: absolute;
-
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    text-align: start;
-    justify-content: center;
-    background: white;
-
-    height: 50%;
-    left: 5%;
-    top: 25%;
-    width: 48%;
-
-    .content {
-      padding: 4.3rem;
-      line-height: normal;
-
-      .description {
-        margin-bottom: 2.35rem;
-      }
-
-      h1 {
-        font-size: 2.9rem;
-        color: $color-primary;
-        margin-bottom: 1.25rem;
-        font-weight: 700;
-      }
-
-      h2 {
-        text-transform: uppercase;
-        max-width: auto;
-        margin-bottom: 1.25rem;
-      }
-
-      a {
-        width: 9rem;
-        height: 2.9rem;
-        background-color: $color-primary;
-        align-items: center;
-        justify-content: center;
-        display: flex;
-        border-radius: 4px;
-      }
-    }
-  }
-
-  @include media("sm") {
-    .card {
-      width: 350px;
-
-      .content {
-        padding: 2.9rem;
-      }
-    }
-
-    .swiper-button-next {
-      right: 2rem;
-    }
-
-    .swiper-button-prev {
-      left: 2rem;
-    }
-  }
-
-  @include media("md") {
-    .card {
-      width: 36%;
-    }
-  }
-
-  @include media("lg") {
-    .card {
-      left: 15%;
-
-      .content {
-        padding: 3.3rem;
-      }
-    }
-
-    .swiper-button-next {
-      right: 10rem;
-    }
-
-    .swiper-button-prev {
-      left: 10rem;
     }
   }
 }
