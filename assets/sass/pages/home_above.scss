@@ -2,6 +2,9 @@
 
 .page-home {
   @import "components/banners/background";
+  @import "components/banners/category";
+
+
   @import "components/home/section_banners_apoio";
   @import "components/home/section_banners_grid";
 }

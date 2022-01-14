@@ -841,10 +841,12 @@ window.template_store = {
   },
   headerCart: {
     initDrawer: function () {
-      var button = document.getElementById('bt-drawer'); //botão para abrir o cartDrawer no header
-      button.addEventListener('click', window.componentCartDrawer.toggle);
-    },
+      $('[data-action="open-cart"]').on('click', function (event) {
+        event.preventDefault();
 
+        window.componentCartDrawer.toggle();
+      });
+    },
     loadCart: function (total) {
       store.updateCartCount(total.items_count);
       window.componentCartDrawer.open();
@@ -916,7 +918,9 @@ window.template_store = {
   },
   home: {
     setBannerBackground: function () {
-      const bannerBackgroundSections = document.querySelectorAll('[data-banner-background]');
+      const bannerBackgroundSections = document.querySelectorAll(
+        '[data-banner-background]'
+      );
       bannerBackgroundSections.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
@@ -1075,8 +1079,6 @@ window.template_store = {
             var $input = $box.find('input[name="quantity"]');
             var val = $input.val();
 
-            console.log('menosssss');
-
             if (store.validateQuantity(val)) {
               var clearNumber = store.getClearNumber(val);
               if (parseInt(clearNumber) - 1 > 0) {
@@ -1123,7 +1125,6 @@ window.template_store = {
               }
             );
           } else {
-            //console.info('não foi');
             store.setRespValidateProduct(respValidated, $form, $boxResponse);
           }
         }
@@ -1188,7 +1189,7 @@ window.template_store = {
             .animate({ height: 'toggle' }, 500);
         });
 
-        $(el).on('click', '[data-forget-password-back]', function (event) { 
+        $(el).on('click', '[data-forget-password-back]', function (event) {
           event.preventDefault();
           $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
           $(el)
