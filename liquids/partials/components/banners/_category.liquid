@@ -1,6 +1,10 @@
 {% assign html = '' %}
 
-{% load_tags types: type | limit: 1 %}
+{% if limit != blank %}
+  {% load_tags types: type | limit: limit  %}
+{% else %}
+  {% load_tags types: type %}
+{% endif %}
 
 {% for tag in loaded_tags %}
   {% if tag.subtitle contains '|' %}
@@ -12,50 +16,48 @@
   {% capture html %}
     {{ html }}
 
-    <figure>
-      <img 
-        class="lazy" 
-        data-src="{{ tag.image_url | resize:'2000x' }}" 
-        alt="{{ tag.title }}"
-      />
-      <div class="skeleton"></div>
-    </figure>
+    <div class="banner-category">
+      <figure>
+        <img 
+          class="lazy" 
+          data-src="{{ tag.image_url | resize:'2000x' }}" 
+          alt="{{ tag.title }}"
+        />
+        <div class="skeleton"></div>
+      </figure>
 
-    <div class="card"> 
-      <div class="content">
-        {% if subtitle != blank %}
-          <h2>{{ subtitle }}</h2>
-        {% endif %}
-
-        <h1    
-          {% if tag.color %}
-            style="color: {{ tag.color }}" 
+      <div class="card"> 
+        <div class="content">
+          {% if subtitle != blank %}
+            <h2>{{ subtitle }}</h2>
           {% endif %}
-        >
-          {{ tag.title }}
-        </h1>
-        
-        {% if tag.description != blank %}
-          <div class="description">
-            {{ tag.description }}
-          </div>
-        {% endif %}
 
-        {% if text_link != blank %}
-          <a class="arrow" href="{{ tag.name }}">
-            {{ text_link }}
-          </a>
-        {% endif %} 
+          <h1    
+            {% if tag.color %}
+              style="color: {{ tag.color }}" 
+            {% endif %}
+          >
+            {{ tag.title }}
+          </h1>
+          
+          {% if tag.description != blank %}
+            <div class="description">
+              {{ tag.description }}
+            </div>
+          {% endif %}
+
+          {% if text_link != blank %}
+            <a class="arrow" href="{{ tag.name }}">
+              {{ text_link }}
+            </a>
+          {% endif %} 
+        </div>
       </div>
     </div>
-  
-
+    
   {% endcapture %}
 {% endfor %}
 
 {% if html != blank %}
-  <div class="banner category">
-      {{ html }}
-    </div>
-  </div>
+  {{ html }}
 {% endif %}
