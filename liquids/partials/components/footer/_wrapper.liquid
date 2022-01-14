@@ -4,7 +4,9 @@
 
     {% render "partials/components/footer/content/newsletter" %}
 
-    {% render "partials/components/footer/content/social" %}
+    {% render "partials/components/footer/content/social", 
+      current_shop: current_shop 
+    %}
 
     {% render "partials/components/footer/content/paragraph" %}
 
