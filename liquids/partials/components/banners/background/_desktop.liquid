@@ -67,7 +67,7 @@
         <div class="card"> 
           <div class="content">
             {% if subtitle != blank %}
-              <h2 class="subtitle">{{ subtitle }}</h2>
+              <h2>{{ subtitle }}</h2>
             {% endif %}
 
             <h1    
@@ -105,7 +105,7 @@
 {% endfor %}
 
 {% if html != blank %}
-  <div class="background desktop" data-banner-background>
+  <div class="banner background desktop" data-banner-background>
     <div class="swiper">
       <div class="swiper-wrapper">
         {{ html }}

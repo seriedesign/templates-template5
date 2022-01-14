@@ -6,7 +6,7 @@
   {% if tag.subtitle contains '|' %}
     {% assign parts = tag.subtitle | split: '|' %}
     {% assign subtitle = parts[0] %}
-    {% assign text_btn = parts[1] %}
+    {% assign text_link = parts[1] %}
   {% endif %} 
 
   {% capture html %}
@@ -24,7 +24,7 @@
     <div class="card"> 
       <div class="content">
         {% if subtitle != blank %}
-          <h2 class="subtitle">{{ subtitle }}</h2>
+          <h2>{{ subtitle }}</h2>
         {% endif %}
 
         <h1    
@@ -41,9 +41,9 @@
           </div>
         {% endif %}
 
-        {% if text_btn != blank %}
-          <a href="{{ tag.title }}">
-            {{ text_btn }}
+        {% if text_link != blank %}
+          <a class="arrow" href="{{ tag.name }}">
+            {{ text_link }}
           </a>
         {% endif %} 
       </div>
@@ -54,7 +54,7 @@
 {% endfor %}
 
 {% if html != blank %}
-  <div class="category">
+  <div class="banner category">
       {{ html }}
     </div>
   </div>
