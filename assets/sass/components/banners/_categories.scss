@@ -9,8 +9,8 @@
   .banner-category {
     width: 49%;
     height: 100%;
-    margin-left: 0;
-    margin-right: 0;
+    margin-left: auto;
+    margin-right: auto;
 
     .card {
       position: initial;
@@ -38,6 +38,8 @@
     flex-direction: column;
 
     .banner-category {
+      margin-left: 0;
+      margin-right: 0;
       width: auto;
       margin-bottom: 2rem;
     }
