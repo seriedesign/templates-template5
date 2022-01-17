@@ -5,7 +5,7 @@
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
 
-    @import "./desktop", "./mobile";
+    @import "./rotative/desktop", "./rotative/mobile";
 
     .swiper-button-next {
       right: 1rem;

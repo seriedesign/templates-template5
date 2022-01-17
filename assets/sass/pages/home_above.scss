@@ -1,10 +1,13 @@
 @import "configs/variables", "configs/mixins";
 
 .page-home {
-  @import "components/banners/rotative/wrapper";
+  @import "components/banners/rotative";
 
-  @import "components/banners/categories/wrapper";
-  @import "components/banners/categories/hightlight";
+  @import "components/banners/hightlights/item";
+  @import "components/banners/hightlights";
+
+  @import "components/banners/categories";
+  @import "components/banners/categories/item";
 
   @import "components/home/section_banners_apoio";
   @import "components/home/section_banners_grid";

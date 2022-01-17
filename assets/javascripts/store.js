@@ -918,9 +918,8 @@ window.template_store = {
   },
   home: {
     setBannerRotative: function () {
-      const bannerRotativeSections = document.querySelectorAll(
-        '[data-banner-rotative]'
-      );
+      const bannerRotativeSections = document.querySelectorAll('[data-banner-rotative]');
+      
       bannerRotativeSections.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');

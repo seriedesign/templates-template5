@@ -21,11 +21,11 @@
   />
 {% endhead %}
 
-{% render 'partials/components/banners/rotative/wrapper', 
+{% render 'partials/components/banners/rotative', 
   position: 'home-banner-principal' 
 %}
 
-{% render 'partials/components/banners/categories/wrapper', 
+{% render 'partials/components/banners/categories', 
   type: 'home-produtos',  
 %}
 
@@ -33,3 +33,9 @@
   type: 'home-produtos' 
   limit: 1
 %} 
+
+{% render 'partials/components/banners/hightlights', 
+  position: 'home-banner-grid' 
+%} 
+
+

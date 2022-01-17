@@ -3,10 +3,10 @@
 .banner.categories {
   display: flex;
   flex-direction: row;
-  margin-bottom: 5rem;
+  margin-bottom: 6.5rem;
   justify-content: space-between;
 
-  .banner.category.hightlight {
+  .banner.category.item {
     width: 49%;
     height: 100%;
     margin-left: auto;
@@ -33,15 +33,17 @@
       height: 22rem;
     }
   }
-}
 
-@include media("xs") {
-  flex-direction: column;
-
-  .banner.category.hightlight {
-    margin-left: 0;
-    margin-right: 0;
-    width: auto;
-    margin-bottom: 2rem;
+  @include media("xs") {
+    flex-direction: column;
+  
+    .banner.category.item {
+      margin-left: 0;
+      margin-right: 0;
+      width: auto;
+      margin-bottom: 2rem;
+    }
   }
 }
+
+
