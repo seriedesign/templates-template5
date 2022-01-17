@@ -1,12 +1,12 @@
 @import "configs/variables", "configs/mixins";
 
-.banner-categories {
+.banner.categories {
   display: flex;
   flex-direction: row;
   margin-bottom: 5rem;
   justify-content: space-between;
 
-  .banner-category {
+  .banner.category.hightlight {
     width: 49%;
     height: 100%;
     margin-left: auto;
@@ -33,15 +33,15 @@
       height: 22rem;
     }
   }
+}
 
-  @include media("xs") {
-    flex-direction: column;
+@include media("xs") {
+  flex-direction: column;
 
-    .banner-category {
-      margin-left: 0;
-      margin-right: 0;
-      width: auto;
-      margin-bottom: 2rem;
-    }
+  .banner.category.hightlight {
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+    margin-bottom: 2rem;
   }
 }

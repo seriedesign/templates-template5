@@ -21,15 +21,15 @@
   />
 {% endhead %}
 
-{% render 'partials/components/banners/background', 
+{% render 'partials/components/banners/rotative/wrapper', 
   position: 'home-banner-principal' 
 %}
 
-{% render 'partials/components/banners/categories', 
+{% render 'partials/components/banners/categories/wrapper', 
   type: 'home-produtos',  
 %}
 
-{% render 'partials/components/banners/category', 
+{% render 'partials/components/banners/categories/hightlight', 
   type: 'home-produtos' 
   limit: 1
 %} 
