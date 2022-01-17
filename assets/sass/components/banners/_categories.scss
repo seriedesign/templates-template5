@@ -1,0 +1,47 @@
+@import "configs/variables", "configs/mixins";
+
+.banner-categories {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5rem;
+  justify-content: space-between;
+
+  .banner-category {
+    width: 49%;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+    .card {
+      position: initial;
+      justify-content: flex-start;
+
+      .content {
+        margin: 2.5rem 0;
+      }
+
+      @include media("sm") {
+        .content {
+          h1 {
+            font-size: 1.6rem;
+          }
+        }
+      }
+    }
+
+    figure {
+      height: 22rem;
+    }
+  }
+
+  @include media("xs") {
+    flex-direction: column;
+
+    .banner-category {
+      margin-left: 0;
+      margin-right: 0;
+      width: auto;
+      margin-bottom: 2rem;
+    }
+  }
+}

@@ -1,6 +1,8 @@
-{% assign html = '' %}
-
-{% load_tags types: type | limit: 1 %}
+{% if limit != blank %}
+  {% load_tags types: type | limit: limit  %}
+{% else %}
+  {% load_tags types: type %}
+{% endif %}
 
 {% for tag in loaded_tags %}
   {% if tag.subtitle contains '|' %}
@@ -9,9 +11,7 @@
     {% assign text_link = parts[1] %}
   {% endif %} 
 
-  {% capture html %}
-    {{ html }}
-
+  <div class="banner-category">
     <figure>
       <img 
         class="lazy" 
@@ -48,14 +48,5 @@
         {% endif %} 
       </div>
     </div>
-  
-
-  {% endcapture %}
-{% endfor %}
-
-{% if html != blank %}
-  <div class="banner category">
-      {{ html }}
-    </div>
   </div>
-{% endif %}
+{% endfor %}

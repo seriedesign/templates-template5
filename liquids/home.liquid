@@ -6,17 +6,30 @@
     <meta name="description" content="{{ tag.description }}">
     <meta name="image" content="{{ tag.image_url }}"/>
     <meta meta="url" content="{{ home_url }}"/>
-    <title>{{ tag.title }}</title>
+    
+    <title>
+      {{ tag.title }}
+    </title>
   {% endif %}
 
   <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  <link 
+    rel="stylesheet" 
+    href="{{ 'pages/home.css' | stylesheet_path }}" 
+    media="print" 
+    onload="this.media='all'" 
+  />
 {% endhead %}
 
-{% render 'partials/components/banners/background', position: 'home-banner-principal' %}
+{% render 'partials/components/banners/background', 
+  position: 'home-banner-principal' 
+%}
 
-{% render 'partials/components/banners/category', type: 'home-produtos' %}
+{% render 'partials/components/banners/categories', 
+  type: 'home-produtos',  
+%}
 
-{% comment %} {% render 'partials/components/home/section_banners_apoio', position: 'home-banner-apoio' %}
-{% render 'partials/components/home/section_banners_grid', position: 'home-banner-grid' %}
-{% render 'partials/components/home/section_products', tag_type: 'home-produtos' %} {% endcomment %}
+{% render 'partials/components/banners/category', 
+  type: 'home-produtos' 
+  limit: 1
+%} 
