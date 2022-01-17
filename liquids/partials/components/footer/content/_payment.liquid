@@ -1,24 +1,5 @@
-{% assign social_menu = '' %}
-
 {% load_banners position: 'footer-logo' limit: 1 %}
 {% load_menus position: 'social' %}
-
-{% for menu in loaded_menus %}
-  {% capture social_menu %}
-    {{ social_menu }}
-    <a 
-      href="{{ menu.url }}" 
-      {% if menu.external %}
-        rel="external" target="_blank"
-      {% endif %}
-    >
-      <svg role="img">
-        <title>{{ menu.title }}</title>
-        <use xlink:href="#icon-{{ menu.tooltip }}" />
-      </svg>
-    </a>
-  {% endcapture %}
-{% endfor %}
 
 {% if social_menu != blank %}
   <div class="payment">
@@ -29,7 +10,19 @@
   {% endfor %}
 
     <nav class="payment-icons">
-      {{ social_menu }}
+      {% for menu in loaded_menus %}
+        <a 
+          href="{{ menu.url }}" 
+          {% if menu.external %}
+            rel="external" target="_blank"
+          {% endif %}
+        >
+          <svg role="img">
+            <title>{{ menu.title }}</title>
+            <use xlink:href="#icon-{{ menu.tooltip }}" />
+          </svg>
+        </a>
+      {% endfor %}
     </nav>
   </div>
 {% endif %}
