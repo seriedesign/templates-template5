@@ -1,10 +1,20 @@
 @import "configs/variables", "configs/mixins";
 
 .page-home {
-  @import "components/banners/background";
-  @import "components/banners/category";
+  @import "components/banners/rotative";
+
+  @import "components/banners/hightlights/item";
+  @import "components/banners/hightlights";
+
   @import "components/banners/categories";
+  @import "components/banners/categories/item";
 
   @import "components/home/section_banners_apoio";
   @import "components/home/section_banners_grid";
+
+  main {
+    > div {
+      margin-bottom: 6.5rem;
+    }
+  }
 }

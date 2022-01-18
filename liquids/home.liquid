@@ -21,7 +21,7 @@
   />
 {% endhead %}
 
-{% render 'partials/components/banners/background', 
+{% render 'partials/components/banners/rotative', 
   position: 'home-banner-principal' 
 %}
 
@@ -29,7 +29,13 @@
   type: 'home-produtos',  
 %}
 
-{% render 'partials/components/banners/category', 
+{% render 'partials/components/banners/categories/hightlight', 
   type: 'home-produtos' 
   limit: 1
 %} 
+
+{% render 'partials/components/banners/hightlights', 
+  position: 'home-banner-grid' 
+%} 
+
+

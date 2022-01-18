@@ -917,17 +917,16 @@ window.template_store = {
     },
   },
   home: {
-    setBannerBackground: function () {
-      const bannerBackgroundSections = document.querySelectorAll(
-        '[data-banner-background]'
-      );
-      bannerBackgroundSections.forEach((section) => {
+    setBannerRotative: function () {
+      const bannerRotativeSections = document.querySelectorAll('[data-banner-rotative]');
+      
+      bannerRotativeSections.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
         const next = section.querySelector('.swiper-button-next');
         const prev = section.querySelector('.swiper-button-prev');
 
-        const bannerBackground = new Swiper(carousel, {
+        const bannerRotative = new Swiper(carousel, {
           slidesPerView: 1,
           spaceBetween: 0,
           watchOverflow: true,
@@ -946,7 +945,7 @@ window.template_store = {
     },
     init: function () {
       var _this = this;
-      _this.setBannerBackground();
+      _this.setBannerRotative();
     },
   },
   product: {

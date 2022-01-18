@@ -1,11 +1,11 @@
 @import "configs/variables", "configs/mixins";
 
 .banner {
-  &.background {
+  &.rotative {
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
 
-    @import "./background/desktop", "./background/mobile";
+    @import "./rotative/desktop", "./rotative/mobile";
 
     .swiper-button-next {
       right: 1rem;
