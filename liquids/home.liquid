@@ -25,12 +25,17 @@
   position: 'home-banner-principal' 
 %}
 
-{% render 'partials/components/banners/categories', 
-  type: 'home-produtos',  
+{% render 'partials/components/banners/icons', 
+  position: 'home-icons',
+  limit: 4
 %}
 
-{% render 'partials/components/banners/categories/hightlight', 
-  type: 'home-produtos' 
+{% render 'partials/components/banners/categories', 
+  tag: 'home-produtos',  
+%}
+
+{% render 'partials/components/banners/categories/item', 
+  tag: 'home-produtos' 
   limit: 1
 %} 
 
