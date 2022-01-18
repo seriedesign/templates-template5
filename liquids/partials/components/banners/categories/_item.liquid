@@ -1,7 +1,7 @@
 {% if limit != blank %}
-  {% load_tags types: type | limit: limit  %}
+  {% load_tags types: tag | limit: limit  %}
 {% else %}
-  {% load_tags types: type %}
+  {% load_tags types: tag %}
 {% endif %}
 
 {% for tag in loaded_tags %}
