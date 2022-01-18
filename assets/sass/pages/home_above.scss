@@ -11,4 +11,10 @@
 
   @import "components/home/section_banners_apoio";
   @import "components/home/section_banners_grid";
+
+  main {
+    > div {
+      margin-bottom: 6.5rem;
+    }
+  }
 }
