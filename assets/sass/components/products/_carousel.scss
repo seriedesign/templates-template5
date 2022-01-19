@@ -1,0 +1,103 @@
+.products {
+  &.carousel {
+    color: $color-primary;
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+
+      .title {
+        text-transform: uppercase;
+        font-size: 2rem;
+
+        @include media("md") {
+          font-size: 1.6rem;
+        }
+
+        @include media("sm") {
+          font-size: 1.4rem;
+          text-align: center;
+        }
+      }
+
+      button {
+        border: 2px solid $color-primary;
+        border-radius: 4px;
+        width: 15%;
+        height: 2.5rem;
+
+        @include media("sm") {
+          position: absolute;
+          width: 100%;
+          top: 100%;
+        }
+      }
+
+      @include media("sm") {
+        display: block;
+      }
+    }
+
+    .content {
+      width: 100%;
+
+      .swiper {
+        .swiper-slide {
+          @include media("sm") {
+            min-width: 10rem;
+          }
+        }
+      }
+
+      .actions {
+        display: flex;
+        margin-top: 2rem;
+
+        .swiper-pagination {
+          position: inherit;
+          order: 2;
+        }
+
+        .swiper-button-prev, .swiper-button-next {
+          position: inherit;
+
+          border: 2px solid $color-primary;
+          background-color: $color-background;
+          border-radius: 50%;
+          width: 2rem;
+          height: 2rem;
+
+          &.swiper-button-disabled {
+            opacity: initial;
+            border: 1px solid $color-button-swiper;
+            background-color: $color-button-swiper;
+            color: $color-third;
+          }
+
+          &:after {
+            font-size: 1rem;
+            font-weight: bold;
+          }
+        }
+
+        .swiper-button-prev {
+          order: 1;
+        }
+
+        .swiper-button-next {
+          order: 3;
+        }
+      }
+
+      @include media("sm") {
+        padding-bottom: 2rem;
+      }
+    }
+
+    @include media("sm") {
+      position: relative;
+    }
+
+    @import "./product";
+  }
+}

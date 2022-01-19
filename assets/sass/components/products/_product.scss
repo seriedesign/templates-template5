@@ -1,0 +1,94 @@
+.product {
+  text-align: center;
+  transition: all 300ms ease;
+
+  &:hover .images figure:nth-child(2) {
+    opacity: 1;
+  }
+
+  &.sold-out {
+    position: relative;
+    z-index: 1;
+    opacity: 0.5;
+
+    .product-inner {
+      opacity: 0.5;
+    }
+  }
+
+  .image {
+    position: relative;
+    margin-bottom: 1.071rem;
+
+    .images {
+      padding-bottom: 100%;
+      position: relative;
+  
+      figure {
+        background: #fff;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        transition: opacity 100ms ease;
+  
+        &:nth-child(2) {
+          opacity: 0;
+        }
+  
+        img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  .description {
+    text-align: center;
+
+    .name {
+      line-height: 1.5rem;
+      margin: 0 0 12px;
+      transition: all 300ms ease;
+  
+      a {
+        text-decoration: none;
+        font-weight: normal;
+  
+        &:hover {
+          color: $color-primary;
+          transition: all 300ms ease;
+        }
+      }
+    }
+  }
+
+  .cmp-price-container {
+    .cmp-price-original-price-prefix,
+    .cmp-price-sale-price-prefix {
+      display: none;
+    }
+
+    .cmp-price-sale-price {
+      display: inline-block;
+      margin-left: 0.5rem;
+    }
+
+    .cmp-price-original-price {
+      opacity: 0.7;
+      font-size: 0.857rem;
+      text-decoration: line-through;
+    }
+
+    .cmp-price-installments {
+      font-size: $font-size-small;
+    }
+  }
+
+  @import "./tag";
+}
