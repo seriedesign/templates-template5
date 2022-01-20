@@ -71,7 +71,7 @@
             opacity: initial;
             border: 1px solid $color-button-swiper;
             background-color: $color-button-swiper;
-            color: $color-third;
+            color: $color-terciary;
           }
 
           &:after {
@@ -96,6 +96,7 @@
 
     @include media("sm") {
       position: relative;
+      margin-bottom: 7.8rem;
     }
 
     @import "./product";
