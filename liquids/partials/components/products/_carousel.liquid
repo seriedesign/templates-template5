@@ -1,0 +1,40 @@
+{% load_tags types: tag %}
+
+{% for tag in loaded_tags %}
+  {% load_products tag: tag.name per_page: 12 %}
+
+  {% if pagination.count > 0 %}
+    <div class="products carousel">
+      <div class="header">
+      
+        {% if tag.title != '' %}
+          <h3 class="title">
+            {{ tag.title }}
+          </h3>
+        {% endif %}
+
+
+        <button>VEJA MAIS +</button>
+      </div>
+      
+      <div class="content" data-products-carousel>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            {% for product in products %}
+              <div class="item swiper-slide" data-item>
+                {% render 'partials/components/products/product', 
+                  product: product 
+                %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="actions">
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div> 
+    </div>
+  {% endif %}
+{% endfor %}

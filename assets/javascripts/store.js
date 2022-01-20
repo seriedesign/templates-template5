@@ -578,36 +578,42 @@ window.store = {
 };
 
 window.template_store = {
-  setCarrosselProducts: function () {
-    const productsSections = document.querySelectorAll(
-      '[data-carrosel-produtos]'
+  setProductsCarousel: function () {
+    const productsCarousel = document.querySelectorAll(
+      '[data-products-carousel]'
     );
 
-    productsSections.forEach((section) => {
+    productsCarousel.forEach((section) => {
       const carousel = section.querySelector('.swiper');
+      const pagination = section.querySelector('.swiper-pagination');
       const next = section.querySelector('.swiper-button-next');
       const prev = section.querySelector('.swiper-button-prev');
 
       const newProductsCarousel = new Swiper(carousel, {
-        slidesPerView: 4,
-        spaceBetween: 21,
+        slidesPerView: 3,
+        spaceBetween: 16,
         watchOverflow: true,
         breakpoints: {
-          325: {
-            slidesPerView: 2,
-          },
-          520: {
-            slidesPerView: 2,
-          },
-          991: {
+          768: {
             slidesPerView: 3,
+            spaceBetween: 24,
           },
-          1400: {
+          1024: {
             slidesPerView: 4,
+            spaceBetween: 24,
           },
+          1440: {
+            slidesPerView: 4,
+            spaceBetween: 36,
+          }
         },
         mousewheel: {
           forceToAxis: true,
+        },
+        pagination: {
+          el: pagination,
+          type: 'bullets',
+          clickable: true,
         },
         navigation: {
           nextEl: next,
@@ -918,15 +924,15 @@ window.template_store = {
   },
   home: {
     setBannerRotative: function () {
-      const bannerRotativeSections = document.querySelectorAll('[data-banner-rotative]');
+      const bannerRotative = document.querySelectorAll('[data-banner-rotative]');
       
-      bannerRotativeSections.forEach((section) => {
+      bannerRotative.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
         const next = section.querySelector('.swiper-button-next');
         const prev = section.querySelector('.swiper-button-prev');
 
-        const bannerRotative = new Swiper(carousel, {
+        const swiperBannerRotative = new Swiper(carousel, {
           slidesPerView: 1,
           spaceBetween: 0,
           watchOverflow: true,
@@ -1250,7 +1256,7 @@ window.template_store = {
     var _this = this;
 
     _this.setMenuMobile();
-    _this.setCarrosselProducts();
+    _this.setProductsCarousel();
     _this.popup.init();
     store.getCartCount();
     store.getPriceProd();

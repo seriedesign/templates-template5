@@ -9,22 +9,28 @@
   justify-content: center;
   color: white;
   padding: 0.571rem 20px;
-  &.centro {
+
+  &.center {
     right: 50%;
     transform: scale(1) translateX(50%);
   }
-  &.direita {
+  
+  &.right {
     right: 0.714rem;
   }
-  &.esquerda {
+
+  &.left {
     left: 0.714rem;
   }
-  &.topo {
+
+  &.top {
     top: 0.714rem;
   }
+
   &.base {
     bottom: 0.714rem;
   }
+
   img {
     display: block;
   }

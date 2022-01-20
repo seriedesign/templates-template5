@@ -22,8 +22,4 @@
   @media screen and (max-width: $xxs-media-query) {
     max-width: calc(100vw - 32px);
   }
-
-  @import "components/home/section_products";
-  @import "components/list_products";
-  @import "components/home/instagram";
 }
