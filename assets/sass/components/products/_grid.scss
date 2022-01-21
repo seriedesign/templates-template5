@@ -1,0 +1,41 @@
+.products {
+  &.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    position: relative;
+
+    &:after {
+      content: "";
+      flex: initial;
+      width: 32%;
+    }
+
+    > div {
+      flex: 0 0 32%;
+      margin-bottom: 4.5rem;
+
+      @include media("xs") {
+        flex: 0 0 48%;
+      }
+    }
+
+    button {
+      color: $color-primary;
+      border: 2px solid $color-primary;
+      border-radius: 4px;
+      width: 15%;
+      height: 2.5rem;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+
+      @include media("sm") {
+        left: 0;
+        width: 100%;
+      }
+    }
+
+    @import "./product";
+  }
+}

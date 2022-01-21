@@ -1,5 +1,4 @@
 .product {
-  text-align: center;
   transition: all 300ms ease;
 
   &:hover .image .images figure:nth-child(2) {
@@ -49,19 +48,19 @@
   }
 
   .description {
-    text-align: center;
-
     .name {
       line-height: 1.5rem;
       margin: 0 0 12px;
       transition: all 300ms ease;
   
       a {
+        color: $color-primary;
         text-decoration: none;
-        font-weight: normal;
+        font-weight: 700;
+        font-size: 1.2rem;
   
         &:hover {
-          color: $color-primary;
+          color: $color-secondary;
           transition: all 300ms ease;
         }
       }
@@ -90,5 +89,5 @@
     }
   }
 
-  @import "./tag";
+  @import "./tag", "./price";
 }

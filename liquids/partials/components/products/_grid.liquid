@@ -1,0 +1,17 @@
+{% load_tags types: tag %}
+
+{% for tag in loaded_tags %}
+  {% load_products tag: tag.name per_page: 12 %}
+
+  {% if pagination.count > 0 %}
+    <div class="products grid">
+      {% for product in products %}
+        {% render 'partials/components/products/product', 
+          product: product 
+        %}
+      {% endfor %}
+
+      <button>VEJA MAIS +</button>
+    </div>
+  {% endif %}
+{% endfor %}

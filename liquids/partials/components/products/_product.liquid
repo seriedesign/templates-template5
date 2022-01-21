@@ -61,11 +61,8 @@
       </a>
     </h3>
 
-    {% component_price
-      version: "v3"
-      product_id: product.id
-      show_installments_without_interest: true
-      show_installments_with_interest: true
+    {% render "partials/components/products/price",
+      product: product
     %}
   </div>
 </div>

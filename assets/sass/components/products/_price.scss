@@ -1,0 +1,35 @@
+.price {
+  > * {
+    margin-bottom: 0.8rem;
+
+    &:last-child {
+      margin-bottom: auto;
+    }
+  }
+
+  * {
+    @include media("sm") {
+      display: block;
+    }
+  }
+
+  h2 {
+    > * {
+      margin-right: 0.6rem;
+    }
+
+    ins {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: $color-primary;
+    }
+  }
+
+  .installments {
+    ins {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: $color-primary;
+    }
+  }
+}
