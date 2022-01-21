@@ -1,28 +1,17 @@
-{% load_banners position: 'footer-logo' limit: 1 %}
-{% load_menus position: 'social' %}
+{% load_banners position: 'footer-protect-logo' limit: 1 %}
+{% load_payment_icons %}
 
-{% if social_menu != blank %}
-  <div class="payment">
+<div class="payment">
   {% for banner in loaded_banners %}
     <a href="/">
       <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
     </a>
   {% endfor %}
 
-    <nav class="payment-icons">
-      {% for menu in loaded_menus %}
-        <a 
-          href="{{ menu.url }}" 
-          {% if menu.external %}
-            rel="external" target="_blank"
-          {% endif %}
-        >
-          <svg role="img">
-            <title>{{ menu.title }}</title>
-            <use xlink:href="#icon-{{ menu.tooltip }}" />
-          </svg>
-        </a>
-      {% endfor %}
-    </nav>
-  </div>
-{% endif %}
+  <nav class="payment-icons">
+    {% for payment in loaded_payment_icons %}
+      <img class="lazy" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}">
+    {% endfor %}
+  </nav>
+</div>
+

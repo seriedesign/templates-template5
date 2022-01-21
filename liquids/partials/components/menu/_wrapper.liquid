@@ -3,10 +3,6 @@
 <div class="menu">
   <nav>
     <ul class="list">
-      {% render 'partials/components/menu/content/all', 
-        loaded_menus: loaded_menus 
-      %} 
-
       {% for menu in loaded_menus %} 
         {% if menu.title == blank %} 
           {% continue %} 

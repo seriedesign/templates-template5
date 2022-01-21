@@ -22,4 +22,28 @@
   @media screen and (max-width: $xxs-media-query) {
     max-width: calc(100vw - 32px);
   }
+
+  @import "components/banners/rotative";
+
+  @import "components/banners/hightlights/item";
+  @import "components/banners/hightlights";
+
+  @import "components/banners/categories";
+  @import "components/banners/categories/item";
+
+  @import "components/banners/icons";
+
+  @import "components/products/carousel";
+
+  @import "components/products/grid";
+
+  main {
+    > div {
+      margin-bottom: 8.4rem;
+
+      @include media("md") {
+        margin-bottom: 5.8rem;
+      }
+    }
+  }
 }

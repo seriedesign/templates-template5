@@ -3,33 +3,27 @@
 {% load_banners position: 'footer-logo' limit: 1 %}
 {% load_menus position: 'social' %}
 
-{% for menu in loaded_menus %}
-  {% capture social_menu %}
-    {{ social_menu }}
-    <a 
-      href="{{ menu.url }}" 
-      {% if menu.external %}
-        rel="external" target="_blank"
-      {% endif %}
-    >
-      <svg role="img">
-        <title>{{ menu.title }}</title>
-        <use xlink:href="#icon-{{ menu.tooltip }}" />
-      </svg>
-    </a>
-  {% endcapture %}
-{% endfor %}
-
-{% if social_menu != blank %}
-  <div class="social">
+<div class="social">
   {% for banner in loaded_banners %}
     <a href="/">
       <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
     </a>
   {% endfor %}
 
-    <nav class="social-icons">
-      {{ social_menu }}
-    </nav>
-  </div>
-{% endif %}
+  <nav class="social-icons">
+    {% for menu in loaded_menus %}
+      <a 
+        href="{{ menu.url }}" 
+        {% if menu.external %}
+          rel="external" target="_blank"
+        {% endif %}
+      >
+        <svg role="img">
+          <title>{{ menu.title }}</title>
+          <use xlink:href="#icon-{{ menu.tooltip }}" />
+        </svg>
+      </a>
+    {% endfor %}
+  </nav>
+</div>
+
