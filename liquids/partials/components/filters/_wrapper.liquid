@@ -1,0 +1,25 @@
+<nav class="search filters">    
+  <form id="filters-form" method="get">
+    {% render 'partials/components/filters/content/sort', 
+      sort_options: sort_options 
+    %}
+
+    {% render 'partials/components/filters/content/type', 
+      aggregations: aggregations 
+    %}
+
+    {% render 'partials/components/filters/content/size', 
+      aggregations: aggregations, 
+      settings_attributes: settings_attributes 
+    %}
+
+    {% render 'partials/components/filters/content/color', 
+      aggregations: aggregations, 
+      settings_attributes: settings_attributes 
+    %}
+
+    <a href="/{{ tag.name }}">
+      Limpar Filtros
+    </a>
+  </form>
+</nav>

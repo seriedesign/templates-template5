@@ -1,0 +1,50 @@
+{% if aggregations.properties.property1.size > 1 %}
+  {% assign colors = aggregations.properties.property1 | sort: 'value' %}
+
+  {% getparam 'property1_values' as params_colors %}
+
+  <div class="color">
+    <h4 class="header">Cores</h4>
+    <ul>
+      {% if cores.size > 0 %}
+        {% for color in colors %}
+          {% if color.value != '' %}
+            {% assign attr_selected = '' %}
+            {% assign class_selected = '' %}
+            {% assign color_name = color.value %}
+
+
+            {% if params_colors contains color.value %}
+              {% assign class_selected = 'selected' %}
+              {% assign attr_selected = 'checked' %}
+            {% endif %}
+
+            
+            {% if color_name contains '|' %}
+              {% assign color_name = color_name | split: '|' | first %}
+            {% endif %}
+            
+            <li class="{{ class_selected }}">
+              <input
+                type="checkbox"
+                name="property1_values[]"
+                value="{{ color.value }}"
+                id="cor_{{ forloop.index0 }}"
+                onChange="this.form.submit()"
+                {{ attr_selected }}
+              >
+
+              <label for="cor_{{ forloop.index0 }}">
+                <div class="mark">
+                </div>
+                
+                {{ color_name }}
+              </label>
+            </li>
+          
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+{% endif %}

@@ -35,7 +35,7 @@
   }
 
   @include media("sm") {
-    .pagination-wrapper {
+    .pagination {
       justify-content: center;
     }
   }
