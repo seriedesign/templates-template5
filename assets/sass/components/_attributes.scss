@@ -7,6 +7,14 @@
       line-height: 1.357rem;
       color: $color-text;
       margin-bottom: 0.714rem;
+
+      .atribute-title {
+        color: $color-primary;
+        font-weight: 700;
+        text-transform: lowercase;
+        font-size: 1rem;
+        line-height: 1.5rem;
+      }
     }
 
     .inner {
@@ -30,8 +38,8 @@
     .label:hover {
       .color,
       .text {
-        color: $color-details;
-        border-color: $color-details;
+        color: white;
+        background-color: $color-primary;
       }
     }
 
@@ -46,15 +54,21 @@
 
         .text,
         .color {
-          background: linear-gradient(45deg, rgba(0,0,0,0) 48%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 52%);
+          background: linear-gradient(
+            45deg,
+            rgba(0, 0, 0, 0) 48%,
+            rgba(0, 0, 0, 0.5) 50%,
+            rgba(0, 0, 0, 0) 52%
+          );
         }
       }
 
       .text {
-        display: inline-block;
-        padding: 2px 6px;
-        border-radius: 40px;
-        border: 2px solid lighten($color-text, 10%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border-radius: 4px;
         min-width: 3rem;
         text-align: center;
         transition: all 200ms ease;

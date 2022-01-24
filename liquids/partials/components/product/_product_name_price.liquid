@@ -1,0 +1,44 @@
+<div class="procut-name-price">
+  <div class="name-reference">
+    <p class="reference">{{ product.reference }}</p>
+    <h1 class="title">{{ product.name }}</h1>
+  </div>
+
+  <div class="price-info">
+    {% if product.on_sale %}
+    <div class="discount-wrapper">
+      <div class="discount-percent">
+        <span>
+          {{ product.discount_rule.amount | replace: '.', ',' | remove: ',0' }}%
+        </span>
+      </div>
+      <div class="price-original">
+        <span>{{ product.price | money_format }}</span>
+      </div>
+    </div>
+    {% endif %}
+    <p class="current-price">{{ product.sale_price | money_format }}</p>
+    <div class="installments">
+      <div class="installments-tooltip-container">
+        <span class="installments-label"
+          >em até 12x |
+          <span class="installments-show-tooltip">ver parcelas</span>
+        </span>
+        <div class="installments-info">
+          <h4>pagamento no cartão de crédito</h4>
+          <div class="divider title-divider"></div>
+          {% for installment in product.installments %}
+          <p id="installment installment-{{ installment.number }}">
+            <span>
+              {{ installment.number }}x
+              {{ installment.price | money_format }}
+            </span>
+            <span>Total: {{ installment.total | money_format }}</span>
+          </p>
+          {% endfor %}
+          <div class="divider"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

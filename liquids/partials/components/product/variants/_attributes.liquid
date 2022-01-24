@@ -53,8 +53,8 @@
 
     <input type="hidden" name="selected-attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
 
-    <p class="option-title">
-      {{ attributes_name }}
+    <div class="option-title">
+      <p class="atribute-title">{{ attributes_name }}</p>
       {% if attributes_index == 1 %}
         {% for tag in product.tags %}
           {% if tag.type == 'guia-de-medidas' %}
@@ -76,7 +76,7 @@
           {% endif %}
         {% endfor %} 
       {% endif %}
-    </p>
+    </div>
 
     <div class="inner" data-produto="{{ attributes_name }}-attribute">
       {% for attribute in attributes %}

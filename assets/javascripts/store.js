@@ -605,7 +605,7 @@ window.template_store = {
           1440: {
             slidesPerView: 4,
             spaceBetween: 36,
-          }
+          },
         },
         mousewheel: {
           forceToAxis: true,
@@ -924,8 +924,10 @@ window.template_store = {
   },
   home: {
     setBannerRotative: function () {
-      const bannerRotative = document.querySelectorAll('[data-banner-rotative]');
-      
+      const bannerRotative = document.querySelectorAll(
+        '[data-banner-rotative]'
+      );
+
       bannerRotative.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
@@ -1058,7 +1060,6 @@ window.template_store = {
       var quantityInput = document.querySelectorAll('[data-quantity-selector]');
 
       if (quantityInput) {
-        // console.log('1oieeeee entrouu');
         $(document).on(
           'click',
           '[data-quantity-selector] [data-plus-quantity]',
@@ -1066,8 +1067,6 @@ window.template_store = {
             var $box = $(this).closest('[data-quantity-selector]');
             var $input = $box.find('input[name="quantity"]');
             var val = $input.val();
-
-            console.log('maisssss');
 
             if (store.validateQuantity(val)) {
               var clearNumber = store.getClearNumber(val);

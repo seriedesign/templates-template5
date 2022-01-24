@@ -14,13 +14,32 @@
     }
 
     .product-wrap {
-      position: relative;
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+
+      @include media("sm") {
+        flex-wrap: wrap;
+      }
+
+      .mobile-only {
+        display: none;
+
+        @include media("sm") {
+          display: block;
+        }
+      }
+
+      .desktop-only {
+        display: block;
+
+        @include media("sm") {
+          display: none;
+        }
+      }
     }
 
-    @import "components/product/images", "components/product/infos", "components/form_notify";
+    @import "components/product/images", "components/product/infos",
+      "components/form_notify", "components/product/product_name_price";
   }
 }
