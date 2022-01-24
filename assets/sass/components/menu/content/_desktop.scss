@@ -49,22 +49,22 @@
     }
   
     > .has-submenu {
-      &:hover > .submenu-content,
-      .submenu-content:hover {
+      &:hover > .submenu,
+      .submenu:hover {
         opacity: 1;
         visibility: visible;
         transition: all 300ms ease;
         pointer-events: all;
       }
   
-      > a:focus + .submenu-content {
+      > a:focus + .submenu {
         opacity: 1;
         visibility: visible;
         transition: all 300ms ease;
         pointer-events: all;
       }
   
-      .submenu-all {
+      .items {
         width: 25%;
   
         li {
@@ -95,7 +95,7 @@
         }
       }
   
-      > .submenu-content {
+      > .submenu {
         position: absolute;
         left: 0;
         width: 100%;
@@ -122,12 +122,12 @@
           }
         }
   
-        > .submenu {
+        > .content {
           display: flex;
           flex-direction: row;
           margin-bottom: 3rem;
   
-          > .submenu-items {
+          > .sub-items {
             display: flex;
             width: 75%;
   
@@ -166,7 +166,7 @@
                 }
               }
   
-              & > .submenu-content {
+              & > .submenu {
                 z-index: 11;
               }
             }
@@ -176,7 +176,7 @@
             }
           }
   
-          .submenu-content {
+          .submenu {
             font-weight: normal;
           }
 

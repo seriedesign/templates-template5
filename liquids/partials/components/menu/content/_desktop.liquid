@@ -4,8 +4,12 @@
       <h2>{{ menu.title }}</h2>
     {% else %}
       <a 
-        class="arrow" 
         href="{{ menu.url }}" 
+        {% if menu.tooltip %}
+          class="bold arrow" 
+        {% else %}
+          class="arrow"
+        {% endif %}
         {% if menu.tooltip %}
           style="color: {{ menu.tooltip }}; font-weight: 700; --menu-tooltip: {{menu.tooltip}}" 
         {% endif %}
@@ -17,67 +21,149 @@
       </a>
     {% endif %}
 
-    <div class="submenu-content">
-      <div class="submenu">
-        <ul class="submenu-items">
-          {% for sub_item in menu.children %}
-            {% if sub_item.children.size > 0 %}
-              <li class="has-submenu">
-                {% if sub_item.url == "#" %}
-                  <h2>{{ sub_item.title }}</h2>
-                {% else %}
+    <div class="submenu">
+      <div class="content">
+        {% if menu.children.size > 5 %}
+          <ul class="items">
+            {% for sub_item in menu.children limit: 5 %}
+              <li class="has-submenu">  
+                <a 
+                  href="{{ sub_item.url }}"  
+                  {% if sub_item.external %} 
+                    target="_blank" 
+                  {% endif %}
+                  {% if sub_item.tooltip %}
+                    style="color: {{ sub_item.tooltip }}; font-weight: 700; --menu-tooltip: {{sub_item.tooltip}}" 
+                  {% endif %}
+                >
+                  {{ sub_item.title }}
+                </a> 
+              </li>
+            {% endfor %}
+          </ul>
+
+          <ul class="sub-items">
+            {% for sub_item in menu.children offset:5 limit: 2 %}
+              {% if sub_item.children.size > 0 %}
+                <li class="has-submenu">
+                  {% if sub_item.url == "#" %}
+                    <h2>{{ sub_item.title }}</h2>
+                  {% else %}
+                    <a 
+                      href="{{ sub_item.url }}"  
+                      {% if sub_item.external %} 
+                        target="_blank" 
+                      {% endif %}
+                    >
+                      {{ sub_item.title }}
+                    </a>
+                  {% endif %}
+
+                  <div class="submenu">
+                    <ul class="sub-items">
+                      {% for subsub_item in sub_item.children limit: 4 %}
+                        <li>
+                          <a 
+                            href="{{ subsub_item.url }}" 
+                            {% if subsub_item.external %} 
+                              target="_blank" 
+                            {% endif %}
+                          >
+                          {{ subsub_item.title }}
+                          </a>
+                        </li>
+                      {% endfor %}
+                      {% if sub_item.children.size > 4 %}
+                        <li>
+                          <a 
+                            class="arrow" 
+                            href="{{ sub_item.url }}"
+                          >
+                            VEJA MAIS
+                          </a>
+                        </li>
+                      {% endif %}
+                    </ul>
+                  </div>
+                </li>
+              {% else %}
+                <li>
                   <a 
-                    href="{{ sub_item.url }}"  
+                    href="{{ sub_item.url }}" 
                     {% if sub_item.external %} 
                       target="_blank" 
                     {% endif %}
                   >
                     {{ sub_item.title }}
                   </a>
-                {% endif %}
+                </li>
+              {% endif %}
 
-                <div class="submenu">
-                  <ul class="submenu-items">
-                    {% for subsub_item in sub_item.children limit: 4 %}
-                      <li>
-                        <a 
-                          href="{{ subsub_item.url }}" 
-                          {% if subsub_item.external %} 
-                            target="_blank" 
-                          {% endif %}
-                        >
-                        {{ subsub_item.title }}
-                        </a>
-                      </li>
-                    {% endfor %}
-                    {% if sub_item.children.size > 4 %}
-                      <li>
-                        <a 
-                          class="arrow" 
-                          href="{{ sub_item.url }}"
-                        >
-                          VEJA MAIS
-                        </a>
-                      </li>
-                    {% endif %}
-                  </ul>
-                </div>
-              </li>
-            {% else %}
-              <li>
-                <a 
-                  href="{{ sub_item.url }}" 
-                  {% if sub_item.external %} 
-                    target="_blank" 
+            {% endfor %}
+          </ul>
+        {% else %}
+          <ul class="sub-items">
+            {% for sub_item in menu.children %}
+              {% if sub_item.children.size > 0 %}
+                <li class="has-submenu">
+                  {% if sub_item.url == "#" %}
+                    <h2>{{ sub_item.title }}</h2>
+                  {% else %}
+                    <a 
+                      href="{{ sub_item.url }}"  
+                      {% if sub_item.external %} 
+                        target="_blank" 
+                      {% endif %}
+                    >
+                      {{ sub_item.title }}
+                    </a>
                   {% endif %}
-                >
-                  {{ sub_item.title }}
-                </a>
-              </li>
-            {% endif %}
 
-          {% endfor %}
-        </ul>
+                  <div class="submenu">
+                    <ul class="sub-items">
+                      {% for subsub_item in sub_item.children limit: 4 %}
+                        <li>
+                          <a 
+                            href="{{ subsub_item.url }}" 
+                            {% if subsub_item.external %} 
+                              target="_blank" 
+                            {% endif %}
+                          >
+                          {{ subsub_item.title }}
+                          </a>
+                        </li>
+                      {% endfor %}
+                      {% if sub_item.children.size > 4 %}
+                        <li>
+                          <a 
+                            class="arrow" 
+                            href="{{ sub_item.url }}"
+                          >
+                            VEJA MAIS
+                          </a>
+                        </li>
+                      {% endif %}
+                    </ul>
+                  </div>
+                </li>
+              {% else %}
+                <li>
+                  <a 
+                    href="{{ sub_item.url }}" 
+                    {% if sub_item.external %} 
+                      target="_blank" 
+                    {% endif %}
+                  >
+                    {{ sub_item.title }}
+                  </a>
+                </li>
+              {% endif %}
+
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+   
         
         {% render "partials/components/banners/menu/desktop", 
           menu: menu 
