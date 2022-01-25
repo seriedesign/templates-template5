@@ -1,21 +1,23 @@
 {% if params_search %}
   {% load_products q: params_search per_page: per_page sort: params_sort %}
 {% else %}
-  {% load_tags types: tag | limit: 1 %}
-  
-  {% for tag in loaded_tags%}
-    {% assign selected_tag = tag %}
-  {% endfor %}
+  {% if type != blank %}
+    {% load_tags types: tag_type | limit: 1 %}
+    
+    {% for tag in loaded_tags %}
+      {% assign selected_tag = tag %}
+    {% endfor %}
 
-  {% load_products tag: selected_tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort %}
+    {% load_products tag: selected_tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort %}
+  {% endif %}
 {% endif %}
 
 <div class="products grid">
- {% if tag.title != '' %}
-      <h3 class="title">
-        {{ selected_tag.title }}
-      </h3>
-    {% endif %}
+  {% if tag.title != '' %}
+    <h3 class="title">
+      {{ selected_tag.title }}
+    </h3>
+  {% endif %}
 
   <div class="content">
     {% for product in products %}

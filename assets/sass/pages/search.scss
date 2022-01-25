@@ -1,9 +1,7 @@
 @import "configs/variables", "configs/mixins";
 
-@import "components/list_products";
-
 .page-search {
-  margin : auto;
+  margin: auto;
 
   @media screen and (max-width: $xlg-media-query) {
     max-width: calc(100vw - 600px);
@@ -25,6 +23,8 @@
     max-width: calc(100vw - 32px);
   }
 
+  @import "components/products/grid";
+
   main {
     > div {
       margin-bottom: 8.4rem;
@@ -34,6 +34,4 @@
       }
     }
   }
-  
-  @import "components/tag/filters", "components/products/grid";
 }

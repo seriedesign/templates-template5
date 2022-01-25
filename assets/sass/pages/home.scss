@@ -1,7 +1,7 @@
 @import "configs/variables", "configs/mixins";
 
 .page-home {
-  margin : auto;
+  margin: auto;
 
   @media screen and (max-width: $xlg-media-query) {
     max-width: calc(100vw - 600px);
@@ -23,19 +23,10 @@
     max-width: calc(100vw - 32px);
   }
 
-  @import "components/banners/rotative";
-
-  @import "components/banners/hightlights/item";
-  @import "components/banners/hightlights";
-
-  @import "components/banners/categories";
-  @import "components/banners/categories/item";
-
-  @import "components/banners/icons";
-
-  @import "components/products/carousel";
-
-  @import "components/products/grid";
+  @import "components/banners/rotative", "components/banners/hightlights/item",
+    "components/banners/hightlights", "components/banners/categories",
+    "components/banners/categories/item", "components/banners/icons",
+    "components/products/carousel", "components/products/grid";
 
   main {
     > div {
