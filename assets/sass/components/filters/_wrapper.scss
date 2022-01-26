@@ -1,4 +1,6 @@
 .filters {
+  color: $color-primary;
+  
   form {
     > div {
       margin-bottom: 1.5rem;
@@ -10,12 +12,31 @@
   }
 
   ul {
+    margin-bottom: 1rem;
+
+    :nth-child(n+5) {
+      display: none;
+    }
+
     li {
       display: flex;
       align-items: center;
 
       * {
         margin-right: 0.5rem;
+      }
+
+      button {
+        color: $color-primary;
+        border: 2px solid $color-primary;
+        border-radius: 4px;
+        margin: 4px;
+        padding: 4px;
+      }
+
+      button:hover {
+        background-color: $color-primary;
+        color: $color-white;
       }
     }
   }
@@ -28,5 +49,5 @@
   }
 
   @import "./content/color", "./content/size", "./content/type",
-    "./content/sort";
+    "./content/sort", "./content/price";
 }

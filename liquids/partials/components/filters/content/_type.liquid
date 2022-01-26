@@ -31,6 +31,10 @@
           </li>
         {% endfor %}
       </ul>
+      
+      {%if tags.size > 4 %}
+        <button type="button">CARREGAR MAIS +</button> 
+      {% endif %}
     </div>
   {% endif %}
 {% endfor %}

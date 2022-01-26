@@ -64,7 +64,10 @@
             {% assign attr_selected = 'checked' %}
           {% endif %}
             
-          <li class="{{ class_selected }}" data-filter-tamanho="{{ size }}">
+          <li>
+          <div class="checkbox {{ attr_selected }}">
+            <img class="lazy" data-src="/components/products-filter.v3/ico_check.c8f7689f.svg">
+          </div>
             <input
               type="checkbox"
               name="property2_values[]"
@@ -80,5 +83,9 @@
       {% endfor %}
     {% endif %}
   </ul>
+
+  {% if sizes.size > 4 %}
+    <button type="button">CARREGAR MAIS +</button> 
+  {% endif %}
   </div>
 {% endif %}

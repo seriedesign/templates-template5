@@ -1,0 +1,17 @@
+<div class="price">
+  <h4>preço</h4>
+  <ul>
+    <li>
+      <label>De: </label>
+      <input type="text" placeholder="{{ aggregations.min_price | money_format }}" /> 
+      
+    </li>
+    <li>
+      <label>Até: </label>
+      <input type="text" placeholder="{{ aggregations.max_price | money_format }}" /> 
+    </li>
+  </ul>
+  <button type="submit">
+    APLICAR ⟶ 
+  </button>
+</div>

@@ -36,5 +36,9 @@
         {% endfor %}
       {% endif %}
     </ul>
+
+    {% if colors.size > 4 %}
+      <button type="button">CARREGAR MAIS +</button> 
+    {% endif %}
   </div>
 {% endif %}

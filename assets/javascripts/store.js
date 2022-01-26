@@ -408,7 +408,6 @@ window.store = {
             .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
           _$form.find('[data-msg-return] [data-msg-error]').addClass('visible');
-          _$form.find('button[type=submit]').text('Falha ao enviar');
 
           setTimeout(function () {
             _$form.find('button[type=submit]').text('Enviar');
@@ -417,11 +416,8 @@ window.store = {
           if (typeof _callback == 'function') {
             _callback('error');
           }
-
-          // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
         })
         .always(function () {
-          //console.log("complete");
           _$form.removeClass('sending');
         });
     }
@@ -605,7 +601,7 @@ window.template_store = {
           1440: {
             slidesPerView: 4,
             spaceBetween: 36,
-          }
+          },
         },
         mousewheel: {
           forceToAxis: true,
@@ -674,7 +670,6 @@ window.template_store = {
       $btnComprar.addClass('success').html(getText(language));
 
       setTimeout(function () {
-        // _$form.find('.msg-response').slideUp(350);
         $btnComprar
           .removeClass('success')
           .html($btnComprar.data('text-available'));
@@ -709,8 +704,6 @@ window.template_store = {
           },
           '250'
         );
-
-        //console.info(errorText);
 
         _$boxResponse.addClass('error');
         _$boxResponse.removeClass('success');
@@ -764,9 +757,6 @@ window.template_store = {
         },
       })
         .done(function (resp) {
-          //console.log("success");
-          //console.info(resp);
-
           var msgSuccess =
             'Você receberá um e-mail quando o produto estiver disponível';
 
@@ -824,13 +814,7 @@ window.template_store = {
           }
         })
         .fail(function (resp) {
-          //console.log("error");
-          //console.error(resp);
-          //console.error(resp.responseText);
-          //console.error(resp.responseText.error);
-
           var errorText = JSON.parse(resp.responseText);
-          //console.info(errorText);
 
           _$form.find('.msg-response').removeClass('happy');
           _$form.find('.msg-response span').html(errorText.error);
@@ -924,8 +908,10 @@ window.template_store = {
   },
   home: {
     setBannerRotative: function () {
-      const bannerRotative = document.querySelectorAll('[data-banner-rotative]');
-      
+      const bannerRotative = document.querySelectorAll(
+        '[data-banner-rotative]'
+      );
+
       bannerRotative.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
@@ -964,6 +950,7 @@ window.template_store = {
       '[data-product-images] [data-slider-thumbs]'
     ),
     sliderProduct: [],
+
     /* 
       Exibe as primeiras imagens do produto
       ** Importante para quando houver imagem por sku **
@@ -1058,7 +1045,6 @@ window.template_store = {
       var quantityInput = document.querySelectorAll('[data-quantity-selector]');
 
       if (quantityInput) {
-        // console.log('1oieeeee entrouu');
         $(document).on(
           'click',
           '[data-quantity-selector] [data-plus-quantity]',
@@ -1137,6 +1123,22 @@ window.template_store = {
     },
   },
   tag: {
+    handleLoadMore: function () { 
+      let numbers = [5, 5, 5];
+
+      $('.filters > form :button:contains(+)').each(function (index, element) {
+        $(element).on('click', function (event) {
+          event.preventDefault(); 
+
+          numbers[index] = numbers[index] + 3;
+  
+          $(element)
+            .parent()
+            .children(`ul:nth-child(${numbers[index]})`)
+            .css('display: block');
+        });
+      });
+    },
     setFilterSelected: function () {
       var sPageURL = decodeURI(window.location.search.substring(1)),
         sURLVariables = sPageURL.split('&'),
@@ -1148,7 +1150,7 @@ window.template_store = {
 
         if (
           $(
-            '.filters-form [name="' +
+            '.filters > form [name="' +
               sParameterName[0] +
               '"][value="' +
               sParameterName[1] +
@@ -1156,7 +1158,7 @@ window.template_store = {
           ).length > 0
         ) {
           $(
-            '.filters-form [name="' +
+            '.filters > form [name="' +
               sParameterName[0] +
               '"][value="' +
               sParameterName[1] +
@@ -1164,8 +1166,9 @@ window.template_store = {
           )
             .closest('li')
             .addClass('selected');
+
           $(
-            '.filters-form [name="' +
+            '.filters > form  [name="' +
               sParameterName[0] +
               '"][value="' +
               sParameterName[1] +
@@ -1176,6 +1179,7 @@ window.template_store = {
     },
     init: function () {
       template_store.tag.setFilterSelected();
+      template_store.tag.handleLoadMore();
     },
   },
   login: {
@@ -1320,8 +1324,6 @@ window.template_store = {
       } else if ($(this).data('webform') == 'newsletter') {
         var respValidated = _this.validateFormNewsletter($(this));
         var htmlErrors = '';
-
-        //console.info('FORM DE NEWSLETTER', respValidated);
 
         if (respValidated.validated) {
           store.submitForm($(this), false, function () {
