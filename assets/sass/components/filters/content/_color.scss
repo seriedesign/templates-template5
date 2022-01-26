@@ -1,0 +1,32 @@
+.color {
+  ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    li {
+      border: 2px solid $color-secondary;
+      border-radius: 4px;
+      margin: 4px;
+
+      .selected::after {
+        content: "X";
+        color: $color-primary;
+        font-size: 14px;
+        left: 2px;
+        position: absolute;
+        text-align: center;
+        top: -4px;
+        font-weight: 700;
+      }
+
+      button {
+        border-radius: 2px;
+        position: relative;
+        margin: 1px;
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+  }
+}

@@ -1146,9 +1146,6 @@ window.template_store = {
       for (i = 0; i < sURLVariables.length; i++) {
         sParameterName = sURLVariables[i].split('=');
 
-        // console.log('nome do parametro', sParameterName[0])
-        // console.log('valor do parametro', sParameterName[1])
-
         if (
           $(
             '.filters-form [name="' +
@@ -1158,7 +1155,6 @@ window.template_store = {
               '"]'
           ).length > 0
         ) {
-          // console.log('achou')
           $(
             '.filters-form [name="' +
               sParameterName[0] +

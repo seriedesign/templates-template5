@@ -56,36 +56,29 @@
         {% for size in sizes %}
           {% if size != '' %}
 
-            {% assign class_selected = '' %}
-            {% assign attr_selected = '' %}
+          {% assign class_selected = '' %}
+          {% assign attr_selected = '' %}
 
-            {% if params_sizes contains size %}
-              {% assign class_selected = 'selected' %}
-              {% assign attr_selected = 'checked' %}
-            {% endif %}
-            
-            <li class="{{ class_selected }}" data-filter-tamanho="{{ size }}">
-              <input
-                type="checkbox"
-                name="property2_values[]"
-                value="{{ size }}"
-                id="tamanho_{{ forloop.index0 }}"
-                onChange="this.form.submit()"
-                {{ attr_selected }}
-              >
-
-              <label for="size_{{ forloop.index0 }}" class="label">
-                <span class="mark">
-                </span>
-
-                <span class="text">
-                  {{ size }}
-                </span>
-              </label>
-            </li>
+          {% if params_sizes contains size %}
+            {% assign class_selected = 'selected' %}
+            {% assign attr_selected = 'checked' %}
           {% endif %}
-        {% endfor %}
-      {% endif %}
-    </ul>
+            
+          <li class="{{ class_selected }}" data-filter-tamanho="{{ size }}">
+            <input
+              type="checkbox"
+              name="property2_values[]"
+              value="{{ size }}"
+              id="tamanho_{{ forloop.index0 }}"
+              onChange="this.form.submit()"
+              {{ attr_selected }}
+            >
+              {{ size }}
+            </input>
+          </li>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </ul>
   </div>
 {% endif %}

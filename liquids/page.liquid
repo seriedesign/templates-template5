@@ -86,7 +86,12 @@
     <header class="page-header {{ class_background }}" id="banner-{{ banner.id }}">
       <div class="container-fluid">
         {% if banner.subtitle != blank %}
-          <h1 class="title" {% if banner.color %}style="color: {{ banner.color }}" {% endif %}>
+          <h1 
+            class="title" 
+            {% if banner.color %}
+              style="color: {{ banner.color }}" 
+            {% endif %}
+          >
             {{ banner.subtitle }}
           </h1>
         {% else %}

@@ -1,8 +1,47 @@
 .size {
   ul {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+
     li {
+      .selected {
+        color: $color-white;
+        background-color: $color-primary;
+      }
+
       input {
-        
+        position: relative;
+      }
+
+      input[type="checkbox"]:before {
+        content: "";
+        height: 14px;
+        left: 5px;
+        position: absolute;
+        top: 9px;
+        width: 14px;
+        border-radius: 2px;
+        border: solid $color-primary;
+        top: -1px;
+        left: -1px;
+        background-color: white;
+      }
+
+      input[type="checkbox"]:checked:after {
+        display: flex;
+        content: "\2713";
+        color: $color-primary;
+        align-items: center;
+        padding: 0 6px 0 0;
+        height: 14px;
+        position: absolute;
+        width: 14px;
+        border-radius: 2px;
+        border: solid $color-primary;
+        top: -1px;
+        left: -1px;
+        background-color: white;
       }
     }
   }

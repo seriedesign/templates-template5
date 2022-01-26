@@ -19,29 +19,15 @@
       <ul>
         {% for tag in tags %}
           {% assign class_selected = '' %}
-          {% assign attr_selected = '' %}
 
           {% if params_type_tags contains tag.name %}
             {% assign class_selected = 'selected' %}
-            {% assign attr_selected = 'checked' %}
           {% endif %}
 
-          <li class="{{ filter_tag }}-filter {{ class_selected }}">
-            <input 
-              type="radio" 
-              name="type_tags[{{ filter_tag }}][]" 
-              value="{{ tag.name }}" 
-              id="{{ tag.name }}_{{ forloop.index0 }}" 
-              onchange="this.form.submit()"
-            />
-
-            <label for="{{ tag.name }}_{{ forloop.index0 }}">
-              <div class="mark">
-              </div>
-              <span>
-                {{ tag.title }}
-              </span>
-            </label>
+          <li>
+            <button class="{{ selected }}">
+              {{ tag.title }}
+            </button>
           </li>
         {% endfor %}
       </ul>
