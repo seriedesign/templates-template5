@@ -1,5 +1,3 @@
-{% getparam 'type_tags' as params_type_tags %}
-
 {% for filter_tags in aggregations.types %}
   {% assign filter_tag = filter_tags 
     | split: '{' 
@@ -18,16 +16,18 @@
 
       <ul>
         {% for tag in tags %}
-          {% assign class_selected = '' %}
-
-          {% if params_type_tags contains tag.name %}
-            {% assign class_selected = 'selected' %}
-          {% endif %}
-
           <li>
-            <button class="{{ selected }}">
+            <input 
+              type="radio"
+              name="type_tags[{{ filter_tag }}][]"
+              value="{{ tag.name }}"
+              id="{{ tag.name }}_{{ forloop.index0 }}" 
+              onchange="this.form.submit()"
+            />
+
+            <label for="{{ tag.name }}_{{ forloop.index0 }}">
               {{ tag.title }}
-            </button>
+            </label>
           </li>
         {% endfor %}
       </ul>

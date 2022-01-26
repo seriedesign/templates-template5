@@ -1124,18 +1124,24 @@ window.template_store = {
   },
   tag: {
     handleLoadMore: function () { 
-      let numbers = [5, 5, 5];
-
       $('.filters > form :button:contains(+)').each(function (index, element) {
         $(element).on('click', function (event) {
           event.preventDefault(); 
 
-          numbers[index] = numbers[index] + 3;
-  
+          let number = 0;
+          
           $(element)
             .parent()
-            .children(`ul:nth-child(${numbers[index]})`)
-            .css('display: block');
+            .children('ul')
+            .children().each(function (index, item) {
+              const li = $(item);
+
+              if(li.css('display') == 'none' && number < 3) {
+                number++;
+
+                li.css({ 'display' : 'flex'});
+              }
+            });
         });
       });
     },

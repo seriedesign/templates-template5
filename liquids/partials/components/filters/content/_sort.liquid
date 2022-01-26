@@ -2,25 +2,26 @@
   <h4>ordem</h4>
   <ul>
     {% for option in sort_options %}
-      {% assign class_selected = '' %}
-
-      {% if option.value != '' %}
-        {% if params.sort contains option.value %}
-          {% assign class_selected = 'selected' %}
-          {% assign attr_selected = 'checked' %}
-        {% endif %}
-      {% endif %}
+      {% assign selected = '' %}
 
       {% if params.sort == nil or params.sort == '' %}
         {% if option.value == '' %}
-          {% assign class_selected = 'selected' %}
+          {% assign selected = 'selected' %}
         {% endif %}
       {% endif %}
 
-      <li>
-        <button class="{{ selected }}">
+      <li class="{{ selected }}">
+        <input 
+          type="radio"
+          name="sort"
+          value="{{ option.value }}"
+          id="sort_{{ forloop.index0 }}"
+          onchange="this.form.submit()"
+        />
+
+        <label for="sort_{{ forloop.index0 }}">
           {{ option.label }}
-        </button>
+        </label>
       </li>
     {% endfor %}
   </ul>
