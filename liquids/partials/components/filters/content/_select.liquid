@@ -1,0 +1,11 @@
+<div class="select">
+  <h4>ordem</h4>
+  <select for="order" id="sort" name="sort">
+    {% for option in sort_options %}
+      <option value="{{ option.value }}">
+        {{ option.label }}
+          </>
+        </option>
+    {% endfor %}
+  </select>
+</div>

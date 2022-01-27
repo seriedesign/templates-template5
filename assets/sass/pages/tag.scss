@@ -41,6 +41,19 @@
       .filters {
         width: 20%;
         margin-right: 2rem;
+
+        @include media("sm") {
+          display: none;
+          position: absolute;
+          right: -36px;
+          margin-right: 0;
+          width: 50%;
+          z-index: 5;
+          background-color: $color-white;
+          padding: 2rem;
+          border: solid 2px $color-primary;
+          border-radius: 2px;
+        }
       }
 
       .products {
@@ -51,6 +64,10 @@
             > div {
               flex: 0 0 24%;
             }
+          }
+
+          @include media("sm") {
+            width: auto;
           }
         }
       }

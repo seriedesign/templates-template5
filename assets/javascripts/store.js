@@ -1172,6 +1172,18 @@ window.template_store = {
                 li.css({ display: 'flex' });
               }
             });
+
+          if (
+            $(element)
+              .parent()
+              .children('ul')
+              .children()
+              .filter(function () {
+                return $(this).css('display') == 'none';
+              }).length === 0
+          ) {
+            $(element).css({ display: 'none' });
+          }
         });
       });
     },
@@ -1198,6 +1210,10 @@ window.template_store = {
           )
             .closest('li')
             .addClass('selected');
+
+          $(
+            `.filters > form .select option[value="${sParameterName[1]}"]`
+          ).attr('selected', 'selected');
 
           $(
             `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
