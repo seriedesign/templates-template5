@@ -1123,23 +1123,53 @@ window.template_store = {
     },
   },
   tag: {
-    handleLoadMore: function () { 
+    handleGenericStyles: () => {
+      $('.filters > form').find(':input').prop('disabled', false);
+
+      $('.filters > form .color input').each(function (_, element) {
+        $(element).on('change', function () {
+          $(this).closest('li').toggleClass('selected', $(this).is(':checked'));
+        });
+      });
+    },
+    handleSubmit: () => {
+      const form = $('.filters').find('form');
+
+      $(form).on('submit', function () {
+        $(this)
+          .find('.price :input')
+          .each(function (_, element) {
+            $(element).val($(element).val().replace(',', '.'));
+          });
+
+        $(this)
+          .find(':input')
+          .filter(function () {
+            return !this.value;
+          })
+          .attr('disabled', 'disabled');
+
+        return true;
+      });
+    },
+    handleLoadMore: () => {
       $('.filters > form :button:contains(+)').each(function (index, element) {
         $(element).on('click', function (event) {
-          event.preventDefault(); 
+          event.preventDefault();
 
           let number = 0;
-          
+
           $(element)
             .parent()
             .children('ul')
-            .children().each(function (index, item) {
+            .children()
+            .each(function (_, item) {
               const li = $(item);
 
-              if(li.css('display') == 'none' && number < 3) {
+              if (li.css('display') == 'none' && number < 3) {
                 number++;
 
-                li.css({ 'display' : 'flex'});
+                li.css({ display: 'flex' });
               }
             });
         });
@@ -1158,22 +1188,30 @@ window.template_store = {
           .replaceAll('%23', '#')
           .split('=');
 
-        console.log('sParameterName: ', sParameterName)
-
         if (
-          $(`.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`)
-          .length > 0
+          $(
+            `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
+          ).length > 0
         ) {
-          $(`.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`)
+          $(
+            `.filters > form .color [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
+          )
             .closest('li')
             .addClass('selected');
 
-          $(`.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`)
-          .attr('checked', true);
+          $(
+            `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
+          ).attr('checked', true);
         }
+
+        $(`.filters > form .price [name="${sParameterName[0]}"]`).val(
+          sParameterName[1].replace('.', ',')
+        );
       }
     },
     init: function () {
+      template_store.tag.handleGenericStyles();
+      template_store.tag.handleSubmit();
       template_store.tag.setFilterSelected();
       template_store.tag.handleLoadMore();
     },

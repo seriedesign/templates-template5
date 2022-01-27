@@ -22,9 +22,7 @@
               name="type_tags[{{ filter_tag }}][]"
               value="{{ tag.name }}"
               id="{{ tag.name }}_{{ forloop.index0 }}" 
-              onchange="this.form.submit()"
             />
-
             <label for="{{ tag.name }}_{{ forloop.index0 }}">
               {{ tag.title }}
             </label>

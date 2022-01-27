@@ -5,14 +5,21 @@
     flex-wrap: wrap;
 
     li {
-      .selected {
-        color: $color-white;
-        background-color: $color-primary;
-      }
-
-      input {
+      input[type="checkbox"] {
         position: relative;
         opacity: 0;
+
+        &:checked {
+          ~ label {
+            font-weight: 700;
+          }
+
+          ~ .checkbox {
+            img {
+              opacity: 1;
+            }
+          }
+        }
       }
 
       .checkbox {
@@ -23,12 +30,7 @@
         border-radius: 0.125rem;
         position: absolute;
         opacity: 1;
-
-        &.checked {
-          img {
-            opacity: 1;
-          }
-        }
+        pointer-events: none;
 
         img {
           opacity: 0;

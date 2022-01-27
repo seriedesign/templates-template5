@@ -9,13 +9,7 @@
       {% if colors.size > 0 %}
         {% for color in colors %}
           {% if color.value != '' %}
-
-            {% assign selected = '' %}
             {% assign value = color.value %}
-
-            {% if params_colors contains color.value %}
-              {% assign selected = 'selected' %}
-            {% endif %}
             
             {% if value contains '|' %}
               {% assign name = value | split: '|' | first %}
@@ -30,9 +24,7 @@
                 name="property1_values[]"
                 value="{{ value }}"
                 id="color_{{ forloop.index0 }}"
-                onchange="this.form.submit()"
               />
-
               <label 
                 style="background-color: {{ background_color }}"
                 title="{{ name }}"

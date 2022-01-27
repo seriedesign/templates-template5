@@ -8,12 +8,12 @@
           name="sort"
           value="{{ option.value }}"
           id="sort_{{ forloop.index0 }}"
-          onchange="this.form.submit()"
-        />
-
-        <label for="sort_{{ forloop.index0 }}">
-          {{ option.label }}
-        </label>
+        >
+          <label for="sort_{{ forloop.index0 }}">
+            {{ option.label }}
+          </label>
+        </input>
+        
       </li>
     {% endfor %}
   </ul>

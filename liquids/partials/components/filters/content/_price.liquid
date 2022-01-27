@@ -3,12 +3,21 @@
   <ul>
     <li>
       <label>De: </label>
-      <input type="text" placeholder="{{ aggregations.min_price | money_format }}" /> 
-      
+      <input 
+        type="text" 
+        name="min_price"
+        id="price_min"
+        placeholder="{{ aggregations.min_price | money_format }}" 
+      /> 
     </li>
     <li>
       <label>Até: </label>
-      <input type="text" placeholder="{{ aggregations.max_price | money_format }}" /> 
+      <input 
+        type="text" 
+        name="max_price"
+        id="price_max"
+        placeholder="{{ aggregations.max_price | money_format }}" 
+      /> 
     </li>
   </ul>
   <button type="submit">
