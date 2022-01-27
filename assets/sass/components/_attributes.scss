@@ -19,13 +19,7 @@
 
     .inner {
       display: flex;
-      align-items: center;
       justify-content: flex-start;
-      flex-wrap: wrap;
-
-      @include media("xs") {
-        justify-content: center;
-      }
     }
   }
 

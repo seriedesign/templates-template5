@@ -41,7 +41,7 @@ where: 'type', 'guia-medidas' | first %}
 <div class="container-fluid">
   <div class="product-section" data-section-product>
     <div class="product-wrap">
-      <div class="product-title mobile-only">
+      <div class="mobile-only">
         {% render 'partials/components/product/product_name_price', product:
         product %}
       </div>
@@ -49,16 +49,14 @@ where: 'type', 'guia-medidas' | first %}
         {% render 'partials/components/product/images/images', product: product
         %}
       </div>
-      <div class="info-block">
-        <div class="product-title desktop-only">
+      <div class="product-info">
+        <div class="desktop-only">
           {% render 'partials/components/product/product_name_price', product:
           product %}
         </div>
-        <div class="product-infos">
-          {% render 'partials/components/product/infos', product: product,
-          descricao_curta: descricao_curta, descricao_parts: descricao_parts,
-          tag_medidas: tag_medidas, current_shop: current_shop %}
-        </div>
+        {% render 'partials/components/product/infos', product: product,
+        descricao_curta: descricao_curta, descricao_parts: descricao_parts,
+        tag_medidas: tag_medidas, current_shop: current_shop %}
       </div>
     </div>
   </div>
