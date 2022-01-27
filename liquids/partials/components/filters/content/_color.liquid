@@ -25,14 +25,20 @@
             {% endif %}
 
             <li>
-              <button 
-                class="{{ selected }}"
+              <input 
+                type="checkbox"
+                name="property1_values[]"
+                value="{{ value }}"
+                id="color_{{ forloop.index0 }}"
+                onchange="this.form.submit()"
+              />
+
+              <label 
                 style="background-color: {{ background_color }}"
-                title={{name}}
-              >
-              </button>
+                title="{{ name }}"
+                for="color_{{ forloop.index0 }}" 
+              />
             </li>
-          
           {% endif %}
         {% endfor %}
       {% endif %}

@@ -1152,34 +1152,24 @@ window.template_store = {
         i;
 
       for (i = 0; i < sURLVariables.length; i++) {
-        sParameterName = sURLVariables[i].split('=');
+        sParameterName = sURLVariables[i]
+          .trim()
+          .replaceAll('+', ' ')
+          .replaceAll('%23', '#')
+          .split('=');
+
+        console.log('sParameterName: ', sParameterName)
 
         if (
-          $(
-            '.filters > form [name="' +
-              sParameterName[0] +
-              '"][value="' +
-              sParameterName[1] +
-              '"]'
-          ).length > 0
+          $(`.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`)
+          .length > 0
         ) {
-          $(
-            '.filters > form [name="' +
-              sParameterName[0] +
-              '"][value="' +
-              sParameterName[1] +
-              '"]'
-          )
+          $(`.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`)
             .closest('li')
             .addClass('selected');
 
-          $(
-            '.filters > form  [name="' +
-              sParameterName[0] +
-              '"][value="' +
-              sParameterName[1] +
-              '"]'
-          ).attr('checked', true);
+          $(`.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`)
+          .attr('checked', true);
         }
       }
     },
