@@ -24,15 +24,19 @@
   }
 
   @import "components/banners/categories/item", "components/products/grid",
-    "components/pagination", "components/filters/wrapper";
+    "components/pagination", "components/filters/wrapper", "components/breadcrumb";
 
   main {
     > div {
-      margin-bottom: 8.4rem;
+      margin-bottom: 5.4rem;
 
       @include media("md") {
-        margin-bottom: 5.8rem;
+        margin-bottom: 2.6rem;
       }
+    }
+
+    > .banner {
+      margin-bottom: 1.5rem;
     }
 
     > .actions {
@@ -85,6 +89,10 @@
           right: auto;
           margin-left: calc(50% - 50vw);
           margin-right: calc(50% - 50vw);
+
+          &.open {
+            height: 100%;
+          }
         }
       }
 
