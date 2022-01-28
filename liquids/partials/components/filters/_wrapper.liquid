@@ -1,8 +1,19 @@
 <div class="filters">    
+  <button data-action="open-filter">
+    <svg class="icon">
+      <use xlink:href="#icon-close"/>
+    </svg>
+  </button>
+  
   <form method="get">
+    {% render 'partials/components/filters/content/params_search',
+      params_search: params_search 
+    %}
+
     {% render 'partials/components/filters/content/select', 
       sort_options: sort_options 
     %}
+
     {% render 'partials/components/filters/content/sort', 
       sort_options: sort_options 
     %}

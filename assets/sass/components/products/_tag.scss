@@ -1,6 +1,5 @@
 .flag {
   position: absolute;
-  z-index: 4;
   text-align: center;
   font-size: 1rem;
   line-height: 1.357rem;
@@ -9,7 +8,7 @@
   justify-content: center;
   color: white;
   background-color: $color-primary;
-  padding: 0.571rem 20px;
+  padding: 0.2rem 0.3rem;
 
   &.center {
     right: 50%;

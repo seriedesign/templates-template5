@@ -23,7 +23,8 @@
     max-width: calc(100vw - 32px);
   }
 
-  @import "components/products/grid";
+  @import "components/banners/categories/item", "components/products/grid",
+    "components/pagination", "components/filters/wrapper";
 
   main {
     > div {
@@ -31,6 +32,84 @@
 
       @include media("md") {
         margin-bottom: 5.8rem;
+      }
+    }
+
+    > .actions {
+      color: $color-primary;
+      display: none;
+
+      button {
+        border: solid 2px $color-primary;
+        border-radius: 4px;
+        width: 100%;
+        height: 2rem;
+      }
+
+      @include media("sm") {
+        display: block;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    > .content {
+      display: flex;
+      position: relative;
+
+      .filters {
+        width: 20%;
+        margin-right: 2rem;
+
+        &.open {
+          display: flex;
+        }
+
+        @include media("sm") {
+          display: none;
+          position: absolute;
+          margin-right: 0;
+          width: 55%;
+          right: -5%;
+          z-index: 5;
+          background-color: $color-white;
+          padding: 2rem;
+          box-shadow: 0px 4px 16px $color-terciary;
+
+          > button {
+            display: block;
+          }
+        }
+
+        @include media("xs") {
+          width: 110%;
+          right: auto;
+          margin-left: calc(50% - 50vw);
+          margin-right: calc(50% - 50vw);
+        }
+      }
+
+      .products {
+        &.grid {
+          width: 80%;
+
+          .content {
+            > div {
+              flex: 0 0 24%;
+            }
+          }
+
+          @include media("sm") {
+            width: auto;
+          }
+
+          @include media('xs') {
+            .content {
+              > div {
+                flex: 0 0 48%;
+              }
+            }
+          }
+        }
       }
     }
   }

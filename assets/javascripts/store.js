@@ -1122,7 +1122,22 @@ window.template_store = {
       );
     },
   },
-  tag: {
+  filters: {
+    handleOpen: (contentHeight) => {
+      $('[data-action="open-filter"]').on('click', function (event) {
+        event.preventDefault();
+
+        $('.filters').toggleClass('open');
+
+        const filterHeight = $('.filters').height();
+
+        if ($('.filters').hasClass('open')) {
+          $('main > .content').css({ 'min-height': `${filterHeight}px` });
+        } else {
+          $('main > .content').css({ 'min-height': `${contentHeight}px` });
+        }
+      });
+    },
     handleGenericStyles: () => {
       $('.filters > form').find(':input').prop('disabled', false);
 
@@ -1131,6 +1146,8 @@ window.template_store = {
           $(this).closest('li').toggleClass('selected', $(this).is(':checked'));
         });
       });
+
+      return $('main > .content').height();
     },
     handleSubmit: () => {
       const form = $('.filters').find('form');
@@ -1187,7 +1204,7 @@ window.template_store = {
         });
       });
     },
-    setFilterSelected: function () {
+    setSelected: function () {
       var sPageURL = decodeURI(window.location.search.substring(1)),
         sURLVariables = sPageURL.split('&'),
         sParameterName,
@@ -1226,10 +1243,12 @@ window.template_store = {
       }
     },
     init: function () {
-      template_store.tag.handleGenericStyles();
-      template_store.tag.handleSubmit();
-      template_store.tag.setFilterSelected();
-      template_store.tag.handleLoadMore();
+      const contentHeight = template_store.filters.handleGenericStyles();
+
+      template_store.filters.handleSubmit();
+      template_store.filters.setSelected();
+      template_store.filters.handleLoadMore();
+      template_store.filters.handleOpen(contentHeight);
     },
   },
   login: {
@@ -1401,8 +1420,8 @@ $(function () {
     template_store.product.init();
   }
 
-  if (page == 'tag') {
-    template_store.tag.init();
+  if (page == 'tag' || page == 'search') {
+    template_store.filters.init();
   }
 
   if (page == 'login') {

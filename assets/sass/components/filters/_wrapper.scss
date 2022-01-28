@@ -1,5 +1,12 @@
 .filters {
   color: $color-primary;
+  display: flex;
+  flex-direction: column;
+
+  > button {
+    align-self: end;
+    display: none;
+  }
   
   form {
     > div {

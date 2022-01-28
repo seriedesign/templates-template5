@@ -11,13 +11,30 @@
   />
 {% endhead %}
 
-{% render 'partials/components/products/grid', 
-  params_search: params_search,
-  per_page: 24,
-  show_empty_state: true,
-  params_sort: params_sort,
-  pagination: true
-%}
+{% load_products q: params_search per_page: 24 sort: params_sort %}
+
+
+<div class="actions">
+  <button data-action="open-filter">
+    FILTRAR
+  </button>
+</div>
+<div class="content">
+  {% render "partials/components/filters/wrapper", 
+    aggregations: aggregations, 
+    sort_options: sort_options, 
+    current_shop: current_shop,
+    params_search: params_search
+  %}
+
+  {% render 'partials/components/products/grid', 
+    per_page: 24,
+    show_empty_state: true,
+    params_sort: params_sort,
+    pagination: true,
+    products: products
+  %}
+</div>
 
 
 
