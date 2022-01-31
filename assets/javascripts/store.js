@@ -855,35 +855,35 @@ window.interface = {
     },
   },
   product: {
-    $sectionProduct: $('[data-section-product]'),
-    $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
-    $sliderProduct: $('[data-section-product]').find(
+    sectionProduct: $('[data-section-product]'),
+    wrapperImages: $('[data-section-product]').find('[data-product-images]'),
+    sliderProduct: $('[data-section-product]').find(
       '[data-product-images] [data-main-slider]'
     ),
-    $thumbsProduct: $('[data-section-product]').find(
+    thumbsProduct: $('[data-section-product]').find(
       '[data-product-images] [data-slider-thumbs]'
     ),
     sliderProduct: [],
 
     showFirstImages: function () {
       const constiants = vnda.constiants.all();
-      const $imagesWithoutSkus = this.$sliderProduct.find('.image-without-sku');
-      const $thumbsWithoutSkus = this.$thumbsProduct.find('.image-without-sku');
+      const imagesWithoutSkus = this.sliderProduct.find('.image-without-sku');
+      const thumbsWithoutSkus = this.thumbsProduct.find('.image-without-sku');
 
-      if ($imagesWithoutSkus.length > 0) {
-        $imagesWithoutSkus.removeClass('inactive').addClass('active');
-        $thumbsWithoutSkus.removeClass('inactive').addClass('active');
+      if (imagesWithoutSkus.length > 0) {
+        imagesWithoutSkus.removeClass('inactive').addClass('active');
+        thumbsWithoutSkus.removeClass('inactive').addClass('active');
       } else {
         for (const i = 0; i < constiants.length; i++) {
           if (constiants[i].main) {
-            this.$sliderProduct
+            this.sliderProduct
               .find(
                 '[data-image][data-skus-image*="' + constiants[i].sku + '"]'
               )
               .addClass('active')
               .removeClass('inactive');
 
-            this.$thumbsProduct
+            this.thumbsProduct
               .find(
                 '[data-image-thumb][data-skus-image*="' +
                   constiants[i].sku +
@@ -902,12 +902,12 @@ window.interface = {
       });
     },
     setGallery: function () {
-      const qtdImages = this.$sliderProduct.find('[data-image]').length;
+      const qtdImages = this.sliderProduct.find('[data-image]').length;
 
       if (qtdImages <= 1) {
-        this.$wrapperImages.addClass('without-thumbs');
+        this.wrapperImages.addClass('without-thumbs');
       } else {
-        this.$wrapperImages.removeClass('without-thumbs');
+        this.wrapperImages.removeClass('without-thumbs');
       }
 
       const gallery = new Swiper('.swiper[data-main-slider]', {
@@ -952,13 +952,13 @@ window.interface = {
           'click',
           '[data-quantity-selector] [data-plus-quantity]',
           function () {
-            const $box = $(this).closest('[data-quantity-selector]');
-            const $input = $box.find('input[name="quantity"]');
-            const val = $input.val();
+            const box = $(this).closest('[data-quantity-selector]');
+            const input = box.find('input[name="quantity"]');
+            const value = input.val();
 
-            if (store.validateQuantity(val)) {
-              const clearNumber = store.getClearNumber(val);
-              $input.val(parseInt(clearNumber) + 1);
+            if (store.validateQuantity(value)) {
+              const clearNumber = store.getClearNumber(value);
+              input.val(parseInt(clearNumber) + 1);
             }
           }
         );
@@ -967,12 +967,12 @@ window.interface = {
           'click',
           '[data-quantity-selector] [data-minus-quantity]',
           function () {
-            const $box = $(this).closest('[data-quantity-selector]');
-            const $input = $box.find('input[name="quantity"]');
-            const val = $input.val();
+            const box = $(this).closest('[data-quantity-selector]');
+            const input = box.find('input[name="quantity"]');
+            const value = input.val();
 
-            if (store.validateQuantity(val)) {
-              const clearNumber = store.getClearNumber(val);
+            if (store.validateQuantity(value)) {
+              const clearNumber = store.getClearNumber(value);
               if (parseInt(clearNumber) - 1 > 0) {
                 $input.val(parseInt(clearNumber) - 1);
               }
@@ -993,22 +993,22 @@ window.interface = {
         function (event) {
           event.preventDefault();
 
-          const $form = $(this);
-          const $parent = $form.closest(store.config.selectorWrapperProduct);
+          const form = $(this);
+          const parent = form.closest(store.config.selectorWrapperProduct);
 
-          const respValidated = store.validateFormProduct($form);
-          const $boxResponse = $parent.find('.msg-response');
+          const responseValidated = store.validateFormProduct(form);
+          const boxResponse = parent.find('.msg-response');
 
-          if (respValidated.validated) {
+          if (responseValidated.validated) {
             store.addItem(
-              $form,
-              $parent,
+              form,
+              parent,
               function (form, typeResult, result, boxResponse) {
                 interface.addItemResult(form, typeResult, result, boxResponse);
               }
             );
           } else {
-            store.setResponseValidateProduct(respValidated, boxResponse);
+            store.setResponseValidateProduct(responseValidated, boxResponse);
           }
         }
       );
@@ -1176,39 +1176,39 @@ window.interface = {
         $(el).on('submit', '[data-form-login]', function (event) {
           event.preventDefault();
 
-          const $form = $(this);
-          const respValidated = store.login.validateLogin($form);
+          const form = $(this);
+          const responseValidated = store.login.validateLogin(form);
 
-          if (respValidated.validated) {
-            store.login.login($form);
+          if (responseValidated.validated) {
+            store.login.login(form);
           } else {
-            store.setMsgResponse(respValidated.errors, 'error', $(this));
+            store.setMsgResponse(responseValidated.errors, 'error', $(this));
           }
         });
 
         $(el).on('submit', '[data-form-register]', function (event) {
           event.preventDefault();
 
-          const $form = $(this);
-          const respValidated = store.login.validateRegister($form);
+          const form = $(this);
+          const responseValidated = store.login.validateRegister(form);
 
-          if (respValidated.validated) {
-            store.login.login($form);
+          if (responseValidated.validated) {
+            store.login.login(form);
           } else {
-            store.setMsgResponse(respValidated.errors, 'error', $(this));
+            store.setMsgResponse(responseValidated.errors, 'error', $(this));
           }
         });
 
         $(el).on('submit', '[data-form-recover]', function (event) {
           event.preventDefault();
 
-          const $form = $(this);
-          const respValidated = store.login.validateRecover($form);
+          const form = $(this);
+          const responseValidated = store.login.validateRecover(form);
 
-          if (respValidated.validated) {
-            store.login.recoverPassword($form);
+          if (responseValidated.validated) {
+            store.login.recoverPassword(form);
           } else {
-            store.setMsgResponse(respValidated.errors, 'error', $(this));
+            store.setMsgResponse(responseValidated.errors, 'error', $(this));
           }
         });
       });
@@ -1225,33 +1225,33 @@ window.interface = {
   },
   handleFormStyles: () => {
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
-      const $field = $(this).closest('[data-label-input]');
-      const $label = $field.find('label');
+      const field = $(this).closest('[data-label-input]');
+      const label = field.find('label');
 
-      $label.addClass('on-focus');
+      label.addClass('on-focus');
     });
 
     $('[data-label-input]').on('blur', 'input, textarea, select', function () {
-      const $field = $(this).closest('[data-label-input]');
-      const $label = $field.find('label');
+      const field = $(this).closest('[data-label-input]');
+      const label = field.find('label');
 
-      $label.removeClass('on-focus');
+      label.removeClass('on-focus');
     });
 
     $('[data-label-input]').on(
       'change',
       'input, textarea, select',
       function () {
-        const $field = $(this).closest('[data-label-input]');
-        const $label = $field.find('label');
+        const field = $(this).closest('[data-label-input]');
+        const label = field.find('label');
 
-        $field.removeClass('invalid');
-        $field.removeClass('valid');
+        field.removeClass('invalid');
+        field.removeClass('valid');
 
         if ($(this).val() != '') {
-          $label.addClass('not-empty');
+          label.addClass('not-empty');
         } else {
-          $label.removeClass('not-empty');
+          label.removeClass('not-empty');
         }
       }
     );
@@ -1270,14 +1270,14 @@ window.interface = {
       }
 
       if ($(this).data('webform') == 'contato') {
-        const respValidated = this.validateFormContact($(this));
+        const responseValidated = this.validateFormContact($(this));
 
-        if (respValidated.validated) {
+        if (responseValidated.validated) {
           store.submitForm($(this), false, function () {
             store.setMsgResponse(false, 'clear', $(this));
           });
         } else {
-          store.setMsgResponse(respValidated.errors, 'error', $(this));
+          store.setMsgResponse(responseValidated.errors, 'error', $(this));
         }
       } else if ($(this).data('webform') == 'newsletter') {
         const respValidated = this.validateFormNewsletter($(this));
