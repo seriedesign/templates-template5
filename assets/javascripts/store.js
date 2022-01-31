@@ -1,13 +1,8 @@
-var $window = $(window);
-var $body = $('body');
-var $header = $('#header');
-var $wrapper = $('#wrapper');
-var spaceToHeaderFixed;
-var language = $('html').attr('lang');
-var timeTransitionDefault = 350;
-var texts = [];
+let spaceToHeaderFixed;
 
-window.page = $body.data('page');
+const body = $('body');
+const language = $('html').attr('lang');
+const texts = [];
 
 texts['pt-BR'] = {
   quantity: 'quantidade',
@@ -32,17 +27,13 @@ function getText(key, subKey) {
 
 window.store = {
   config: {
-    // Seletor do botão de comprar
     selectorBtnBuy: '[data-action="add-cart"]',
-    // Seletor do elemento que engloba um produto
     selectorWrapperProduct: '[data-box-produto]',
     selectorFormProduct: '[data-form-product]',
-    // Se a store tem versão internacional ou não
     hasInternacionalVersion: false,
     errorsTxt: {
       withoutSku: getText('errorsTxt', 'withoutSku'),
     },
-    // configuração de comportamento ao add um produto
     addToCartOpenCartpopup: true,
     addToCartOpenCartpopupMobile: true,
     cartCount: {
@@ -57,7 +48,6 @@ window.store = {
     },
   },
   formatMoney: function (value) {
-    // FORMATA UM VALOR
     return (
       'R$ ' +
       value
@@ -66,47 +56,39 @@ window.store = {
         .replace(/(\d)(?=(\d{3})+\,)/g, '$1.')
     );
   },
-  validateQuantity: function (_val) {
-    // VALIDA SE A QUANTIDADE INFORMADA É UM NÚMERO
-    if (!isNaN(_val)) {
-      if (parseInt(_val) > 0) {
+  validateQuantity: function (value) {
+    if (!isNaN(value)) {
+      if (parseInt(value) > 0) {
         return true;
       }
     }
 
     return false;
   },
-  getClearNumber: function (_val) {
-    // RETORNA UM NÚMERO LIMPO COMO INT
-    if (!isNaN(_val)) {
-      clearNumber = parseInt(_val);
+  getClearNumber: function (value) {
+    if (!isNaN(value)) {
+      clearNumber = parseInt(value);
 
       return clearNumber;
     }
 
     return false;
   },
-  validateFormProduct: function (_$form) {
-    // VALIDA O FORM DE PRODUTO PARA VER SE O PRODUTO PODE SER ADICIONADO
-    var $parent = _$form.closest('[data-box-produto]');
-    var $btnComprar = _$form.find('[data-action="add-cart"]');
-    var validated = true;
-    var errorsTxt = [];
+  validateFormProduct: function (form) {
+    const selector = form.find('[data-action="add-cart"]');
+    const validated = true;
+    const errorsTxt = [];
 
-    if ($btnComprar.data('available') == 'false') {
+    if (selector.data('available') == 'false') {
       validated = false;
       errorsTxt.push('');
     } else {
-      //  verifica se o sku foi selecionado
-      if (_$form.find('[name="sku"]').val() == '') {
+      if (form.find('[name="sku"]').val() == '') {
         validated = false;
         errorsTxt.push('Selecione um atributo para o produto');
       }
 
-      //  verifica se a quantidade é válida
-      //console.log(_$form.find('input[name="quantity"]').val());
-      if (_$form.find('input[name="quantity"]').val() <= 0) {
-        //console.log("qtd invalida");
+      if (form.find('input[name="quantity"]').val() <= 0) {
         validated = false;
         errorsTxt.push('Quantidade indisponível');
       }
@@ -114,209 +96,170 @@ window.store = {
 
     return { validated: validated, errors: errorsTxt };
   },
-  setRespValidateProduct: function (_resp, _$form, _$boxResponse) {
-    // var $boxResult = _$form.find('.resp-validate');
-    var $boxResult = _$boxResponse;
-    var htmlErrors = '';
+  setResponseValidateProduct: function (response, boxResponse) {
+    const htmlErrors = '';
 
-    if (_resp.validated) {
-      $boxResult.empty();
+    if (response.validated) {
+      boxResponse.empty();
     } else {
-      for (var i = _resp.errors.length - 1; i >= 0; i--) {
-        htmlErrors += '<span class="msg error">' + _resp.errors[i] + '</span>';
+      for (const i = response.errors.length - 1; i >= 0; i--) {
+        htmlErrors +=
+          '<span class="msg error">' + response.errors[i] + '</span>';
       }
 
-      $boxResult.html(htmlErrors);
+      boxResponse.html(htmlErrors);
 
       $('html,body').animate(
         {
-          scrollTop: $boxResult.offset().top + 100,
+          scrollTop: boxResponse.offset().top + 100,
         },
         '250'
       );
     }
   },
-  addItemResultDefault: function (_$form, _typeResult, _result, _$boxResponse) {
-    var _this = this;
-    if (_typeResult == 'produto-adicionado') {
-      var $btnComprar = _$form.find(_this.config.selectorBtnBuy);
+  addItemResultDefault: function (form, typeResult, result, boxResponse) {
+    if (typeResult == 'produto-adicionado') {
+      const selector = form.find(this.config.selectorBtnBuy);
 
-      //console.log("addItemResultDefault");
-
-      $btnComprar.addClass('success').html('Produto adicionado!');
+      selector.addClass('success').html('Produto adicionado!');
 
       setTimeout(function () {
-        // _$form.find('.msg-response').slideUp(350);
-        $btnComprar
-          .removeClass('success')
-          .html($btnComprar.data('text-available'));
+        selector.removeClass('success').html(selector.data('text-available'));
       }, 3500);
 
       setTimeout(function () {
         window.location.href = '/carrinho';
       }, 150);
-    } else if (_typeResult == 'erro-adicionar') {
-      var errorText = JSON.parse(_result.responseText);
+    } else if (typeResult == 'erro-adicionar') {
+      const errorText = JSON.parse(result.responseText);
 
-      if (typeof _$boxResponse != 'undefined' && _$boxResponse.length > 0) {
+      if (typeof boxResponse != 'undefined' && boxResponse.length > 0) {
         $('html,body').animate(
           {
-            scrollTop: _$boxResponse.offset().top,
+            scrollTop: boxResponse.offset().top,
           },
           '250'
         );
 
-        //console.info(errorText);
+        boxResponse.addClass('error');
+        boxResponse.removeClass('success');
 
-        _$boxResponse.addClass('error');
-        _$boxResponse.removeClass('success');
-
-        _$boxResponse.find('span').html(errorText.error);
-        _$boxResponse.slideDown(350);
+        boxResponse.find('span').html(errorText.error);
+        boxResponse.slideDown(350);
 
         setTimeout(function () {
-          _$boxResponse.slideUp(350);
+          boxResponse.slideUp(350);
         }, 3500);
       }
     }
   },
-  addItem: function (_$form, _$parent, addItemResult) {
-    var _this = this;
-    var $btnComprar = _$parent.find('[data-action="add-cart"]');
-    var urlAdd = '/carrinho/adicionar';
-    var urlUpdate = '/carrinho';
-    var url = urlAdd;
-    var form = _$form.serialize();
-    var $boxResponse = _$parent.find(
+  addItem: function (form, parent, addItemResult) {
+    const selector = parent.find('[data-action="add-cart"]');
+    const urlAdd = '/carrinho/adicionar';
+    const url = urlAdd;
+    const formSerialize = form.serialize();
+    const boxResponse = parent.find(
       '[data-form-product] .msg-response:not(.resp-validate)'
     );
 
-    //console.info('addItem');
-    //console.info('addItem', _$form.serializeArray());
-
-    if (!$btnComprar.hasClass('adding')) {
+    if (!selector.hasClass('adding')) {
       $.ajax({
         url: url,
         type: 'POST',
         dataType: 'json',
-        data: form,
+        data: formSerialize,
         beforeSend: function () {
-          $btnComprar.addClass('adding');
+          selector.addClass('adding');
         },
       })
-        .done(function (resp) {
-          console.log('success');
-          console.info(resp);
+        .done(function (response) {
+          console.info(response);
 
           if (typeof addItemResult == 'function') {
-            addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
+            addItemResult(form, 'produto-adicionado', response, boxResponse);
           } else {
-            _this.addItemResultDefault(
-              _$form,
+            this.addItemResultDefault(
+              form,
               'produto-adicionado',
-              resp.items_count,
-              $boxResponse
+              response.items_count,
+              boxResponse
             );
           }
         })
-        .fail(function (resp) {
-          //console.log("error");
-          //console.error(resp);
-          //console.error(resp.responseText);
-          //console.error(resp.responseText.error);
-
+        .fail(function (response) {
           if (typeof addItemResult == 'function') {
-            addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
+            addItemResult(form, 'erro-adicionar', response, boxResponse);
           } else {
-            _this.addItemResultDefault(
-              _$form,
+            this.addItemResultDefault(
+              form,
               'erro-adicionar',
-              resp,
-              $boxResponse
+              response,
+              boxResponse
             );
           }
         })
         .always(function () {
-          //console.log("complete");
-          $btnComprar.removeClass('adding');
+          selector.removeClass('adding');
         });
     }
   },
-  deleteItem: function (_itemId, _$item, removeItemResult) {
-    var _this = this;
-
-    if (!_$item.hasClass('removing')) {
+  deleteItem: function (itemId, item, removeItemResult) {
+    if (!item.hasClass('removing')) {
       $.ajax({
         url: '/carrinho',
         type: 'POST',
         dataType: 'json',
         data: {
           _method: 'delete',
-          item_id: _itemId,
+          item_id: itemId,
         },
         beforeSend: function () {
-          _$item.addClass('removing');
+          item.addClass('removing');
         },
       })
-        .done(function (_cart) {
-          //console.log("success");
-
+        .done(function (cart) {
           if (typeof removeItemResult == 'function') {
-            removeItemResult(_$item, _cart);
+            removeItemResult(item, cart);
           }
         })
-        .fail(function (error) {
-          //console.log("erro ao remover", error.responseText);
-        })
+        .fail(function (_) {})
         .always(function () {
-          _$item.removeClass('removing');
+          item.removeClass('removing');
         });
     }
   },
-  setMsgResponse: function (_msg, _type, _$parent) {
-    /*
-      O tipo pode conter um dos 3 valores: success, warning, error ou CLEAR.
-      O type CLEAR limpa as mensagens e faz sumir a mensagem
-    */
+  setMsgResponse: function (msg, type, parent) {
+    if (Array.isArray(msg)) {
+      const msgArr = msg;
+      msg = '';
 
-    // Verifica se não há mais de uma mensagem
-    // caso tenha, gera um html para cada mensagem
-    if (Array.isArray(_msg)) {
-      var msgArr = _msg;
-      _msg = '';
-      for (var i = msgArr.length - 1; i >= 0; i--) {
-        _msg += '<span class="msg error">' + msgArr[i] + '</span>';
+      for (const i = msgArr.length - 1; i >= 0; i--) {
+        msg += '<span class="msg error">' + msgArr[i] + '</span>';
       }
     }
 
-    _$parent
+    parent
       .find('[data-msg-return]')
       .removeClass('success')
       .removeClass('warning')
       .removeClass('error');
 
-    _$parent.find('[data-msg-return] [data-msg]').empty();
+    parent.find('[data-msg-return] [data-msg]').empty();
 
-    if (_type != 'clear') {
-      _$parent.find('[data-msg-return]').addClass(_type);
-      _$parent.find('[data-msg-return] [data-msg]').html(_msg);
+    if (type != 'clear') {
+      parent.find('[data-msg-return]').addClass(type);
+      parent.find('[data-msg-return] [data-msg]').html(msg);
     }
   },
-  updateCartCount: function (_itemsCount) {
-    var _this = this;
+  updateCartCount: function (itemsCount) {
+    $(this.config.cartCount.attr).data('cart-count-attr', itemsCount);
+    $(this.config.cartCount.attr).attr('data-cart-count-attr', itemsCount);
 
-    // $(_this.cartCount.selector).empty().text(_itemsCount);
+    $(this.config.cartCount.attr).html(itemsCount);
+    $(this.config.cartCount.text).html(itemsCount);
+    $(this.config.cartCount.textLabel).html(itemsCount > 1 ? 'itens' : 'item');
 
-    $(_this.config.cartCount.attr).data('cart-count-attr', _itemsCount);
-    $(_this.config.cartCount.attr).attr('data-cart-count-attr', _itemsCount);
-
-    $(_this.config.cartCount.attr).html(_itemsCount);
-    $(_this.config.cartCount.text).html(_itemsCount);
-    $(_this.config.cartCount.textLabel).html(
-      _itemsCount > 1 ? 'itens' : 'item'
-    );
-
-    if (_itemsCount > 0) {
+    if (itemsCount > 0) {
       $('[data-cart-body]').parent().addClass('active');
     } else {
       $('[data-cart-body]').parent().removeClass('active');
@@ -341,18 +284,18 @@ window.store = {
 
     if ($(store.config.cartCount.selector).length > 0) {
       getCartItens().then((total) => {
-        var itens = Number.isInteger(parseInt(total));
+        const itens = Number.isInteger(parseInt(total));
         if (itens) {
           $(store.config.cartCount.attr).attr('data-cart-count-attr', total);
           $(store.config.cartCount.selector).html(total);
 
-          var $boxCart = $('[data-cart-body]');
+          const boxCart = $('[data-cart-body]');
 
-          if ($boxCart.length > 0) {
+          if (boxCart.length > 0) {
             if (total > 0) {
-              template_store.headerCart.loadCart(total);
+              interface.headerCart.loadCart(total);
             } else {
-              $boxCart.html(
+              boxCart.html(
                 '<div class="empty"><p>Seu carrinho está vazio...</p></div>'
               );
             }
@@ -361,80 +304,71 @@ window.store = {
       });
     }
   },
-  submitForm: function (_$form, _email, _callback) {
-    if (typeof _email != 'undefined' && _email != '') {
-      _$form.find('[name="reply_to"]').val(_email);
+  submitForm: function (form, email, callback) {
+    if (typeof email != 'undefined' && email != '') {
+      form.find('[name="reply_to"]').val(email);
     } else {
-      _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
+      form.find('[name="reply_to"]').val(form.find('[name="email"]').val());
     }
 
-    if (!_$form.hasClass('sending')) {
+    if (!form.hasClass('sending')) {
       $.ajax({
         url: '/webform',
         type: 'POST',
-        data: _$form.serialize(),
+        data: form.serialize(),
         beforeSend: function () {
-          _$form.removeClass('error');
-          _$form.addClass('sending');
+          form.removeClass('error');
+          form.addClass('sending');
         },
       })
         .done(function () {
-          // console.info('foi');
-          // store.setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
-          _$form.addClass('sended');
-          _$form
-            .find('[data-msg-return] [data-msg-success]')
-            .addClass('visible');
-          _$form
+          form.addClass('sended');
+          form.find('[data-msg-return] [data-msg-success]').addClass('visible');
+          form
             .find('[data-msg-return] [data-msg-error]')
             .removeClass('visible');
-          _$form.find('button[type=submit]').text('Enviado');
+          form.find('button[type=submit]').text('Enviado');
 
           setTimeout(function () {
-            _$form.removeClass('sended');
-            _$form.find('button[type=submit]').text('Enviar');
+            form.removeClass('sended');
+            form.find('button[type=submit]').text('Enviar');
           }, 3500);
 
-          _$form[0].reset();
+          form[0].reset();
 
-          if (typeof _callback == 'function') {
-            _callback('success');
+          if (typeof callback == 'function') {
+            callback('success');
           }
         })
         .fail(function () {
-          // console.info('foi, mas deu ruim');
-          _$form.addClass('error');
-          _$form
+          form.addClass('error');
+          form
             .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
-          _$form.find('[data-msg-return] [data-msg-error]').addClass('visible');
-          _$form.find('button[type=submit]').text('Falha ao enviar');
+          form.find('[data-msg-return] [data-msg-error]').addClass('visible');
+          form.find('button[type=submit]').text('Falha ao enviar');
 
           setTimeout(function () {
-            _$form.find('button[type=submit]').text('Enviar');
+            form.find('button[type=submit]').text('Enviar');
           }, 3500);
 
-          if (typeof _callback == 'function') {
-            _callback('error');
+          if (typeof callback == 'function') {
+            callback('error');
           }
-
-          // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
         })
         .always(function () {
-          //console.log("complete");
-          _$form.removeClass('sending');
+          form.removeClass('sending');
         });
     }
   },
   getPriceProd: function () {
-    var selector = store.config.priceProds.selector;
-    var attr = store.config.priceProds.attr;
+    const selector = store.config.priceProds.selector;
+    const attr = store.config.priceProds.attr;
 
     if ($(selector).length > 0) {
-      $(selector).each(function (index, value) {
-        var $this = $(this);
-        var prodId = $(this).data(attr);
-        var url = '/produto/preco/' + prodId;
+      $(selector).each(function (_, __) {
+        const prodId = $(this).data(attr);
+        const url = '/produto/preco/' + prodId;
 
         if (prodId != '' && prodId != null) {
           $.ajax({
@@ -442,8 +376,7 @@ window.store = {
             type: 'GET',
           })
             .done(function (resp) {
-              // console.info(resp);
-              $this.html(resp);
+              this.html(resp);
             })
             .fail(function (resp) {
               console.error(resp);
@@ -453,39 +386,39 @@ window.store = {
     }
   },
   login: {
-    validateLogin: function (_$form) {
-      var validated = true;
-      var errorsTxt = [];
+    validateLogin: function (form) {
+      const validated = true;
+      const errorsTxt = [];
 
-      if (_$form.find('[name="email"]').val() == '') {
+      if (form.find('[name="email"]').val() == '') {
         validated = false;
         errorsTxt.push('Informe seu email!');
       }
 
-      if (_$form.find('[name="password"]').val() == '') {
+      if (form.find('[name="password"]').val() == '') {
         validated = false;
         errorsTxt.push('Informe a senha!');
       }
 
       return { validated: validated, errors: errorsTxt };
     },
-    validateRegister: function (_$form) {
-      var validated = true;
-      var errorsTxt = [];
+    validateRegister: function (form) {
+      const validated = true;
+      const errorsTxt = [];
 
-      if (_$form.find('[name="email"]').val() == '') {
+      if (form.find('[name="email"]').val() == '') {
         validated = false;
         errorsTxt.push('Informe seu email!');
       }
 
-      if (_$form.find('[name="password"]').val() == '') {
+      if (form.find('[name="password"]').val() == '') {
         validated = false;
         errorsTxt.push('Informe uma senha!');
       }
 
-      if (_$form.find('[name="password"]').val() != '') {
-        var pass = _$form.find('[name="password"]').val();
-        var confirmationPass = _$form
+      if (form.find('[name="password"]').val() != '') {
+        const pass = form.find('[name="password"]').val();
+        const confirmationPass = form
           .find('[name="password_confirmation"]')
           .val();
 
@@ -497,87 +430,73 @@ window.store = {
 
       return { validated: validated, errors: errorsTxt };
     },
-    validateRecover: function (_$form) {
-      var validated = true;
-      var errorsTxt = [];
+    validateRecover: function (form) {
+      const validated = true;
+      const errorsTxt = [];
 
-      if (_$form.find('[name="email"]').val() == '') {
+      if (form.find('[name="email"]').val() == '') {
         validated = false;
         errorsTxt.push('Informe seu email!');
       }
 
       return { validated: validated, errors: errorsTxt };
     },
-    logar: function (_$form) {
-      if (!_$form.hasClass('sending')) {
+    login: function (form) {
+      if (!form.hasClass('sending')) {
         $.ajax({
           url: '/entrar',
           type: 'POST',
           dataType: 'json',
-          data: _$form.serialize(),
+          data: form.serialize(),
           beforeSend: function () {
-            _$form.addClass('sending');
+            form.addClass('sending');
           },
         })
           .done(function (resp) {
-            //console.log("success", resp);
-
             if (resp.error) {
-              store.setMsgResponse(resp.error, 'error', _$form);
+              store.setMsgResponse(resp.error, 'error', form);
             }
 
             if (resp.client) {
               window.location.href = resp.redirect_to;
             }
           })
-          .fail(function (resp) {
-            //console.error("error", error.responseText);
-          })
+          .fail(function (_) {})
           .always(function () {
-            //console.log("complete");
-            _$form.removeClass('sending');
+            form.removeClass('sending');
           });
       }
     },
-    recoverPassord: function (_$form) {
-      if (!_$form.hasClass('sending')) {
+    recoverPassword: function (form) {
+      if (!form.hasClass('sending')) {
         $.ajax({
           url: '/recuperar_senha',
           type: 'POST',
           dataType: 'json',
-          data: _$form.serialize(),
+          data: form.serialize(),
           beforeSend: function () {
-            _$form.addClass('sending');
+            form.addClass('sending');
           },
         })
           .done(function (resp) {
-            //console.log("success", resp);
-
             if (resp.error) {
-              store.setMsgResponse(resp.error, 'error', _$form);
+              store.setMsgResponse(resp.error, 'error', form);
             }
 
             if (resp.ok) {
-              store.setMsgResponse(resp.ok, 'success', _$form);
+              store.setMsgResponse(resp.ok, 'success', form);
             }
-
-            /*if (resp.client) {
-            window.location.href = resp.redirect_to;
-          }*/
           })
-          .fail(function (resp) {
-            //console.error("error", error.responseText);
-          })
+          .fail(function (resp) {})
           .always(function () {
-            //console.log("complete");
-            _$form.removeClass('sending');
+            form.removeClass('sending');
           });
       }
     },
   },
 };
 
-window.template_store = {
+window.interface = {
   setProductsCarousel: function () {
     const productsCarousel = document.querySelectorAll(
       '[data-products-carousel]'
@@ -589,7 +508,7 @@ window.template_store = {
       const next = section.querySelector('.swiper-button-next');
       const prev = section.querySelector('.swiper-button-prev');
 
-      const newProductsCarousel = new Swiper(carousel, {
+      new Swiper(carousel, {
         slidesPerView: 3,
         spaceBetween: 16,
         watchOverflow: true,
@@ -605,7 +524,7 @@ window.template_store = {
           1440: {
             slidesPerView: 4,
             spaceBetween: 36,
-          }
+          },
         },
         mousewheel: {
           forceToAxis: true,
@@ -640,7 +559,7 @@ window.template_store = {
         },
       }
     );
-    var mmenu = $('.menu-mobile').data('mmenu');
+    const mmenu = $('.menu-mobile').data('mmenu');
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
@@ -654,36 +573,31 @@ window.template_store = {
       }
     });
   },
-  validateFormNewsletter: function (_$form) {
-    var validated = true;
-    var errorsTxt = [];
+  validateFormNewsletter: function (form) {
+    const validated = true;
+    const errorsTxt = [];
 
-    if (_$form.find('[name="email-newsletter"]').val() == '') {
+    if (form.find('[name="email-newsletter"]').val() == '') {
       validated = false;
       errorsTxt.push('Informe seu email!');
     }
 
     return { validated: validated, errors: errorsTxt };
   },
-  addItemResult: function (_$form, _typeResult, _result, _$boxResponse) {
-    var _this;
+  addItemResult: function (form, typeResult, result, boxResponse) {
+    if (typeResult == 'produto-adicionado') {
+      const selector = form.find(store.config.selectorBtnBuy);
 
-    if (_typeResult == 'produto-adicionado') {
-      var $btnComprar = _$form.find(store.config.selectorBtnBuy);
-
-      $btnComprar.addClass('success').html(getText(language));
+      selector.addClass('success').html(getText(language));
 
       setTimeout(function () {
-        // _$form.find('.msg-response').slideUp(350);
-        $btnComprar
-          .removeClass('success')
-          .html($btnComprar.data('text-available'));
+        selector.removeClass('success').html(selector.data('text-available'));
       }, 3500);
 
-      if ($body.width() > 768) {
+      if (body.width() > 768) {
         if (store.config.addToCartOpenCartpopup) {
-          template_store.headerCart.loadCart(_result);
-          template_store.headerCart.show();
+          interface.headerCart.loadCart(result);
+          interface.headerCart.show();
         } else {
           setTimeout(function () {
             window.location.href = '/carrinho';
@@ -691,162 +605,150 @@ window.template_store = {
         }
       } else {
         if (store.config.addToCartOpenCartpopupMobile) {
-          template_store.headerCart.loadCart(_result);
-          template_store.headerCart.show();
+          interface.headerCart.loadCart(result);
+          interface.headerCart.show();
         } else {
           setTimeout(function () {
             window.location.href = '/carrinho';
           }, 150);
         }
       }
-    } else if (_typeResult == 'erro-adicionar') {
-      var errorText = JSON.parse(_result.responseText);
+    } else if (typeResult == 'erro-adicionar') {
+      const errorText = JSON.parse(result.responseText);
 
-      if (typeof _$boxResponse != 'undefined' && _$boxResponse.length > 0) {
+      if (typeof boxResponse != 'undefined' && boxResponse.length > 0) {
         $('html,body').animate(
           {
-            scrollTop: _$boxResponse.offset().top,
+            scrollTop: boxResponse.offset().top,
           },
           '250'
         );
 
-        //console.info(errorText);
+        boxResponse.addClass('error');
+        boxResponse.removeClass('success');
 
-        _$boxResponse.addClass('error');
-        _$boxResponse.removeClass('success');
-
-        _$boxResponse.find('span').html(errorText.error);
-        _$boxResponse.slideDown(350);
+        boxResponse.find('span').html(errorText.error);
+        boxResponse.slideDown(350);
 
         setTimeout(function () {
-          _$boxResponse.slideUp(350);
+          boxResponse.slideUp(350);
         }, 3500);
       }
     }
   },
-  validateFormContato: function (_$form) {
-    var validated = true;
-    var errorsTxt = [];
+  validateFormContact: function (form) {
+    const validated = true;
+    const errorsTxt = [];
 
-    if (_$form.find('[name="email"]').val() == '') {
+    if (form.find('[name="email"]').val() == '') {
       validated = false;
       errorsTxt.push('Informe seu email!');
     }
 
-    if (_$form.find('[name="nome"]').val() == '') {
+    if (form.find('[name="nome"]').val() == '') {
       validated = false;
       errorsTxt.push('Informe seu nome');
     }
 
-    if (_$form.find('[name="telefone"]').val() == '') {
+    if (form.find('[name="telefone"]').val() == '') {
       validated = false;
       errorsTxt.push('Informe seu nome');
     }
 
-    if (_$form.find('[name="mensagem"]').val() == '') {
+    if (form.find('[name="mensagem"]').val() == '') {
       validated = false;
       errorsTxt.push('Informe uma mensagem');
     }
 
     return { validated: validated, errors: errorsTxt };
   },
-  submitFormNotify: function (_$form) {
-    var formData = _$form.serialize();
+  submitFormNotify: function (form) {
+    const formData = form.serialize();
 
-    if (!_$form.hasClass('sending')) {
+    if (!form.hasClass('sending')) {
       $.ajax({
-        url: _$form.attr('action'),
+        url: form.attr('action'),
         type: 'post',
         dataType: 'json',
         data: formData,
         beforeSend: function () {
-          _$form.addClass('sending');
+          form.addClass('sending');
         },
       })
         .done(function (resp) {
-          //console.log("success");
-          //console.info(resp);
-
-          var msgSuccess =
+          const msgSuccess =
             'Você receberá um e-mail quando o produto estiver disponível';
 
-          // Envia um email para o cliente saber que o usuário solicitou o avise-me
           $.ajax({
             url: '/webform',
             type: 'POST',
             data: {
-              key: _$form.find('[name="key"]').val(),
-              reply_to: _$form.find('[name="email"]').val(),
-              email: _$form.find('[name="email"]').val(),
-              product_name: _$form.find('[name="nome"]').val(),
-              referencia: _$form.find('[name="referencia"]').val(),
-              sku: _$form.find('[name="sku"]').val(),
+              key: form.find('[name="key"]').val(),
+              reply_to: form.find('[name="email"]').val(),
+              email: form.find('[name="email"]').val(),
+              product_name: form.find('[name="nome"]').val(),
+              referencia: form.find('[name="referencia"]').val(),
+              sku: form.find('[name="sku"]').val(),
             },
           })
             .done(function (resp) {
-              _$form.find('button[type=submit]').text('Enviado');
+              form.find('button[type=submit]').text('Enviado');
               setTimeout(function () {
-                _$form.find('button[type=submit]').text('Enviar');
+                form.find('button[type=submit]').text('Enviar');
               }, 3500);
-              _$form[0].reset();
+              form[0].reset();
             })
             .fail(function (error) {
-              _$form.find('button[type=submit]').text('Falha ao enviar');
+              form.find('button[type=submit]').text('Falha ao enviar');
               setTimeout(function () {
-                _$form.find('button[type=submit]').text('Enviar');
+                form.find('button[type=submit]').text('Enviar');
               }, 3500);
             })
             .always(function () {});
 
           if (resp.error) {
-            _$form.find('.msg-response').removeClass('happy').addClass('error');
-            _$form.find('.msg-response span').html(resp.error);
-            _$form.find('.msg-response').slideDown(350);
+            form.find('.msg-response').removeClass('happy').addClass('error');
+            form.find('.msg-response span').html(resp.error);
+            form.find('.msg-response').slideDown(350);
 
             setTimeout(function () {
-              _$form
+              form
                 .find('.msg-response')
                 .removeClass('happy')
                 .removeClass('error');
-              _$form.find('.msg-response span').empty();
+              form.find('.msg-response span').empty();
             }, 3500);
           } else {
-            _$form.find('.msg-response').addClass('happy').removeClass('error');
-            _$form.find('.msg-response span').html(msgSuccess);
+            form.find('.msg-response').addClass('happy').removeClass('error');
+            form.find('.msg-response span').html(msgSuccess);
 
             setTimeout(function () {
-              _$form
+              form
                 .find('.msg-response')
                 .removeClass('happy')
                 .removeClass('error');
-              _$form.find('.msg-response span').empty();
+              form.find('.msg-response span').empty();
             }, 3500);
           }
         })
         .fail(function (resp) {
-          //console.log("error");
-          //console.error(resp);
-          //console.error(resp.responseText);
-          //console.error(resp.responseText.error);
+          const errorText = JSON.parse(resp.responseText);
 
-          var errorText = JSON.parse(resp.responseText);
-          //console.info(errorText);
-
-          _$form.find('.msg-response').removeClass('happy');
-          _$form.find('.msg-response span').html(errorText.error);
-          _$form.find('.msg-response').slideDown(350);
+          form.find('.msg-response').removeClass('happy');
+          form.find('.msg-response span').html(errorText.error);
+          form.find('.msg-response').slideDown(350);
 
           setTimeout(function () {
-            _$form.find('.msg-response').slideUp(350);
+            form.find('.msg-response').slideUp(350);
           }, 3500);
         })
         .always(function () {
-          _$form.removeClass('sending');
+          form.removeClass('sending');
         });
     }
   },
   headerCart: {
-    initDrawer: function () {
+    init: function () {
       $('[data-action="open-cart"]').on('click', function (event) {
         event.preventDefault();
 
@@ -863,36 +765,34 @@ window.template_store = {
     },
   },
   popup: {
-    closePopup: function (_popup) {
-      $('[data-popup="' + _popup + '"]').removeClass('active');
+    closePopup: function (popup) {
+      $('[data-popup="' + popup + '"]').removeClass('active');
     },
-    togglePopup: function (_popup) {
+    togglePopup: function (popup) {
       $('.active[data-popup]').removeClass('active');
 
-      if (_popup != '') {
+      if (popup != '') {
         if ($('.active[data-popup]').length > 0) {
           setTimeout(function () {
-            $('[data-popup="' + _popup + '"]').addClass('active');
+            $('[data-popup="' + popup + '"]').addClass('active');
           }, 350);
         } else {
-          $('[data-popup="' + _popup + '"]').addClass('active');
+          $('[data-popup="' + popup + '"]').addClass('active');
         }
       }
     },
     init: function () {
-      var _this = this;
       $(document).on('click', '[data-action="open-popup"]', function (event) {
         event.preventDefault();
-        //console.info('event open-opopup');
-        var popup = $(this).data('popup');
-        _this.togglePopup(popup);
+
+        const popup = $(this).data('popup');
+        this.togglePopup(popup);
       });
 
       $(document).on('click', '[data-action="close-popup"]', function (event) {
         event.preventDefault();
-        //console.info('event close-opopup');
-        var popup = $(this).data('popup');
-        _this.closePopup(popup);
+        const popup = $(this).data('popup');
+        this.closePopup(popup);
       });
 
       $('[data-trigger-popup="cart"]').on('click', function (event) {
@@ -913,7 +813,7 @@ window.template_store = {
 
       $(document).on('click', function (event) {
         if (!$(event.target).closest('[data-popup]').length) {
-          var popup = $('body').find('.popup.active');
+          const popup = $('body').find('.popup.active');
 
           popup.fadeOut(500, function () {
             popup.removeClass('active');
@@ -924,15 +824,17 @@ window.template_store = {
   },
   home: {
     setBannerRotative: function () {
-      const bannerRotative = document.querySelectorAll('[data-banner-rotative]');
-      
+      const bannerRotative = document.querySelectorAll(
+        '[data-banner-rotative]'
+      );
+
       bannerRotative.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
         const next = section.querySelector('.swiper-button-next');
         const prev = section.querySelector('.swiper-button-prev');
 
-        const swiperBannerRotative = new Swiper(carousel, {
+        new Swiper(carousel, {
           slidesPerView: 1,
           spaceBetween: 0,
           watchOverflow: true,
@@ -950,8 +852,7 @@ window.template_store = {
       });
     },
     init: function () {
-      var _this = this;
-      _this.setBannerRotative();
+      this.setBannerRotative();
     },
   },
   product: {
@@ -969,36 +870,28 @@ window.template_store = {
       ** Importante para quando houver imagem por sku **
     */
     showFirstImages: function () {
-      var _this = this;
-      var variants = vnda.variants.all();
-      var $imagesWithoutSkus = _this.$sliderProduct.find('.image-without-sku');
-      var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
+      const constiants = vnda.constiants.all();
+      const $imagesWithoutSkus = this.$sliderProduct.find('.image-without-sku');
+      const $thumbsWithoutSkus = this.$thumbsProduct.find('.image-without-sku');
 
       if ($imagesWithoutSkus.length > 0) {
-        /* 
-          Todas as imagens sem skus são exibidas sempre
-        */
-
         $imagesWithoutSkus.removeClass('inactive').addClass('active');
-
         $thumbsWithoutSkus.removeClass('inactive').addClass('active');
       } else {
-        /* 
-          Percorre todas as variantes
-        */
-        for (var i = 0; i < variants.length; i++) {
-          if (variants[i].main) {
-            //console.info(variants[i]);
-
-            // Procura a imagem que contém o sku e a exibe
-            _this.$sliderProduct
-              .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
+        for (const i = 0; i < constiants.length; i++) {
+          if (constiants[i].main) {
+            this.$sliderProduct
+              .find(
+                '[data-image][data-skus-image*="' + constiants[i].sku + '"]'
+              )
               .addClass('active')
               .removeClass('inactive');
 
-            _this.$thumbsProduct
+            this.$thumbsProduct
               .find(
-                '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
+                '[data-image-thumb][data-skus-image*="' +
+                  constiants[i].sku +
+                  '"]'
               )
               .addClass('active')
               .removeClass('inactive');
@@ -1009,20 +902,19 @@ window.template_store = {
     submitNotify: function () {
       $(document).on('submit', '[data-form-notify]', function (event) {
         event.preventDefault();
-        template_store.submitFormNotify($(this));
+        interface.submitFormNotify($(this));
       });
     },
     setGallery: function () {
-      var _this = this;
-      var qtdImages = _this.$sliderProduct.find('[data-image]').length;
+      const qtdImages = this.$sliderProduct.find('[data-image]').length;
 
       if (qtdImages <= 1) {
-        _this.$wrapperImages.addClass('without-thumbs');
+        this.$wrapperImages.addClass('without-thumbs');
       } else {
-        _this.$wrapperImages.removeClass('without-thumbs');
+        this.$wrapperImages.removeClass('without-thumbs');
       }
 
-      var gallery = new Swiper('.swiper[data-main-slider]', {
+      const gallery = new Swiper('.swiper[data-main-slider]', {
         slidesPerView: 1,
         spaceBetween: 0,
         watchOverflow: true,
@@ -1033,7 +925,7 @@ window.template_store = {
         },
       });
 
-      var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
+      new Swiper('.swiper[data-slider-thumbs]', {
         spaceBetween: 10,
         slidesPerView: 5,
         freeMode: true,
@@ -1055,22 +947,23 @@ window.template_store = {
       });
     },
     setQuantityProduct: function () {
-      var quantityInput = document.querySelectorAll('[data-quantity-selector]');
+      const quantityInput = document.querySelectorAll(
+        '[data-quantity-selector]'
+      );
 
       if (quantityInput) {
-        // console.log('1oieeeee entrouu');
         $(document).on(
           'click',
           '[data-quantity-selector] [data-plus-quantity]',
           function () {
-            var $box = $(this).closest('[data-quantity-selector]');
-            var $input = $box.find('input[name="quantity"]');
-            var val = $input.val();
+            const $box = $(this).closest('[data-quantity-selector]');
+            const $input = $box.find('input[name="quantity"]');
+            const val = $input.val();
 
             console.log('maisssss');
 
             if (store.validateQuantity(val)) {
-              var clearNumber = store.getClearNumber(val);
+              const clearNumber = store.getClearNumber(val);
               $input.val(parseInt(clearNumber) + 1);
             }
           }
@@ -1080,12 +973,12 @@ window.template_store = {
           'click',
           '[data-quantity-selector] [data-minus-quantity]',
           function () {
-            var $box = $(this).closest('[data-quantity-selector]');
-            var $input = $box.find('input[name="quantity"]');
-            var val = $input.val();
+            const $box = $(this).closest('[data-quantity-selector]');
+            const $input = $box.find('input[name="quantity"]');
+            const val = $input.val();
 
             if (store.validateQuantity(val)) {
-              var clearNumber = store.getClearNumber(val);
+              const clearNumber = store.getClearNumber(val);
               if (parseInt(clearNumber) - 1 > 0) {
                 $input.val(parseInt(clearNumber) - 1);
               }
@@ -1095,12 +988,10 @@ window.template_store = {
       }
     },
     init: function () {
-      var _this = this;
-
-      _this.showFirstImages();
-      _this.setGallery();
-      _this.setQuantityProduct();
-      _this.submitNotify();
+      this.showFirstImages();
+      this.setGallery();
+      this.setQuantityProduct();
+      this.submitNotify();
 
       $(document).on(
         'submit',
@@ -1108,29 +999,22 @@ window.template_store = {
         function (event) {
           event.preventDefault();
 
-          var $form = $(this);
-          var $parent = $form.closest(store.config.selectorWrapperProduct);
+          const $form = $(this);
+          const $parent = $form.closest(store.config.selectorWrapperProduct);
 
-          var $btnComprar = $parent.find(store.config.selectorBtnBuy);
-
-          var respValidated = store.validateFormProduct($form);
-          var $boxResponse = $parent.find('.msg-response');
+          const respValidated = store.validateFormProduct($form);
+          const $boxResponse = $parent.find('.msg-response');
 
           if (respValidated.validated) {
             store.addItem(
               $form,
               $parent,
-              function (_$form, _typeResult, _result, _$boxResponse) {
-                template_store.addItemResult(
-                  _$form,
-                  _typeResult,
-                  _result,
-                  _$boxResponse
-                );
+              function (form, typeResult, result, boxResponse) {
+                interface.addItemResult(form, typeResult, result, boxResponse);
               }
             );
           } else {
-            store.setRespValidateProduct(respValidated, $form, $boxResponse);
+            store.setResponseValidateProduct(respValidated, boxResponse);
           }
         }
       );
@@ -1138,16 +1022,13 @@ window.template_store = {
   },
   tag: {
     setFilterSelected: function () {
-      var sPageURL = decodeURI(window.location.search.substring(1)),
-        sURLVariables = sPageURL.split('&'),
-        sParameterName,
-        i;
+      let sParameterName, i;
 
-      for (i = 0; i < sURLVariables.length; i++) {
-        sParameterName = sURLVariables[i].split('=');
+      const sPageURL = decodeURI(window.location.search.substring(1)),
+        sURLconstiables = sPageURL.split('&');
 
-        // console.log('nome do parametro', sParameterName[0])
-        // console.log('valor do parametro', sParameterName[1])
+      for (i = 0; i < sURLconstiables.length; i++) {
+        sParameterName = sURLconstiables[i].split('=');
 
         if (
           $(
@@ -1158,7 +1039,6 @@ window.template_store = {
               '"]'
           ).length > 0
         ) {
-          // console.log('achou')
           $(
             '.filters-form [name="' +
               sParameterName[0] +
@@ -1179,13 +1059,12 @@ window.template_store = {
       }
     },
     init: function () {
-      template_store.tag.setFilterSelected();
+      interface.tag.setFilterSelected();
     },
   },
   login: {
     init: function () {
       $('[data-content-login]').each(function (index, el) {
-        // Animação
         $(el).on('click', '[data-forget-password]', function (event) {
           event.preventDefault();
           $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
@@ -1205,11 +1084,11 @@ window.template_store = {
         $(el).on('submit', '[data-form-login]', function (event) {
           event.preventDefault();
 
-          var $form = $(this);
-          var respValidated = store.login.validateLogin($form);
+          const $form = $(this);
+          const respValidated = store.login.validateLogin($form);
 
           if (respValidated.validated) {
-            store.login.logar($form);
+            store.login.login($form);
           } else {
             store.setMsgResponse(respValidated.errors, 'error', $(this));
           }
@@ -1218,11 +1097,11 @@ window.template_store = {
         $(el).on('submit', '[data-form-register]', function (event) {
           event.preventDefault();
 
-          var $form = $(this);
-          var respValidated = store.login.validateRegister($form);
+          const $form = $(this);
+          const respValidated = store.login.validateRegister($form);
 
           if (respValidated.validated) {
-            store.login.logar($form);
+            store.login.login($form);
           } else {
             store.setMsgResponse(respValidated.errors, 'error', $(this));
           }
@@ -1231,11 +1110,11 @@ window.template_store = {
         $(el).on('submit', '[data-form-recover]', function (event) {
           event.preventDefault();
 
-          var $form = $(this);
-          var respValidated = store.login.validateRecover($form);
+          const $form = $(this);
+          const respValidated = store.login.validateRecover($form);
 
           if (respValidated.validated) {
-            store.login.recoverPassord($form);
+            store.login.recoverPassword($form);
           } else {
             store.setMsgResponse(respValidated.errors, 'error', $(this));
           }
@@ -1252,27 +1131,17 @@ window.template_store = {
       });
     });
   },
-  init: function () {
-    var _this = this;
-
-    _this.setMenuMobile();
-    _this.setProductsCarousel();
-    _this.popup.init();
-    store.getCartCount();
-    store.getPriceProd();
-    _this.headerCart.initDrawer();
-    _this.handleFooterCategories();
-
+  handleFormStyles: () => {
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
-      var $field = $(this).closest('[data-label-input]');
-      var $label = $field.find('label');
+      const $field = $(this).closest('[data-label-input]');
+      const $label = $field.find('label');
 
       $label.addClass('on-focus');
     });
 
     $('[data-label-input]').on('blur', 'input, textarea, select', function () {
-      var $field = $(this).closest('[data-label-input]');
-      var $label = $field.find('label');
+      const $field = $(this).closest('[data-label-input]');
+      const $label = $field.find('label');
 
       $label.removeClass('on-focus');
     });
@@ -1281,8 +1150,8 @@ window.template_store = {
       'change',
       'input, textarea, select',
       function () {
-        var $field = $(this).closest('[data-label-input]');
-        var $label = $field.find('label');
+        const $field = $(this).closest('[data-label-input]');
+        const $label = $field.find('label');
 
         $field.removeClass('invalid');
         $field.removeClass('valid');
@@ -1294,12 +1163,12 @@ window.template_store = {
         }
       }
     );
-
-    // ENVIO DE FORMULÁRIOS
+  },
+  handleFormSubmit: () => {
     $('[data-webform]').on('submit', function (event) {
       event.preventDefault();
 
-      var honeyPot = $(this).find('[name="vnda"]');
+      const honeyPot = $(this).find('[name="vnda"]');
 
       if (honeyPot.length > 0) {
         if (honeyPot.val() != '') {
@@ -1309,10 +1178,7 @@ window.template_store = {
       }
 
       if ($(this).data('webform') == 'contato') {
-        var respValidated = _this.validateFormContato($(this));
-        var htmlErrors = '';
-
-        //console.info('FORM DE CONTATO', respValidated);
+        const respValidated = this.validateFormContact($(this));
 
         if (respValidated.validated) {
           store.submitForm($(this), false, function () {
@@ -1322,10 +1188,7 @@ window.template_store = {
           store.setMsgResponse(respValidated.errors, 'error', $(this));
         }
       } else if ($(this).data('webform') == 'newsletter') {
-        var respValidated = _this.validateFormNewsletter($(this));
-        var htmlErrors = '';
-
-        //console.info('FORM DE NEWSLETTER', respValidated);
+        const respValidated = this.validateFormNewsletter($(this));
 
         if (respValidated.validated) {
           store.submitForm($(this), false, function () {
@@ -1340,29 +1203,34 @@ window.template_store = {
       }
     });
   },
+  init: function () {
+    this.popup.init();
+    this.headerCart.init();
+
+    this.setMenuMobile();
+    this.setProductsCarousel();
+    this.handleFormStyles();
+    this.handleFormSubmit();
+    this.handleFooterCategories();
+
+    store.getCartCount();
+    store.getPriceProd();
+  },
 };
 
-$(function () {
-  template_store.init();
+(() => {
+  window.page = body.data('page');
 
-  if (page == 'home') {
-    template_store.home.init();
-  }
+  $(function () {
+    interface.init();
 
-  if (page == 'product') {
-    template_store.product.init();
-  }
+    interface[page].init();
+  });
 
-  if (page == 'tag') {
-    template_store.tag.init();
-  }
+  console.info(
+    '%cVnda - Tecnologia em Ecommerce',
+    'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
+  );
+})();
 
-  if (page == 'login') {
-    template_store.login.init();
-  }
-});
 
-console.info(
-  '%cVnda - Tecnologia em Ecommerce',
-  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
-);
