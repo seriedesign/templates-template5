@@ -1,3 +1,8 @@
+{% body %}
+  <script src="{{ 'vue.min.js' | javascript_path }}"></script>
+  <script src="{{ 'find.js' | javascript_path }}"></script>
+{% endbody %} 
+
 {% assign token_places = '' %}
 {% if environment == "production" %}
   {% assign token_places = '740082525abe5865213179a983c843e6' %}

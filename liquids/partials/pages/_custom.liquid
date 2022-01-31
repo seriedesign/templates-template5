@@ -1,0 +1,47 @@
+{% load_banners position: page.slug | append: '-titulo' %} 
+
+<div class="page-custom">
+  {% if loaded_banners.size > 0 %}
+    {% for banner in loaded_banners limit: 1 %} 
+
+      {% assign class_background = 'without-cover' %} 
+      
+      {% if banner.file_url != blank%}
+        {% assign class_background = 'with-cover' %} 
+      {% endif %}
+
+      <header class="page-header {{ class_background }}" id="banner-{{ banner.id }}">
+        {% if banner.subtitle != blank %}
+          <h1 
+            class="title" 
+            {% if banner.color %}
+              style="color: {{ banner.color }}" 
+            {% endif %}
+          >
+            {{ banner.subtitle }}
+          </h1>
+        {% else %}
+          <h1 class="title">{{ page.title }}</h1>
+        {% endif %} 
+        
+        {% if banner.description != blank %}
+          <div class="description">
+            {{ banner.description }}
+          </div>
+        {% endif %}
+      </header>
+    {% endfor %}
+  {% else %}
+    <header>
+      <h1>
+        {{ page.title }}
+      </h1>
+    </header>
+  {% endif %}
+
+  {{ page.body }}
+
+  {% render 'partials/components/home/section_banners_grid', 
+    position: '-banner-grid' | prepend: page.slug  
+  %} 
+</div>

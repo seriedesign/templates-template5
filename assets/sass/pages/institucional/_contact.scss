@@ -1,0 +1,82 @@
+@import "configs/variables", "configs/mixins";
+
+.page-contact {
+  display: flex;
+  color: $color-primary;
+  gap: 2rem;
+
+  section { 
+    position: relative;
+    width: 100%;
+
+    .content {
+      * {
+        padding-bottom: 1rem;
+      }
+
+      .payment-icons {
+        grid-area: payment;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 25%;
+        justify-content: space-around;
+      }
+    }
+  }
+
+  figure {
+    background: #fff;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    margin: 0;
+    transition: opacity 100ms ease;
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  h2 {
+    margin: 2.5rem 0rem 1rem 0rem;
+    line-height: 1.2rem;
+  }
+  
+  h1 {
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  form {
+    margin-bottom: 2rem;
+    * {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-weight: 700;
+    }
+
+    input, textarea, button {
+      border: solid 2px $color-primary;
+      border-radius: 4px;
+      width: 100%;
+      height: 2.5rem;
+    }
+
+    textarea {
+      height: 7rem;
+    }
+  }
+}
