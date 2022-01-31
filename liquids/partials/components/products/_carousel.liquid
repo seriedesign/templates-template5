@@ -1,4 +1,4 @@
-{% load_tags types: tag %}
+{% load_tags types: tag_type %}
 
 {% for tag in loaded_tags %}
   {% load_products tag: tag.name per_page: 12 %}

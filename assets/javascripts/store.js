@@ -346,7 +346,6 @@ window.store = {
             .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
           form.find('[data-msg-return] [data-msg-error]').addClass('visible');
-          form.find('button[type=submit]').text('Falha ao enviar');
 
           setTimeout(function () {
             form.find('button[type=submit]').text('Enviar');
@@ -865,10 +864,7 @@ window.interface = {
       '[data-product-images] [data-slider-thumbs]'
     ),
     sliderProduct: [],
-    /* 
-      Exibe as primeiras imagens do produto
-      ** Importante para quando houver imagem por sku **
-    */
+
     showFirstImages: function () {
       const constiants = vnda.constiants.all();
       const $imagesWithoutSkus = this.$sliderProduct.find('.image-without-sku');
@@ -1021,47 +1017,137 @@ window.interface = {
     },
   },
   tag: {
-    setFilterSelected: function () {
-      let sParameterName, i;
+    handleOpen: (contentHeight) => {
+      $('[data-action="open-filter"]').on('click', function (event) {
+        event.preventDefault();
 
-      const sPageURL = decodeURI(window.location.search.substring(1)),
-        sURLconstiables = sPageURL.split('&');
+        $('.filters').toggleClass('open');
 
-      for (i = 0; i < sURLconstiables.length; i++) {
-        sParameterName = sURLconstiables[i].split('=');
+        const filterHeight = $('.filters').height();
+
+        if ($('.filters').hasClass('open')) {
+          $('main > .content').css({ 'min-height': `${filterHeight}px` });
+        } else {
+          $('main > .content').css({ 'min-height': `${contentHeight}px` });
+        }
+      });
+    },
+    handleGenericStyles: () => {
+      $('.filters > form').find(':input').prop('disabled', false);
+
+      $('.filters > form .color input').each(function (_, element) {
+        $(element).on('change', function () {
+          $(this).closest('li').toggleClass('selected', $(this).is(':checked'));
+        });
+      });
+
+      return $('main > .content').height();
+    },
+    handleSubmit: () => {
+      const form = $('.filters').find('form');
+
+      $(form).on('submit', function () {
+        $(this)
+          .find('.price :input')
+          .each(function (_, element) {
+            $(element).val($(element).val().replace(',', '.'));
+          });
+
+        $(this)
+          .find(':input')
+          .filter(function () {
+            return !this.value;
+          })
+          .attr('disabled', 'disabled');
+
+        return true;
+      });
+    },
+    handleLoadMore: () => {
+      $('.filters > form :button:contains(+)').each(function (index, element) {
+        $(element).on('click', function (event) {
+          event.preventDefault();
+
+          let number = 0;
+
+          $(element)
+            .parent()
+            .children('ul')
+            .children()
+            .each(function (_, item) {
+              const li = $(item);
+
+              if (li.css('display') == 'none' && number < 3) {
+                number++;
+
+                li.css({ display: 'flex' });
+              }
+            });
+
+          if (
+            $(element)
+              .parent()
+              .children('ul')
+              .children()
+              .filter(function () {
+                return $(this).css('display') == 'none';
+              }).length === 0
+          ) {
+            $(element).css({ display: 'none' });
+          }
+        });
+      });
+    },
+    setSelected: function () {
+      var sPageURL = decodeURI(window.location.search.substring(1)),
+        sURLVariables = sPageURL.split('&'),
+        sParameterName,
+        i;
+
+      for (i = 0; i < sURLVariables.length; i++) {
+        sParameterName = sURLVariables[i]
+          .trim()
+          .replaceAll('+', ' ')
+          .replaceAll('%23', '#')
+          .split('=');
 
         if (
           $(
-            '.filters-form [name="' +
-              sParameterName[0] +
-              '"][value="' +
-              sParameterName[1] +
-              '"]'
+            `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
           ).length > 0
         ) {
           $(
-            '.filters-form [name="' +
-              sParameterName[0] +
-              '"][value="' +
-              sParameterName[1] +
-              '"]'
+            `.filters > form .color [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
           )
             .closest('li')
             .addClass('selected');
+
           $(
-            '.filters-form [name="' +
-              sParameterName[0] +
-              '"][value="' +
-              sParameterName[1] +
-              '"]'
+            `.filters > form .select option[value="${sParameterName[1]}"]`
+          ).attr('selected', 'selected');
+
+          $(
+            `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
           ).attr('checked', true);
         }
+
+        $(`.filters > form .price [name="${sParameterName[0]}"]`).val(
+          sParameterName[1].replace('.', ',')
+        );
       }
     },
     init: function () {
+      const contentHeight = interface.filters.handleGenericStyles();
+
+      interface.filters.handleSubmit();
+      interface.filters.setSelected();
+      interface.filters.handleLoadMore();
+      interface.filters.handleOpen(contentHeight);
+
       interface.tag.setFilterSelected();
     },
   },
+  search: this.tag,
   login: {
     init: function () {
       $('[data-content-login]').each(function (index, el) {
@@ -1232,5 +1318,3 @@ window.interface = {
     'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
   );
 })();
-
-

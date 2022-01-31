@@ -1,7 +1,11 @@
-{% if limit != blank %}
-  {% load_tags types: tag | limit: limit  %}
+{% if tag_type != blank %}
+  {% if limit != blank %}
+    {% load_tags types: tag_type | limit: limit  %}
+  {% else %}
+    {% load_tags types: tag_type %}
+  {% endif %}
 {% else %}
-  {% load_tags types: tag %}
+  {% load_tags names: tag.name %}
 {% endif %}
 
 {% for tag in loaded_tags %}
@@ -9,6 +13,8 @@
     {% assign parts = tag.subtitle | split: '|' %}
     {% assign subtitle = parts[0] %}
     {% assign text_link = parts[1] %}
+  {% else %}
+    {% assign subtitle = tag.subtitle %}
   {% endif %} 
 
   <div class="banner category item">
@@ -21,7 +27,12 @@
       <div class="skeleton"></div>
     </figure>
 
-    <div class="card"> 
+    <div 
+      class="card"
+      {% if disable_background %}
+        style="background: none;"
+      {% endif %}
+    > 
       <div class="content">
         {% if subtitle != blank %}
           <h2>{{ subtitle }}</h2>

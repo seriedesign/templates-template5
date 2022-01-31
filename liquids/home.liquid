@@ -31,20 +31,21 @@
 %}
 
 {% render 'partials/components/products/carousel', 
-  tag: 'home-produtos',
+  tag_type: 'home-produtos'
 %}
 
 {% render 'partials/components/banners/categories', 
-  tag: 'home-produtos',  
+  tag_type: 'home-produtos' 
 %}
 
 {% render 'partials/components/banners/categories/item', 
-  tag: 'home-produtos' 
+  tag_type: 'home-produtos',
   limit: 1
 %} 
 
 {% render 'partials/components/products/grid', 
-  tag: 'home-produtos',
+  tag_type: 'home-produtos',
+  per_page: 12
 %}
 
 {% render 'partials/components/banners/hightlights', 

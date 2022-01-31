@@ -1,0 +1,24 @@
+<div class="sort">
+  <h4>ordem</h4>
+  <ul>
+    {% for option in sort_options %}
+      <li>
+        <input 
+          type="radio"
+          name="sort"
+          value="{{ option.value }}"
+          id="sort_{{ forloop.index0 }}"
+        >
+          <label for="sort_{{ forloop.index0 }}">
+            {{ option.label }}
+          </label>
+        </input>
+        
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if sort_options.size > 4 %}
+    <button type="button">CARREGAR MAIS +</button> 
+  {% endif %}
+</div>

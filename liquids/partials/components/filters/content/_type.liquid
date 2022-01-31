@@ -1,0 +1,38 @@
+{% for filter_tags in aggregations.types %}
+  {% assign filter_tag = filter_tags 
+    | split: '{' 
+    | first 
+    | replace: '["', "" 
+    | replace: '", [', "" 
+  %}
+
+  {% if filter_tag contains 'filtro' %}
+    {% assign tags = aggregations.types[filter_tag] %}
+
+    <div class="type">
+      <h4>
+        {{ filter_tag | split: '-' | last | capitalize }}
+      </h4>
+
+      <ul>
+        {% for tag in tags %}
+          <li>
+            <input 
+              type="radio"
+              name="type_tags[{{ filter_tag }}][]"
+              value="{{ tag.name }}"
+              id="{{ tag.name }}_{{ forloop.index0 }}" 
+            />
+            <label for="{{ tag.name }}_{{ forloop.index0 }}">
+              {{ tag.title }}
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+      
+      {%if tags.size > 4 %}
+        <button type="button">CARREGAR MAIS +</button> 
+      {% endif %}
+    </div>
+  {% endif %}
+{% endfor %}
