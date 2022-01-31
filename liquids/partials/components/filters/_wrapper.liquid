@@ -6,9 +6,11 @@
   </button>
   
   <form method="get">
-    {% render 'partials/components/filters/content/params_search',
-      params_search: params_search 
-    %}
+    {%if params_search != blank %}
+      {% render 'partials/components/filters/content/params_search',
+        params_search: params_search 
+      %}
+    {% endif %}
 
     {% render 'partials/components/filters/content/select', 
       sort_options: sort_options 

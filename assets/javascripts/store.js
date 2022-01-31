@@ -956,8 +956,6 @@ window.interface = {
             const $input = $box.find('input[name="quantity"]');
             const val = $input.val();
 
-            console.log('maisssss');
-
             if (store.validateQuantity(val)) {
               const clearNumber = store.getClearNumber(val);
               $input.val(parseInt(clearNumber) + 1);
@@ -1111,11 +1109,7 @@ window.interface = {
           .replaceAll('%23', '#')
           .split('=');
 
-        if (
-          $(
-            `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
-          ).length > 0
-        ) {
+        if (sParameterName.length > 1) {
           $(
             `.filters > form .color [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
           )
@@ -1129,25 +1123,37 @@ window.interface = {
           $(
             `.filters > form [name="${sParameterName[0]}"][value="${sParameterName[1]}"]`
           ).attr('checked', true);
-        }
 
-        $(`.filters > form .price [name="${sParameterName[0]}"]`).val(
-          sParameterName[1].replace('.', ',')
-        );
+          $(`.filters > form .price [name="${sParameterName[0]}"]`).val(
+            sParameterName[1].replace('.', ',')
+          );
+        }
       }
     },
     init: function () {
-      const contentHeight = interface.filters.handleGenericStyles();
+      const contentHeight = interface.tag.handleGenericStyles();
 
-      interface.filters.handleSubmit();
-      interface.filters.setSelected();
-      interface.filters.handleLoadMore();
-      interface.filters.handleOpen(contentHeight);
+      interface.tag.handleSubmit();
+      interface.tag.setSelected();
+      interface.tag.handleLoadMore();
+      interface.tag.handleOpen(contentHeight);
 
-      interface.tag.setFilterSelected();
+      interface.tag.setSelected();
     },
   },
-  search: this.tag,
+  search: { 
+    ...this.tag,
+    init: function () {
+      const contentHeight = interface.search.handleGenericStyles();
+
+      interface.search.handleSubmit();
+      interface.search.setSelected();
+      interface.search.handleLoadMore();
+      interface.search.handleOpen(contentHeight);
+
+      interface.search.setSelected();
+    }
+  },
   login: {
     init: function () {
       $('[data-content-login]').each(function (index, el) {
