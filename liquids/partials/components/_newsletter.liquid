@@ -87,9 +87,7 @@
       function closePopupNewsletter () {
         $boxPopupStore.addClass('hide');
       }
-
-      //console.info(localStorage.getItem('showPopupNewsletter'));
-      
+            
       if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
         setTimeout(function () {
           showPopupNewsletter();

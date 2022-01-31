@@ -1,20 +1,24 @@
 <div>
   <div class="description-wrapper">
-    {% render 'partials/components/product/description', product: product,
-    descricao_curta: "Aqui vem a descrição curta do produto, algo com não mais
-    que duas linhas normalmente.", descricao_parts: descricao_part %}
+    {% render 'partials/components/product/description', 
+      product: product,
+      descricao_parts: descricao_part,
+      descricao_curta: "Aqui vem a descrição curta do produto, algo com não mais
+        que duas linhas normalmente.", 
+    %}
   </div>
 
   <div>
     <form data-form-product>
       <div class="attributes" data-product-attributes>
-        {% render 'partials/components/product/variants/variants', product:
-        product %}
+        {% render 'partials/components/product/variants/variants', 
+          product: product 
+        %}
       </div>
 
       <div class="amount-action-wrapper">
         {% if true %}
-        <text class="amount-left-label">apenas X unidades disponíveis!</text>
+          <text class="amount-left-label">apenas X unidades disponíveis!</text>
         {% endif %}
         <p class="section-title">quantidade</p>
         <div class="amount-actions">

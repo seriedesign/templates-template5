@@ -1,7 +1,7 @@
 {% if params_search %}
   {% load_products q: params_search per_page: per_page sort: params_sort %}
 {% else %}
-  {% if type != blank %}
+  {% if tag_type != blank %}
     {% load_tags types: tag_type | limit: 1 %}
     
     {% for tag in loaded_tags %}
@@ -21,7 +21,7 @@
 
   <div class="content">
     {% for product in products %}
-      {% render 'partials/components/products/product', 
+      {% render 'partials/components/products/content/product', 
         product: product 
       %}
     {% endfor %}
@@ -32,7 +32,7 @@
 
     {% if pagination != blank %}
       {% if pagination.total_pages > 1 %}
-        {% render 'partials/components/products/pagination', 
+        {% render 'partials/components/products/content/pagination', 
           pagination: pagination 
         %}
       {% endif %}

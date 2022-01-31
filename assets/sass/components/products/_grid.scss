@@ -115,7 +115,7 @@
       }
     }
 
-    @import "./product", "./pagination",
+    @import "./content/product", "./content/pagination",
     "../../components/header/content/search";
   }
 }

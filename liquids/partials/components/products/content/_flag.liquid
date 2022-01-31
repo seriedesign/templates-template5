@@ -4,6 +4,7 @@
     {% assign text_color = '' %}
     {% assign background_color = '' %}
     {% assign position = 'top right' %}
+
     {% if tag.description contains '</p>' %}
       {% assign configs = tag.description | split: '</p>' %}
 
@@ -27,11 +28,22 @@
       {% assign is_img = 'image' %}
     {% endif %}
 
-    <div class="flag {{ position }} {{ is_img }}" {% unless tag.image_url %}{{ style }}{% endunless %}>
+    <div 
+      class="flag {{ position }} {{ is_img }}" 
+      {% unless tag.image_url %}
+        {{ style }}
+      {% endunless %}
+    >
       {% if tag.image_url and tag.image_url != '' %}
-        <img class="lazy" data-src="{{ tag.image_url | resize: '80x' }}" alt="{{ tag.title }}">
+        <img 
+          class="lazy" 
+          data-src="{{ tag.image_url | resize: '80x' }}" 
+          alt="{{ tag.title }}"
+        >
       {% else %}
-        <span>{{ tag.title }}</span>
+        <span>
+          {{ tag.title }}
+        </span>
       {% endif %}
     </div>
     {% break %}

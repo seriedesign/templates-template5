@@ -1,7 +1,49 @@
-@import "configs/variables", "configs/mixins";
+@import "configs/variables", "configs/mixins", "vendor/zoom/zoom";
 
-@import "vendor/zoom/zoom";
-@import "components/list_products";
+.page-product {
+  @import "components/attributes";
+
+  .product-section {
+    width: 100%;
+    margin-bottom: 5.357rem;
+    padding-top: 3.214rem;
+
+    @include media("sm") {
+      padding-top: 0;
+      margin-bottom: 0;
+    }
+
+    .product-wrap {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: nowrap;
+
+      @include media("sm") {
+        flex-wrap: wrap;
+      }
+
+      .mobile-only {
+        display: none;
+
+        @include media("sm") {
+          display: block;
+        }
+      }
+
+      .desktop-only {
+        display: block;
+
+        @include media("sm") {
+          display: none;
+        }
+      }
+    }
+
+    @import "components/product/images", "components/product/infos",
+      "components/form_notify", "components/product/product_name_price";
+  }
+}
+
 
 .mz-zoom-window {
   z-index: 0 !important;

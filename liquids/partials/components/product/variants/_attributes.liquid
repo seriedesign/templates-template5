@@ -49,55 +49,69 @@
 {% assign attributes = sorted_props | sort: 'sort' | map: 'value' %}
 
 {% if has_attributes and has_attributes != blank %}
-  <div class="prod-option option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
+  <div 
+      class="prod-option option-input option-{{ attributes_name }}" 
+      data-attribute-name='{{ attributes_name }}' 
+      data-prod-option data-attribute="{{ attributes_index }}" 
+      data-selecao-style="input" 
+      data-qtd="{{ attributes.size }}" 
+      data-items="{{ attributes | join: ' // ' }}"
+    >
 
-    <input type="hidden" name="selected-attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
+      <input type="hidden" name="selected-attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
 
-    <div class="option-title">
-      <p class="atribute-title">{{ attributes_name }}</p>
-      {% if attributes_index == 1 %}
-        {% for tag in product.tags %}
-          {% if tag.type == 'guia-de-medidas' %}
-            <span class="open-guide">{{ tag.title }}</span>  
-            <div class="overlay-modal-guide"></div>
-            <div class="modal-guide">
-              <div class="close">
-                <svg>
-                  <use xlink:href="#icon-close" />
-                </svg>
+      <div class="option-title">
+        <p class="atribute-title">{{ attributes_name }}</p>
+        {% if attributes_index == 1 %}
+          {% for tag in product.tags %}
+            {% if tag.type == 'guia-de-medidas' %}
+              <span class="open-guide">{{ tag.title }}</span>  
+              <div class="overlay-modal-guide"></div>
+              <div class="modal-guide">
+                <div class="close">
+                  <svg>
+                    <use xlink:href="#icon-close" />
+                  </svg>
+                </div>
+                <div class="text">
+                  {{ tag.description }}
+                </div>
+                {% if tag.image_url != nil %}
+                  <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}">
+                {% endif %}
               </div>
-              <div class="text">
-                {{ tag.description }}
-              </div>
-              {% if tag.image_url != nil %}
-                <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}">
-              {% endif %}
-            </div>
-          {% endif %}
-        {% endfor %} 
-      {% endif %}
-    </div>
-
-    <div class="inner" data-produto="{{ attributes_name }}-attribute">
-      {% for attribute in attributes %}
-        {% if attribute != blank %}
-
-          <input type="radio" name="attribute-{{ attributes_name }}" value="{{ attribute }}" id="{{ attributes_name }}-attribute-{{ forloop.index }}" class="input">
-          <label
-            for="{{ attributes_name }}-attribute-{{ forloop.index }}"
-            class="label"
-            data-text="{{ attribute }}"
-            data-attribute-value="{{ attribute }}">
-
-            {% if attribute contains '|' and attribute contains '#' %}
-              {% render 'partials/components/components/check_color', color: attribute %}
-            {% else %}
-              <span class="text">{{ attribute }}</span>
             {% endif %}
-          </label>
-
+          {% endfor %} 
         {% endif %}
-      {% endfor %}
-    </div>
+      </div>
+
+      <div class="inner" data-produto="{{ attributes_name }}-attribute">
+        {% for attribute in attributes %}
+          {% if attribute != blank %}
+            <input 
+              type="radio" 
+              name="attribute-{{ attributes_name }}" 
+              value="{{ attribute }}" 
+              id="{{ attributes_name }}-attribute-{{ forloop.index }}" 
+              class="input"
+            />
+            <label
+              for="{{ attributes_name }}-attribute-{{ forloop.index }}"
+              class="label"
+              data-text="{{ attribute }}"
+              data-attribute-value="{{ attribute }}">
+              {% if attribute contains '|' and attribute contains '#' %}
+                {% render 'partials/components/product/variants/check_color', 
+                  color: attribute 
+                %}
+              {% else %}
+                <span class="text">
+                  {{ attribute }}
+                </span>
+              {% endif %}
+            </label>
+          {% endif %}
+        {% endfor %}
+      </div>
   </div>
 {% endif %}

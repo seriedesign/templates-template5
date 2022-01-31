@@ -1,9 +1,0 @@
-<nav class="product-list-filters">    
-  <form class="filters-form" id="filters-form" method="get">
-    {% render 'partials/components/tag/filters/sort', sort_options: sort_options %}
-    {% render 'partials/components/tag/filters/type', aggregations: aggregations %}
-    {% render 'partials/components/tag/filters/sizes', aggregations: aggregations, settings_attributes: settings_attributes %}
-    {% render 'partials/components/tag/filters/colors', aggregations: aggregations, settings_attributes: settings_attributes %}
-    <a href="/{{ tag.name }}">Limpar Filtros</a>
-  </form>
-</nav>
