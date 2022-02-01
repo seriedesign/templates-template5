@@ -1,0 +1,56 @@
+{% if banner == blank %}
+  {% load_banners position: position %}
+  {% assign banner = loaded_banners | limit: 1 %}
+{% endif %}
+
+{% if banner.subtitle contains '|' %}
+  {% assign parts = banner.subtitle | split: '|' %}
+  {% assign subtitle = parts[0] %}
+  {% assign text_link = parts[1] %}
+{% else %}
+  {% assign subtitle = banner.subtitle %}
+{% endif %} 
+
+<div class="banner full item">
+  <figure>
+    <img 
+      class="lazy" 
+      data-src="{{ banner.image_url | resize:'2000x' }}" 
+      alt="{{ banner.title }}"
+    />
+    <div class="skeleton"></div>
+  </figure>
+
+  <div 
+    class="card"
+    {% if disable_background %}
+      style="background: none;"
+    {% endif %}
+  > 
+    <div class="content">
+      {% if subtitle != blank %}
+        <h2>{{ subtitle }}</h2>
+      {% endif %}
+
+      <h1    
+        {% if banner.color %}
+          style="color: {{ banner.color }}" 
+        {% endif %}
+      >
+        {{ banner.title }}
+      </h1>
+      
+      {% if banner.description != blank %}
+        <div class="description">
+          {{ banner.description }}
+        </div>
+      {% endif %}
+
+      {% if text_link != blank %}
+        <a class="arrow" href="{{ banner.name }}">
+          {{ text_link }}
+        </a>
+      {% endif %} 
+    </div>
+  </div>
+</div>

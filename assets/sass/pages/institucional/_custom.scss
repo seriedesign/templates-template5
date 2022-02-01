@@ -1,3 +1,52 @@
 .page-custom {
-  
+  color: $color-primary;
+
+  > div {
+    margin-bottom: 8.4rem;
+
+    @include media("md") {
+      margin-bottom: 5.8rem;
+    }
+  }
+
+  section {
+    margin-bottom: 8.4rem;
+
+    @include media("md") {
+      margin-bottom: 5.8rem;
+    }
+
+    border-bottom: solid 2px $color-primary;
+  }
+
+  p {
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .banner.full.item {
+    @include media("sm") {
+      .card {
+        position: absolute;
+      }
+    }
+  }
+
+  .banner.hightlight.item {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+
+    @include media("sm") {
+      flex-direction: column;
+
+      figure {
+        width: 100%;
+      }
+    }
+  }
 }

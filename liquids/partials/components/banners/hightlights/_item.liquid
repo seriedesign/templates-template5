@@ -1,16 +1,4 @@
-{% if limit != blank %}
-  {% load_banners position: position | limit: limit  %}
-{% else %}
-  {% load_banners position: position %}
-{% endif %}
-
-{% for banner in loaded_banners %}
-  {% if banner.subtitle contains '|' %}
-    {% assign parts = banner.subtitle | split: '|' %}
-    {% assign subtitle = parts[0] %}
-    {% assign text_btn = parts[1] %}
-  {% endif %} 
-
+{% capture banner_html %}
   <div class="banner hightlight item">
     <figure>
       <img 
@@ -57,4 +45,24 @@
       </div>
     </div>
   </div>
-{% endfor %}
+{% endcapture %}
+
+{% if banner == blank %}
+  {% if limit != blank %}
+    {% load_banners position: position | limit: limit  %}
+  {% else %}
+    {% load_banners position: position %}
+  {% endif %}
+
+  {% for banner in loaded_banners %}
+    {% if banner.subtitle contains '|' %}
+      {% assign parts = banner.subtitle | split: '|' %}
+      {% assign subtitle = parts[0] %}
+      {% assign text_btn = parts[1] %}
+    {% endif %} 
+
+    {{ banner_html }}
+  {% endfor %}
+{% else %}
+  {{ banner_html }}
+{% endif %}

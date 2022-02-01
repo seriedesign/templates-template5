@@ -23,7 +23,7 @@
     max-width: calc(100vw - 32px);
   }
 
-  @import "components/banners/categories/item", "components/products/grid",
+  @import "components/tags/categories/item", "components/products/grid",
     "components/products/content/pagination", "components/filters/wrapper", "components/breadcrumb";
 
   main {
