@@ -153,20 +153,14 @@ var whereToFind = {
       },
     })
       .done(function (_places) {
-        //console.log("success");
 
         if (typeof _callback == 'function') {
           _callback(_places);
         }
       })
-      .fail(function (resp) {
-        //console.log("error");
-        //console.error(resp);
-        //console.error(resp.responseText);
-        //console.error(resp.responseText.error);
+      .fail(function (_) {
       })
       .always(function () {
-        //console.log("complete");
         $('.results').removeClass('adding');
       });
   },

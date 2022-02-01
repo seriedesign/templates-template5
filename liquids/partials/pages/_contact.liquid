@@ -2,7 +2,7 @@
 {% load_payment_icons %}
 
 <div class="page-contact">
-  <section>
+  <section class="image">
     {% for banner in loaded_banners %}
       <figure>
         <img
@@ -15,28 +15,28 @@
             (max-width: 1400px) 350px,
             (max-width: 767px) 480px,
             (max-width: 480px) 480px,
-            (min-width: 1921px) 800px" />
-          <div class="skeleton"></div>
-
-        <div class="content">
-          <h1>
-            {{ current_shop.name }}
-          </h1>
-
-          <p>Av. Cândido Hartmann Mercês, Curitiba | Brasil</p>
-          <p><strong>email@dominio.com.br</strong></p>
-          <p>+55 12 3456 7891</p>
-
-          <nav class="payment-icons">
-            {% for payment in loaded_payment_icons %}
-              <img class="lazy" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}">
-            {% endfor %}
-          </nav>
-        </div>
+            (min-width: 1921px) 800px" 
+        />
+        <div class="skeleton" />
       </figure>
     {% endfor %}
   </section>
-  <section>
+  <section class="content">
+    <h1>
+      {{ current_shop.name }}
+    </h1>
+
+    <p>Av. Cândido Hartmann Mercês, Curitiba | Brasil</p>
+    <p><strong>email@dominio.com.br</strong></p>
+    <p>+55 12 3456 7891</p>
+
+    <nav class="payment-icons">
+      {% for payment in loaded_payment_icons %}
+        <img class="lazy" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}">
+      {% endfor %}
+    </nav>
+  </section>
+  <section class="form">
     <h2>
       FALE COM A GENTE
     </h2>
