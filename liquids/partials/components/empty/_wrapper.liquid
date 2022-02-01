@@ -1,0 +1,7 @@
+{% if  params_sort or params_type or params_property or params_search  %}
+  {% render "partials/components/empty/search",
+    search_url: search_url 
+  %}
+{% else %}
+  {% render "partials/components/empty/category" %}
+{% endif %}
