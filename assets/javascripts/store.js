@@ -615,7 +615,6 @@ window.interface = {
       }
     });
   },
- 
   addItemResult: function (form, typeResult, result, boxResponse) {
     if (typeResult == 'produto-adicionado') {
       const selector = form.find(store.config.selectorBtnBuy);

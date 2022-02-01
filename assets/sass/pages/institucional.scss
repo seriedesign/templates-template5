@@ -1,6 +1,6 @@
 @import "configs/variables", "configs/mixins";
 
-.page-institucional {
+.page-page {
   margin: auto;
 
   @media screen and (max-width: $xlg-media-query) {
@@ -23,13 +23,6 @@
     max-width: calc(100vw - 32px);
   }
 
-  > div {
-    margin-bottom: 5.4rem;
-
-    @include media("md") {
-      margin-bottom: 2.6rem;
-    }
-  }
   @import "./institucional/custom", "./institucional/about",
     "./institucional/stores", "./institucional/contact";
 }
