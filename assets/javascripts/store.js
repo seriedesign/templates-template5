@@ -601,17 +601,22 @@ window.interface = {
         },
       }
     );
-    const mmenu = $('.menu-mobile').data('mmenu');
+   
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
+      const menu = $('.menu-mobile');
+      const mmenu = menu.data('mmenu');
+
       if (
-        $('.menu-mobile').hasClass('mm-opened') ||
-        $('.menu-mobile').hasClass('mm-menu_opened')
+        menu.hasClass('mm-opened') ||
+        menu.hasClass('mm-menu_opened')
       ) {
         mmenu.close();
+        menu.toggleClass('show');
       } else {
         mmenu.open();
+        menu.toggleClass('show');
       }
     });
   },

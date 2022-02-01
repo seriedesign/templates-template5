@@ -6,6 +6,7 @@
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 60% 1fr;
   gap: 2rem;
+  margin-bottom: 5rem;
 
   .content {
     grid-column-start: 1;
@@ -93,6 +94,7 @@
   @include media("sm") {
     grid-template-columns: 1fr;
     grid-template-rows: 0.3fr 1fr 0.85fr;
+    margin-bottom: 0;
 
     .content {
       grid-column: 1;
