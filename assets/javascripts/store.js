@@ -78,7 +78,7 @@ window.store = {
     const selector = form.find('[data-action="add-cart"]');
     
     let validated = true;
-    let errors = [];
+    const errors = [];
 
     if (selector.data('available') == 'false') {
       validated = false;
@@ -99,7 +99,7 @@ window.store = {
   },
   validateFormNewsletter: function (form) {
     let validated = true;
-    let errors = [];
+    const errors = [];
 
     if (form.find('[name="email-newsletter"]').val() == '') {
       validated = false;
@@ -110,7 +110,7 @@ window.store = {
   },
   validateFormContact: function (form) {
     let validated = true;
-    let errors = [];
+    const errors = [];
 
     if (form.find('[name="email"]').val() == '') {
       validated = false;
@@ -429,7 +429,7 @@ window.store = {
   login: {
     validateLogin: function (form) {
       let validated = true;
-      let errors = [];
+      const errors = [];
 
       if (form.find('[name="email"]').val() == '') {
         validated = false;
@@ -445,7 +445,7 @@ window.store = {
     },
     validateRegister: function (form) {
       let validated = true;
-      let errors = [];
+      const errors = [];
 
       if (form.find('[name="email"]').val() == '') {
         validated = false;
@@ -474,7 +474,7 @@ window.store = {
     },
     validateRecover: function (form) {
       let validated = true;
-      let errors = [];
+      const errors = [];
 
       if (form.find('[name="email"]').val() == '') {
         validated = false;
