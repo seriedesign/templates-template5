@@ -53,69 +53,7 @@
       }
     }
 
-    .empty-state {
-      display: flex;
-      width: 50%;
-      margin: auto;
-      flex-direction: column;
-      text-align: center;
-      align-items: center;
-
-      > * {
-        margin-bottom: 1.5rem;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
-
-      h1 {
-        font-weight: 700;
-        color: $color-primary;
-        font-size: 1.8rem;
-      }
-
-      h2 {
-        font-size: 1.2rem;
-      }
-
-      > button {
-        color: $color-primary;
-        border: 2px solid $color-primary;
-        border-radius: 4px;
-        height: 2.5rem;
-        width: 25%;
-      }
-
-      .search {
-        width: 100%;
-
-        form {
-          input {
-            padding: 0;
-            line-height: 1.1em;
-            border: 0 solid transparent;
-            width: 90%;
-            letter-spacing: 0.5px;
-            font-size: 0.857rem;
-            box-shadow: 0 2px 0 transparent;
-            transition: all 500ms ease;
-            font-weight: 500;
-            background-color: transparent;
-
-            &:focus {
-              outline: none;
-            }
-
-            &::placeholder {
-              color: $color-secondary;
-            }
-          }
-        }
-      }
-    }
-
     @import "./content/product", "./content/pagination",
-    "../../components/header/content/search";
+    "../../components/header/content/search", "../../components/empty/wrapper";
   }
 }

@@ -1,4 +1,6 @@
 {% getparam 'sort' as params_sort %}
+{% getparam 'type_tags' as params_type %}
+{% getparam 'property1_values' as params_property %}
 
 {% head %}
   {% opengraphfor tag %}
@@ -11,10 +13,9 @@
   />
 {% endhead %}
 
-
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
 
-{% render 'partials/components/banners/categories/item', 
+{% render 'partials/components/tags/categories/item', 
   tag: tag,
   disable_background: true,
   limit: 1
@@ -25,6 +26,11 @@
   tag: tag
 %}
 
+<div class="actions">
+  <button data-action="open-filter">
+    FILTRAR
+  </button>
+</div>
 <div class="content">
   {% render "partials/components/filters/wrapper", 
     aggregations: aggregations, 
@@ -37,7 +43,11 @@
     per_page: 24,
     show_empty_state: true,
     params_sort: params_sort,
-    pagination: true
+    pagination: true,
+    params_sort: params_sort,
+    params_type: params_type,
+    params_property: params_property,
+    search_url: search_url
   %}
 </div>
 

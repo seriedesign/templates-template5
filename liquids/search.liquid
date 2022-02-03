@@ -1,5 +1,7 @@
-{% getparam 'q' as params_search %}
 {% getparam 'sort' as params_sort %}
+{% getparam 'type_tags' as params_type %}
+{% getparam 'property1_values' as params_property %}
+{% getparam 'q' as params_search %}
 
 {% head %}
   <title>Busca por {{ params_search }} - {{ current_shop.name }}</title>
@@ -31,9 +33,13 @@
   {% render 'partials/components/products/grid', 
     per_page: 24,
     show_empty_state: true,
-    params_sort: params_sort,
     pagination: true,
-    products: products
+    products: products,
+    params_sort: params_sort,
+    params_type: params_type,
+    params_property: params_property,
+    params_search: params_search,
+    search_url: search_url
   %}
 </div>
 
