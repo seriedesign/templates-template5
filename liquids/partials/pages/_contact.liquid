@@ -1,0 +1,90 @@
+{% load_banners position: 'atendimento-conteudo' | limit: 1 %}
+{% load_payment_icons %}
+
+<div class="page-contact">
+  <section class="image">
+    {% for banner in loaded_banners %}
+      <figure>
+        <img
+          alt="{{ current_shop.name }}" 
+          title="Foto da loja {{ current_shop.name }}"
+          class="lazy"
+          data-srcset="{{ srcset_image }}"
+          data-sizes="
+            (max-width: 1920px) 480px,
+            (max-width: 1400px) 350px,
+            (max-width: 767px) 480px,
+            (max-width: 480px) 480px,
+            (min-width: 1921px) 800px" 
+        />
+        <div class="skeleton" />
+      </figure>
+    {% endfor %}
+  </section>
+  <section class="content">
+    <h1>
+      {{ current_shop.name }}
+    </h1>
+
+    <p>Av. Cândido Hartmann Mercês, Curitiba | Brasil</p>
+    <p><strong>email@dominio.com.br</strong></p>
+    <p>+55 12 3456 7891</p>
+
+    <nav class="payment-icons">
+      {% for payment in loaded_payment_icons %}
+        <img class="lazy" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}">
+      {% endfor %}
+    </nav>
+  </section>
+  <section class="form">
+    <h2>
+      FALE COM A GENTE
+    </h2>
+    
+    <form action="" data-webform="contact" method="post">
+      <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
+      <input type="hidden" name="reply_to" id="reply_to" value="">
+      <input name="vnda" class="form-honeypot" type="text">
+      
+      <label for="name">
+        <span>nome *</span>
+        <input type="text" name="name" id="name" placeholder="  Seu nome completo..." required>
+      </label>
+  
+      <label for="email">
+        <span>e-mail *</span>
+        <input type="email" name="email" id="email" placeholder="  Seu email..." required>
+      </label>
+
+      <label for="phone">
+        <span>telefone</span>
+        <input type="tel" name="phone" id="phone" placeholder="  Seu telefone..." required>
+      </label>
+
+      <label for="subject">
+        <span>assunto *</span>
+        <input type="tel" name="subject" id="subject" placeholder="  O assunto..." required>
+      </label>
+  
+      <label for="message">
+        <span>mensagem *</span>
+        <textarea name="message" id="message" placeholder="  A sua mensagem..." required></textarea>
+      </label>
+
+      <div class="msg-return" data-msg-return="">
+        <div data-msg=""></div>
+        <div class="msg-success" data-msg-success="">
+          <p>Obrigado!</p>
+        </div>
+        <div class="msg-error" data-msg-error="">
+          <p>Problema ao enviar, tente novamente.</p>
+        </div>
+      </div>
+
+      <button type="submit">
+        ENVIAR MENSAGEM 
+      </button>
+    </form>
+  </section>
+    
+</div>

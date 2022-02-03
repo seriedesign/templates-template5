@@ -12,7 +12,7 @@ texts['pt-BR'] = {
   btn_edit_cart: 'Editar pedido',
   btn_checkout: 'Finalizar pedido',
   btn_success: 'Adicionado!',
-  errorsTxt: {
+  errors: {
     withoutSku: 'Selecione um atributo para o produto',
   },
 };
@@ -31,8 +31,8 @@ window.store = {
     selectorWrapperProduct: '[data-box-produto]',
     selectorFormProduct: '[data-form-product]',
     hasInternacionalVersion: false,
-    errorsTxt: {
-      withoutSku: getText('errorsTxt', 'withoutSku'),
+    errors: {
+      withoutSku: getText('errors', 'withoutSku'),
     },
     addToCartOpenCartpopup: true,
     addToCartOpenCartpopupMobile: true,
@@ -76,25 +76,68 @@ window.store = {
   },
   validateFormProduct: function (form) {
     const selector = form.find('[data-action="add-cart"]');
-    const validated = true;
-    const errorsTxt = [];
+    
+    let validated = true;
+    let errors = [];
 
     if (selector.data('available') == 'false') {
       validated = false;
-      errorsTxt.push('');
+      errors.push('');
     } else {
       if (form.find('[name="sku"]').val() == '') {
         validated = false;
-        errorsTxt.push('Selecione um atributo para o produto');
+        errors.push('Selecione um atributo para o produto');
       }
 
       if (form.find('input[name="quantity"]').val() <= 0) {
         validated = false;
-        errorsTxt.push('Quantidade indisponível');
+        errors.push('Quantidade indisponível');
       }
     }
 
-    return { validated: validated, errors: errorsTxt };
+    return { validated, errors };
+  },
+  validateFormNewsletter: function (form) {
+    let validated = true;
+    let errors = [];
+
+    if (form.find('[name="email-newsletter"]').val() == '') {
+      validated = false;
+      errors.push('Informe seu email');
+    }
+
+    return { validated, errors };
+  },
+  validateFormContact: function (form) {
+    let validated = true;
+    let errors = [];
+
+    if (form.find('[name="email"]').val() == '') {
+      validated = false;
+      errors.push('Informe seu email');
+    }
+
+    if (form.find('[name="name"]').val() == '') {
+      validated = false;
+      errors.push('Informe seu nome');
+    }
+
+    if (form.find('[name="phone"]').val() == '') {
+      validated = false;
+      errors.push('Informe seu telefone');
+    }
+
+    if (form.find('[name="subject"]').val() == '') {
+      validated = false;
+      errors.push('Informe o assunto');
+    }
+
+    if (form.find('[name="message"]').val() == '') {
+      validated = false;
+      errors.push('Informe uma mensagem');
+    }
+
+    return { validated, errors };
   },
   setResponseValidateProduct: function (response, boxResponse) {
     const htmlErrors = '';
@@ -229,12 +272,11 @@ window.store = {
     }
   },
   setMsgResponse: function (msg, type, parent) {
-    if (Array.isArray(msg)) {
-      const msgArr = msg;
-      msg = '';
+    let message = '';
 
-      for (const i = msgArr.length - 1; i >= 0; i--) {
-        msg += '<span class="msg error">' + msgArr[i] + '</span>';
+    if (Array.isArray(msg)) {
+      for (let i = msg.length - 1; i >= 0; i--) {
+        message += '<span class="msg error">' + msg[i] + '</span>';
       }
     }
 
@@ -248,7 +290,7 @@ window.store = {
 
     if (type != 'clear') {
       parent.find('[data-msg-return]').addClass(type);
-      parent.find('[data-msg-return] [data-msg]').html(msg);
+      parent.find('[data-msg-return] [data-msg]').html(message);
     }
   },
   updateCartCount: function (itemsCount) {
@@ -386,59 +428,60 @@ window.store = {
   },
   login: {
     validateLogin: function (form) {
-      const validated = true;
-      const errorsTxt = [];
+      let validated = true;
+      let errors = [];
 
       if (form.find('[name="email"]').val() == '') {
         validated = false;
-        errorsTxt.push('Informe seu email!');
+        errors.push('Informe seu email');
       }
 
       if (form.find('[name="password"]').val() == '') {
         validated = false;
-        errorsTxt.push('Informe a senha!');
+        errors.push('Informe a senha');
       }
 
-      return { validated: validated, errors: errorsTxt };
+      return { validated, errors };
     },
     validateRegister: function (form) {
-      const validated = true;
-      const errorsTxt = [];
+      let validated = true;
+      let errors = [];
 
       if (form.find('[name="email"]').val() == '') {
         validated = false;
-        errorsTxt.push('Informe seu email!');
+        errors.push('Informe seu email');
       }
 
       if (form.find('[name="password"]').val() == '') {
         validated = false;
-        errorsTxt.push('Informe uma senha!');
+        errors.push('Informe uma senha!');
       }
 
       if (form.find('[name="password"]').val() != '') {
-        const pass = form.find('[name="password"]').val();
-        const confirmationPass = form
+        const password = form.find('[name="password"]').val();
+        
+        const confirmationPassword = form
           .find('[name="password_confirmation"]')
           .val();
 
-        if (pass != confirmationPass) {
+        if (password != confirmationPassword) {
           validated = false;
-          errorsTxt.push('Senha e confirmação são diferentes!');
+          errors.push('Senha e confirmação são diferentes');
         }
       }
 
-      return { validated: validated, errors: errorsTxt };
+      return { validated, errors };
     },
     validateRecover: function (form) {
-      const validated = true;
-      const errorsTxt = [];
+      let validated = true;
+      let errors = [];
 
       if (form.find('[name="email"]').val() == '') {
         validated = false;
-        errorsTxt.push('Informe seu email!');
+        errors.push('Informe seu email');
       }
 
-      return { validated: validated, errors: errorsTxt };
+      return { validated, errors };
     },
     login: function (form) {
       if (!form.hasClass('sending')) {
@@ -558,30 +601,24 @@ window.interface = {
         },
       }
     );
-    const mmenu = $('.menu-mobile').data('mmenu');
+   
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
+      const menu = $('.menu-mobile');
+      const mmenu = menu.data('mmenu');
+
       if (
-        $('.menu-mobile').hasClass('mm-opened') ||
-        $('.menu-mobile').hasClass('mm-menu_opened')
+        menu.hasClass('mm-opened') ||
+        menu.hasClass('mm-menu_opened')
       ) {
         mmenu.close();
+        menu.toggleClass('show');
       } else {
         mmenu.open();
+        menu.toggleClass('show');
       }
     });
-  },
-  validateFormNewsletter: function (form) {
-    const validated = true;
-    const errorsTxt = [];
-
-    if (form.find('[name="email-newsletter"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu email!');
-    }
-
-    return { validated: validated, errors: errorsTxt };
   },
   addItemResult: function (form, typeResult, result, boxResponse) {
     if (typeResult == 'produto-adicionado') {
@@ -635,32 +672,7 @@ window.interface = {
       }
     }
   },
-  validateFormContact: function (form) {
-    const validated = true;
-    const errorsTxt = [];
 
-    if (form.find('[name="email"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu email!');
-    }
-
-    if (form.find('[name="nome"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu nome');
-    }
-
-    if (form.find('[name="telefone"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu nome');
-    }
-
-    if (form.find('[name="mensagem"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe uma mensagem');
-    }
-
-    return { validated: validated, errors: errorsTxt };
-  },
   submitFormNotify: function (form) {
     const formData = form.serialize();
 
@@ -1141,7 +1153,7 @@ window.interface = {
       interface.tag.setSelected();
     },
   },
-  search: { 
+  search: {
     ...this.tag,
     init: function () {
       const contentHeight = interface.search.handleGenericStyles();
@@ -1152,7 +1164,7 @@ window.interface = {
       interface.search.handleOpen(contentHeight);
 
       interface.search.setSelected();
-    }
+    },
   },
   login: {
     init: function () {
@@ -1269,8 +1281,8 @@ window.interface = {
         }
       }
 
-      if ($(this).data('webform') == 'contato') {
-        const responseValidated = this.validateFormContact($(this));
+      if ($(this).data('webform') == 'contact') {
+        const responseValidated = store.validateFormContact($(this));
 
         if (responseValidated.validated) {
           store.submitForm($(this), false, function () {
@@ -1280,15 +1292,15 @@ window.interface = {
           store.setMsgResponse(responseValidated.errors, 'error', $(this));
         }
       } else if ($(this).data('webform') == 'newsletter') {
-        const respValidated = this.validateFormNewsletter($(this));
+        const responseValidated = store.validateFormNewsletter($(this));
 
-        if (respValidated.validated) {
+        if (responseValidated.validated) {
           store.submitForm($(this), false, function () {
             store.setMsgResponse(false, 'clear', $(this));
             showPromoCode();
           });
         } else {
-          store.setMsgResponse(respValidated.errors, 'error', $(this));
+          store.setMsgResponse(responseValidated.errors, 'error', $(this));
         }
       } else {
         store.submitForm($(this));
@@ -1316,7 +1328,9 @@ window.interface = {
   $(function () {
     interface.init();
 
-    interface[page].init();
+    if (interface[page]) {
+      interface[page].init();
+    }
   });
 
   console.info(

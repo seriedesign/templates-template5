@@ -1,6 +1,10 @@
 .menu-mobile {
   display: none;
 
+  &.show { 
+    display: inline;
+  }
+
   &.mm-menu_offcanvas {
     width: 100%;
   }

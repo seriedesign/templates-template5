@@ -2,16 +2,12 @@ window.$attributes = $('[data-product-attributes]');
 window.variants = {
   $wrapperProduct: $(store.config.selectorWrapperProduct),
   config: {
-    // pega o elemento que corresponde ao primeiro atributo
     $attr1: '',
     attr1Name: '',
-    // pega o elemento que corresponde ao segundo atributo
     $attr2: '',
     attr2Name: '',
-    // pega o elemento que corresponde ao terceiro atributo
     $attr3: '',
     attr3Name: '',
-    // quantos atributos o produto tem para seleção
     qtdAttributes: 0,
     hasAttribute1: false,
     hasAttribute2: false,
@@ -44,23 +40,18 @@ window.variants = {
     }
 
     $.extend(true, _this.config, {
-      // pega o elemento que corresponde ao primeiro atributo
       $attr1: $attr1,
       attr1Name: $attr1.data('attribute-name'),
       itemsAttr1: itensAttr1,
-      // pega o elemento que corresponde ao segundo atributo
       $attr2: $attr2,
       attr2Name: $attr2.data('attribute-name'),
       itemsAttr2: itensAttr2,
-      // pega o elemento que corresponde ao terceiro atributo
       $attr3: $attr3,
       attr3Name: $attr3.data('attribute-name'),
       itemsAttr3: itensAttr3,
     });
   },
   setQtdAttributes: function () {
-    // Seta quantos atributos o produto possuí para seleção
-
     var qtdAttributes = 0;
 
     var $input = $attributes.find('[data-quantidade-atributos]');
@@ -69,19 +60,16 @@ window.variants = {
     var $attr2 = this.config.$attr2;
     var $attr3 = this.config.$attr3;
 
-    // considerando que o tamanho é o primeiro atributo
     if ($attr1.length > 0) {
       qtdAttributes++;
       this.config.hasAttribute1 = true;
     }
 
-    // considerando que a cor é o segundo atributo
     if ($attr2.length > 0) {
       qtdAttributes++;
       this.config.hasAttribute2 = true;
     }
 
-    // considerando que o custom é o terceiro atributo
     if ($attr3.length > 0) {
       qtdAttributes++;
       this.config.hasAttribute3 = true;
@@ -91,13 +79,9 @@ window.variants = {
   },
   setDisponibility: function () {
     var _this = this;
-    //console.info('setDisponibility');
-    // console.info(_this.config);
 
     if (_this.config.qtdAttributes > 1) {
-      // Para quando há o atributo 1 e o atributo 2
       if (_this.config.hasAttribute1 && _this.config.hasAttribute2) {
-        // Itera todas as cores para verificar a disponibilidade
         for (var i = 0; i < _this.config.itemsAttr1.length; i++) {
           var cor = _this.config.itemsAttr1[i];
           var $cor = _this.config.$attr1.find(
@@ -107,12 +91,9 @@ window.variants = {
           var corAvailable = false;
           objFind[_this.config.attr1Name] = cor;
 
-          // Busca todas as variações que contém a cor
           var results = vnda.variants.find(objFind);
 
-          // Percorre todas as variantes com a cor
           for (var ii = 0; ii < results.length; ii++) {
-            // Verifica se alguma variação tem a cor
             if (results[ii].available) {
               corAvailable = true;
             }
@@ -133,21 +114,15 @@ window.variants = {
     }
   },
   toggleOptionsStyle: function (_$option) {
-    /*
-      Define se o estilo do atributo passado por parametro é input ou dropdown
-    */
     var selecao = _$option.data('selecao');
     var styleType = _$option.data('selecao-style');
     var $optionList = _$option.find('[data-attribute-value]');
     var show = true;
     var showStatusList = [];
 
-    // console.info('atributo', selecao, styleType);
-
     $optionList.each(function (index, el) {
       var value = $(el).data('attribute-value');
 
-      // console.info(value, value.length);
       if (selecao != 'cor') {
         if (value.length > 4) {
           showStatusList[index] = true;
@@ -182,8 +157,6 @@ window.variants = {
     }
   },
   setAttributeValue: function (_value, _$attribute) {
-    // console.info('setAttributeValue', _value, _$attribute);
-
     var attrName = _$attribute.data('attribute-name');
     var $input = _$attribute.find(
       'input[data-attribute-name="' + attrName + '"]'
@@ -192,8 +165,6 @@ window.variants = {
     $input.val(_value);
   },
   setAttributeValueSelected: function (_value, _$attribute) {
-    // console.info('setAttributeValueSelected', _value, _$attribute);
-
     var $selected = _$attribute.find('[data-selected]');
     $selected.html(_value);
   },
@@ -204,11 +175,6 @@ window.variants = {
     var $attr2 = this.config.$attr2;
     var $attr3 = this.config.$attr3;
 
-    //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-    //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-    //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
-
-    // atributo com dropdown
     if (
       $attr1.find('[data-attribute-value][data-available=true]').first()
         .length > 0
@@ -232,12 +198,6 @@ window.variants = {
     } else {
       $attr2.find('[data-attribute-value]').first().trigger('click');
     }
-
-    /*if ($attr3.find('[data-attribute-value][data-available=true]').first().length > 0) {
-      $attr3.find('[data-attribute-value][data-available=true]').first().trigger('click');
-    } else {
-      $attr3.find('[data-attribute-value]').first().trigger('click');
-    } */
   },
   checkFirstAttribute: function () {
     var attributes = variants.config.itemsAttr1;
@@ -249,9 +209,6 @@ window.variants = {
       obj[variants.config.attr1Name] = String(attribute);
       var results = vnda.variants.find(obj);
       var available = results.some((el) => el.available);
-
-      //console.log('resultssssss', results)
-      //console.log('availableeee', available)
 
       if (available) {
         attrSize.data('available', true);
@@ -299,47 +256,25 @@ window.variants = {
 
     objVariant = vnda.variants.find(objFindVariant);
 
-    //console.info('objFindVariant', objFindVariant);
-    //console.info('objVariant', objVariant);
-
     return objVariant;
   },
   updatePrice: function (sku) {
-    // if (sale_price != price) {
-    //   var htmlPrice = '<del>' + store.formatMoney(price) + '</del> ' +
-    //                   '<ins>' + store.formatMoney(sale_price) + '</ins>';
-    // } else {
-    //   var htmlPrice = store.formatMoney(price);
-    // }
-    // $('[data-section-product] [data-update-price]').html(htmlPrice);
-    // $('[data-section-product] [data-update-installments]').html(`ou em ${installments.length}x de ${store.formatMoney(installments[installments.length -1].price)}`);
-
-    // console.log('AQUI O QUE EU TO ENVIANDO', ' id: ', $('[data-id-product]').data('id-product'), ' sku: ', sku)
-
-    // window.componentPrice.changePrice(sku)
-
     componentPrice[$('[data-id-product]').data('id-product')].changePrice(sku);
   },
-  // COMPORTAMENTO DE QUANDO O USUÁRIO SELECIONA UM ATRIBUTO
   setResultVariants: function () {
     var _this = this;
-    // busca a variante
     var objVariant = _this.getSkuAttributes();
 
-    // console.info('objVariant', objVariant);
 
     if (objVariant.length > 0) {
-      // seta o sku da variante que o usuário selecionou
       _this.$wrapperProduct.find('input[name="sku"]').val(objVariant[0].sku);
 
-      // atualiza o preço do produto conforme a variante selecionada
       _this.updatePrice(objVariant[0].sku);
 
       if ($('[data-form-notify]').length > 0) {
         $('[data-form-notify] input[name="sku"]').val(objVariant[0].sku);
       }
 
-      // verifica se a variante selecionada está disponível ou não
       if (!objVariant[0].available) {
         _this.setProdutoIndisponivel(objVariant[0]);
       } else {
@@ -365,7 +300,6 @@ window.variants = {
     $btnComprar.addClass('unavailable');
     $btnComprar.html(textUnavailable);
 
-    // AVISE-ME QUANDO CHEGAR AQUI
     if (_variant) {
       _this.setFormNotify(_variant);
     }
@@ -391,10 +325,6 @@ window.variants = {
     obj[_attributeName] = String(_value);
     var results = vnda.variants.find(obj);
 
-    //console.info('checkCombinations', _attributeName, _value);
-    //console.info('results combinations', results);
-
-    // Verifica a disponibilidade dos tamanhos quando uma cor é selecionada
     if (_this.config.attr1Name == _attributeName) {
       var tamanhos = _this.config.itemsAttr2;
       var objFind = {};
@@ -406,8 +336,6 @@ window.variants = {
 
         var tamanho = tamanhos[i];
         var $tamanho = $('[data-attribute-value="' + tamanho + '"]');
-
-        // console.info('corTamanhoResults', corTamanhoResults);
 
         if (corTamanhoResults.length > 0) {
           var available = corTamanhoResults.some((el) => el.available);
@@ -432,8 +360,6 @@ window.variants = {
         }
       }
     }
-
-    // verifica a disponibilidade do terceiro atributo quando o segundo é selecionado
     else if (_this.config.attr2Name == _attributeName) {
       var itemsAttr3 = _this.config.itemsAttr3;
       var objFind = {};
@@ -442,7 +368,6 @@ window.variants = {
       );
       objFind[_this.config.attr2Name] = String(_value);
 
-      // console.log('objFind', objFind);
 
       for (var i = 0; i < itemsAttr3.length; i++) {
         objFind[_this.config.attr3Name] = String(itemsAttr3[i]);
@@ -451,11 +376,9 @@ window.variants = {
         var selected = itemsAttr3[i];
         var $attr3El = $('[data-attribute-value="' + selected + '"]');
 
-        // console.info('AllAttrResults', AllAttrResults);
 
         if (AllAttrResults.length > 0) {
           var variantResult = AllAttrResults[0];
-          // console.log(variantResult);
           $attr3El.removeClass('disable');
 
           if (variantResult.available) {
@@ -489,9 +412,6 @@ window.variants = {
 
     $('[data-form-notify]').removeClass('active').css('height', 0);
   },
-  /* 
-    Exibe as imagens que contém o sku passado por parâmetro
-  */
   setImagesProduct: function (_sku = '') {
     var $mainImages = template_store.product.$sliderProduct;
     var $thumbsImages = template_store.product.$thumbsProduct;
@@ -499,10 +419,6 @@ window.variants = {
     var $imagesWithoutSkus = $mainImages.find('[data-skus-image=","]');
     var $thumbsWithoutSkus = $thumbsImages.find('[data-skus-image=","]');
 
-    // console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
-    // console.info('[data-skus-image*="' + _sku + '"]');
-
-    // Esconde as imagens que não contém o sku
     $mainImages
       .find('[data-image][data-skus-image]')
       .removeClass('active')
@@ -513,7 +429,6 @@ window.variants = {
       .removeClass('active')
       .addClass('inactive');
 
-    // Mostra as imagens que contém o sku
     $mainImages
       .find('[data-image][data-skus-image*="' + _sku + ',"]')
       .addClass('active')
@@ -524,7 +439,6 @@ window.variants = {
       .addClass('active')
       .removeClass('inactive');
 
-    // As imagens sem skus selecionados são exibidas sempre
     $imagesWithoutSkus.removeClass('inactive').addClass('active');
     $thumbsWithoutSkus.removeClass('inactive').addClass('active');
 
@@ -567,8 +481,6 @@ window.variants = {
         var attrName = $wrapperAttribute.data('attribute-name');
         var value = $(this).data('attribute-value');
 
-        // console.info('selecao value', selecao, attrName, value);
-
         _this.setAttributeValue(value, $wrapperAttribute);
         _this.setAttributeValueSelected(value, $wrapperAttribute);
 
@@ -602,16 +514,11 @@ function attr1Action(_valueSelected) {
   var $attr2 = variants.config.$attr2;
   var $attr3 = variants.config.$attr3;
 
-  //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-  //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-  //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
-
   if (
     $attr2
       .find('[data-attribute-value][data-available=true]:not(.disable)')
       .first().length > 0
   ) {
-    //console.log('THIS', $attr2.find('[data-attribute-value][data-available=true]:not(.disable)').first())
     $attr2
       .find('[data-attribute-value][data-available=true]:not(.disable)')
       .first()
@@ -634,16 +541,11 @@ function attr2Action(_valueSelected) {
   var $attr2 = variants.config.$attr2;
   var $attr3 = variants.config.$attr3;
 
-  //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-  //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-  //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
-
   if (
     $attr3
       .find('[data-attribute-value][data-available=true]:not(.disable)')
       .first().length > 0
   ) {
-    //console.log('THIS', $attr3.find('[data-attribute-value][data-available=true]:not(.disable)').first())
     $attr3
       .find('[data-attribute-value][data-available=true]:not(.disable)')
       .first()
