@@ -25,15 +25,16 @@
     {% if products.size > per_page %} 
       <button>VEJA MAIS +</button>
     {% endif %}
-
-    {% if pagination != blank %}
-      {% if pagination.total_pages > 1 %}
-        {% render 'partials/components/products/content/pagination', 
-          pagination: pagination 
-        %}
-      {% endif %}
-    {% endif %}
   </div>
+
+  {% if pagination != blank %}
+    {% if pagination.total_pages > 1 %}
+      {% render 'partials/components/products/content/pagination', 
+        pagination: pagination,
+        infinity: infinity 
+      %}
+    {% endif %}
+  {% endif %}
 
   {% if show_empty_state != blank %}
     {% if products.size == 0 %}
