@@ -1442,7 +1442,7 @@ window.pages = {
   $(function () {
     pages.init();
 
-    if(page === 'tag' || page === 'search') {
+    if(page === 'tag' || page === 'search' || page === 'home') {
       infinityScroll();
     }
 

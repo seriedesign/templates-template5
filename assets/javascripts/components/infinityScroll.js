@@ -44,8 +44,6 @@ export function infinityScroll() {
       const wrapper = this.productsWrapper;
       const productWrapper = this.productWrapper;
 
-      console.log(wrapper)
-
       if (!wrapper.classList.contains('searching')) {
         this.productsWrapper.classList.add('searching');
 

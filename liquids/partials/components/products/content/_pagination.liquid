@@ -37,9 +37,7 @@
       {% endif %}
     </ul>
   {%else %}
-    <div>
-      <button type="button" aria-label="Carregar mais produtos" data-load-more>VER MAIS</button>
-    </div>
+    <button type="button" aria-label="Carregar mais produtos" data-load-more>VER MAIS</button>
 
     {% body %}
       <script>window._pagination = {{ pagination | to_json }}</script>
