@@ -3,27 +3,43 @@
 
 {% capture html_thumb %}
   {% for image in product_images %}
-    {% render 'partials/components/product/images/item_image_thumb', image: image, product: product, forloop: forloop %}
+    {% render 'partials/components/product/images/item_image_thumb', 
+      image: image, 
+      product: product, 
+      forloop: forloop 
+    %}
   {% endfor %}
 {% endcapture %}
 
 {% capture html_product_images %}
   {% for image in product_images %}
-    {% render 'partials/components/product/images/item_main_image', image: image, product: product, forloop: forloop %}
+    {% render 'partials/components/product/images/item_main_image', 
+      image: image, 
+      product: product, 
+      forloop: forloop 
+    %}
   {% endfor %}
 {% endcapture %}
 
 {% capture html_product_videos %}
   {% load_videos %}
   {% for video in loaded_videos %}
-    {% render 'partials/components/product/images/item_main_video', video: video, qnt_images: qnt_images, product: product %}
+    {% render 'partials/components/product/images/item_main_video', 
+      video: video, 
+      qnt_images: qnt_images, 
+      product: product 
+    %}
   {% endfor %}
 {% endcapture %}
 
 {% capture html_thumb_videos %}
   {% load_videos %}
   {% for video in loaded_videos %}
-    {% render 'partials/components/product/images/item_video_thumb', video: video, qnt_images: qnt_images, product: product %}
+    {% render 'partials/components/product/images/item_video_thumb', 
+      video: video, 
+      qnt_images: qnt_images, 
+      product: product 
+    %}
   {% endfor %}
 {% endcapture %}
 
@@ -42,7 +58,11 @@
         {{ html_product_images }}
         {{ html_product_videos }}
       </div>
-      {% render 'partials/common/flag', product: product %}
+
+      {% render 'partials/components/products/content/flag', 
+        product: product 
+      %}
+
       <div class="swiper-button-prev"></div>
       <div class="swiper-button-next"></div>
     </div>

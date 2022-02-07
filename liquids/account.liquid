@@ -3,6 +3,13 @@
 {% head %}
   <title>Minha Conta - {{ current_shop.name }}</title>
   <meta name="description" content="Minha Conta - {{ current_shop.name }}"/>
+  <link 
+    rel="stylesheet" 
+    type="text/css"
+    href="{{ 'pages/account.css' | stylesheet_path }}" 
+    media="print" 
+    onload="this.media='all'" 
+  />
 {% endhead %}
 
 <div class="container content">

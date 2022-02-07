@@ -1,8 +1,6 @@
 @import "configs/variables", "configs/mixins", "vendor/zoom/zoom";
 
 .page-product {
-  @import "components/attributes";
-
   .product-section {
     width: 100%;
     margin-bottom: 5.357rem;
@@ -39,11 +37,11 @@
       }
     }
 
-    @import "components/product/images", "components/product/infos",
-      "components/form_notify", "components/product/product_name_price";
+    @import "components/product/attributes", "components/product/images",
+      "components/product/infos", "components/product/form_notify",
+      "components/product/product_name_price";
   }
 }
-
 
 .mz-zoom-window {
   z-index: 0 !important;

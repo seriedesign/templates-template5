@@ -29,7 +29,9 @@
                   {% endif %}
 
                   <div class="item swiper-slide" data-item>
-                    {% render 'partials/common/product_block', product: product %}
+                    {% render 'partials/components/products/content/product',
+                      product: product 
+                    %}
                   </div>
                 {% endfor %}
               </div>
