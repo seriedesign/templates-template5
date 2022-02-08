@@ -4,6 +4,7 @@ const login = {
   validate: {
     login: function (form) {
       let validated = true;
+
       const errors = [];
 
       if (form.find('[name="email"]').val() == '') {
@@ -114,55 +115,77 @@ const login = {
     },
   },
   handleSubmit: function () {
-    $('[data-content-login]').each(function (_, el) {
-      $(el).on('click', '[data-forget-password]', function (event) {
+    const _this = this;
+
+    $('[data-content-login]').each(function (_, element) {
+      $(element).on('click', '[data-forget-password]', function (event) {
         event.preventDefault();
-        $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
-        $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
+        $(element)
+          .find('.wrapper-form-login')
+          .animate({ height: 'toggle' }, 500);
+        $(element)
+          .find('.wrapper-form-recover')
+          .animate({ height: 'toggle' }, 500);
       });
 
-      $(el).on('click', '[data-forget-password-back]', function (event) {
+      $(element).on('click', '[data-forget-password-back]', function (event) {
         event.preventDefault();
-        $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
-        $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
+        $(element)
+          .find('.wrapper-form-login')
+          .animate({ height: 'toggle' }, 500);
+        $(element)
+          .find('.wrapper-form-recover')
+          .animate({ height: 'toggle' }, 500);
       });
 
-      $(el).on('submit', '[data-form-login]', function (event) {
+      $(element).on('submit', '[data-form-login]', function (event) {
         event.preventDefault();
 
         const form = $(this);
-        const responseValidated = this.validate(form);
+        const responseValidated = _this.validate.login(form);
 
         if (responseValidated.validated) {
-          this.action.login(form);
+          _this.action.login(form);
         } else {
-          formUtilities.messageResponse(responseValidated.errors, 'error', form);
+          formUtilities.messageResponse(
+            responseValidated.errors,
+            'error',
+            form
+          );
         }
       });
 
-      $(el).on('submit', '[data-form-register]', function (event) {
+      $(element).on('submit', '[data-form-register]', function (event) {
         event.preventDefault();
 
         const form = $(this);
-        const responseValidated = this.validate.register(form);
+        const responseValidated = _this.validate.register(form);
 
         if (responseValidated.validated) {
-          this.action.login(form);
+          _this.action.login(form);
         } else {
-          formUtilities.messageResponse(responseValidated.errors, 'error', form);
+          formUtilities.messageResponse(
+            responseValidated.errors,
+            'error',
+            form
+          );
         }
       });
 
-      $(el).on('submit', '[data-form-recover]', function (event) {
+      $(element).on('submit', '[data-form-recover]', function (event) {
         event.preventDefault();
 
         const form = $(this);
-        const responseValidated = this.validate.recover(form);
+        const responseValidated = _this.validate.recorver(form);
 
         if (responseValidated.validated) {
-          this.action.recover(form);
+          _this.action.recover(form);
         } else {
-          formUtilities.messageResponse(responseValidated.errors, 'error', form);
+          formUtilities.messageResponse(
+            responseValidated.errors,
+            'error',
+            form
+          );
         }
       });
     });

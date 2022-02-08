@@ -13,7 +13,7 @@ export const footer = {
     return { validated, errors };
   },
   handleSubmit: function () {
-    const validate = this.validate;
+    const _this = this;
 
     $('[data-webform]').on('submit', function (event) {      
       const form = $('[data-webform=newsletter]');
@@ -29,7 +29,7 @@ export const footer = {
         }
       }
 
-      const responseValidated = validate(form);
+      const responseValidated = _this.validate(form);
 
       if (responseValidated.validated) {
         formUtilities.submit($(this), false, function () {

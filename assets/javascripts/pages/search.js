@@ -83,12 +83,12 @@ const search = {
     });
   },
   setSelected: function () {
-    var sPageURL = decodeURI(window.location.search.substring(1)),
-      sURLVariables = sPageURL.split('&'),
-      sParameterName,
-      i;
+    const sPageURL = decodeURI(window.location.search.substring(1)),
+      sURLVariables = sPageURL.split('&');
+      
+    let sParameterName;
 
-    for (i = 0; i < sURLVariables.length; i++) {
+    for (let i = 0; i < sURLVariables.length; i++) {
       sParameterName = sURLVariables[i]
         .trim()
         .replaceAll('+', ' ')
