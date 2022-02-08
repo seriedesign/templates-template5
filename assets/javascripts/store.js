@@ -76,7 +76,7 @@ window.store = {
   },
   validateFormProduct: function (form) {
     const selector = form.find('[data-action="add-cart"]');
-    
+
     let validated = true;
     const errors = [];
 
@@ -459,7 +459,7 @@ window.store = {
 
       if (form.find('[name="password"]').val() != '') {
         const password = form.find('[name="password"]').val();
-        
+
         const confirmationPassword = form
           .find('[name="password_confirmation"]')
           .val();
@@ -601,17 +601,14 @@ window.pages = {
         },
       }
     );
-  
+
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
       const menu = $('.menu-mobile');
       const mmenu = menu.data('mmenu');
 
-      if (
-        menu.hasClass('mm-opened') ||
-        menu.hasClass('mm-menu_opened')
-      ) {
+      if (menu.hasClass('mm-opened') || menu.hasClass('mm-menu_opened')) {
         mmenu.close();
         menu.toggleClass('show');
       } else {
@@ -875,10 +872,9 @@ window.pages = {
     thumbsProduct: $('[data-section-product]').find(
       '[data-product-images] [data-slider-thumbs]'
     ),
-    sliderProduct: [],
 
     showFirstImages: function () {
-      const constiants = vnda.constiants.all();
+      const variants = vnda.variants.all();
       const imagesWithoutSkus = this.sliderProduct.find('.image-without-sku');
       const thumbsWithoutSkus = this.thumbsProduct.find('.image-without-sku');
 
@@ -886,20 +882,16 @@ window.pages = {
         imagesWithoutSkus.removeClass('inactive').addClass('active');
         thumbsWithoutSkus.removeClass('inactive').addClass('active');
       } else {
-        for (const i = 0; i < constiants.length; i++) {
-          if (constiants[i].main) {
+        for (const i = 0; i < variants.length; i++) {
+          if (variants[i].main) {
             this.sliderProduct
-              .find(
-                '[data-image][data-skus-image*="' + constiants[i].sku + '"]'
-              )
+              .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
               .addClass('active')
               .removeClass('inactive');
 
             this.thumbsProduct
               .find(
-                '[data-image-thumb][data-skus-image*="' +
-                  constiants[i].sku +
-                  '"]'
+                '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
               )
               .addClass('active')
               .removeClass('inactive');
@@ -986,7 +978,7 @@ window.pages = {
             if (store.validateQuantity(value)) {
               const clearNumber = store.getClearNumber(value);
               if (parseInt(clearNumber) - 1 > 0) {
-                $input.val(parseInt(clearNumber) - 1);
+                input.val(parseInt(clearNumber) - 1);
               }
             }
           }
@@ -1442,7 +1434,7 @@ window.pages = {
   $(function () {
     pages.init();
 
-    if(page === 'tag' || page === 'search' || page === 'home') {
+    if (page === 'tag' || page === 'search' || page === 'home') {
       infinityScroll();
     }
 

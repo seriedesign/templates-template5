@@ -3,47 +3,80 @@
 .page-product {
   @import "components/attributes";
 
+  .divider {
+    margin: 40px 0;
+    height: 1px;
+    width: 100%;
+    background-color: $color-primary;
+  }
+
   .product-section {
     width: 100%;
     margin-bottom: 5.357rem;
-    padding-top: 3.214rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 3.214rem 5% 0;
+    max-width: 1320px;
+
+    display: grid;
+
+    grid-template-areas:
+      "product-images product-info"
+      "details product-info"
+      "details product-info";
+
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 640px auto auto;
+
+    @include media("md") {
+      grid-template-rows: 500px auto auto;
+    }
 
     @include media("sm") {
-      padding-top: 0;
-      margin-bottom: 0;
+      grid-template-areas:
+        "product_name_price"
+        "product-images"
+        "product-info"
+        "details";
+
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr 1fr;
     }
 
-    .product-wrap {
-      display: flex;
-      align-items: flex-start;
-      flex-wrap: nowrap;
+    @include media("xs") {
+      grid-template-rows: auto 376px auto auto;
+    }
 
+    .mobile-only {
+      display: none;
       @include media("sm") {
-        flex-wrap: wrap;
-      }
-
-      .mobile-only {
-        display: none;
-
-        @include media("sm") {
-          display: block;
-        }
-      }
-
-      .desktop-only {
         display: block;
-
-        @include media("sm") {
-          display: none;
-        }
       }
     }
+
+    .desktop-only {
+      display: block;
+      @include media("sm") {
+        display: none;
+      }
+    }
+
+    // .product-wrap {
+    //   display: flex;
+    //   align-items: flex-start;
+    //   flex-wrap: nowrap;
+
+    //   @include media("sm") {
+    //     flex-wrap: wrap;
+    //   }
+
+    // }
 
     @import "components/product/images", "components/product/infos",
-      "components/form_notify", "components/product/product_name_price";
+      "components/form_notify", "components/product/product_name_price",
+      "components/product/details";
   }
 }
-
 
 .mz-zoom-window {
   z-index: 0 !important;

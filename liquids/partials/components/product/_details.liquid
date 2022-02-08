@@ -1,0 +1,69 @@
+<div class="details">
+  <div class="tabs">
+    <span>
+      Descrição
+    </span>
+    <span>
+      Detalhes do produto
+    </span>
+    <span>
+      Dimensões
+    </span>
+    <span>
+      Informações nutricionais
+    </span>
+  </div>
+
+  {% if product.description %}
+    <div class="content">
+      <p>
+        {{ product.description }}
+      </p>
+    </div>
+    <div class="divider"></div>
+    {% endif %}
+
+  <div class="content">
+    <p>
+      Os detalhes do produto em geral vão englobar os materiais, e o que
+      acompanha e compõe o produto.
+    </p>
+    <p>
+      98% Algodão
+    </p>
+    <p>
+      2% Elastano
+    </p>
+    <p>
+      Forro 100% Poliéster
+    </p>
+  </div>
+  <div class="divider"></div>
+
+  <div class="dimensions">
+    <div class="dimension">
+      <p class="dimension-title">altura</p>
+      <p class="dimension-value">120cm</p>
+    </div>
+    <div class="dimension">
+      <p class="dimension-title">largura</p>
+      <p class="dimension-value">60cm</p>
+    </div>
+    <div class="dimension">
+      <p class="dimension-title">comprimento</p>
+      <p class="dimension-value">120cm</p>
+    </div>
+    <div class="dimension">
+      <p class="dimension-title">peso</p>
+      <p class="dimension-value">325g</p>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="content">
+    <p>
+      Informação nutricional é um bom exemplo de uso de tabelas na descrição.
+    </p>
+  </div>
+
+</div>

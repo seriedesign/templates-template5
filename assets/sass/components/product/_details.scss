@@ -1,0 +1,45 @@
+.details {
+  color: $color-primary;
+  max-width: 768px;
+
+  .tabs {
+    display: none; //review
+    padding: 4px 0;
+    border-bottom: 2px solid #c0bfd6;
+
+    span {
+      color: $color-primary;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 150%;
+      padding: 8px 24px;
+    }
+  }
+
+  .content {
+    margin: 40px 0;
+  }
+
+  .dimensions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: $color-primary;
+
+    div:not(:nth-child(-n + 2)) {
+      margin-top: 16px;
+    }
+
+    .dimension {
+      p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+      }
+      .dimension-value {
+        font-weight: 700;
+        margin-top: 8px;
+      }
+    }
+  }
+}

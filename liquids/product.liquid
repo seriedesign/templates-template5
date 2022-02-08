@@ -47,39 +47,32 @@
 {% assign current_product = product %} 
 {% assign tag_medidas = product.tags | where: 'type', 'guia-medidas' | first %}
 
-<div class="container-fluid">
-  <div class="product-section" data-section-product>
-    <div class="product-wrap">
-      <div class="mobile-only">
-        {% render 'partials/components/product/product_name_price', 
-          product: product 
-        %}
-      </div>
-
-      <div class="product-images" data-product-images>
-        {% render 'partials/components/product/images/images', 
-          product: product
-        %}
-      </div>
-      <div class="product-info">
-        <div class="desktop-only">
-          {% render 'partials/components/product/product_name_price', 
-            product: product 
-          %}
-        </div>
-
-        {% render 'partials/components/product/infos', 
-          product: product,
-          descricao_curta: descricao_curta, 
-          descricao_parts: descricao_parts,
-          tag_medidas: tag_medidas, 
-          current_shop: current_shop
-        %}
-      </div>
-    </div>
+<div class="product-section" data-section-product>
+  <div class="mobile-only">
+    {% render 'partials/components/product/product_name_price', 
+    product: product 
+    %}
   </div>
-
-  {% render 'partials/components/product/section_related', 
-    current_product: current_product 
+  <div class="product-images" data-product-images>
+    {% render 'partials/components/product/images/images', 
+      product: product
+    %}
+  </div>
+  <div class="product-info">
+    <div class="desktop-only">
+      {% render 'partials/components/product/product_name_price', 
+      product: product 
+      %}
+    </div>
+    {% render 'partials/components/product/infos', 
+      product: product,
+      descricao_curta: descricao_curta, 
+      descricao_parts: descricao_parts,
+      tag_medidas: tag_medidas, 
+      current_shop: current_shop
+    %}
+  </div>
+  {% render 'partials/components/product/details',
+    product: product
   %}
 </div>
