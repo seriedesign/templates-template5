@@ -1,4 +1,4 @@
-import { form } from '../utils/form.js';
+import { form as formUtilities } from '../utils/form.js';
 
 export const footer = {
   validate: function (form) {
@@ -15,9 +15,11 @@ export const footer = {
   handleSubmit: function () {
     const validate = this.validate;
 
-    $('[data-webform]').on('submit', function (event) {
-      event.preventDefault();
+    $('[data-webform]').on('submit', function (event) {      
+      const form = $('[data-webform=newsletter]');
 
+      event.preventDefault();
+      
       const honeyPot = $(this).find('[name="vnda"]');
 
       if (honeyPot.length > 0) {
@@ -27,19 +29,19 @@ export const footer = {
         }
       }
 
-      const responseValidated = validate($(this));
+      const responseValidated = validate(form);
 
       if (responseValidated.validated) {
-        form.submit($(this), false, function () {
-          form.messageResponse(false, 'clear', $(this));
+        formUtilities.submit($(this), false, function () {
+          formUtilities.messageResponse(false, 'clear', form);
         });
       } else {
-        form.messageResponse(responseValidated.errors, 'error', $(this));
+        formUtilities.messageResponse(responseValidated.errors, 'error', form);
       }
     });
   },
   handleFooterCategories: function () {
-    $('.footer .categories .category').each(function (index, element) {
+    $('.footer .categories .category').each(function (_, element) {
       $(element).on('click', 'h3', function (event) {
         event.preventDefault();
 

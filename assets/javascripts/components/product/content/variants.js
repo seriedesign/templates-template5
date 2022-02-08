@@ -168,7 +168,7 @@ export const variants = {
     const attr1 = this.config.attr1;
     const attr2 = this.config.attr2;
 
-    console.log('test')
+    console.log(attr1)
 
     if (
       attr1.find('[data-attribute-value][data-available=true]').first().length >

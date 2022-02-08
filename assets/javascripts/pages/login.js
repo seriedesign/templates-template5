@@ -1,4 +1,4 @@
-import { form as formUtility } from '../utils/form.js';
+import { form as formUtilities } from '../utils/form.js';
 
 const login = {
   validate: {
@@ -73,7 +73,7 @@ const login = {
         })
           .done(function (resp) {
             if (resp.error) {
-              formUtility.messageResponse(resp.error, 'error', form);
+              formUtilities.messageResponse(resp.error, 'error', form);
             }
 
             if (resp.client) {
@@ -99,11 +99,11 @@ const login = {
         })
           .done(function (resp) {
             if (resp.error) {
-              formUtility.messageResponse(resp.error, 'error', form);
+              formUtilities.messageResponse(resp.error, 'error', form);
             }
 
             if (resp.ok) {
-              formUtility.messageResponse(resp.ok, 'success', form);
+              formUtilities.messageResponse(resp.ok, 'success', form);
             }
           })
           .fail(function () {})
@@ -136,7 +136,7 @@ const login = {
         if (responseValidated.validated) {
           this.action.login(form);
         } else {
-          formUtility.messageResponse(responseValidated.errors, 'error', $(this));
+          formUtilities.messageResponse(responseValidated.errors, 'error', form);
         }
       });
 
@@ -149,7 +149,7 @@ const login = {
         if (responseValidated.validated) {
           this.action.login(form);
         } else {
-          formUtility.messageResponse(responseValidated.errors, 'error', $(this));
+          formUtilities.messageResponse(responseValidated.errors, 'error', form);
         }
       });
 
@@ -162,7 +162,7 @@ const login = {
         if (responseValidated.validated) {
           this.action.recover(form);
         } else {
-          formUtility.messageResponse(responseValidated.errors, 'error', $(this));
+          formUtilities.messageResponse(responseValidated.errors, 'error', form);
         }
       });
     });

@@ -18,6 +18,7 @@ export const form = {
       })
         .done(function () {
           form.addClass('sended');
+          console.log('form: ', form.find('[data-msg-return] [data-msg-success]'))
           form.find('[data-msg-return] [data-msg-success]').addClass('visible');
           form
             .find('[data-msg-return] [data-msg-error]')
@@ -40,6 +41,8 @@ export const form = {
           form
             .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
+
+            console.log('error: ', form.find('[data-msg-return] [data-msg-error]').addClass('visible'))
           form.find('[data-msg-return] [data-msg-error]').addClass('visible');
 
           setTimeout(function () {
@@ -55,7 +58,7 @@ export const form = {
         });
     }
   },
-  messageResponse: function (msg, type, parent) {
+  messageResponse: function (msg, type, form) {
     let message = '';
 
     if (Array.isArray(msg)) {
@@ -64,17 +67,19 @@ export const form = {
       }
     }
 
-    parent
+    console.log(msg, type, form)
+
+    form
       .find('[data-msg-return]')
       .removeClass('success')
       .removeClass('warning')
       .removeClass('error');
 
-    parent.find('[data-msg-return] [data-msg]').empty();
+      form.find('[data-msg-return] [data-msg]').empty();
 
     if (type != 'clear') {
-      parent.find('[data-msg-return]').addClass(type);
-      parent.find('[data-msg-return] [data-msg]').html(message);
+      form.find('[data-msg-return]').addClass(type);
+      form.find('[data-msg-return] [data-msg]').html(message);
     }
   },
 };

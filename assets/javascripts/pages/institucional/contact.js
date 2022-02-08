@@ -1,4 +1,4 @@
-import { form } from '../../utils/form.js';
+import { form as formUtilities } from '../../utils/form.js';
 
 const contact = {
   validate: function (form) {
@@ -33,10 +33,14 @@ const contact = {
     return { validated, errors };
   },
   handleSubmit: function () {
-    $('[data-webform]').on('submit', function (event) {
+    const validate = this.validate;
+
+    $('[data-webform=contact]').on('submit', function (event) {
+      const form = $('[data-webform=contact]');
+
       event.preventDefault();
 
-      const honeyPot = $(this).find('[name="vnda"]');
+      const honeyPot = form.find('[name="vnda"]');
 
       if (honeyPot.length > 0) {
         if (honeyPot.val() != '') {
@@ -45,14 +49,14 @@ const contact = {
         }
       }
 
-      const responseValidated = this.validate($(this));
+      const responseValidated = validate(form);
 
       if (responseValidated.validated) {
-        form.submit($(this), false, function () {
-          form.messageResponse(false, 'clear', $(this));
+        formUtilities.submit(form, false, function () {
+          formUtilities.messageResponse(false, 'clear', form);
         });
       } else {
-        form.messageResponse(responseValidated.errors, 'error', $(this));
+        formUtilities.messageResponse(responseValidated.errors, 'error', form);
       }
     });
   },

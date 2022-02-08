@@ -191,7 +191,7 @@ export const info = {
     if (response.validated) {
       boxResponse.empty();
     } else {
-      for (const i = response.errors.length - 1; i >= 0; i--) {
+      for (let i = response.errors.length - 1; i >= 0; i--) {
         htmlErrors +=
           '<span class="msg error">' + response.errors[i] + '</span>';
       }
