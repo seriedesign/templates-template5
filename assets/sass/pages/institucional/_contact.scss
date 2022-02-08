@@ -58,6 +58,16 @@
     }
   }
 
+  .msg-return {
+    div {
+      display: none;
+    }
+
+    .visible {
+      display: inline-block;
+    }
+  }
+
   h2 {
     margin: 2.5rem 0rem 1rem 0rem;
     line-height: 1.2rem;

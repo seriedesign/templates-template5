@@ -1,4 +1,16 @@
 .attributes {
+  @include media("sm") {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto;
+  }
+
+  @include media("xs") {
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto;
+  }
+
   .prod-option {
     margin-bottom: 1.071rem;
 
@@ -71,9 +83,9 @@
       .color {
         display: inline-block;
         width: 100%;
-        height: 2rem;
-        width: 2rem;
-        border-radius: 50%;
+        height: 1.625rem;
+        width: 1.625rem;
+        border-radius: 4px;
         position: relative;
         border: 2px solid white;
         box-shadow: 0 0 5px #d1d1d1;

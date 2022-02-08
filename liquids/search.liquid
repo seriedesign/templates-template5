@@ -5,12 +5,8 @@
 
 {% head %}
   <title>Busca por {{ params_search }} - {{ current_shop.name }}</title>
-  <link 
-    rel="stylesheet" 
-    href="{{ 'pages/search.css' | stylesheet_path }}" 
-    media="print" 
-    onload="this.media='all'" 
-  />
+
+  <link rel="stylesheet" type="text/css" href="/pages/search.css" inline>
 {% endhead %}
 
 {% load_products q: params_search per_page: 24 sort: params_sort %}

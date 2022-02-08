@@ -21,6 +21,16 @@
     height: 3rem;
     width: 60%;
 
+    .msg-return {
+      div {
+        display: none;
+      }
+
+      .visible {
+        display: inline-block;
+      }
+    }
+
     input {
       background: transparent;
       border: 2px solid white;
@@ -75,7 +85,7 @@
   .msg-return {
     margin-left: 0.5rem;
     text-align: center;
-    
+
     div[data-msg] {
       margin-top: 0;
     }
@@ -84,7 +94,7 @@
   @include media("sm") {
     flex-direction: column;
     margin-top: 1.8rem;
-    
+
     .content {
       width: auto;
       margin: 0 0 1rem 0;

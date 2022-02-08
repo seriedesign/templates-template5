@@ -1,12 +1,7 @@
 {% head %} 
   {% opengraphfor page %}
 
-  <link 
-    rel="stylesheet" 
-    href="{{ 'pages/institucional.css' | stylesheet_path }}" 
-    media="print"
-    onload="this.media='all'" 
-  />
+  <link rel="stylesheet" type="text/css" href="/pages/institucional.css" inline>
 {% endhead %} 
 
 {% if page.slug == "onde-encontrar" %} 

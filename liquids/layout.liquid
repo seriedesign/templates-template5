@@ -5,16 +5,6 @@
     <meta content="IE=edge" http-equiv="X-UA-Compatible" />
     <meta content="initial-scale=1, width=device-width, maximum-scale=1" name="viewport" />
 
-    {% assign server = 'b' %}
-
-    {% if environment != 'staging' %}
-      {% assign server = 'a' %}
-    {% endif %}
-    
-    {% for i in (0..4) %}
-      <link href="https://{{ server }}{{ i }}.vnda.com.br" rel="preconnect" />
-    {% endfor %}
-
     <link rel="shortcut icon" href="{{ 'favicon.ico' | favicon_path }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicon/apple-touch-icon.png' | image_path }}" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon/favicon-32x32.png' | image_path }}" />
@@ -25,9 +15,8 @@
     <meta name="msapplication-TileImage" content="{{ 'favicon/android-chrome-192x192.png' | image_path }}" />
     <meta name="theme-color" content="#000" />
 
-    <link rel="stylesheet" type="text/css" href="/main.css" inline />
-    <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-
+    <link rel="stylesheet" type="text/css" href="/main.css" inline>
+    
     {{ content_for_head }}
   </head>
 
@@ -78,7 +67,7 @@
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
     <script src="{{ 'mmenu.js' | javascript_path }}"></script>
     <script src="{{ 'swiper-bundle.min.js' | javascript_path }}"></script>
-    <script src="{{ 'store.js' | javascript_path }}"></script>
+    <script src="{{ 'main.js' | javascript_path }}"></script>
 
     {{ content_for_body }}
 

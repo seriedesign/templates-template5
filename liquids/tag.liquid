@@ -5,12 +5,8 @@
 {% head %}
   {% opengraphfor tag %}
 
-  <link 
-    rel="stylesheet" 
-    href="{{ 'pages/tag.css' | stylesheet_path }}" 
-    media="print" 
-    onload="this.media='all'" 
-  />
+  <link rel="stylesheet" type="text/css" href="/pages/tag.css" inline>
+
 {% endhead %}
 
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
