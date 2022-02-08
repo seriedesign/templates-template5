@@ -67,9 +67,7 @@ window.store = {
   },
   getClearNumber: function (value) {
     if (!isNaN(value)) {
-      clearNumber = parseInt(value);
-
-      return clearNumber;
+      return parseInt(value);
     }
 
     return false;

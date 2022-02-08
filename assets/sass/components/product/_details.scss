@@ -3,9 +3,12 @@
   max-width: 768px;
 
   .tabs {
-    display: none; //review
     padding: 4px 0;
     border-bottom: 2px solid #c0bfd6;
+
+    @include media("md") {
+      display: none;
+    }
 
     span {
       color: $color-primary;
