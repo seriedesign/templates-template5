@@ -18,7 +18,6 @@ export const form = {
       })
         .done(function () {
           form.addClass('sended');
-          console.log('form: ', form.find('[data-msg-return] [data-msg-success]'))
           form.find('[data-msg-return] [data-msg-success]').addClass('visible');
           form
             .find('[data-msg-return] [data-msg-error]')
@@ -42,7 +41,6 @@ export const form = {
             .find('[data-msg-return] [data-msg-success]')
             .removeClass('visible');
 
-            console.log('error: ', form.find('[data-msg-return] [data-msg-error]').addClass('visible'))
           form.find('[data-msg-return] [data-msg-error]').addClass('visible');
 
           setTimeout(function () {
@@ -66,8 +64,6 @@ export const form = {
         message += '<span class="msg error">' + msg[i] + '</span>';
       }
     }
-
-    console.log(msg, type, form)
 
     form
       .find('[data-msg-return]')

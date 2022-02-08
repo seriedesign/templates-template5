@@ -1,7 +1,7 @@
 @import "configs/variables", "configs/mixins", "vendor/zoom/zoom";
 
 .page-product {
-  @import "components/attributes";
+  @import "components/product/attributes";
 
   .divider {
     margin: 40px 0;

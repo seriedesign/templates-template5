@@ -168,8 +168,6 @@ export const variants = {
     const attr1 = this.config.attr1;
     const attr2 = this.config.attr2;
 
-    console.log(attr1)
-
     if (
       attr1.find('[data-attribute-value][data-available=true]').first().length >
       0
@@ -224,7 +222,7 @@ export const variants = {
     }
   },
   getSkuAttributes: function () {
-    const objFind = {};
+    let objFind = {};
 
     if (this.config.hasAttribute1) {
       const nameAttr1 = this.config.attr1Name;
@@ -319,11 +317,11 @@ export const variants = {
 
       objFind[attributeName] = String(value);
 
-      for (const i = 0; i < sizes.length; i++) {
-        objFind[this.config.attr2Name] = String(tamanhos[i]);
+      for (let i = 0; i < sizes.length; i++) {
+        objFind[this.config.attr2Name] = String(sizes[i]);
 
         const colorSizeResults = vnda.variants.find(objFind);
-        const size = tamanhos[i];
+        const size = sizes[i];
 
         const sizeElement = $('[data-attribute-value="' + size + '"]');
 
@@ -359,7 +357,7 @@ export const variants = {
 
       objFind[this.config.attr2Name] = String(value);
 
-      for (const i = 0; i < itemsAttr3.length; i++) {
+      for (let i = 0; i < itemsAttr3.length; i++) {
         objFind[this.config.attr3Name] = String(itemsAttr3[i]);
         const allAttrResults = vnda.variants.find(objFind);
 
@@ -434,12 +432,12 @@ export const variants = {
     imagesWithoutSkus.removeClass('inactive').addClass('active');
     thumbsWithoutSkus.removeClass('inactive').addClass('active');
 
-    slideProduct.slideTo(
+    slideProduct.swiper.slideTo(
       $('[data-image-thumb].active').index('[data-image-thumb]:visible')
     );
   },
   execActionAttr: function (attrName) {
-    if (this.config.attr1Name == _attrName) {
+    if (this.config.attr1Name == attrName) {
       if (typeof attr1Action == 'function') {
         attr1Action();
       }
@@ -498,6 +496,8 @@ export const variants = {
     }
   },
   handleVariantClick: function () {
+    const functions = this;
+
     this.config.attributes.on(
       'click',
       '[data-prod-option]:not(.hidden) [data-attribute-value]',
@@ -507,16 +507,14 @@ export const variants = {
         }
 
         const wrapperAttribute = $(this).closest('[data-prod-option]');
-
         const attrName = wrapperAttribute.data('attribute-name');
+        const value = $(this).data("attribute-value");
 
-        this.setAttributeValue(value, wrapperAttribute);
-        this.setAttributeValueSelected(value, wrapperAttribute);
-
-        this.checkCombinations(value, attrName);
-        this.execActionAttr(attrName);
-
-        this.setResultVariants();
+        functions.setAttributeValue(value, wrapperAttribute);
+        functions.setAttributeValueSelected(value, wrapperAttribute);
+        functions.checkCombinations(value, attrName);
+        functions.execActionAttr(attrName);
+        functions.setResultVariants();
       }
     );
   },

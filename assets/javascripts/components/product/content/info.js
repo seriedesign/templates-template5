@@ -1,29 +1,8 @@
 import { header } from '../../../components/header.js';
 
 export const info = {
-  texts: {
-    ['pt-BR']: {
-      quantity: 'quantidade',
-      price: 'preço',
-      cart_empty: 'O seu carrinho está vazio',
-      go_product: 'Ir para a página do produto',
-      btn_edit_cart: 'Editar pedido',
-      btn_checkout: 'Finalizar pedido',
-      btn_success: 'Adicionado!',
-      errors: {
-        withoutSku: 'Selecione um atributo para o produto',
-      },
-    },
-  },
   addToCartOpenCartpopup: true,
   addToCartOpenCartpopupMobile: true,
-  getText: function (key, subKey) {
-    if (typeof subKey == 'undefined') {
-      return texts[language][key];
-    } else {
-      return texts[language][key][subKey];
-    }
-  },
   validate: function (form) {
     const selector = form.find('[data-action="add-cart"]');
 
@@ -101,16 +80,16 @@ export const info = {
     if (typeResult == 'produto-adicionado') {
       const selector = form.find('[data-action="add-cart"]');
 
-      selector.addClass('success').html(this.getText($('html').attr('lang')));
+      selector.addClass('success');
 
       setTimeout(function () {
         selector.removeClass('success').html(selector.data('text-available'));
       }, 3500);
 
-      if (body.width() > 768) {
+      if ($('body').width() > 768) {
         if (this.addToCartOpenCartpopup) {
-          header.loadCart(result);
-          header.show();
+          header.cart.load(result);
+          header.cart.show();
         } else {
           setTimeout(function () {
             window.location.href = '/carrinho';
@@ -118,7 +97,7 @@ export const info = {
         }
       } else {
         if (this.addToCartOpenCartpopupMobile) {
-          header.loadCart(result);
+          header.load(result);
           header.show();
         } else {
           setTimeout(function () {
@@ -207,25 +186,27 @@ export const info = {
     }
   },
   handleSubmit: function () {
+    const _this = this;
+
     $(document).on('submit', '[data-form-product]', function (event) {
       event.preventDefault();
 
       const form = $(this);
       const parent = form.closest('[data-box-produto]');
 
-      const responseValidated = this.validate(form);
+      const responseValidated = _this.validate(form);
       const boxResponse = parent.find('.msg-response');
 
       if (responseValidated.validated) {
-        this.addItem(
+        _this.addItem(
           form,
           parent,
           function (form, typeResult, result, boxResponse) {
-            this.addItemResult(form, typeResult, result, boxResponse);
+            _this.addItemResult(form, typeResult, result, boxResponse);
           }
         );
       } else {
-        this.messageResponse(responseValidated, boxResponse);
+        _this.messageResponse(responseValidated, boxResponse);
       }
     });
   },
@@ -240,7 +221,7 @@ export const info = {
   },
   getClearNumber: function (value) {
     if (!isNaN(value)) {
-      clearNumber = parseInt(value);
+      const clearNumber = parseInt(value);
 
       return clearNumber;
     }
@@ -249,7 +230,7 @@ export const info = {
   },
   setQuantityProduct: function () {
     const quantityInput = document.querySelectorAll('[data-quantity-selector]');
-
+    const _this = this;
     if (quantityInput) {
       $(document).on(
         'click',
@@ -259,8 +240,9 @@ export const info = {
           const input = box.find('input[name="quantity"]');
           const value = input.val();
 
-          if (this.validateQuantity(value)) {
-            const clearNumber = this.getClearNumber(value);
+          if (_this.validateQuantity(value)) {
+            const clearNumber = _this.getClearNumber(value);
+
             input.val(parseInt(clearNumber) + 1);
           }
         }
@@ -274,8 +256,9 @@ export const info = {
           const input = box.find('input[name="quantity"]');
           const value = input.val();
 
-          if (this.validateQuantity(value)) {
-            const clearNumber = this.getClearNumber(value);
+          if (_this.validateQuantity(value)) {
+            const clearNumber = _this.getClearNumber(value);
+
             if (parseInt(clearNumber) - 1 > 0) {
               input.val(parseInt(clearNumber) - 1);
             }

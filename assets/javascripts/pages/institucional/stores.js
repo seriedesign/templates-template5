@@ -153,13 +153,11 @@ var whereToFind = {
       },
     })
       .done(function (_places) {
-
         if (typeof _callback == 'function') {
           _callback(_places);
         }
       })
-      .fail(function (_) {
-      })
+      .fail(function (_) {})
       .always(function () {
         $('.results').removeClass('adding');
       });
