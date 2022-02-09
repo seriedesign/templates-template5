@@ -23,11 +23,6 @@
     max-width: calc(100vw - 32px);
   }
 
-  @import "components/banners/rotative", "components/banners/hightlights/item",
-    "components/banners/hightlights", "components/tags/categories",
-    "components/tags/categories/item", "components/banners/icons",
-    "components/products/carousel", "components/products/grid";
-
   main {
     > div {
       margin-bottom: 8.4rem;
@@ -36,5 +31,10 @@
         margin-bottom: 5.8rem;
       }
     }
+
+    @import "components/banners/rotative", "components/banners/hightlights/item",
+      "components/banners/hightlights", "components/banners/icons",
+      "components/tags/categories", "components/tags/categories/item",
+      "components/products/carousel", "components/products/grid";
   }
 }

@@ -37,7 +37,7 @@ const login = {
         const password = form.find('[name="password"]').val();
 
         const confirmationPassword = form
-          .find('[name="password_confirmation"]')
+          .find('[name="confirmPassword"]')
           .val();
 
         if (password != confirmationPassword) {
@@ -72,13 +72,13 @@ const login = {
             form.addClass('sending');
           },
         })
-          .done(function (resp) {
-            if (resp.error) {
-              formUtilities.messageResponse(resp.error, 'error', form);
+          .done(function (response) {
+            if (response.error) {
+              formUtilities.messageResponse(response.error, 'error', form);
             }
 
-            if (resp.client) {
-              window.location.href = resp.redirect_to;
+            if (response.client) {
+              window.location.href = response.redirect_to;
             }
           })
           .fail(function (_) {})
@@ -98,13 +98,13 @@ const login = {
             form.addClass('sending');
           },
         })
-          .done(function (resp) {
-            if (resp.error) {
-              formUtilities.messageResponse(resp.error, 'error', form);
+          .done(function (response) {
+            if (response.error) {
+              formUtilities.messageResponse(response.error, 'error', form);
             }
 
-            if (resp.ok) {
-              formUtilities.messageResponse(resp.ok, 'success', form);
+            if (response.ok) {
+              formUtilities.messageResponse(response.ok, 'success', form);
             }
           })
           .fail(function () {})
@@ -114,30 +114,19 @@ const login = {
       }
     },
   },
+  handleToggle: function () {
+    $('[data-forget-password]').on('click', function (event) {
+      event.preventDefault();
+
+      $('[data-forget-password]').each(function (_, element) {
+        $(element).closest('form').toggleClass('hidden');
+      });
+    });
+  },
   handleSubmit: function () {
     const _this = this;
 
     $('[data-content-login]').each(function (_, element) {
-      $(element).on('click', '[data-forget-password]', function (event) {
-        event.preventDefault();
-        $(element)
-          .find('.wrapper-form-login')
-          .animate({ height: 'toggle' }, 500);
-        $(element)
-          .find('.wrapper-form-recover')
-          .animate({ height: 'toggle' }, 500);
-      });
-
-      $(element).on('click', '[data-forget-password-back]', function (event) {
-        event.preventDefault();
-        $(element)
-          .find('.wrapper-form-login')
-          .animate({ height: 'toggle' }, 500);
-        $(element)
-          .find('.wrapper-form-recover')
-          .animate({ height: 'toggle' }, 500);
-      });
-
       $(element).on('submit', '[data-form-login]', function (event) {
         event.preventDefault();
 
@@ -191,6 +180,7 @@ const login = {
     });
   },
   init: function () {
+    this.handleToggle();
     this.handleSubmit();
   },
 };
