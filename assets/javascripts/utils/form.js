@@ -57,7 +57,7 @@ export const form = {
     }
   },
   messageResponse: function (msg, type, form) {
-    let message = '';
+    let message = msg;
 
     if (Array.isArray(msg)) {
       for (let i = msg.length - 1; i >= 0; i--) {

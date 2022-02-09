@@ -23,9 +23,6 @@
     max-width: calc(100vw - 32px);
   }
 
-  @import "components/tags/categories/item", "components/products/grid",
-    "components/products/content/pagination", "components/filters/wrapper", "components/breadcrumb";
-
   main {
     > div {
       margin-bottom: 5.4rem;
@@ -34,6 +31,10 @@
         margin-bottom: 2.6rem;
       }
     }
+
+    @import "components/tags/categories/item", "components/products/grid",
+      "components/products/content/pagination", "components/filters/wrapper",
+      "components/breadcrumb";
 
     > .banner {
       margin-bottom: 1.5rem;
@@ -110,7 +111,7 @@
             width: auto;
           }
 
-          @include media('xs') {
+          @include media("xs") {
             .content {
               > div {
                 flex: 0 0 48%;
