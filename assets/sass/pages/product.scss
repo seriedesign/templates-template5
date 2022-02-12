@@ -1,4 +1,6 @@
-@import "configs/variables", "configs/mixins", "vendor/zoom/zoom";
+@import "configs/variables", "configs/mixins", "vendor/zoom/zoom",
+  "components/product/banner", "components/products/carousel",
+  "components/product/buy_together";
 
 .page-product {
   margin: auto;
@@ -34,8 +36,10 @@
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding: 3.214rem 5% 0;
+    padding: 3.214rem 0 0;
     max-width: 1320px;
+    row-gap: 40px;
+    margin-bottom: 0;
 
     display: grid;
 
@@ -45,13 +49,16 @@
       "details product-info";
 
     grid-template-columns: 60% 40%;
-    grid-template-rows: 640px auto auto;
+    grid-template-rows: 710px auto auto;
 
     @include media("md") {
       grid-template-rows: 500px auto auto;
+      margin-bottom: 80px;
     }
 
     @include media("sm") {
+      margin-bottom: 0;
+      padding: 0;
       grid-template-areas:
         "product_name_price"
         "product-images"
@@ -80,17 +87,33 @@
       }
     }
 
+    .flag {
+      border-radius: 4px;
+      z-index: 4;
+    }
+
     @import "components/product/attributes", "components/product/images",
       "components/product/infos", "components/product/form_notify",
-      "components/product/product_name_price", "components/product/details";
+      "components/product/product_name_price", "components/product/details",
+      "components/product/shipping", "components/products/content/tag";
+  }
+
+  .related {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   main {
     > div {
-      margin-bottom: 8.4rem;
+      margin-bottom: 8.75rem;
 
       @include media("md") {
-        margin-bottom: 5.8rem;
+        margin-bottom: 5rem;
+      }
+
+      @include media("xs") {
+        margin-bottom: 2.5rem;
       }
     }
   }
@@ -98,102 +121,4 @@
 
 .mz-zoom-window {
   z-index: 0 !important;
-}
-
-.popup-guia-medidas {
-  .table {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 1.071rem;
-    background-color: $color-background;
-    text-align: center;
-    border-collapse: collapse;
-    font-size: 1.143rem;
-    border-bottom: 1px solid $color-text;
-
-    td {
-      padding: 0.357rem;
-      vertical-align: top;
-      border-top: 1px solid $color-text;
-    }
-
-    thead th {
-      padding: 0.357rem;
-      vertical-align: bottom;
-      border-bottom: 1px solid $color-text;
-    }
-
-    tbody + tbody {
-      border-top: (2 * 1px) solid $color-text;
-    }
-
-    .table {
-      background-color: $color-background;
-    }
-
-    tbody {
-      tr:first-child {
-        td {
-          border-top: 0;
-        }
-      }
-
-      tr {
-        td:first-child {
-          text-align: left;
-        }
-      }
-    }
-  }
-
-  .table-responsive {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-  }
-
-  .content {
-    padding: 0;
-  }
-
-  .image {
-    padding-right: 0.714rem;
-    width: 50%;
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-  }
-
-  .text {
-    padding-left: 0.714rem;
-    width: 50%;
-  }
-
-  @include media("sm") {
-    .popup-wrapper {
-      padding: 1.786rem;
-    }
-
-    .close {
-      top: 0.357rem;
-      right: 0.357rem;
-    }
-
-    .content {
-      padding: 0;
-    }
-
-    .image {
-      width: 100%;
-      margin-bottom: 1.786rem;
-      padding-right: 0;
-    }
-
-    .text {
-      width: 100%;
-      padding-left: 0;
-    }
-  }
 }

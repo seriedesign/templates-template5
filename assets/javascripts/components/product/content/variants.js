@@ -1,5 +1,7 @@
+import { formatMoney, formatValue } from '../../../utils/formats';
+
 export const variants = {
-  wrapperProduct: $('[data-box-produto]'),
+  wrapperProduct: $('[data-section-product]'),
   config: {
     attributes: $('[data-product-attributes]'),
     attr1: '',
@@ -14,9 +16,15 @@ export const variants = {
     hasAttribute3: false,
   },
   setConfigDefault: function () {
-    const attr1 = this.config.attributes.find('[data-attribute="1"]:not(.hidden)');
-    const attr2 = this.config.attributes.find('[data-attribute="2"]:not(.hidden)');
-    const attr3 = this.config.attributes.find('[data-attribute="3"]:not(.hidden)');
+    const attr1 = this.config.attributes.find(
+      '[data-attribute="1"]:not(.hidden)'
+    );
+    const attr2 = this.config.attributes.find(
+      '[data-attribute="2"]:not(.hidden)'
+    );
+    const attr3 = this.config.attributes.find(
+      '[data-attribute="3"]:not(.hidden)'
+    );
 
     let itensAttr1 = '';
     let itensAttr2 = '';
@@ -252,16 +260,11 @@ export const variants = {
 
     return objFind;
   },
-  updatePrice: function (sku) {
-    componentPrice[$('[data-id-product]').data('id-product')].changePrice(sku);
-  },
   setResultVariants: function () {
     const objFind = this.getSkuAttributes();
 
     if (objFind.length > 0) {
       this.wrapperProduct.find('input[name="sku"]').val(objFind[0].sku);
-
-      this.updatePrice(objFind[0].sku);
 
       if ($('[data-form-notify]').length > 0) {
         $('[data-form-notify] input[name="sku"]').val(objFind[0].sku);
@@ -271,6 +274,7 @@ export const variants = {
         this.setProductUnavailable(objFind[0]);
       } else {
         this.setProductAvailable(objFind[0]);
+        this.setVariantDisplayedData(objFind[0]);
       }
     } else {
       this.setProductUnavailable(objFind[0]);
@@ -279,17 +283,22 @@ export const variants = {
     this.setImagesProduct(objFind[0] && objFind[0]?.sku);
 
     if (objFind.length > 0) {
-      attributes.find('[data-variant-selected]').html(objFind[0].name);
+      this.config.attributes
+        .find('[data-variant-selected]')
+        .html(objFind[0].name);
     }
   },
   setProductUnavailable: function (atrributes) {
     const button = this.wrapperProduct.find('[data-action="add-cart"]');
-    const textUnavailable = button.data('text-unavailable');
+    const textUnavailable = button.attr('text-unavailable');
+    const amountLeftLabel = $('[data-amount-action] .amount-left-label');
 
     button.data('available', 'false');
     button.removeClass('available');
     button.addClass('unavailable');
-    button.html(textUnavailable);
+    button.html(textUnavailable || 'produto indisponível');
+
+    amountLeftLabel.attr('style', 'display: none;');
 
     if (atrributes) {
       this.setFormNotify(atrributes);
@@ -508,7 +517,7 @@ export const variants = {
 
         const wrapperAttribute = $(this).closest('[data-prod-option]');
         const attrName = wrapperAttribute.data('attribute-name');
-        const value = $(this).data("attribute-value");
+        const value = $(this).data('attribute-value');
 
         functions.setAttributeValue(value, wrapperAttribute);
         functions.setAttributeValueSelected(value, wrapperAttribute);
@@ -528,7 +537,86 @@ export const variants = {
         this.setProductAvailable(variant);
       }
     }
+  },
+  setProductPrice: function ({ price, sale_price, installments }) {
+    const discountPercent = Math.round((sale_price * 100) / price);
 
+    const discountPercentElements = $('[data-name-price] .discount-percent');
+    for (let i = 0; i < discountPercentElements.length; i++) {
+      discountPercentElements[i].innerHTML = `${discountPercent}%`;
+    }
+
+    const originalPriceElements = $('[data-name-price] .price-original span');
+    for (let i = 0; i < originalPriceElements.length; i++) {
+      originalPriceElements[i].innerHTML = formatMoney(price);
+    }
+
+    const currentPriceElements = $('[data-name-price] .current-price');
+    for (let i = 0; i < currentPriceElements.length; i++) {
+      currentPriceElements[i].innerHTML = formatMoney(sale_price);
+    }
+
+    for (let i = 0; i < installments.length; i++) {
+      const installmentsElements = $(
+        `[data-name-price] .installments .installment-${i + 1}`
+      );
+
+      for (let j = 0; j < installmentsElements.length; j++) {
+        installmentsElements[j].innerHTML = `<span>${
+          installments[i].number
+        }x ${formatMoney(
+          installments[i].price
+        )}</span><span>Total: ${formatMoney(installments[i].total)}</span>`;
+      }
+    }
+  },
+  setProductQuantity: function ({ available_quantity }) {
+    const amountLeftLabel = $('[data-amount-action] .amount-left-label');
+
+    if (available_quantity > 0 && available_quantity <= 5) {
+      amountLeftLabel[0].innerHTML = `apenas ${available_quantity} ${
+        available_quantity === 1
+          ? 'unidade disponível!'
+          : 'unidades disponíveis!'
+      }`;
+      amountLeftLabel.attr('style', 'display: block;');
+    } else {
+      amountLeftLabel.attr('style', 'display: none;');
+    }
+  },
+  setProductDimensions: function ({ height, width, length, weight }) {
+    const dimensions = this.wrapperProduct.find('[data-product-dimensions]');
+    const heightP = dimensions.find('.height p.dimension-value');
+    const widthP = dimensions.find('.width p.dimension-value');
+    const lengthP = dimensions.find('.length p.dimension-value');
+    const weightP = dimensions.find('.weight p.dimension-value');
+
+    heightP.html(`${formatValue(height)} cm`);
+    widthP.html(`${formatValue(width)} cm`);
+    lengthP.html(`${formatValue(length)} cm`);
+    weightP.html(`${formatValue(weight)} kg`);
+  },
+  setVariantDisplayedData: function (variantData) {
+    if (variantData) {
+      const button = this.wrapperProduct.find('[data-action="add-cart"]');
+      const textAvailable = button.attr('text-available');
+      button.html(textAvailable || 'adicionar ao carrinho');
+
+      const {
+        price,
+        sale_price,
+        installments,
+        available_quantity,
+        height,
+        width,
+        length,
+        weight,
+      } = variantData;
+
+      this.setProductPrice({ price, sale_price, installments });
+      this.setProductQuantity({ available_quantity });
+      this.setProductDimensions({ height, width, length, weight });
+    }
   },
   init: function () {
     this.handleVariantClick();

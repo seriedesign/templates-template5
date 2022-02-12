@@ -69,3 +69,15 @@
     product: product
   %}
 </div>
+
+{% render 'partials/components/product/banner',
+  product: product
+%}
+
+{% render 'partials/components/product/buy_together',
+  current_product: product
+%}
+
+{% render 'partials/components/products/carousel', 
+  tag_type: 'home-produtos'
+%}

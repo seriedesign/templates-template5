@@ -97,8 +97,8 @@ export const info = {
         }
       } else {
         if (this.addToCartOpenCartpopupMobile) {
-          header.load(result);
-          header.show();
+          header.cart.load(result);
+          header.cart.show();
         } else {
           setTimeout(function () {
             window.location.href = '/carrinho';

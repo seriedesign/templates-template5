@@ -16,10 +16,12 @@
         %}
       </div>
 
-      <div class="amount-action-wrapper">
-        {% if true %}
-          <text class="amount-left-label">apenas X unidades disponíveis!</text>
-        {% endif %}
+      <div class="amount-action-wrapper" data-amount-action>
+        <p class="amount-left-label">
+          apenas
+          {{ product.available_quantity }}
+          unidades disponíveis!
+        </p>
         <p class="section-title">quantidade</p>
         <div class="amount-actions">
           <div class="wrap-quantity" data-quantity-selector>
@@ -50,11 +52,10 @@
           </div>
           <button
             type="submit"
-            {% if product.available == false %}
-            disabled
-            {% endif %}
             class="add-to-cart-button"
             data-action="add-cart"
+            text-unavailable="indisponível"
+            text-available="adicionar ao carrinho"
           >
             {% if product.available == true %}
               <span>adicionar ao carrinho</span>
@@ -67,8 +68,11 @@
     </form>
   </div>
   <div class="divider"></div>
+  {% render 'partials/components/product/shipping' %}
+  <div class="divider"></div>
 
   <div class="share-wrapper">
     <p class="section-title">compartilhar</p>
+    {% render 'partials/components/product/social_media' %}
   </div>
 </div>
