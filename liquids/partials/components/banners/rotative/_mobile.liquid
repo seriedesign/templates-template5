@@ -30,7 +30,7 @@
 
               {% assign video_url = video_code 
                 | prepend: "https://www.youtube.com/embed/" 
-                | append: "?autoplay=1&rel=0&mute=1&muted=1" 
+                | append: "?autoplay=0&rel=0&mute=1&muted=1" 
               %}
             {% elsif banner.url contains "vimeo" %}
               {% assign video_code = banner.url | split: "/" | last | strip %}
@@ -58,7 +58,7 @@
             {% endif %}
           </div>
         {% else %}
-          <div class="swiper-slide card">
+          <div class="swiper-slide card swiper-lazy">
             <figure>
               <img 
                 width="375"
