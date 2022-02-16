@@ -1,13 +1,13 @@
-@import "configs/normalize";
-@import "configs/variables";
-@import "configs/mixins";
-@import "configs/fonts";
-@import "configs/assets";
-@import "configs/base";
+@import "./configs/normalize";
+@import "./configs/variables";
+@import "./configs/mixins";
+@import "./configs/fonts";
+@import "./configs/assets";
+@import "./configs/base";
 
-@import "components/top_bar";
-@import "components/header/wrapper";
-@import "components/menu/wrapper";
-@import "components/footer/wrapper";
-@import "common/cart_drawer";
+@import "./components/top_bar";
+@import "./components/header/wrapper";
+@import "./components/menu/wrapper";
+@import "./components/footer/wrapper";
+@import "./common/cart_drawer";
 
