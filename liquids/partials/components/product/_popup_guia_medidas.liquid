@@ -3,7 +3,12 @@
     <button class="close" data-action="close-popup" data-popup="guia-medidas"></button>
     <div class="content">
       <div class="image">
-        <img class="img-fluid lazy" data-src="{{ tag_medidas.image_url }}" alt="Guia de medidas">
+        <img 
+          class="lazy" 
+          data-src="{{ tag_medidas.image_url }}" 
+          alt="Guia de medidas"
+          loading="lazy"
+        />
       </div>
       <div class="text">
         <div class="text-wrapper">          

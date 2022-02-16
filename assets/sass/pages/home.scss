@@ -1,4 +1,4 @@
-@import "configs/variables", "configs/mixins";
+@import "../configs/variables", "../configs/mixins";
 
 .page-home {
   margin: auto;
@@ -32,9 +32,9 @@
       }
     }
 
-    @import "components/banners/rotative", "components/banners/hightlights/item",
-      "components/banners/hightlights", "components/banners/icons",
-      "components/tags/categories", "components/tags/categories/item",
-      "components/products/carousel", "components/products/grid";
+    @import "../components/banners/rotative", "../components/banners/hightlights/item",
+      "../components/banners/hightlights", "../components/banners/icons",
+      "../components/tags/categories", "../components/tags/categories/item",
+      "../components/products/carousel", "../components/products/grid";
   }
 }

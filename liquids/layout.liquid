@@ -75,6 +75,7 @@
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
         threshold: 600,
+        use_native: true,
         callback_loaded: (el) => {
           const element = el.closest('.MagicZoom');
           if (element && element.id) {
@@ -88,7 +89,7 @@
         function (event) {
           window.lazyLoadInstance = event.detail.instance;
         },
-        false
+        { passive: true }
       );
     </script>
     <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>

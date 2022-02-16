@@ -9,6 +9,11 @@
 
 <div class="image-thumb {{ class_without_sku }} inactive swiper-slide" {{ data_skus }} data-image-thumb data-index="{{ qnt_images }}">
   <figure>
-    <img class="lazy" data-src="{{ video.thumbnail_url }}" alt="{{ product.name }}">
+    <img 
+      class="lazy" 
+      data-src="{{ video.thumbnail_url }}" 
+      alt="{{ product.name }}"
+      loading="lazy"
+    />
   </figure>
 </div>

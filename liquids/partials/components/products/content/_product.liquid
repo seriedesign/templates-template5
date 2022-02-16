@@ -32,7 +32,9 @@
                   (max-width: 1400px) 350px,
                   (max-width: 767px) 480px,
                   (max-width: 480px) 480px,
-                  (min-width: 1921px) 800px" />
+                  (min-width: 1921px) 800px" 
+                loading="lazy"
+              />
                 <div class="skeleton"></div>
             </figure>
           {% endfor %}
@@ -42,7 +44,9 @@
               alt="{{ product.name }}" 
               title="Foto do produto {{ product.name }}"
               class="lazy"
-              data-src="//placehold.it/1000x1000" />
+              data-src="//placehold.it/1000x1000" 
+              loading="lazy"
+            />
             <div class="skeleton"></div>
           </figure>
         {% endif %}

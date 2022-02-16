@@ -52,6 +52,8 @@ export const product = {
     const gallery = new Swiper('.swiper[data-main-slider]', {
       slidesPerView: 1,
       spaceBetween: 0,
+      preloadImages: false,
+      lazy: true,
       watchOverflow: true,
       simulateTouch: false,
       navigation: {
@@ -64,6 +66,8 @@ export const product = {
       spaceBetween: 10,
       slidesPerView: 5,
       freeMode: true,
+      preloadImages: false,
+      lazy: true,
       watchSlidesVisibility: true,
       watchSlidesProgress: true,
       simulateTouch: true,
@@ -95,6 +99,8 @@ export const product = {
       new Swiper(carousel, {
         slidesPerView: 3,
         spaceBetween: 16,
+        preloadImages: false,
+        lazy: true,
         watchOverflow: true,
         breakpoints: {
           768: {

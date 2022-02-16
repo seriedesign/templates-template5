@@ -2,6 +2,11 @@
 
 <div class="item-image swiper-slide" {{ data_skus }} data-image>
   <a class="MagicZoom" href="{{ image.url }}" data-image-product>
-    <img class="lazy" data-src="{{ image.url | resize: '1000x' }}" alt="{{ product.name }}" />
+    <img 
+      class="lazy" 
+      data-src="{{ image.url | resize: '1000x' }}" 
+      alt="{{ product.name }}" 
+      loading="lazy"
+    />
   </a>
 </div>

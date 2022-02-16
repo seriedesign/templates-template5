@@ -22,7 +22,7 @@
     .images {
       padding-bottom: 100%;
       position: relative;
-  
+
       figure {
         background: #fff;
         position: absolute;
@@ -32,11 +32,11 @@
         height: 100%;
         margin: 0;
         transition: opacity 100ms ease;
-  
+
         &:nth-child(2) {
           opacity: 0;
         }
-  
+
         img {
           display: block;
           width: 100%;
@@ -52,13 +52,13 @@
       line-height: 1.5rem;
       margin: 0 0 12px;
       transition: all 300ms ease;
-  
+
       a {
         color: $color-primary;
         text-decoration: none;
         font-weight: 700;
         font-size: 1.2rem;
-  
+
         &:hover {
           color: $color-secondary;
           transition: all 300ms ease;

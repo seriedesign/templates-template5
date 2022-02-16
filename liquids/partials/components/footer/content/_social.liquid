@@ -6,7 +6,11 @@
 <div class="social">
   {% for banner in loaded_banners %}
     <a href="/">
-      <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
+      <img 
+        src="{{ banner.file_url }}" 
+        alt="{{ current_shop.name }}"
+        loading="lazy"
+      />
     </a>
   {% endfor %}
 
