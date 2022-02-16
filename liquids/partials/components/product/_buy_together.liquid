@@ -9,17 +9,17 @@
   {% assign loaded_products = products %}
 {% endfor%}
 
-{% assign limit = 2 %}
-{% for product in loaded_products limit: 2%}
-  {% if product.reference == current_product.reference %}
-    {% assign limit = 3 %}
-  {% endif %}
-{% endfor %}
-
 {% assign total_price = current_product.price %}
 {% assign total_sale_price = current_product.sale_price %}
 {% assign total_discount = 0 %}
 {% assign on_sale = false %}
+
+{% if loaded_products contains current_product %}
+  {% assign limit = 3 %}
+{% else %}
+  {% assign limit = 2 %}
+{% endif %}
+
 
 {% if loaded_products.size >=2 %}
   <div class="buy-together">
@@ -42,7 +42,6 @@
           %}
         {% endif %}
       {% endfor %}
-
       {% assign discounted_percent = total_sale_price | divided_by: total_price %}
       {% assign total_discount = 1 | minus: discounted_percent | times: 100 %}
       {% if total_discount > 0 %}
