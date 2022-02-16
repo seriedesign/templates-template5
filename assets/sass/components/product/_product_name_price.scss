@@ -1,3 +1,5 @@
+@import "./price";
+
 .product-name-price {
   @include media("sm") {
     margin-left: 0px;
@@ -21,38 +23,6 @@
   }
 
   .price-info {
-    .discount-wrapper {
-      display: flex;
-      margin-bottom: 12px;
-
-      .discount-percent {
-        background-color: red;
-        color: white;
-        padding: 4px 12px;
-        border-radius: 36px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-weight: 700;
-        text-align: center;
-      }
-      .price-original {
-        color: red;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        margin-left: 8px;
-        text-decoration: line-through;
-        font-weight: 400;
-      }
-    }
-
-    .current-price {
-      font-size: 24px;
-      font-weight: 700;
-      color: $color-primary;
-    }
-
     .installments {
       color: $color-primary;
 
@@ -95,7 +65,6 @@
             font-weight: normal;
             font-size: 14px;
             line-height: 150%;
-            // border-top: 1px solid $color-secondary;
           }
 
           .title-divider {

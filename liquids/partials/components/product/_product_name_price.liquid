@@ -5,19 +5,12 @@
   </div>
 
   <div class="price-info">
-    {% if product.on_sale %}
-    <div class="discount-wrapper">
-      <div class="discount-percent">
-        <span>
-          {{ product.discount_rule.amount | replace: '.', ',' | remove: ',0' }}%
-        </span>
-      </div>
-      <div class="price-original">
-        <span>{{ product.price | money_format }}</span>
-      </div>
-    </div>
-    {% endif %}
-    <p class="current-price">{{ product.sale_price | money_format }}</p>
+    {% render 'partials/components/product/price',
+      on_sale: product.on_sale,
+      discount_amount: product.discount_rule.amount,
+      price: product.price
+      sale_price: product.sale_price
+    %}
     <div class="installments">
       <div class="installments-tooltip-container">
         <span class="installments-label"
@@ -28,11 +21,11 @@
           <h4>pagamento no cartão de crédito</h4>
           <div class="divider title-divider"></div>
           {% for installment in product.installments %}
-          <p id="installment installment-{{ installment.number }}">
-            <span>
+          <p class="installment-{{ installment.number }}">
+            <span class="installment-values">
               {{ installment.number }}x
               {{ installment.price | money_format }}
-            </span>
+            </span class="installment-total">
             <span>Total: {{ installment.total | money_format }}</span>
           </p>
           {% endfor %}

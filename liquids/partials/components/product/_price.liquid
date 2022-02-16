@@ -1,0 +1,13 @@
+{% if on_sale %}
+  <div class="discount-wrapper">
+    <div class="discount-percent">
+      <span>
+        {{ discount_amount | round: 1 | replace: '.', ',' | remove: ',0' }}%
+      </span>
+    </div>
+    <div class="price-original">
+      <span>{{ price | money_format }}</span>
+    </div>
+  </div>
+{% endif %}
+<p class="current-price">{{ sale_price | money_format }}</p>

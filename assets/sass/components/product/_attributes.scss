@@ -32,6 +32,7 @@
     .inner {
       display: flex;
       justify-content: flex-start;
+      flex-wrap: wrap;
     }
   }
 
@@ -40,32 +41,63 @@
       display: none;
     }
 
-    input[type="radio"]:checked + .label,
-    .label:hover {
+    input[type="radio"]:checked + .label {
       .color,
       .text {
-        color: white;
+        color: $color-white;
         background-color: $color-primary;
+      }
+
+      .outside-color {
+        border: 3px solid $color-primary;
       }
     }
 
     .label {
+      border-radius: 4px;
       cursor: pointer;
       margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
 
       &.unavailable,
       &.disable {
+        cursor: default;
         opacity: 0.5;
 
-        .text,
-        .color {
-          background: linear-gradient(
-            45deg,
-            rgba(0, 0, 0, 0) 48%,
-            rgba(0, 0, 0, 0.5) 50%,
-            rgba(0, 0, 0, 0) 52%
-          );
+        .crossed {
+          width: 15px;
+          height: 15px;
+          position: relative;
+          border: 1px solid #888;
+          border-radius: 8px;
+          margin-right: 4px;
+        }
+        .crossed:after {
+          content: "";
+          border-left: 1px solid #888;
+          position: absolute;
+          transform: rotate(45deg);
+          height: 11px;
+          left: 6px;
+          top: 1px;
+        }
+
+        .crossed:before {
+          content: "";
+          border-left: 1px solid #888;
+          position: absolute;
+          transform: rotate(-45deg);
+          height: 11px;
+          left: 6px;
+          top: 1px;
+        }
+      }
+
+      &:hover {
+        color: $color-primary;
+
+        &.unavailable,
+        &.disable {
+          background-color: #0000;
         }
       }
 
@@ -80,19 +112,25 @@
         transition: all 200ms ease;
       }
 
+      .outside-color {
+        border: 3px solid $color-terciary;
+        padding: 2px;
+        border-radius: 8px;
+        height: 36px;
+      }
+
       .color {
         display: inline-block;
         width: 100%;
-        height: 1.625rem;
-        width: 1.625rem;
+        height: 26px;
+        width: 26px;
         border-radius: 4px;
         position: relative;
-        border: 2px solid white;
         box-shadow: 0 0 5px #d1d1d1;
         transition: all 200ms ease;
 
         &.is-white {
-          border-color: #bfbebe;
+          border-color: #888;
         }
 
         .tooltip {

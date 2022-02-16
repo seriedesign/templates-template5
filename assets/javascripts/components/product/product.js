@@ -1,6 +1,7 @@
 import { variants } from '../product/content/variants.js';
 import { info } from '../product/content/info.js';
 import { notify } from '../product/content/notify.js';
+import { shipping } from './content/shipping.js';
 
 import '../product/content/zoom.min.js';
 
@@ -21,7 +22,7 @@ export const product = {
       imagesWithoutSkus.removeClass('inactive').addClass('active');
       thumbsWithoutSkus.removeClass('inactive').addClass('active');
     } else {
-      for (const i = 0; i < variants.length; i++) {
+      for (let i = 0; i < variants.length; i++) {
         if (variants[i].main) {
           this.sliderProduct
             .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
@@ -80,13 +81,59 @@ export const product = {
       gallery.slideTo($(this).index('[data-image-thumb]:visible'));
     });
   },
+  setProductsCarousel: function () {
+    const productsCarousel = document.querySelectorAll(
+      '[data-products-carousel]'
+    );
+
+    productsCarousel.forEach((section) => {
+      const carousel = section.querySelector('.swiper');
+      const pagination = section.querySelector('.swiper-pagination');
+      const next = section.querySelector('.swiper-button-next');
+      const prev = section.querySelector('.swiper-button-prev');
+
+      new Swiper(carousel, {
+        slidesPerView: 3,
+        spaceBetween: 16,
+        watchOverflow: true,
+        breakpoints: {
+          768: {
+            slidesPerView: 3,
+            spaceBetween: 24,
+          },
+          1024: {
+            slidesPerView: 4,
+            spaceBetween: 24,
+          },
+          1440: {
+            slidesPerView: 4,
+            spaceBetween: 36,
+          },
+        },
+        mousewheel: {
+          forceToAxis: true,
+        },
+        pagination: {
+          el: pagination,
+          type: 'bullets',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: next,
+          prevEl: prev,
+        },
+      });
+    });
+  },
 
   init: function () {
     this.showFirstImages();
     this.setGallery();
+    this.setProductsCarousel();
 
     notify.init();
     variants.init();
     info.init();
+    shipping.init();
   },
 };
