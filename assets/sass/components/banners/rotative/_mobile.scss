@@ -1,5 +1,7 @@
 &.mobile {
   display: none;
+  opacity: 0;
+  visibility: hidden;
 
   .card {
     width: auto;
@@ -69,5 +71,7 @@
 
   @include media("xs") {
     display: block;
+    opacity: 1;
+    visibility: visible;
   }
 }

@@ -106,5 +106,7 @@
 
   @include media("xs") {
     display: none;
+    opacity: 0;
+    visibility: hidden;
   }
 }
