@@ -87,9 +87,13 @@ export const pagination = {
 
     if (typeof this.params != undefined) {
       if (button != null) {
-        button.addEventListener('click', () => {
-          this.getNextPage();
-        });
+        button.addEventListener(
+          'click',
+          () => {
+            this.getNextPage();
+          },
+          { passive: true }
+        );
       }
     }
   },

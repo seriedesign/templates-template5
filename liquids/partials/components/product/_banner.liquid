@@ -2,9 +2,10 @@
   <div class="image">
     <figure>
       <img 
-      class="lazy" 
-      data-src="{{ product.images[0].url | resize:'2000x' }}" 
-      alt="{{ tag.title }}"
+        class="lazy" 
+        data-src="{{ product.images[0].url | resize:'2000x' }}" 
+        alt="{{ tag.title }}"
+        loading="lazy"
       />
     </figure>
   </div>

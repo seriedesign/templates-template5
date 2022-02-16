@@ -1,4 +1,4 @@
-@import "configs/variables", "configs/mixins";
+@import "../configs/variables", "../configs/mixins";
 
 .page-tag {
   margin: auto;
@@ -32,9 +32,9 @@
       }
     }
 
-    @import "components/tags/categories/item", "components/products/grid",
-      "components/products/content/pagination", "components/filters/wrapper",
-      "components/breadcrumb";
+    @import "../components/tags/categories/item", "../components/products/grid",
+      "../components/products/content/pagination", "../components/filters/wrapper",
+      "../components/breadcrumb";
 
     > .banner {
       margin-bottom: 1.5rem;

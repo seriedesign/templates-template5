@@ -1,5 +1,7 @@
 &.mobile {
   display: none;
+  opacity: 0;
+  visibility: hidden;
 
   .card {
     width: auto;
@@ -41,6 +43,18 @@
     }
   }
 
+  figure {
+    display: block;
+    position: relative;
+    width: 375px;
+    height: 240px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
   .swiper-button-next {
     top: 35%;
   }
@@ -57,5 +71,7 @@
 
   @include media("xs") {
     display: block;
+    opacity: 1;
+    visibility: visible;
   }
 }

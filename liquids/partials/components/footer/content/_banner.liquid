@@ -3,7 +3,11 @@
 {% for banner in loaded_banners %}
   <div class="banner">
     <a href="{{ banner.file_url }}">
-      <img src="{{ banner.file_url }}" alt="{{ banner.title }}" />
+      <img 
+        src="{{ banner.file_url }}" 
+        alt="{{ banner.title }}" 
+        loading="lazy"
+      />
     </a>
   </div>
 {% endfor %}

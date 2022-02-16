@@ -39,7 +39,8 @@
           class="lazy" 
           data-src="{{ tag.image_url | resize: '80x' }}" 
           alt="{{ tag.title }}"
-        >
+          loading="lazy"
+        />
       {% else %}
         <span>
           {{ tag.title }}

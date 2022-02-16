@@ -1,6 +1,6 @@
-@import "configs/variables", "configs/mixins", "vendor/zoom/zoom",
-  "components/product/banner", "components/products/carousel",
-  "components/product/buy_together";
+@import "../configs/variables", "../configs/mixins", "../vendor/zoom/zoom",
+  "../components/product/banner", "../components/products/carousel",
+  "../components/product/buy_together";
 
 .page-product {
   margin: auto;
@@ -92,10 +92,10 @@
       z-index: 4;
     }
 
-    @import "components/product/attributes", "components/product/images",
-      "components/product/infos", "components/product/form_notify",
-      "components/product/product_name_price", "components/product/details",
-      "components/product/shipping", "components/products/content/tag";
+    @import "../components/product/attributes", "../components/product/images",
+      "../components/product/infos", "../components/product/form_notify",
+      "../components/product/product_name_price", "../components/product/details",
+      "../components/product/shipping", "../components/products/content/tag";
   }
 
   .related {

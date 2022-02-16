@@ -15,6 +15,8 @@ const home = {
         spaceBetween: 0,
         watchOverflow: true,
         autoHeight: true,
+        preloadImages: false,
+        lazy: true,
         navigation: {
           nextEl: next,
           prevEl: prev,
@@ -42,6 +44,8 @@ const home = {
         slidesPerView: 3,
         spaceBetween: 16,
         watchOverflow: true,
+        preloadImages: false,
+        lazy: true,
         breakpoints: {
           768: {
             slidesPerView: 3,

@@ -16,6 +16,7 @@
             (max-width: 767px) 480px,
             (max-width: 480px) 480px,
             (min-width: 1921px) 800px" 
+          loading="lazy"
         />
         <div class="skeleton" />
       </figure>
@@ -32,7 +33,12 @@
 
     <nav class="payment-icons">
       {% for payment in loaded_payment_icons %}
-        <img class="lazy" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}">
+        <img 
+          class="lazy" 
+          data-src="{{ payment.svg_url }}" 
+          alt="{{ payment.title }}"
+          loading="lazy"
+        />
       {% endfor %}
     </nav>
   </section>

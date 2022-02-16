@@ -4,13 +4,22 @@
 <div class="payment">
   {% for banner in loaded_banners %}
     <a href="/">
-      <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
+      <img 
+        src="{{ banner.file_url }}" 
+        alt="{{ current_shop.name }}" 
+        loading="lazy"
+      />
     </a>
   {% endfor %}
 
   <nav class="payment-icons">
     {% for payment in loaded_payment_icons %}
-      <img class="lazy" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}">
+      <img 
+        class="lazy" 
+        data-src="{{ payment.svg_url }}" 
+        alt="{{ payment.title }}"
+        loading="lazy"
+      />
     {% endfor %}
   </nav>
 </div>

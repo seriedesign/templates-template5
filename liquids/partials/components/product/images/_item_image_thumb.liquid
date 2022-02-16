@@ -2,7 +2,12 @@
 
 <div class="image-thumb swiper-slide" {{ data_skus }} data-image-thumb>
   <figure>
-    <img class="lazy" data-src="{{ image.url | resize: '100x100' }}" alt="{{ product.name }}" />
+    <img 
+      class="lazy" 
+      data-src="{{ image.url | resize: '100x100' }}" 
+      alt="{{ product.name }}"
+      loading="lazy" 
+    />
   </figure>
 </div>
 

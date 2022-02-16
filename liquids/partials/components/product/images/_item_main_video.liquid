@@ -15,6 +15,14 @@
 
 <div class="item-image video-{{ forloop.index0 }} {{ class_without_sku }} inactive swiper-slide" {{ data_skus }} data-image id="product-{{ forloop.index0 }}-video">
   <div class="video-container">
-    <iframe src="{{ video.embed_url }}" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <iframe 
+      loading="lazy" 
+      class="lazy" 
+      data-src="{{ video.embed_url }}" 
+      frameborder="0" 
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen
+    >
+    </iframe>
   </div>
 </div>
