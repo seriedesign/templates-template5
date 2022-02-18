@@ -1,3 +1,5 @@
+import Swiper, { Navigation, Pagination, FreeMode }  from 'swiper';
+
 import { variants } from '../product/content/variants.js';
 import { info } from '../product/content/info.js';
 import { notify } from '../product/content/notify.js';
@@ -50,6 +52,7 @@ export const product = {
     }
 
     const gallery = new Swiper('.swiper[data-main-slider]', {
+      modules: [Navigation],
       slidesPerView: 1,
       spaceBetween: 0,
       preloadImages: false,
@@ -63,6 +66,7 @@ export const product = {
     });
 
     new Swiper('.swiper[data-slider-thumbs]', {
+      modules: [Navigation, FreeMode],
       spaceBetween: 10,
       slidesPerView: 5,
       freeMode: true,
@@ -91,12 +95,12 @@ export const product = {
     );
 
     productsCarousel.forEach((section) => {
-      const carousel = section.querySelector('.swiper');
       const pagination = section.querySelector('.swiper-pagination');
       const next = section.querySelector('.swiper-button-next');
       const prev = section.querySelector('.swiper-button-prev');
 
-      new Swiper(carousel, {
+      new Swiper('.swiper', {
+        modules: [Navigation, Pagination],
         slidesPerView: 3,
         spaceBetween: 16,
         preloadImages: false,

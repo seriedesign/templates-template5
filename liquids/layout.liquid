@@ -65,11 +65,11 @@
     </div>
 
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
-    <script src="{{ 'mmenu.js' | javascript_path }}"></script>
-    <script src="{{ 'swiper-bundle.min.js' | javascript_path }}"></script>
     <script src="{{ 'main.js' | javascript_path }}"></script>
 
     {{ content_for_body }}
+
+    <div id="component-cart-drawer" />
 
     <script>
       window.lazyLoadOptions = {

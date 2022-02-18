@@ -1,5 +1,5 @@
 @import "./variables", "./mixins";
-
+@import url("https://template5.vnda.dev/components/cart-drawer.v12.css");
 @import "../../node_modules/mmenu-js/src/mmenu.scss";
 
 $themeColor: $color-primary;
@@ -7,7 +7,8 @@ $colors: ("white" : white, "black" : $color-primary);
 @import "../../node_modules/swiper/swiper.scss";
 @import "../../node_modules/swiper/modules/navigation/navigation.scss";
 @import "../../node_modules/swiper/modules/pagination/pagination.scss";
-@import "../../node_modules/swiper/modules/effect-fade/effect-fade.scss";
+@import "../../node_modules/swiper/modules/free-mode/free-mode.scss";
+
 
 .swiper-button-next,
 .swiper-button-prev {

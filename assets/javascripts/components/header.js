@@ -1,3 +1,7 @@
+import Mmenu from 'mmenu-js';
+
+import { isMobile } from '../utils/mobile.js';
+
 export const header = {
   cart: {
     count: {
@@ -82,7 +86,7 @@ export const header = {
   },
   menu: {
     setMenuMobile: function () {
-      $('.menu-mobile').mmenu(
+      const mmenu = new Mmenu('.menu-mobile', 
         {
           slidingSubmenus: false,
           offCanvas: {
@@ -104,7 +108,6 @@ export const header = {
         event.preventDefault();
 
         const menu = $('.menu-mobile');
-        const mmenu = menu.data('mmenu');
 
         if (menu.hasClass('mm-opened') || menu.hasClass('mm-menu_opened')) {
           mmenu.close();
@@ -115,8 +118,10 @@ export const header = {
         }
       });
     },
-    init: function () {
-      this.setMenuMobile();
+    init: function () {  
+      if(isMobile()) {
+        this.setMenuMobile();
+      }
     },
   },
   init: function () {
