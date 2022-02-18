@@ -2,7 +2,6 @@ import Swiper, { Navigation, Pagination } from 'swiper';
 
 import { pagination } from '../components/products/content/pagination.js';
 
-
 const home = {
   setBannerRotative: () => {
     const bannerRotative = document.querySelectorAll('[data-banner-rotative]');
@@ -32,8 +31,6 @@ const home = {
         },
       });
     });
-
-    console.log(bannerRotative)
   },
   setProductsCarousel: function () {
     const productsCarousel = document.querySelectorAll(
