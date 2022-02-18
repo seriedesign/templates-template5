@@ -7,7 +7,7 @@ export const shipping = {
     const inputValue = shippingBox.find('[name=cep]');
     const btnSubmit = shippingBox.find('[type=submit]');
     const printResults = shippingBox.find('[data-list-shipping]');
-    let zipcode = '';
+    let zip = '';
 
     inputValue.on('input', function (e) {
       const x = e.target.value.replace(/\D/g, '').match(/(\d{0,5})(\d{0,3})/);
@@ -22,20 +22,18 @@ export const shipping = {
         .find('[name=quantity]')
         .val();
 
-      zipcode = inputValue.val();
-      zipcode = zipcode.replace('-', '');
+      zip = inputValue.val();
+      zip = zip.replace('-', '');
 
-      if (zipcode.length == 8) {
+      const data = { sku, quantity, zip };
+
+      if (zip.length == 8) {
         $.ajax({
           url: '/frete_produto',
           cache: false,
           type: 'POST',
           dataType: 'json',
-          data: {
-            sku: sku,
-            zip: zipcode,
-            quantity: quantity,
-          },
+          data,
           beforeSend: function () {
             const progressText = btnSubmit.attr('text-progress');
             btnSubmit.html(progressText);

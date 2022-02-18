@@ -41,12 +41,12 @@
     input {
       border: 2px solid $color-primary;
       border-radius: 4px;
-      width: 100%;
+      width: 60%;
       padding: 12px;
 
       @include media("md") {
         height: 32px;
-        padding: 0 24px;
+        padding: 0 12px;
       }
 
       @include media("sm") {
@@ -54,28 +54,40 @@
       }
 
       @include media("xs") {
-        width: 65%;
+        width: 60%;
       }
     }
+
     button {
       border: 2px solid $color-primary;
-      border-radius: 4px;
       background-color: $color-white;
       color: $color-primary;
-      padding: 12px 32px;
+
+      border-radius: 4px;
+      padding: 0 24px;
+      margin-left: 8px;
+      font-weight: 700;
+      width: 40%;
+
       text-transform: uppercase;
       transition: all 300ms ease;
       cursor: pointer;
-      margin-left: 8px;
-      font-weight: 700;
 
       @include media("md") {
         height: 32px;
-        padding: 0 24px;
+        padding: 0 12px;
       }
 
       @include media("sm") {
         width: 50%;
+      }
+
+      @include media("xs") {
+        width: 40%;
+      }
+
+      @include media("xxs") {
+        width: 60%;
       }
 
       &:hover {
