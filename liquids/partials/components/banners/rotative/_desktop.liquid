@@ -41,27 +41,39 @@
               {% if video_url %}
                 <div class="video">
                   <iframe 
-                    loading="lazy"
-                    class="lazy" 
-                    data-src="{{ video_url }}" 
+                    {% if forloop.first == true %}
+                      src="{{ video_url }}"
+                    {% else %}
+                      class="lazy" 
+                      data-src="{{ video_url }}"
+                      loading="lazy" 
+                    {% endif %}
                     frameborder="0" 
                     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen
                   >
                   </iframe>
                   
-                  <div class="skeleton"></div>
+                  {% if forloop.first != true %}
+                    <div class="skeleton"></div>
+                  {% endif %}
                 </div>
               {% endif %}
             {% else %}
               <figure>
                 <img 
-                  class="lazy" 
-                  data-src="{{ banner.file_url | resize:'2000x' }}" 
+                  {% if forloop.first == true %}
+                    src="{{ banner.file_url }}"
+                  {% else %}
+                    class="lazy" 
+                    data-src="{{ banner.file_url | resize:'2000x' }}" 
+                    loading="lazy"
+                  {% endif %}
                   alt="{{ banner.title }}"
-                  loading="lazy"
                 />
-                <div class="skeleton"></div>
+                {% if forloop.first != true %}
+                  <div class="skeleton"></div>
+                {% endif %}
               </figure>
 
               <div class="card"> 

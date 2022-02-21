@@ -1,8 +1,8 @@
 import { header } from '../../../components/header.js';
 
 export const info = {
-  addToCartOpenCartpopup: true,
-  addToCartOpenCartpopupMobile: true,
+  addToCartOpenCartPopup: true,
+  addToCartOpenCartPopupMobile: true,
   validate: function (form) {
     const selector = form.find('[data-action="add-cart"]');
 
@@ -87,7 +87,7 @@ export const info = {
       }, 3500);
 
       if ($('body').width() > 768) {
-        if (this.addToCartOpenCartpopup) {
+        if (this.addToCartOpenCartPopup) {
           header.cart.load(result);
           header.cart.show();
         } else {
@@ -96,7 +96,7 @@ export const info = {
           }, 150);
         }
       } else {
-        if (this.addToCartOpenCartpopupMobile) {
+        if (this.addToCartOpenCartPopupMobile) {
           header.cart.load(result);
           header.cart.show();
         } else {

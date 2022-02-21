@@ -7,7 +7,7 @@ window.addEventListener(
     let page = $('body').data('page');
 
     pages.init();
-
+    
     if (page !== 'page') {
       (await import(`./pages/${page}`)).default.init();
     } else {

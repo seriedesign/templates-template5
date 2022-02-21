@@ -1,3 +1,5 @@
+import Swiper, { Navigation, Pagination } from 'swiper';
+
 import { pagination } from '../components/products/content/pagination.js';
 
 const home = {
@@ -11,6 +13,7 @@ const home = {
       const prev = section.querySelector('.swiper-button-prev');
 
       new Swiper(carousel, {
+        modules: [Navigation, Pagination],
         slidesPerView: 1,
         spaceBetween: 0,
         watchOverflow: true,
@@ -41,6 +44,7 @@ const home = {
       const prev = section.querySelector('.swiper-button-prev');
 
       new Swiper(carousel, {
+        modules: [Navigation, Pagination],
         slidesPerView: 3,
         spaceBetween: 16,
         watchOverflow: true,
