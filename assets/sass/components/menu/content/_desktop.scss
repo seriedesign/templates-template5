@@ -1,5 +1,5 @@
 .menu {
-  margin-bottom: 2.085rem;
+  position: relative;
 
   @include media("sm") {
     display: none;
@@ -20,6 +20,7 @@
     & > li {
       margin: 0 10px;
       z-index: 1;
+      padding: 25px 0;
   
       > a,
       > h2 {
@@ -105,8 +106,10 @@
         transition: all 300ms ease;
         background-color: white;
         border-bottom: 1px solid #efeaea;
+        border-top: 1px solid #efeaea;
         pointer-events: none;
-        padding: 4rem 5%;
+        padding: 2rem 5%;
+        top: 100%;
   
         .arrow {
           font-size: 0.75rem;

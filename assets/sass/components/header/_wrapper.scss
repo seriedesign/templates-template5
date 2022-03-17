@@ -1,11 +1,42 @@
 .header {
-  > div {
-    margin: 2.085rem 0;
+  padding-top: 2.085rem;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  transition: .3s;
+
+  &:not(.on-top) {
+    padding-top: 0rem;
+    .content {
+      position: relative;
+    }
+    .search{
+      display: none;
+    }
+    .hamburger-logo{
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 9;
+    }
+    .actions{
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 9;
+      height: 70px;
+    }
   }
 
   .content {
     display: flex;
     justify-content: space-between;
+
+    .hamburger-logo{
+      transition: .3s;
+      width: 15%;
+    }
 
     @include media("sm") {
       flex-wrap: wrap;

@@ -1,5 +1,5 @@
 <header class="header" id="header">
-  <div class="content">
+  <div class="container content">
     <div class="hamburger-logo">
       {% render "partials/components/menu/icon" %}
       
@@ -18,5 +18,11 @@
       account_url: account_url
     %}
   </div>
+  {% render 'partials/components/menu/wrapper', 
+    template: template, 
+    search_url: search_url, 
+    account_url: account_url, 
+    img_logo: img_logo
+  %}
 </header>
   

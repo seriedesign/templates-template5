@@ -1,5 +1,6 @@
 import { pages } from './pages/main.js';
 import { INSTITUCIONAL } from './utils/constants.js';
+import FixedHeader from './common/fixedHeader';
 
 window.addEventListener(
   'DOMContentLoaded',
@@ -7,6 +8,7 @@ window.addEventListener(
     let page = $('body').data('page');
 
     pages.init();
+    FixedHeader.init();
     
     if (page !== 'page') {
       (await import(`./pages/${page}`)).default.init();
