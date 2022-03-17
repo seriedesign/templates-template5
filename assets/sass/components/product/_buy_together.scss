@@ -25,17 +25,15 @@
   .products {
     display: grid;
     grid-template-rows: 1fr;
-    grid-template-columns: auto 3% auto 3% auto 3% auto;
+    grid-template-columns: 22% 4% 22% 4% 22% 4% 22%;
     align-items: center;
     justify-items: center;
     row-gap: 10px;
-    column-gap: 5px;
-
-    grid-template-areas: "card-product symbol card-product symbol card-product symbol result";
+    width: 100%;
 
     @include media("sm") {
       grid-template-columns: 100%;
-      grid-template-rows: none;
+      grid-template-rows: auto;
       width: 100%;
       justify-items: start;
     }
@@ -44,13 +42,13 @@
       display: flex;
       flex-direction: column;
       transition: all 300ms ease;
-      max-width: 300px;
       overflow: hidden;
+      width: 100%;
+      height: 100%;
 
       @include media("sm") {
         flex-direction: row;
         align-items: center;
-        max-width: none;
       }
 
       &:hover .image .images figure:nth-child(2) {
@@ -68,28 +66,14 @@
       }
 
       .image {
-        position: relative;
         margin-bottom: 1.071rem;
-        height: 300px;
-        width: 300px;
-        object-fit: cover;
+        height: 100%;
+        width: 100%;
 
-        @include media("md") {
-          height: 220px;
-          width: 220px;
-        }
         @include media("sm") {
-          height: 340px;
-          width: 340px;
+          width: 45vw;
+          height: 45vw;
           margin-bottom: 0;
-        }
-        @include media("xs") {
-          height: 165px;
-          width: 165px;
-        }
-        @include media("xxs") {
-          height: 125px;
-          width: 125px;
         }
 
         overflow: hidden;
@@ -117,6 +101,7 @@
               width: 100%;
               height: 100%;
               object-fit: cover;
+              object-position: center;
             }
           }
         }
@@ -136,7 +121,11 @@
             color: $color-primary;
             text-decoration: none;
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
+
+            @include media("sm") {
+              font-size: 1rem;
+            }
 
             &:hover {
               color: $color-secondary;
@@ -144,30 +133,33 @@
             }
           }
         }
+
+        .price {
+          font-size: 1.25rem;
+          @include media("sm") {
+            font-size: 0.875rem;
+          }
+        }
       }
     }
 
     .symbol {
-      height: 15px;
-      width: 15px;
-      z-index: -1;
+      height: 1.34rem;
+      width: 1.34rem;
+      border-radius: 15px;
+      background-color: #f5f5fb;
+
+      z-index: 3;
       bottom: 40px;
       position: relative;
 
       @include media("sm") {
         bottom: 0;
-        position: inherit;
         justify-self: center;
       }
     }
 
     .plus {
-      position: relative;
-      height: 30px;
-      width: 30px;
-      border-radius: 15px;
-      background-color: #f5f5fb;
-
       &:before,
       &:after {
         content: "";
@@ -175,9 +167,9 @@
 
         border-radius: 2px;
         position: absolute;
-        height: 20px;
-        left: 14px;
-        top: 5px;
+        height: 0.8rem;
+        left: 8px;
+        top: 4px;
       }
 
       &:after {
@@ -185,12 +177,6 @@
       }
     }
     .equal {
-      position: relative;
-      height: 30px;
-      width: 30px;
-      border-radius: 15px;
-      background-color: #f5f5fb;
-
       &:before,
       &:after {
         content: "";
@@ -198,20 +184,23 @@
         transform: rotate(90deg);
         border-radius: 2px;
         position: absolute;
-        height: 16px;
-        left: 14px;
-        top: 4px;
+        height: 0.8rem;
+        left: 8px;
+      }
+
+      &:before {
+        top: 2px;
       }
 
       &:after {
-        top: 11px;
+        top: 6px;
       }
     }
 
     .result {
       justify-self: center;
       position: relative;
-      bottom: 0.5rem;
+      bottom: 3rem;
 
       @include media("sm") {
         display: flex;
@@ -241,11 +230,13 @@
         font-weight: 500;
         font-size: 1rem;
         line-height: 120%;
+        align-items: center;
+        white-space: nowrap;
 
         background-color: $color-secondary;
         color: $color-white;
         border-radius: 4px;
-        padding: 8px 32px;
+        padding: 8px 8px;
 
         & > *:not(:first-child) {
           margin-left: 8px;
