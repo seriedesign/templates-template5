@@ -40,7 +40,7 @@
 {% assign current_product = product %} 
 {% assign tag_medidas = product.tags | where: 'type', 'guia-medidas' | first %}
 
-<div class="product-section" data-section-product>
+<div class="container product-section" data-section-product>
   <div class="mobile-only">
     {% render 'partials/components/product/product_name_price', 
     product: product 
@@ -62,7 +62,8 @@
       descricao_curta: descricao_curta, 
       descricao_parts: descricao_parts,
       tag_medidas: tag_medidas, 
-      current_shop: current_shop
+      current_shop: current_shop,
+      home_url: home_url
     %}
   </div>
   {% render 'partials/components/product/details',
@@ -70,14 +71,16 @@
   %}
 </div>
 
-{% render 'partials/components/product/banner',
-  product: product
-%}
+<div class="container">
+  {% render 'partials/components/product/banner',
+    product: product
+  %}
 
-{% render 'partials/components/product/buy_together',
-  current_product: product
-%}
+  {% render 'partials/components/product/buy_together',
+    current_product: product
+  %}
 
-{% render 'partials/components/products/carousel', 
-  tag_type: 'home-produtos'
-%}
+  {% render 'partials/components/products/carousel', 
+    tag_type: 'home-produtos'
+  %}
+</div>

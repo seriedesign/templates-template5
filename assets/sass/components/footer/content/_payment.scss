@@ -7,7 +7,10 @@
   .payment-icons {
     display: flex;
     width: 25%;
-    justify-content: space-around;
+    justify-content: flex-end;
+    img{
+      margin-left: 5px;
+    }
   }
 
   svg {

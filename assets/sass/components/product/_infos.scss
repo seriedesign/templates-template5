@@ -180,7 +180,9 @@
     flex-direction: column;
     .social-media {
       display: flex;
-
+      .icon{
+        stroke-width: 1.5px;
+      }
       & > *:not(:first-child) {
         margin-left: 12px;
       }

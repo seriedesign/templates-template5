@@ -1,6 +1,11 @@
 @import "../../configs/variables", "../../configs/mixins";
 
 .banner {
+  margin-bottom: 8.4rem;
+
+  @include media("md") {
+    margin-bottom: 5.8rem;
+  }
   &.rotative {
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);

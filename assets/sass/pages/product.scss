@@ -3,28 +3,6 @@
   "../components/product/buy_together";
 
 .page-product {
-  margin: auto;
-
-  @media screen and (max-width: $xlg-media-query) {
-    max-width: calc(100vw - 600px);
-  }
-
-  @media screen and (max-width: $lg-media-query) {
-    max-width: calc(100vw - 128px);
-  }
-
-  @media screen and (max-width: $md-media-query) {
-    max-width: calc(100vw - 72px);
-  }
-
-  @media screen and (max-width: $xs-media-query) {
-    max-width: calc(100vw - 32px);
-  }
-
-  @media screen and (max-width: $xxs-media-query) {
-    max-width: calc(100vw - 32px);
-  }
-
   .divider {
     margin: 40px 0;
     height: 1px;
@@ -34,10 +12,7 @@
 
   .product-section {
     width: 100%;
-    margin-left: auto;
-    margin-right: auto;
     padding: 3.214rem 0 0;
-    max-width: 1320px;
     row-gap: 40px;
     margin-bottom: 0;
 
@@ -105,7 +80,7 @@
   }
 
   main {
-    > div {
+    > .container:not(.product-section) > div {
       margin-bottom: 8.75rem;
 
       @include media("md") {

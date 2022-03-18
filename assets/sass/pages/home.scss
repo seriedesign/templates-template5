@@ -2,7 +2,7 @@
 
 .page-home {
   main {
-    > div {
+    .container > div {
       margin-bottom: 8.4rem;
 
       @include media("md") {

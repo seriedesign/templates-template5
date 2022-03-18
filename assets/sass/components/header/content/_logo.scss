@@ -1,5 +1,7 @@
 .logo {
   max-width: 15rem;
+  margin: .67em 0;
+  font-size: 2em;
 
   @include media("sm") {
     max-width: 9.286rem;
