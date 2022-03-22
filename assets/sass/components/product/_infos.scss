@@ -6,7 +6,7 @@
   margin-left: 2rem;
   color: $color-primary;
 
-  @include media("sm") {
+  @include media("xs") {
     margin: 0;
     max-width: 100%;
   }
@@ -160,7 +160,7 @@
             font-size: 14px;
           }
 
-          @include media("sm") {
+          @include media("xs") {
             flex: 1;
             padding: 0 4px;
           }

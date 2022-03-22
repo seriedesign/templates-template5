@@ -1,35 +1,28 @@
-.price {
-  > * {
-    margin-bottom: 0.8rem;
-
-    &:last-child {
-      margin-bottom: auto;
-    }
+.cmp-price-container {
+  p {
+    font-size: 1.134rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .cmp-price-sold-out ~ *,
+  .cmp-price-original-price-prefix,
+  .cmp-price-sale-price-prefix,
+  .cmp-price-slip-discount {
+    display: none;
   }
 
-  * {
-    @include media("sm") {
-      display: block;
-    }
+  .cmp-price-sale-price{
+    text-decoration: none;
   }
 
-  h2 {
-    > * {
-      margin-right: 0.6rem;
-    }
-
-    ins {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: $color-primary;
-    }
+  .cmp-price-original-price {
+    opacity: 0.7;
+    font-size: 0.857rem;
+    text-decoration: line-through;
+    margin-right: 5px;
   }
-
-  .installments {
-    ins {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: $color-primary;
-    }
+  .cmp-price-installments{
+    opacity: 0.7;
+    font-size: 0.857rem;
   }
 }

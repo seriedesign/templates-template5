@@ -29,7 +29,7 @@
   }
 
   .banner.full.item {
-    @include media("sm") {
+    @include media("xs") {
       .card {
         position: absolute;
       }
@@ -41,7 +41,7 @@
     margin-right: auto;
     display: flex;
 
-    @include media("sm") {
+    @include media("xs") {
       flex-direction: column;
 
       figure {

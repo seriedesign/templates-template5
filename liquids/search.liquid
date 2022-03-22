@@ -4,44 +4,26 @@
 {% getparam 'q' as params_search %}
 
 {% head %}
-  <title>Busca por {{ params_search }} - {{ current_shop.name }}</title>
-
-  <link rel="stylesheet" type="text/css" href="/pages/search.css" inline>
+  <link rel="stylesheet" type="text/css" href="/pages/tag.css" inline>
+  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% load_products q: params_search per_page: 24 sort: params_sort %}
 
-{% render "partials/components/breadcrumb" %}
-
-<div class="actions">
-  <button data-action="open-filter">
-    FILTRAR
-  </button>
+<div class="container">
+  {% render "partials/components/breadcrumb" %} 
+  <div class="content">
+    {% render 'partials/components/products/grid', 
+      products: products,
+      per_page: 24,
+      show_empty_state: true,
+      params_sort: params_sort,
+      params_sort: params_sort,
+      params_type: params_type,
+      params_property: params_property,
+      search_url: search_url,
+      pagination: pagination,
+      infinity: true
+    %}
+  </div>
 </div>
-<div class="content">
-  {% render "partials/components/filters/wrapper", 
-    aggregations: aggregations, 
-    sort_options: sort_options, 
-    current_shop: current_shop,
-    params_search: params_search
-  %}
-
-  {% render 'partials/components/products/grid', 
-    per_page: 24,
-    show_empty_state: true,
-    pagination: true,
-    products: products,
-    params_sort: params_sort,
-    params_type: params_type,
-    params_property: params_property,
-    params_search: params_search,
-    search_url: search_url,
-    pagination: pagination,
-    infinity: true
-  %}
-</div>
-
-
-
-
-

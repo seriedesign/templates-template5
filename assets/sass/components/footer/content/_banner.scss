@@ -6,7 +6,7 @@
   left: 4rem;
   top: -2rem;
 
-  @include media("sm") {
+  @include media("xs") {
     right: 2rem;
     left: auto;
     top: -1rem;

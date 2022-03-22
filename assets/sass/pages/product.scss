@@ -31,7 +31,7 @@
       margin-bottom: 80px;
     }
 
-    @include media("sm") {
+    @include media("xs") {
       margin-bottom: 0;
       padding: 0;
       grid-template-areas:
@@ -50,14 +50,14 @@
 
     .mobile-only {
       display: none;
-      @include media("sm") {
+      @include media("xs") {
         display: block;
       }
     }
 
     .desktop-only {
       display: block;
-      @include media("sm") {
+      @include media("xs") {
         display: none;
       }
     }

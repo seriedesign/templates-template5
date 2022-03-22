@@ -19,7 +19,7 @@
         margin: 2.5rem 0;
       }
 
-      @include media("sm") {
+      @include media("xs") {
         .content {
           h1 {
             font-size: 1.6rem;

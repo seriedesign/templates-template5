@@ -3,8 +3,8 @@
 .banner {
   margin-bottom: 8.4rem;
 
-  @include media("md") {
-    margin-bottom: 5.8rem;
+  @include media("xs") {
+    margin-bottom: 5rem;
   }
   &.rotative {
     margin-left: calc(50% - 50vw);

@@ -1,6 +1,12 @@
 @import "../configs/variables", "../configs/mixins";
 
-.page-tag {
+@import "../components/tags/categories/item", 
+        "../components/products/grid",
+        "../components/products/content/pagination", 
+        "../components/filters/wrapper",
+        "../components/breadcrumb";
+
+.page-tag, .page-search {
   main {
     > div {
       margin-bottom: 5.4rem;
@@ -9,10 +15,6 @@
         margin-bottom: 2.6rem;
       }
     }
-
-    @import "../components/tags/categories/item", "../components/products/grid",
-      "../components/products/content/pagination", "../components/filters/wrapper",
-      "../components/breadcrumb";
 
     .banner {
       margin-bottom: 1.5rem;
@@ -29,7 +31,7 @@
         height: 2rem;
       }
 
-      @include media("sm") {
+      @include media("xs") {
         display: block;
         margin-bottom: 1.5rem;
       }
@@ -47,7 +49,7 @@
           display: flex;
         }
 
-        @include media("sm") {
+        @include media("xs") {
           display: none;
           position: absolute;
           margin-right: 0;
@@ -77,20 +79,22 @@
 
       .products {
         &.grid {
-          width: 80%;
+          width: 100%;
 
           .content {
+            @include media('xs'){
+              width: 100%;
+            }
             > div {
               flex: 0 0 24%;
             }
           }
 
-          @include media("sm") {
-            width: auto;
-          }
-
           @include media("xs") {
             .content {
+              width: 100%;
+              flex: auto;
+              flex-direction: row;
               > div {
                 flex: 0 0 48%;
               }

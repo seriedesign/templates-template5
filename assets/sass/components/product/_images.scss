@@ -14,7 +14,7 @@
   width: 100%;
 
   .swiper-wrapper {
-    @include media("sm") {
+    @include media("xs") {
       width: 0;
     }
   }
@@ -98,7 +98,7 @@
     }
   }
 
-  @include media("sm") {
+  @include media("xs") {
     width: 100%;
     padding-right: 0;
 

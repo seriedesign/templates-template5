@@ -1,41 +1,87 @@
-<div class="filters">    
-  <button data-action="open-filter">
-    <svg class="icon">
-      <use xlink:href="#icon-close"/>
-    </svg>
-  </button>
-  
-  <form method="get">
-    {%if params_search != blank %}
-      {% render 'partials/components/filters/content/params_search',
-        params_search: params_search 
-      %}
-    {% endif %}
+<nav class="product-list-filters">    
+  <div id="component-products-filter-vertical-root"></div>
+</nav>
 
-    {% render 'partials/components/filters/content/select', 
-      sort_options: sort_options 
-    %}
+{% body %}
+  <script src="{{ 'products-filter.v6.js' | component_path }}"></script>
 
-    {% render 'partials/components/filters/content/sort', 
-      sort_options: sort_options 
-    %}
+  {% if aggregations.types.categoria != blank %}
+    {% capture tags %}
+      tags: [
+        {
+          title: "Categoria",
+          type: "categoria",
+          style: "list",
+          options: {{ aggregations.types.categoria | to_json }},
+        },
+      ],
+    {% endcapture %}
+  {% endif %}
 
-    {% render 'partials/components/filters/content/size', 
-      aggregations: aggregations, 
-      settings_attributes: settings_attributes 
-    %}
+  {% if aggregations.properties.property1 != blank %}
+    {% capture property1 %}
+      {
+        title: "Cor",
+        property: "property1",
+        style: "colors",
+        colorsProps: {
+          showTitle: true,
+          showColor: true,
+        },
+        options: {{ aggregations.properties.property1 | to_json }}
+      },
+    {% endcapture %}
+  {% endif %}
 
-    {% render 'partials/components/filters/content/color', 
-      aggregations: aggregations, 
-      settings_attributes: settings_attributes 
-    %}
+  {% if aggregations.properties.property2.size > 0 %}
+    {% capture property2 %}
+      {
+        title: "Tamanho",
+        property: "property2",
+        style: "list",
+        options: {{ aggregations.properties.property2 | to_json }},
+      },
+    {% endcapture %}
+  {% endif %}
 
-    {% render 'partials/components/filters/content/type', 
-      aggregations: aggregations 
-    %}
+  {% if aggregations.properties.property3.size > 0 %}
+    {% capture property3 %}
+      {
+        title: "Tecido",
+        property: "property3",
+        style: "list",
+        options: {{ aggregations.properties.property3 | to_json }},
+      },
+    {% endcapture %}
+  {% endif %}
 
-    {% render 'partials/components/filters/content/price', 
-      aggregations: aggregations 
-    %}
-  </form>
-</div>
+  {% if aggregations.min_price != nil and aggregations.max_price != nil and aggregations.min_price != aggregations.max_price %}
+    {% capture price %}
+      price: [{{ aggregations.min_price }}, {{ aggregations.max_price }}],
+    {% endcapture %}
+  {% endif %}
+
+  {% assign hasSort = false %}
+  {% if template == 'tag' %}
+    {% assign hasSort = true %}
+  {% endif %}
+
+  <script>
+    window.addEventListener('load', function() {
+      window.componentFilters = new Vnda.Component.ProductsFilter({
+        mode: "vertical",
+        hasSort: {{ hasSort }},
+        resetMode: "all",
+        filterOnClick: false,
+        {{ tags }}
+        properties: [
+          {{ property1 }}
+          {{ property2 }}
+          {{ property3 }}
+        ],
+        {{ price }}
+      });
+      componentFilters.render(document.getElementById("component-products-filter-vertical-root"));
+    });
+  </script>
+{% endbody %}

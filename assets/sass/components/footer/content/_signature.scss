@@ -15,12 +15,12 @@
     text-align: right;
     margin: 0;
 
-    @include media("sm") {
+    @include media("xs") {
       text-align: center;
     }
   }
 
-  @include media("sm") {
+  @include media("xs") {
     flex-direction: column;
     text-align: center;
 

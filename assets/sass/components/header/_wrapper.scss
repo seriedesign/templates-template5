@@ -5,6 +5,9 @@
   top: 0;
   z-index: 9;
   transition: .3s;
+  @include media('xs'){
+    padding-top: 0;
+  }
 
   &:not(.on-top) {
     padding-top: 0rem;
@@ -19,6 +22,9 @@
       top: 0;
       left: 0;
       z-index: 9;
+      @include media('xs'){
+        position: relative;
+      }
     }
     .actions{
       position: absolute;
@@ -26,6 +32,9 @@
       right: 0;
       z-index: 9;
       height: 70px;
+      @include media('xs'){
+        position: relative;
+      }
     }
   }
 
@@ -36,9 +45,12 @@
     .hamburger-logo{
       transition: .3s;
       width: 15%;
+      @include media('xs'){
+        width: 85%;
+      }
     }
 
-    @include media("sm") {
+    @include media("xs") {
       flex-wrap: wrap;
       flex-direction: row;
       align-items: center;

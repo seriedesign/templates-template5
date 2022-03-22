@@ -1,7 +1,7 @@
 @import "./price";
 
 .product-name-price {
-  @include media("sm") {
+  @include media("xs") {
     margin-left: 0px;
     margin-bottom: 40px;
   }

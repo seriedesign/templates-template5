@@ -103,7 +103,7 @@ a {
   padding-bottom: 2.143rem;
   margin-bottom: 2.143rem;
 
-  @include media("sm") {
+  @include media("xs") {
     padding-bottom: 0;
     margin-bottom: 0;
   }
@@ -133,13 +133,13 @@ a {
 .visible-xs {
   display: none !important;
 
-  @include media("sm") {
+  @include media("xs") {
     display: block !important;
   }
 }
 
 .hidden-xs {
-  @include media("sm") {
+  @include media("xs") {
     display: none !important;
   }
 }
@@ -151,7 +151,7 @@ a {
   margin-bottom: 1.286rem;
   margin-top: 0;
 
-  @include media("sm") {
+  @include media("xs") {
     font-size: 1.786rem;
     line-height: 2.5rem;
   }

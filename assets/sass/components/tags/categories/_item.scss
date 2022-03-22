@@ -89,7 +89,7 @@
     height: 100%;
   }
 
-  @include media("sm") {
+  @include media("xs") {
     .card {
       position: initial;
       align-items: flex-start;

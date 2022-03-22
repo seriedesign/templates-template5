@@ -102,7 +102,7 @@
     }
   }
 
-  @include media("sm") {
+  @include media("xs") {
     grid-template-columns: 1fr;
     grid-template-rows: 0.3fr 1fr 0.85fr;
     margin-bottom: 0;

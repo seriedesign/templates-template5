@@ -1,26 +1,22 @@
 @mixin media($point) {
-  @if $point == "md" {
-    @media (max-width: $md-media-query) {
+  @if $point == "sm" {
+    @media (min-width: 768px) {
+      @content;
+    }
+  } @else if $point == "md" {
+    @media (min-width: 992px) {
       @content;
     }
   } @else if $point == "lg" {
-    @media (max-width: $lg-media-query) {
-      @content;
-    }
-  } @else if $point == "xlg" {
-    @media (max-width: $xlg-media-query) {
-      @content;
-    }
-  } @else if $point == "sm" {
-    @media (max-width: $sm-media-query) {
+    @media (min-width: 1200px) {
       @content;
     }
   } @else if $point == "xs" {
-    @media (max-width: $xs-media-query) {
+    @media (max-width: 767px) {
       @content;
     }
   } @else if $point == "xxs" {
-    @media (max-width: $xxs-media-query) {
+    @media (max-width: 425px) {
       @content;
     }
   }

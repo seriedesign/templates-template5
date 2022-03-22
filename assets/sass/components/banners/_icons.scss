@@ -24,7 +24,7 @@
       }
     }
 
-    @include media("sm") {
+    @include media("xs") {
       flex-direction: column;
 
       > .item {

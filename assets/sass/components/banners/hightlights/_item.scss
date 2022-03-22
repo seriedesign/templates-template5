@@ -42,6 +42,11 @@
         display: flex;
         border-radius: 4px;
         font-size: 1.25rem;
+        color: $color-white;
+        transition: .3s;
+        &:hover{
+          background-color: $color-secondary;
+        }
       }
     }
   }
@@ -60,7 +65,7 @@
     height: 100%;
   }
 
-  @include media("sm") {
+  @include media("xs") {
     .card {
       align-items: flex-start;
     }

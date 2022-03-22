@@ -29,3 +29,32 @@
   font-weight: 700;
   color: $color-primary;
 }
+
+.cmp-price-container {
+  color: $color-primary;
+  font-size: 24px;
+  font-weight: 700;
+
+  .cmp-price-original-price-prefix,
+  .cmp-price-sale-price-prefix {
+    display: none
+  }
+
+  .cmp-price-sale-price {
+    display: inline-block;
+    margin-left: 0.5rem;
+    text-decoration: none;
+  }
+
+  .cmp-price-original-price {
+    opacity: .7;
+    font-size: 0.857rem;
+    text-decoration: line-through;
+    color: red;
+  }
+
+  .cmp-price-installments {
+    font-size: $font-size-small;
+    opacity: .7;
+  }
+}

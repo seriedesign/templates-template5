@@ -3,7 +3,7 @@
   margin: .67em 0;
   font-size: 2em;
 
-  @include media("sm") {
+  @include media("xs") {
     max-width: 9.286rem;
     margin-left: 1rem;
   }

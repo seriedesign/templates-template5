@@ -36,8 +36,13 @@
     color: $color-primary;
     padding: 0.5rem;
     align-items: center;
+    transition: .3s;
+    &:hover{
+      background: $color-primary;
+      color: $color-white;
+    }
 
-    @include media("sm") {
+    @include media("xs") {
       width: 100%;
     }
   }
@@ -46,7 +51,7 @@
     text-decoration: underline;
   }
 
-  @include media("sm") {
+  @include media("xs") {
     .pagination {
       justify-content: center;
     }

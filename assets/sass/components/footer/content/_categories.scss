@@ -1,7 +1,7 @@
 .categories {
   grid-area: categories;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   font-size: 0.73rem;
 
   .arrow {
@@ -9,7 +9,7 @@
       content: "";
       border-width: 0 1px 1px 0;
       display: inline-block;
-      padding: 4px;
+      padding: 3px;
       transform: rotate(-45deg);
       margin: 3px 3px 1px 8px;
     }
@@ -35,7 +35,7 @@
     }
   }
 
-  @include media("sm") {
+  @include media("xs") {
     flex-direction: column;
     justify-content: initial;
     border-bottom: 2px solid;

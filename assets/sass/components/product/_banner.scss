@@ -6,7 +6,7 @@
   margin-left: auto;
   margin-right: auto;
 
-  @include media("sm") {
+  @include media("xs") {
     margin: 0;
   }
 

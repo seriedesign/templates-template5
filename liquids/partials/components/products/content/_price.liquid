@@ -1,39 +1,10 @@
-<div class="price">
-  <h2>
-    {% if product.available %}
-      {% if product.on_sale %}
-        <del>
-          {{ product.price | money_format }}
-        </del>
-        <ins>
-          {{ product | apply_discount | money_format }}
-        </ins>
-      {% else %}
-        <ins>
-          {{ product.price | money_format }}
-        </ins>
-      {% endif %}
-    {% else %}
-      <span>
-        ESGOTADO
-      </span>
-    {% endif %}
-  </h2>
-
-  {% if product.installments.size > 1 %}
-    <div class="installments">
-      <span>
-        ou em {{ product.installments.size }}x de
-      </span>
-      {% if product.on_sale %}
-        <ins>
-          {{ product | apply_discount | installments | money_format }}
-        </ins>
-      {% else %}
-        <ins>
-          {{ product.price | installments | money_format }}
-        </ins>
-      {% endif %}
-    </div>
-  {% endif %}
-</div>
+<div class="price" data-was-processed="false" 
+  data-sku="" data-init-price=
+  '{ 
+    "productId": {{ product.id }}, 
+    "showInstallmentsWithoutInterest": true, 
+    "showInstallmentsWithInterest": false, 
+    "mode": "short",
+    "htmlTag": "p" 
+  }'
+></div>
