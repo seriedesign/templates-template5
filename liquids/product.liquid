@@ -42,22 +42,22 @@
 
 <div class="container product-section" data-section-product>
   <div class="mobile-only">
-    {% render 'partials/components/product/product_name_price', 
+    {% render 'partials/product/product_name_price', 
     product: product 
     %}
   </div>
   <div class="product-images" data-product-images>
-    {% render 'partials/components/product/images/images', 
+    {% render 'partials/product/images/images', 
       product: product
     %}
   </div>
   <div class="product-info">
     <div class="desktop-only">
-      {% render 'partials/components/product/product_name_price', 
+      {% render 'partials/product/product_name_price', 
       product: product 
       %}
     </div>
-    {% render 'partials/components/product/infos', 
+    {% render 'partials/product/infos', 
       product: product,
       descricao_curta: descricao_curta, 
       descricao_parts: descricao_parts,
@@ -66,17 +66,17 @@
       home_url: home_url
     %}
   </div>
-  {% render 'partials/components/product/details',
+  {% render 'partials/product/details',
     product: product
   %}
 </div>
 
 <div class="container">
-  {% render 'partials/components/product/banner',
+  {% render 'partials/product/banner',
     product: product
   %}
 
-  {% render 'partials/components/product/buy_together',
+  {% render 'partials/product/buy_together',
     current_product: product
   %}
 

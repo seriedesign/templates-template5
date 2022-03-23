@@ -1,5 +1,5 @@
 .page-custom {
-  color: $color-primary;
+  color: $color-accent;
 
   > div {
     margin-bottom: 8.4rem;
@@ -16,7 +16,7 @@
       margin-bottom: 5.8rem;
     }
 
-    border-bottom: solid 2px $color-primary;
+    border-bottom: solid 2px $color-accent;
   }
 
   p {

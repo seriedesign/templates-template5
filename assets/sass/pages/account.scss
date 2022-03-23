@@ -1,4 +1,5 @@
-@import "../configs/variables", "../configs/mixins";
+@import "../base/variables", 
+        "../base/mixins";
 
 .page-account {
   .account-wrapper {

@@ -39,7 +39,7 @@
     }
 
     input {
-      border: 2px solid $color-primary;
+      border: 2px solid $color-accent;
       border-radius: 4px;
       width: 60%;
       padding: 12px;
@@ -59,9 +59,9 @@
     }
 
     button {
-      border: 2px solid $color-primary;
-      background-color: $color-white;
-      color: $color-primary;
+      border: 2px solid $color-accent;
+      background-color: $white;
+      color: $color-accent;
 
       border-radius: 4px;
       padding: 0 24px;
@@ -91,7 +91,7 @@
       }
 
       &:hover {
-        border: 2px solid lighten($color-primary, 50%);
+        border: 2px solid lighten($color-accent, 50%);
         transition: all 300ms ease;
       }
     }

@@ -4,7 +4,7 @@
 
   .discount-percent {
     background-color: red;
-    color: white;
+    color: $white;
     padding: 4px 12px;
     border-radius: 36px;
     display: flex;
@@ -27,11 +27,11 @@
 .current-price {
   font-size: 24px;
   font-weight: 700;
-  color: $color-primary;
+  color: $color-accent;
 }
 
 .cmp-price-container {
-  color: $color-primary;
+  color: $color-accent;
   font-size: 24px;
   font-weight: 700;
 
@@ -48,7 +48,7 @@
 
   .cmp-price-original-price {
     opacity: .7;
-    font-size: 0.857rem;
+    font-size: $font-size-small;
     text-decoration: line-through;
     color: red;
   }

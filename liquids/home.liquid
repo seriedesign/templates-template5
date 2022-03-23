@@ -7,48 +7,29 @@
     <meta name="image" content="{{ tag.image_url }}"/>
     <meta meta="url" content="{{ home_url }}"/>
     
-    <title>
-      {{ tag.title }}
-    </title>
+    <title>{{ tag.title }}</title>
   {% endif %}
 
   <link rel="stylesheet" type="text/css" href="/pages/home.css" inline>
 {% endhead %}
 
-{% render 'partials/components/banners/rotative', 
-  position: 'home-banner-principal' 
-%}
+{% render 'partials/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}
+{% render 'partials/home/fullbanner', position: 'home-banner-principal-mobile' resolution: 'mobile' %}
 
 <div class="container">
-  {% render 'partials/components/banners/icons', 
-    position: 'home-icons',
-    limit: 4
-  %}
-
-  {% render 'partials/components/products/carousel', 
-    tag_type: 'home-produtos'
-  %}
-
-  {% render 'partials/components/tags/categories', 
-    tag_type: 'home-produtos' 
-  %}
+  {% render 'partials/home/icons', position: 'home-icons', limit: 4 %}
+  {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
+  {% render 'partials/home/categories', tag_type: 'home-produtos' %}
 </div>
 
-{% render 'partials/components/tags/categories/item', 
-  tag_type: 'home-produtos',
-  limit: 1
-%} 
+{% render 'partials/home/category_item', tag_type: 'home-produtos', limit: 1 %} 
 
 <div class="container">
-  {% render 'partials/components/products/grid', 
-    tag_type: 'home-produtos',
-    per_page: 6,
-    infinity: true
-  %}
+  {% render 'partials/components/products/grid', tag_type: 'home-produtos', per_page: 6, infinity: true %}
 
-  {% render 'partials/components/banners/hightlights', 
-    position: 'home-banner-grid' 
-  %} 
+  <div class="banner hightlights">
+    {% render "partials/home/highlight", position: 'home-banner-grid', limit: 2 %}
+  </div>
 </div>
 
 

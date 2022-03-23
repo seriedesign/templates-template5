@@ -1,7 +1,10 @@
-@import "../configs/variables", "../configs/mixins";
+@import "../base/variables", "../base/mixins";
 
 .page-page {
-  @import "./institucional/custom", "./institucional/about",
-    "./institucional/stores", "./institucional/contact",
-    "../components/banners/hightlights/item", "../components/banners/full";
+  @import "./institucional/custom", 
+          "./institucional/about",
+          "./institucional/stores", 
+          "./institucional/contact",
+          "../components/home/hightlights/item", 
+          "../components/home/full";
 }

@@ -73,7 +73,7 @@
       font-size: 3rem;
       line-height: 120%;
       font-weight: 700;
-      color: $color-primary;
+      color: $color-accent;
       @include media("md") {
         font-size: 24px;
       }
@@ -82,7 +82,7 @@
     p {
       font-size: 1.25rem;
       line-height: 150%;
-      color: $color-primary;
+      color: $color-accent;
 
       @include media("xs") {
         text-align: center;

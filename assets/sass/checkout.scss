@@ -1,7 +1,8 @@
-@import "configs/variables", "configs/fonts";
+@import "base/variables", 
+        "fonts";
 
 html {
-  font-size: 1.143rem;
+  font-size: $font-size-big;
 }
 
 #wrapper {

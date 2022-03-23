@@ -1,5 +1,5 @@
 .details {
-  color: $color-primary;
+  color: $color-accent;
   max-width: 768px;
 
   .tabs {
@@ -11,7 +11,7 @@
     }
 
     span {
-      color: $color-primary;
+      color: $color-accent;
       font-style: normal;
       font-weight: 400;
       font-size: 14px;
@@ -27,7 +27,7 @@
   .dimensions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    color: $color-primary;
+    color: $color-accent;
 
     div:not(:nth-child(-n + 2)) {
       margin-top: 16px;

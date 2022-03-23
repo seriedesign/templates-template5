@@ -10,11 +10,11 @@
     @extend .btn-primary !optional;
     display: flex;
     background-color: $color-accent;
-    color: white;
+    color: $white;
     border-radius: 0;
 
     &:hover {
-      background-color: $color-text;
+      background-color: $black;
     }
   }
 }

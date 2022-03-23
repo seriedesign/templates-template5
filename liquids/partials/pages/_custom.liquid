@@ -5,12 +5,12 @@
   {% if loaded_banners.size > 0 %}
     {% for banner in loaded_banners %} 
       {% if banner.description == blank and banner.file_url %}
-        {% render "partials/components/banners/full",
+        {% render "partials/pages/partials/fullbanner",
           banner: banner,
           disable_background: forloop.first,
         %}
       {% elsif banner.file_url %}
-        {% render "partials/components/banners/hightlights/item",
+        {% render "partials/home/highlight",
           banner: banner
         %}
       {% else %}

@@ -11,14 +11,14 @@
 
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
 
-{% render 'partials/components/tags/categories/item', 
+{% render 'partials/home/category_item', 
   tag: tag,
   disable_background: true,
   limit: 1
 %} 
 
 <div class="container">
-  {% render "partials/components/breadcrumb",
+  {% render "partials/tag/breadcrumb",
     parent_tag: parent_tag, 
     tag: tag
   %}
@@ -30,7 +30,7 @@
   </div>
   <div class="content">
 
-  {% render "partials/components/filters/wrapper", aggregations: aggregations, template: template %}
+  {% render "partials/tag/filters", aggregations: aggregations, template: template %}
 
   {% render 'partials/components/products/grid', 
     products: products,
@@ -45,5 +45,4 @@
     infinity: true
   %}
   </div>
-
 </div>

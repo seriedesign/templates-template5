@@ -17,7 +17,7 @@
 
   <div class="content">
     {% for product in products %}
-      {% render 'partials/components/products/content/product', 
+      {% render 'partials/common/product_block', 
         product: product 
       %}
     {% endfor %}
@@ -29,7 +29,7 @@
 
   {% if pagination != blank %}
     {% if pagination.total_pages > 1 %}
-      {% render 'partials/components/products/content/pagination', 
+      {% render 'partials/tag/pagination', 
         pagination: pagination,
         infinity: infinity 
       %}
@@ -38,7 +38,7 @@
 
   {% if show_empty_state != blank %}
     {% if products.size == 0 %}
-      {% render "partials/components/empty/wrapper",
+      {% render "partials/tag/empty",
         params_sort: params_sort,
         params_type: params_type,
         params_property: params_property,

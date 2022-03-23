@@ -35,7 +35,7 @@
     text-transform: uppercase;
     letter-spacing: 0.2em;
     font-weight: 500;
-    font-size: 0.857rem;
+    font-size: $font-size-small;
     font-family: ArcherPro Book, serif;
     background-color: #ccc;
     border: 0 solid;
@@ -49,7 +49,7 @@
       border-radius: 3px;
       width: 100%;
       p {
-        font-size: 0.857rem;
+        font-size: $font-size-small;
         line-height: 0.857rem;
       }
       &.visible {
