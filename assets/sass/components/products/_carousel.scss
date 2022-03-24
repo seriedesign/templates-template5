@@ -1,17 +1,18 @@
 .products {
   &.carousel {
-    .header {
+    .header{
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
 
       .title {
         text-transform: uppercase;
-        font-size: 2rem;
-        color: $color-accent;
-
-        @include media("md") {
-          font-size: 1.6rem;
-        }
+        font-size: 32px;
+        line-height: 38.4px;
+        color: $darkgray;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        margin-bottom: 40px;
 
         @include media("xs") {
           font-size: 1.4rem;
@@ -22,12 +23,14 @@
       button {
         border: 2px solid $color-accent;
         border-radius: 4px;
-        width: 15%;
-        height: 2.5rem;
-        color: $color-accent;
+        color: $darkgray;
         transition: .3s;
+        font-size: 14px;
+        line-height: 16.8px;
+        padding: 8px 16px;
+        letter-spacing: 0.08em;
         &:hover{
-          background: $color-accent;
+          background: $darkgray;
           color: $white;
         }
 

@@ -20,7 +20,10 @@
 <div class="container">
   {% render 'partials/home/icons', position: 'home-icons', limit: 4 %}
   {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
-  {% render 'partials/home/categories', tag_type: 'home-produtos' %}
+  <div class="tag categories">
+    {% render 'partials/home/category_item', tag_type: 'home-produtos', limit: 2 %} 
+  </div>
+  {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
 </div>
 
 {% render 'partials/home/category_item', tag_type: 'home-produtos', limit: 1 %} 
