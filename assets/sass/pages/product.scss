@@ -1,81 +1,10 @@
 @import "../base/variables", 
         "../base/mixins", 
-        "../vendor/zoom/zoom",
         "../components/product/banner", 
         "../components/products/carousel",
         "../components/product/buy_together";
 
 .page-product {
-  .divider {
-    margin: 40px 0;
-    height: 1px;
-    width: 100%;
-    background-color: $color-accent;
-  }
-
-  .product-section {
-    width: 100%;
-    padding: 3.214rem 0 0;
-    row-gap: 40px;
-    margin-bottom: 0;
-
-    display: grid;
-
-    grid-template-areas:
-      "product-images product-info"
-      "details product-info"
-      "details product-info";
-
-    grid-template-columns: 60% 40%;
-    grid-template-rows: 710px auto auto;
-
-    @include media("xs") {
-      margin-bottom: 0;
-      padding: 0;
-      grid-template-areas:
-        "product_name_price"
-        "product-images"
-        "product-info"
-        "details";
-
-      grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto auto;
-      row-gap: 0;
-    }
-
-    @include media("xs") {
-      grid-template-rows: auto 376px auto auto;
-    }
-
-    .mobile-only {
-      display: none;
-      @include media("xs") {
-        display: block;
-      }
-    }
-
-    .desktop-only {
-      display: block;
-      @include media("xs") {
-        display: none;
-      }
-    }
-
-    .flag {
-      border-radius: 4px;
-      z-index: 4;
-    }
-
-    @import "../components/product/attributes", 
-            "../components/product/images",
-            "../components/product/infos", 
-            "../components/product/form_notify",
-            "../components/product/product_name_price", 
-            "../components/product/details",
-            "../components/product/shipping", 
-            "../components/product/tag_flag";
-  }
-
   .related {
     max-width: 1320px;
     margin-left: auto;

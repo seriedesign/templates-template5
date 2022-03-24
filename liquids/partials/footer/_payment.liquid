@@ -3,9 +3,10 @@
 
 <div class="payment">
   {% for banner in loaded_banners %}
-    <a href="/">
+    <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
       <img 
-        src="{{ banner.file_url }}" 
+        class="lazy"
+        data-src="{{ banner.file_url | resize:'100x' }}" 
         alt="{{ current_shop.name }}" 
         loading="lazy"
       />

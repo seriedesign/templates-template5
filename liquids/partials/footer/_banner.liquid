@@ -2,9 +2,10 @@
 
 {% for banner in loaded_banners %}
   <div class="banner">
-    <a href="{{ banner.file_url }}">
+    <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
       <img 
-        src="{{ banner.file_url }}" 
+        class="lazy"
+        data-src="{{ banner.file_url | resize: '300x' }}" 
         alt="{{ banner.title }}" 
         loading="lazy"
       />

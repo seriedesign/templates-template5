@@ -2,7 +2,8 @@
 {% head %} 
   {% opengraphfor product %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/product.css" inline>
+  <link rel="stylesheet" type="text/css" href="/pages/product_above.css" inline>
+  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %} 
 
 {% body %}
@@ -42,45 +43,22 @@
 
 <div class="container product-section" data-section-product>
   <div class="mobile-only">
-    {% render 'partials/product/product_name_price', 
-    product: product 
-    %}
+    {% render 'partials/product/product_name_price', product: product %}
   </div>
   <div class="product-images" data-product-images>
-    {% render 'partials/product/images/images', 
-      product: product
-    %}
+    {% render 'partials/product/images/images', product: product %}
   </div>
   <div class="product-info">
     <div class="desktop-only">
-      {% render 'partials/product/product_name_price', 
-      product: product 
-      %}
+      {% render 'partials/product/product_name_price', product: product %}
     </div>
-    {% render 'partials/product/infos', 
-      product: product,
-      descricao_curta: descricao_curta, 
-      descricao_parts: descricao_parts,
-      tag_medidas: tag_medidas, 
-      current_shop: current_shop,
-      home_url: home_url
-    %}
+    {% render 'partials/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop, home_url: home_url %}
   </div>
-  {% render 'partials/product/details',
-    product: product
-  %}
+  {% render 'partials/product/details', product: product %}
 </div>
 
 <div class="container">
-  {% render 'partials/product/banner',
-    product: product
-  %}
-
-  {% render 'partials/product/buy_together',
-    current_product: product
-  %}
-
-  {% render 'partials/components/products/carousel', 
-    tag_type: 'home-produtos'
-  %}
+  {% render 'partials/product/banner', product: product %}
+  {% render 'partials/product/buy_together', current_product: product %}
+  {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
 </div>

@@ -28,19 +28,7 @@
       style="background: none;"
     {% endif %}
   > 
-    <div class="content">
-      {% if subtitle != blank %}
-        <h2>{{ subtitle }}</h2>
-      {% endif %}
-
-      <h1    
-        {% if banner.color %}
-          style="color: {{ banner.color }}" 
-        {% endif %}
-      >
-        {{ banner.title }}
-      </h1>
-      
+    <div class="content">      
       {% if banner.description != blank %}
         <div class="description">
           {{ banner.description }}

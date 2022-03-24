@@ -176,3 +176,21 @@ a {
   stroke: $color-accent;
   color: $color-accent;
 }
+
+[data-msg-retorno]{
+  [data-msg-success], [data-msg-error]{
+    display: none;
+    color: $black;
+    text-align: center;
+    padding: 10px;
+    border-radius: 3px;
+    width: 100%;
+    p{
+      font-size: 12px;
+      line-height: 12px;
+    }
+    &.visible{
+      display: block;
+    }
+  }
+}

@@ -7,7 +7,8 @@
   {% for banner in loaded_banners %}
     <a href="/">
       <img 
-        src="{{ banner.file_url }}" 
+        class="lazy"
+        data-src="{{ banner.file_url | resize: '300x' }}" 
         alt="{{ current_shop.name }}"
         loading="lazy"
       />

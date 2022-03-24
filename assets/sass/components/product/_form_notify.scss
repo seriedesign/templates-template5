@@ -5,56 +5,82 @@
   }
   .form-wrapper {
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
     flex-wrap: wrap;
+    & > * {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 120%;
+    }
   }
 
   label {
-    font-size: 13px;
-    line-height: 13px;
-    margin-bottom: 1.429rem;
-    width: 100%;
-    margin-top: 2.857rem;
+    display: flex;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 30px;
   }
 
   input {
-    line-height: 1rem;
-    padding: 0.357rem 10px;
-    background: 0 0;
-    transition: 0.3s;
-    width: calc(100% - 105px);
-    margin-right: 5%;
-    font-size: 1rem;
-    border: 1px solid #000;
-  }
+    border: 2px solid $color-accent;
+    border-radius: 4px;
+    width: 60%;
+    padding: 12px;
 
-  .btn {
-    margin-top: 0;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-weight: 500;
-    font-size: $font-size-small;
-    font-family: ArcherPro Book, serif;
-    background-color: #ccc;
-    border: 0 solid;
-  }
-
-  [data-msg-return] {
-    [data-msg-success],
-    [data-msg-error] {
-      display: none;
-      text-align: left;
-      border-radius: 3px;
-      width: 100%;
-      p {
-        font-size: $font-size-small;
-        line-height: 0.857rem;
-      }
-      &.visible {
-        display: block;
-      }
+    @include media("md") {
+      height: 32px;
+      padding: 0 12px;
     }
+
+    @include media("xs") {
+      width: 50%;
+    }
+
+    @include media("xs") {
+      width: 60%;
+    }
+  }
+
+  button {
+    border: 2px solid $color-accent;
+    background-color: $white;
+    color: $color-accent;
+
+    border-radius: 4px;
+    padding: 0 24px;
+    margin-left: 8px;
+    font-weight: 700;
+    width: calc(40% - 8px);
+
+    text-transform: uppercase;
+    transition: all 300ms ease;
+    cursor: pointer;
+
+    @include media("md") {
+      height: 32px;
+      padding: 0 12px;
+    }
+
+    @include media("xs") {
+      width: calc(50% - 8px);
+    }
+
+    @include media("xs") {
+      width: calc(40% - 8px);
+    }
+
+    @include media("xxs") {
+      width: calc(60% - 8px);
+    }
+
+    &:hover {
+      border: 2px solid lighten($color-accent, 50%);
+      transition: all 300ms ease;
+    }
+  }
+
+  .msg-retorno {
+    width: 100%;
   }
 }

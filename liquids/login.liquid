@@ -1,118 +1,49 @@
 {% head %}
   <title>Entrar - {{ current_shop.name }}</title>
   <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
-
-  <link rel="stylesheet" type="text/css" href="/pages/login.css" inline>
+  <link rel="stylesheet" href="pages/login.css" inline />
 {% endhead %}
 
-<div class="content" data-content-login>
-  <div class="login">
-    <h2>
-      Já tem uma conta?
-    </h2>
-    
-    <form action="{{ login_url }}" method="post" data-form-login>
-      <input type="hidden" name="_method" value="put">
-      <input type="hidden" name="redirect_to" value="account">
+<link rel="stylesheet" href="{{ 'login.v3.css' | component_path }}">
+<script src="{{ 'login.v3.js' | component_path }}"></script>
 
-      <label for="email">
-        <span>email *</span>        
-        <input type="email" name="email" id="email-login" placeholder="  Seu email..." required>
-      </label>
-    
-      <label for="password">
-        <span>senha *</span>
-        <input type="password" name="password" id="password-login" placeholder="  Sua senha..." required>
-      </label>
-        
-      <a href="#" data-forget-password>
-        <i class="fa fa-unlock-alt" aria-hidden="true"></i> 
-        Esqueci minha senha
-      </a>
+<script>
+  document.addEventListener("DOMContentLoaded", function(event) {
+    window.componentLogin = {}
 
-      <a href="{{ facebook_connect_url }}" class="btn-fb">
-        <span class="text-btn">Entrar com Facebook</span>
-      </a>
+    window.componentLogin['static'] = new Vnda.Component.Login({
+      mode: 'static',
+      formProps: {
+        login: {
+          buttons: {
+            facebook: {
+              link: "{{ facebook_connect_url }}",
+            },
+          },
+          hasFacebook: false
+        },
+        register: {
+          buttons: {
+            facebook: {
+              link: "{{ facebook_connect_url }}",
+            },
+          },
+          hasFacebook: false
+        }
+      }
+    });
+    componentLogin['static'].render(document.getElementById('component-login-static-root'));
+  });
+</script>
 
-      <button class="btn-action btn-submit" type="submit">
-        Entrar
-      </button>
-
-      <div data-msg-return>
-        <div data-msg></div>
-      </div>
-    </form>
-
-    <form class="hidden" action="{{ recover_password_url }}" method="post" data-form-recover>
-      <label for="email">
-        <span>email *</span>        
-        <input type="email" name="email" id="email-recover" placeholder="  Seu email..." required>
-      </label>
-
-      <a href="#" data-forget-password>
-        <i class="fa fa-arrow-left" aria-hidden="true"></i>
-        Voltar para o login
-      </a>
-    
-      <button type="submit">
-        Recuperar senha
-      </button>
-
-      <div data-msg-return>
-        <div data-msg></div>
-      </div>
-    </form>
-  </div>
-
-  <div class="register">
-    <h2>
-      Ainda não tenho cadastro
-    </h2>
-
-    <form action="{{ login_url }}" method="post" data-form-register>
-      <input type="hidden" name="new_client[terms]" value="on">
-      <input type="hidden" name="redirect_to" value="account">
-      <input type="hidden" name="terms" value="true">
-
-      <label for="fistName">
-        <span>nome *</span>        
-        <input type="text" name="fistName" id="fistName" placeholder="  Seu nome..." required>
-      </label>
-
-      <label for="lastName">
-        <span>sobrenome *</span>        
-        <input type="text" name="lastName" id="lastName" placeholder="  Seu sobrenome..." required>
-      </label>
-
-      <label for="email">
-        <span>email *</span>        
-        <input type="email" name="email" id="email-register" placeholder="  Seu email..." required>
-      </label>
-
-      <label for="password">
-        <span>senha *</span>
-        <input type="password" name="password" id="password-register" placeholder="  Sua senha..." required>
-      </label>
-
-      <label for="confirmPassword">
-        <span>confirme sua senha *</span>
-        <input 
-          type="password" 
-          name="confirmPassword" 
-          id="confirmPassword" 
-          placeholder="  Confirmar senha..." 
-          required
-        >
-      </label>
-
-      <button type="submit">
-        Entrar
-      </button>
-
-      <div data-msg-return>
-        <div data-msg></div>
-      </div>
-    </form>
+<div class="login-header">
+  <div class="container-fluid">
+    <h1 class="title">
+      Conecte-se aqui
+    </h1>
   </div>
 </div>
 
+<div class="login-body" data-content-login>
+  <div id="component-login-static-root"></div>
+</div>

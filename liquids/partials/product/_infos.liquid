@@ -59,13 +59,16 @@
           >
             {% if product.available == true %}
               <span>adicionar ao carrinho</span>
+              {% assign classNotify = ''  %}
             {% else %}
               <span>produto indisponível</span>
+              {% assign classNotify = 'active'  %}
             {% endif %}
           </button>
         </div>
       </div>
     </form>
+    {% render 'partials/product/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
   </div>
   <div class="divider"></div>
   {% render 'partials/product/shipping' %}

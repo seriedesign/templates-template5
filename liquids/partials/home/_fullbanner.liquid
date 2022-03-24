@@ -46,7 +46,7 @@
               <figure>
                 <img 
                   {% if forloop.first == true %}
-                    src="{{ banner.file_url }}"
+                    src="{{ banner.file_url | resize:'2000x' }}"
                   {% else %}
                     class="lazy" 
                     data-src="{{ banner.file_url | resize:'2000x' }}" 

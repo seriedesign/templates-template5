@@ -5,7 +5,7 @@ export const cart = {
     script.async = true;
     script.onload = function () {
       window.componentCartDrawer = new Vnda.Component.CartDrawer({
-        version: 'v12',
+        version: 'v16',
         display: 'list',
         startOpen: false,
         anchor: 'right',

@@ -79,7 +79,7 @@
                 {% if tag.image_url != nil %}
                   <img 
                     class="lazy" 
-                    data-src="{{ tag.image_url }}" 
+                    data-src="{{ tag.image_url | resize:'1000x' }}" 
                     alt="{{ tag.title }}"
                     loading="lazy"
                   />

@@ -10,7 +10,8 @@
     <title>{{ tag.title }}</title>
   {% endif %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/home.css" inline>
+  <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
+  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
 {% render 'partials/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}

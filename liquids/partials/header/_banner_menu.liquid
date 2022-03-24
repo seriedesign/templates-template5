@@ -14,7 +14,8 @@
           <figure>
             <div class="image">
               <img 
-                src="{{ banner.file_url }}" 
+                class="lazy"
+                data-src="{{ banner.file_url | resize: '300x' }}" 
                 alt="{{ banner.title }}" 
                 loading="lazy"
               />
@@ -25,7 +26,7 @@
           </figure>
 
           <div> 
-            <a class="arrow" href="{{ menu.url }}">
+            <a class="arrow" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
               VEJA MAIS
             </a>
           </div>

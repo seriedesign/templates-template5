@@ -27,9 +27,7 @@
       {{ current_shop.name }}
     </h1>
 
-    <p>Av. Cândido Hartmann Mercês, Curitiba | Brasil</p>
-    <p><strong>email@dominio.com.br</strong></p>
-    <p>+55 12 3456 7891</p>
+    {{ page.body }}
 
     <nav class="payment-icons">
       {% for payment in loaded_payment_icons %}

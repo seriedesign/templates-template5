@@ -1,0 +1,10 @@
+@import "../base/variables", 
+        "../base/mixins";
+
+.page-home {
+  main {
+    @import "../components/home/rotative", 
+            "../components/home/hightlights/item",
+            "../components/home/hightlights";
+  }
+}

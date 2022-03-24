@@ -15,7 +15,8 @@
     <meta name="msapplication-TileImage" content="{{ 'favicon/android-chrome-192x192.png' | image_path }}" />
     <meta name="theme-color" content="#000" />
 
-    <link rel="stylesheet" type="text/css" href="/main.css" inline>
+    <link rel="stylesheet" type="text/css" href="/main.css" inline />
+    <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
     
     {{ content_for_head }}
   </head>
@@ -40,6 +41,7 @@
       </main>
 
       {% render 'partials/common/footer', current_shop: current_shop, img_logo: img_logo %}
+      {% render 'partials/common/popup_newsletter', current_shop: current_shop %}
       {% render 'partials/common/cart_drawer' %}
       {% render 'partials/common/icons' %}
     </div>
