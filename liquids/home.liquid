@@ -26,8 +26,9 @@
   {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
 </div>
 
-{% render 'partials/home/category_item', tag_type: 'home-produtos', limit: 1 %} 
-
+{% render 'partials/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}
+{% render 'partials/home/fullbanner', position: 'home-banner-principal-mobile' resolution: 'mobile' %}
+ 
 <div class="container">
   {% render 'partials/components/products/grid', tag_type: 'home-produtos', per_page: 6, infinity: true %}
 
@@ -36,4 +37,17 @@
   </div>
 </div>
 
+{% load_banners position: 'home-texto-seo' %}
+{% for banner in loaded_banners limit: 1 %}
+  <div class="container texto-seo">
+    {% if banner.description != blank %}
+      {{ banner.description }}
+    {% endif %}
 
+    {% if banner.subtitle != blank %}
+      <a class="arrow" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
+        {{ banner.subtitle }}
+      </a>
+    {% endif %}
+  </div>
+{% endfor %}

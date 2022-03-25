@@ -12,19 +12,31 @@
       padding: 3px;
       transform: rotate(-45deg);
       margin: 3px 3px 1px 8px;
+      border-color: $white;
+      border-style: solid;
     }
   }
 
   h3 {
-    color: $black;
+    color: $white;
     text-transform: uppercase;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
 
     .arrow {
       &:after {
         display: none;
       }
     }
+  }
+
+  a{
+    color: $white;
+  }
+
+  .arrow{
+    font-weight: 500;
   }
 
   ul {

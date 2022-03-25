@@ -10,6 +10,17 @@
     justify-content: flex-end;
     a{
       margin-left: 15px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include media('xs'){
+        margin-left: 0;
+        margin-right: 15px;
+      }
     }
 
     @include media("xs") {
@@ -20,7 +31,7 @@
   svg {
     width: 1.071rem;
     height: 1.071rem;
-    fill: $black;
+    color: $color-accent;
     transition: 0.3s;
   }
 

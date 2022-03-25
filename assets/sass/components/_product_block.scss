@@ -100,5 +100,13 @@
     }
   }
 
+  .quantity{
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: $darkgray;
+  }
+
   @import "../components/product/tag_flag";
 }

@@ -69,11 +69,12 @@
       data-sku="" data-init-price=
       '{ 
         "productId": {{ product.id }}, 
-        "showInstallmentsWithoutInterest": true, 
+        "showInstallmentsWithoutInterest": false, 
         "showInstallmentsWithInterest": false, 
         "mode": "short",
         "htmlTag": "p" 
       }'
     ></div>
+    <p class="quantity">{{ product.variants.size }} opções disponíveis</p>
   </div>
 </div>

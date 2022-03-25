@@ -1,13 +1,11 @@
 #header {
   padding-top: 2.085rem;
   background: $white;
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 9;
   transition: .3s;
-  @include media('xs'){
-    padding-top: 0;
-  }
+  width: 100%;
 
   &:not(.on-top) {
     padding-top: 0rem;
@@ -17,24 +15,9 @@
     .search{
       display: none;
     }
-    .hamburger-logo{
+    .menu{
       position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 9;
-      @include media('xs'){
-        position: relative;
-      }
-    }
-    .actions{
-      position: absolute;
-      top: 0;
-      right: 0;
-      z-index: 9;
-      height: 70px;
-      @include media('xs'){
-        position: relative;
-      }
+      top: 0px;
     }
   }
 
@@ -72,3 +55,10 @@
 @import '../components/menu/desktop';
 @import '../components/menu/mobile';
 @import '../components/menu/icon';
+
+main{
+  padding-top: 140px;
+  @include media("xs") {
+    padding-top: 115px;
+  }
+}

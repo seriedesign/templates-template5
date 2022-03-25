@@ -4,58 +4,57 @@
 
     display: flex;
     align-items: center;
-    flex-direction: column;
     text-align: start;
     justify-content: center;
-    background: $white;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 90%;
+    padding: 0;
+    transform: translate(-50%, -50%);
 
     &.left-center,
     &.left-top,
     &.left-bottom {
-      left: 5%;
+      justify-content: flex-start;
     }
 
     &.right-center,
     &.right-top,
     &.right-bottom {
-      right: 5%;
+      justify-content: flex-end;
     }
 
     &.center-top,
-    &.center-bottom {
-      left: 50%;
-      transform: translateX(-50%);
+    &.center-bottom,
+    &.center-center {
+      justify-content: center;
       text-align: center;
     }
 
     &.right-top,
     &.left-top,
     &.center-top {
-      top: 5%;
+      align-items: flex-start;
     }
 
     &.right-bottom,
     &.left-bottom,
     &.center-bottom {
-      bottom: 5%;
+      align-items: flex-end;
     }
 
     &.right-center,
-    &.left-center {
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
+    &.left-center,
     &.center-center {
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
+      align-items: center;
     }
 
     .content {
-      margin: 3.3rem;
+      padding: 3.3rem;
       line-height: normal;
+      background: $white;
+      margin-bottom: 0;
 
       .description {
         margin-bottom: 2.35rem;

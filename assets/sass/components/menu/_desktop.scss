@@ -1,6 +1,10 @@
 .menu {
   position: relative;
 
+  width: 70%;
+  left: 50%;
+  transform: translateX(-50%);
+
   @include media("xs") {
     display: none;
   }
@@ -98,8 +102,6 @@
   
       > .submenu {
         position: absolute;
-        left: 0;
-        width: 100%;
         margin-left: 0;
         opacity: 0;
         visibility: hidden;
@@ -109,7 +111,11 @@
         border-top: 1px solid #efeaea;
         pointer-events: none;
         padding: 2rem 5%;
-        top: 100%;
+        top: 98%;
+        width: 100vw;
+        left: 50%;
+        transform: translateX(-50%);
+
   
         .arrow {
           font-size: 0.75rem;
