@@ -36,7 +36,7 @@
         style="background: none;"
       {% endif %}
     > 
-      <div class="content">
+      <div class="container content">
         {% if subtitle != blank %}
           <h2>{{ subtitle }}</h2>
         {% endif %}
@@ -58,6 +58,9 @@
         {% if text_link != blank %}
           <a class="arrow" href="{{ tag.name }}">
             {{ text_link }}
+            <svg class="icon">
+              <use xlink:href="#icon-next"/>
+            </svg>
           </a>
         {% endif %} 
       </div>

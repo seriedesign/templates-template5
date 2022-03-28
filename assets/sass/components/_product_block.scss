@@ -49,9 +49,9 @@
 
   .description {
     .name {
-      font-size: 20px;
+      font-size: 16px;
       line-height: 24px;
-      margin: 0 0 16px;
+      margin: 0 0 5px;
       transition: all 300ms ease;
 
       a {
@@ -69,7 +69,7 @@
 
   .cmp-price-container {
     p {
-      font-size: 20px;
+      font-size: 16px;
       line-height: 30px;
       font-weight: 700;
       color: $darkgray;
@@ -86,14 +86,14 @@
     }
   
     .cmp-price-original-price {
-      font-size: 14px;
+      font-size: 12px;
       line-height: 20px;
       font-weight: 400;
       text-decoration: line-through;
       display: block;
     }
     .cmp-price-installments{
-      font-size: 14px;
+      font-size: 12px;
       line-height: 20px;
       font-weight: 400;
       color: $darkgray;
@@ -101,8 +101,8 @@
   }
 
   .quantity{
-    margin-top: 15px;
-    font-size: 14px;
+    margin-top: 5px;
+    font-size: 12px;
     line-height: 20px;
     font-weight: 400;
     color: $darkgray;

@@ -24,12 +24,13 @@
 
     .description {
       display: flex;
-      font-size: 16px;
+      font-size: 14px;
       color: $color-accent;
       font-family: $font-family-body;
       margin-top: 0;
       line-height: 24px;
       width: auto;
+      font-weight: 400;
     }
 
     & > div {
@@ -117,7 +118,7 @@
             width: fit-content;
             max-width: 70px;
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 14px;
             color: $color-accent;
             border: 0;
           }

@@ -47,6 +47,9 @@
     {% if banner.subtitle != blank %}
       <a class="arrow" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
         {{ banner.subtitle }}
+        <svg class="icon">
+          <use xlink:href="#icon-next"/>
+        </svg>
       </a>
     {% endif %}
   </div>

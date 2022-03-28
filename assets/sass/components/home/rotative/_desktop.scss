@@ -57,20 +57,21 @@
       margin-bottom: 0;
 
       .description {
-        margin-bottom: 2.35rem;
-        font-size: 1.25rem;
+        margin-bottom: 15px;
+        font-size: 14px;
       }
 
       h1 {
-        font-size: 3.1rem;
-        margin-bottom: 1.25rem;
+        font-size: 35px;
+        margin-bottom: 15px;
         font-weight: 700;
       }
 
       h2 {
         text-transform: uppercase;
-        margin-bottom: 1.25rem;
-        font-size: 1.7rem;
+        margin-bottom: 10px;
+        font-weight: 400;
+        font-size: 16px;
       }
 
       a {
@@ -81,7 +82,7 @@
         justify-content: center;
         display: inline-flex;
         border-radius: 4px;
-        font-size: 1.25rem;
+        font-size: 14px;
         color: $white;
         transition: .3s;
         &:hover{

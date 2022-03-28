@@ -135,7 +135,7 @@
         }
 
         .price {
-          font-size: 1.25rem;
+          font-size: 14px;
           @include media("xs") {
             font-size: 0.875rem;
           }
@@ -213,7 +213,7 @@
       h4 {
         color: $color-accent;
         font-weight: 500;
-        font-size: 1.25rem;
+        font-size: 14px;
         line-height: 120%;
         letter-spacing: 0.08rem;
         text-transform: uppercase;

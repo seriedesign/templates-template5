@@ -29,20 +29,17 @@
       .arrow {
         display: flex;
         align-items: center;
-        font-size: 1.1rem;
+        font-size: 14px;
         text-align: center;
         justify-content: center;
         text-transform: uppercase;
-        margin-top: 2.35rem;
+        margin-top: 20px;
+        color: $darkgray;
 
-        &::after {
-          content: "";
-          border: solid $color-accent;
-          border-width: 0 1px 1px 0;
-          display: inline-block;
-          padding: 4px;
-          transform: rotate(-45deg);
-          margin: 3px 3px 1px 8px;
+        svg{
+          width: 10px;
+          height: 10px;
+          margin-left: 10px;
         }
       }
     }
