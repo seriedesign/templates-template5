@@ -1,8 +1,29 @@
+.mm-page {
+  transform: none !important;
+}
+
+.mm-wrapper__blocker {
+  transform: none !important;
+  width: 100%;
+}
+
 .menu-mobile {
-  display: none;
+  z-index: 5;
+  transform: translate3d(-100%, 0, 0);
+  transition: .4s ease;
+  display: inline;
+  width: 100%;
+
+  &:not(.mm-menu) {
+    display: none;
+  }
+
+  @include media('sm') {
+    display: none;
+  }
 
   &.show { 
-    display: inline;
+    transform: translate3d(0, 0, 0);
   }
 
   &.mm-menu_offcanvas {

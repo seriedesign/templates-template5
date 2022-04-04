@@ -89,9 +89,9 @@ export const header = {
       const mmenu = new Mmenu('.menu-mobile', 
         {
           slidingSubmenus: false,
-          offCanvas: {
-            use: false,
-          },
+          // offCanvas: {
+          //   use: false,
+          // },
           navbar: {
             add: false,
           },
@@ -109,7 +109,7 @@ export const header = {
 
         const menu = $('.menu-mobile');
 
-        if (menu.hasClass('mm-opened') || menu.hasClass('mm-menu_opened')) {
+        if (menu.hasClass('mm-opened') || menu.hasClass('mm-menu--opened')) {
           mmenu.close();
           menu.toggleClass('show');
         } else {
