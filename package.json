@@ -1,14 +1,14 @@
 {
-  "name": "template5",
-  "repository": "gitlab:vnda/setup/template5",
+  "name": "wshirt2",
+  "repository": "gitlab:vnda/setup/wshirt2",
   "version": "2.0.0",
   "bugs": {
-    "url": "https://gitlab.com/vnda/setup/template5/-/issues"
+    "url": "https://gitlab.com/vnda/setup/wshirt2/-/issues"
   },
   "config": {
     "liquid": "4.0.3",
-    "url": "www.template5.com.br",
-    "name_prod": "template5",
+    "url": "www.wshirt2.com.br",
+    "name_prod": "wshirt",
     "debug": "true"
   },
   "scripts": {
