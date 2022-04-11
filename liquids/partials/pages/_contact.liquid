@@ -5,20 +5,13 @@
   <section class="image">
     {% for banner in loaded_banners %}
       <figure>
-        <img
-          alt="{{ current_shop.name }}" 
-          title="Foto da loja {{ current_shop.name }}"
-          class="lazy"
-          data-srcset="{{ srcset_image }}"
-          data-sizes="
-            (max-width: 1920px) 480px,
-            (max-width: 1400px) 350px,
-            (max-width: 767px) 480px,
-            (max-width: 480px) 480px,
-            (min-width: 1921px) 800px" 
-          loading="lazy"
-        />
-        <div class="skeleton" />
+        <img 
+            class="lazy" 
+            data-src="{{ banner.file_url | resize:'1000x' }}" 
+            alt="{{ banner.title }}"
+            loading="lazy"
+          />
+        <div class="skeleton"></div>
       </figure>
     {% endfor %}
   </section>

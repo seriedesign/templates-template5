@@ -20,37 +20,16 @@
 <div class="container">
   {% render 'partials/home/icons', position: 'home-icons', limit: 4 %}
   {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
-  <div class="tag categories">
-    {% render 'partials/home/category_item', tag_type: 'home-produtos', limit: 2 %} 
-  </div>
-  {% render 'partials/components/products/carousel', tag_type: 'home-produtos' %}
+  {% render 'partials/home/category_banners', position: 'home-banner-categorias', limit: 2 %}
+  {% render 'partials/components/products/carousel', tag_type: 'home-produtos-secundario' %}
 </div>
 
-{% render 'partials/home/fullbanner', position: 'home-banner-principal' resolution: 'desktop' %}
-{% render 'partials/home/fullbanner', position: 'home-banner-principal-mobile' resolution: 'mobile' %}
+{% render 'partials/home/fullbanner', position: 'home-banner-secundario' resolution: 'desktop' %}
+{% render 'partials/home/fullbanner', position: 'home-banner-secundario-mobile' resolution: 'mobile' %}
  
 <div class="container">
-  {% render 'partials/components/products/grid', tag_type: 'home-produtos', per_page: 6, infinity: true %}
-
-  <div class="banner hightlights">
-    {% render "partials/home/highlight", position: 'home-banner-grid', limit: 2 %}
-  </div>
+  {% render 'partials/components/products/grid', tag_type: 'home-produtos-grid', per_page: 6, infinity: true %}
+  {% render "partials/home/highlight", position: 'home-banner-grid', limit: 2 %}
 </div>
-
-{% load_banners position: 'home-texto-seo' %}
-{% for banner in loaded_banners limit: 1 %}
-  <div class="container texto-seo">
-    {% if banner.description != blank %}
-      {{ banner.description }}
-    {% endif %}
-
-    {% if banner.subtitle != blank %}
-      <a class="arrow" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
-        {{ banner.subtitle }}
-        <svg class="icon">
-          <use xlink:href="#icon-next"/>
-        </svg>
-      </a>
-    {% endif %}
-  </div>
-{% endfor %}
+ 
+{% render 'partials/home/texto_seo' %}
