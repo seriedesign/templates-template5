@@ -1,13 +1,13 @@
 import { header } from '../components/header.js';
 import { footer } from '../components/footer.js';
-import { cart } from '../components/cart';
+import { setCartDrawer, setNewsletterPopup } from '../components/vndaComponents.js';
 
 export const pages = {
-  init: () => {
-    cart.init();
-    
+  init: () => {        
     header.init();
-
     footer.init();
+
+    setNewsletterPopup();
+    setCartDrawer();
   },
 };

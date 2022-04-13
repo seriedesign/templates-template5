@@ -72,15 +72,7 @@ export const header = {
         });
       }
     },
-    handleOpen: function () {
-      $('[data-action="open-cart"]').on('click', function (event) {
-        event.preventDefault();
-
-        window.componentCartDrawer.toggle();
-      });
-    },
     init: function () {
-      this.handleOpen();
       this.getCount();
     },
   },

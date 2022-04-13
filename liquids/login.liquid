@@ -2,39 +2,12 @@
   <title>Entrar - {{ current_shop.name }}</title>
   <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
   <link rel="stylesheet" href="pages/login.css" inline />
+  <link rel="stylesheet" href="{{ 'login.v3.css' | component_path }}">
 {% endhead %}
 
-<link rel="stylesheet" href="{{ 'login.v3.css' | component_path }}">
-<script src="{{ 'login.v3.js' | component_path }}"></script>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function(event) {
-    window.componentLogin = {}
-
-    window.componentLogin['static'] = new Vnda.Component.Login({
-      mode: 'static',
-      formProps: {
-        login: {
-          buttons: {
-            facebook: {
-              link: "{{ facebook_connect_url }}",
-            },
-          },
-          hasFacebook: false
-        },
-        register: {
-          buttons: {
-            facebook: {
-              link: "{{ facebook_connect_url }}",
-            },
-          },
-          hasFacebook: false
-        }
-      }
-    });
-    componentLogin['static'].render(document.getElementById('component-login-static-root'));
-  });
-</script>
+{% body %}
+  <script src="{{ 'login.v3.js' | component_path }}"></script>
+{% endbody %}
 
 <div class="login-header">
   <div class="container-fluid">
@@ -45,5 +18,5 @@
 </div>
 
 <div class="login-body" data-content-login>
-  <div id="component-login-static-root"></div>
+  <div id="component-login-static-root" data-facebook="{{ facebook_connect_url }}"></div>
 </div>
