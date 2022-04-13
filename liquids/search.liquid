@@ -6,13 +6,12 @@
 {% head %}
   <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% load_products q: params_search per_page: 24 sort: params_sort %}
 
-<div class="container">
-  {% render "partials/components/breadcrumb" %} 
+<div class="container"> 
+  {% render "partials/tag/breadcrumb" %}
   <div class="content">
     {% render 'partials/components/products/grid', products: products, per_page: 24, show_empty_state: true, params_sort: params_sort, params_sort: params_sort, params_type: params_type, params_property: params_property, search_url: search_url, pagination: pagination, infinity: true %}
   </div>

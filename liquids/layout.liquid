@@ -45,15 +45,14 @@
       {% render 'partials/common/cart_drawer' %}
       {% render 'partials/common/icons' %}
     </div>
-
+    
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
-    <script src="{{ 'main.js' | javascript_path }}"></script>
     <script async src="{{ 'price.v6.js' | component_path }}"></script>
-
+    
     {{ content_for_body }}
-
-    <div id="component-cart-drawer" />
-
+    
+    <script src="{{ 'main.js' | javascript_path }}"></script>
+    
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",

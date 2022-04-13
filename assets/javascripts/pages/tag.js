@@ -1,4 +1,5 @@
 import { pagination } from '../components/products/content/pagination.js';
+import { setFilters } from '../components/vndaComponents.js';
 
 const tag = {
   handleOpen: (contentHeight) => {
@@ -125,6 +126,8 @@ const tag = {
     this.setSelected();
 
     pagination.init();
+
+    setFilters();
   },
 };
 
