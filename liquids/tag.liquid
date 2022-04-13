@@ -12,7 +12,7 @@
 
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
 
-{% render 'partials/home/category_item', tag: tag, disable_background: true, limit: 1 %} 
+{% render 'partials/tag/category_item', tag: tag, disable_background: true, limit: 1 %} 
 
 <div class="container">
   {% render "partials/tag/breadcrumb", ent_tag, tag: tag %}

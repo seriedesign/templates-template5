@@ -37,6 +37,9 @@ const FixedHeader = {
       _this.lastScrollTop = newSt;
     });
 
+    $('[data-button-top]').on('click', function (event) {
+      $('header').css("padding-top", 0);
+    });
   }
 }
 

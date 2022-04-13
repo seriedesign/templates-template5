@@ -76,6 +76,8 @@ export const pagination = {
 
       lazyLoadInstance.update();
 
+      window.Vnda.Component.Price.update();
+
       this.getPriceProd();
 
       wrapper.classList.remove('searching');
