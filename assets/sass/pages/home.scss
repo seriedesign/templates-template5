@@ -4,11 +4,7 @@
 .page-home {
   main {
     .container > div {
-      margin-bottom: 8.4rem;
-
-      @include media("md") {
-        margin-bottom: 5.8rem;
-      }
+      margin-bottom: 30px;
     }
 
     @import "../components/home/icons",
