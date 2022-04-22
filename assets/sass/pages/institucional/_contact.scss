@@ -99,6 +99,14 @@
       height: 2.5rem;
     }
 
+    button{
+      transition: .5s;
+      &:hover{
+        background-color: $color-accent;
+        color: $white;
+      }
+    }
+
     textarea {
       height: 7rem;
     }
