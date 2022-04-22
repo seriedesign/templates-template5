@@ -165,13 +165,14 @@
         
         {% render "partials/header/banner_menu", menu: menu %}
       </div>
-
-      <a 
-        class="arrow" 
-        href="{{ menu.url }}" 
-      >
-        TODOS OS PRODUTOS
-      </a>
+      {% unless menu.url contains '/p/' %}
+        <a 
+          class="arrow" 
+          href="{{ menu.url }}" 
+        >
+          TODOS OS PRODUTOS
+        </a>
+      {% endunless %}
     </div>
   </li>
 {% else %}
