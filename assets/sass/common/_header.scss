@@ -1,7 +1,11 @@
+.top-bar + .header.on-top {
+  top: 30px;
+}
+
 #header {
   padding-top: 45px;
   background: $white;
-  position: fixed;
+  position: sticky;
   top: 0;
   z-index: 999;
   transition: .3s;
