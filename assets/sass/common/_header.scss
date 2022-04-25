@@ -3,7 +3,7 @@
 }
 
 #header {
-  padding-top: 45px;
+  // padding-top: 45px;
   background: $white;
   position: sticky;
   top: 0;
@@ -60,9 +60,9 @@
 @import '../components/menu/mobile';
 @import '../components/menu/icon';
 
-main{
-  padding-top: 165px;
-  @include media("xs") {
-    padding-top: 115px;
-  }
-}
+// main{
+//   padding-top: 165px;
+//   @include media("xs") {
+//     padding-top: 115px;
+//   }
+// }
