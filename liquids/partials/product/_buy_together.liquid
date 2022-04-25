@@ -56,7 +56,7 @@
           <div class="discount-wrapper">
             <div class="discount-percent">
               <span>
-                {{ discount_amount | round: 1 | replace: '.', ',' | remove: ',0' }}%
+                {{ total_discount | round: 1 | replace: '.', ',' | remove: ',0' }}%
               </span>
             </div>
             <div class="price-original">

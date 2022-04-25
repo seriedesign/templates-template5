@@ -138,12 +138,11 @@ export const product = {
     });
   },
   addItemKit: function (products = [], _$parent, addItemResult) {
-    console.log('chamou')
     var _this = this;
-    // var $btnComprar = _$parent.find('[add-kit-button]');
-    // var $boxResponse = _$parent.find(
-    //   '[data-form-product-kit] .msg-response:not(.resp-validate)'
-    // );
+    var $btnComprar = $('[data-kit-button]');
+    var $boxResponse = $(
+      '[data-form-product-kit] .msg-response:not(.resp-validate)'
+    );
     var urlUpdate = '/carrinho';
 
     const data = {
@@ -153,8 +152,7 @@ export const product = {
     products.forEach((product) => {
       var sku = product.querySelector('[name="sku"]').value;
       var qty = product.querySelector('[name="quantity"]').value;
-      console.log(qty)
-      console.log(sku)
+
       if (!product.classList.contains('-disabled') && sku) {
         data.items.push({
           sku: sku,
@@ -163,13 +161,9 @@ export const product = {
       }
     });
 
-    console.log(data)
-    console.log('DATA')
-
-
     const json_data = JSON.stringify(data);
 
-    // if (!$btnComprar.hasClass('adding')) {
+    if (!$btnComprar.hasClass('adding')) {
       $.ajax({
         url: '/carrinho/adicionar/kit',
         type: 'POST',
@@ -181,49 +175,47 @@ export const product = {
         cache: false,
         data: json_data,
         beforeSend: function () {
-          // $btnComprar.addClass('adding');
+          $btnComprar.addClass('adding');
         },
       })
         .done(function (resp) {
-          console.log('deu bom - done')
-          // if (typeof _this.addItemResult == 'function') {
-          //   _this.addItemResult(
-          //     _$parent,
-          //     'produto-adicionado',
-          //     resp.items_count,
-          //     $boxResponse
-          //   );
-          // } else {
-          //   _this.addItemResultDefault(
-          //     _$parent,
-          //     'produto-adicionado',
-          //     resp,
-          //     $boxResponse
-          //   );
-          // }
+          if (typeof info.addItemResult == 'function') {
+            info.addItemResult(
+              _$parent,
+              'produto-adicionado',
+              resp.items_count,
+              $boxResponse
+            );
+          } else {
+            info.addItemResultDefault(
+              _$parent,
+              'produto-adicionado',
+              resp,
+              $boxResponse
+            );
+          }
         })
         .fail(function (resp) {
-          console.log('deu ruim - fail')
-          // if (typeof _this.addItemResult == 'function') {
-          //   _this.addItemResult(
-          //     _$parent,
-          //     'erro-adicionar',
-          //     resp.items_count,
-          //     $boxResponse
-          //   );
-          // } else {
-          //   _this.addItemResultDefault(
-          //     _$parent,
-          //     'erro-adicionar',
-          //     resp,
-          //     $boxResponse
-          //   );
-          // }
+          if (typeof info.addItemResult == 'function') {
+            info.addItemResult(
+              _$parent,
+              'erro-adicionar',
+              resp.items_count,
+              $boxResponse
+            );
+          } else {
+            info.addItemResultDefault(
+              _$parent,
+              'erro-adicionar',
+              resp,
+              $boxResponse
+            );
+          }
         })
         .always(function () {
-          // $btnComprar.removeClass('adding');
+          $btnComprar.removeClass('adding');
         });
-    // }
+    }
   },
 
   init: function () {
