@@ -61,9 +61,6 @@
         display: flex;
         margin-top: 2rem;
         justify-content: space-between;
-        @include media('xs'){
-          width: calc(100% - 36px);
-        }
 
         .swiper-pagination {
           position: inherit;
