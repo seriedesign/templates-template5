@@ -1,9 +1,13 @@
+.top-bar + .header.on-top {
+  top: 30px;
+}
+
 #header {
-  padding-top: 2.085rem;
+  // padding-top: 45px;
   background: $white;
-  position: fixed;
+  position: sticky;
   top: 0;
-  z-index: 9;
+  z-index: 999;
   transition: .3s;
   width: 100%;
 
@@ -56,9 +60,9 @@
 @import '../components/menu/mobile';
 @import '../components/menu/icon';
 
-main{
-  padding-top: 165px;
-  @include media("xs") {
-    padding-top: 115px;
-  }
-}
+// main{
+//   padding-top: 165px;
+//   @include media("xs") {
+//     padding-top: 115px;
+//   }
+// }

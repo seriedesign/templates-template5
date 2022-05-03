@@ -18,10 +18,6 @@
       @include media("md") {
         margin-bottom: 5rem;
       }
-
-      @include media("xs") {
-        margin-bottom: 2.5rem;
-      }
     }
   }
 }

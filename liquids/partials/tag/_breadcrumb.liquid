@@ -9,6 +9,13 @@
           {% endif %}
         </a>
       </li>
+
+      {% if q != blank %}
+        <li>
+          Busca por: "{{ q }}"
+          </a>
+        </li>
+      {% endif %}
     
       {% if tag.name %}
         <li>

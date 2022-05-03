@@ -4,18 +4,11 @@ import { setFilters } from '../components/vndaComponents.js';
 const tag = {
   handleOpen: (contentHeight) => {
     $('[data-action="open-filter"]').on('click', function (event) {
-      event.preventDefault();
-
-      $('.filters').toggleClass('open');
-
-      const filterHeight = $('.filters').height();
-
-      if ($('.filters').hasClass('open')) {
-        $('main > .content').css({ 'min-height': `${filterHeight}px` });
-      } else {
-        $('main > .content').css({ 'min-height': `${contentHeight}px` });
-      }
+      $('.product-list-filters').addClass('active')
     });
+    $('.product-list-filters-close-btn').on('click', function(){
+      $('.product-list-filters').removeClass('active')
+    })
   },
   handleGenericStyles: () => {
     $('.filters > form').find(':input').prop('disabled', false);

@@ -23,6 +23,7 @@
 
 {% if loaded_products.size >=2 %}
   <div class="buy-together">
+    <form id="form-product" class="form-product" action="{{ cart_item_url }}" enctype="multipart/form-add" method="post" data-form-product-kit style="display: none;"></form>
     <h3 class="title">
       compre junto
     </h3>
@@ -35,7 +36,7 @@
         {% if product.reference != current_product.reference %}
           {% assign total_price = total_price | plus: product.price %}
           {% assign total_sale_price = total_sale_price | plus: product.sale_price %}
-
+          
           <div class="symbol plus"></div>
           {% render 'partials/product/card_product',
             product: product
@@ -49,22 +50,22 @@
       {% endif %}
       
       <div class="symbol equal"></div>
-      <div class="result">
+      <div class="result" data-kit-body>
         <h4>leve os 3 por</h4>
         {% if on_sale %}
           <div class="discount-wrapper">
             <div class="discount-percent">
               <span>
-                {{ discount_amount | round: 1 | replace: '.', ',' | remove: ',0' }}%
+                {{ total_discount | round: 1 | replace: '.', ',' | remove: ',0' }}%
               </span>
             </div>
             <div class="price-original">
-              <span>{{ price | money_format }}</span>
+              <span>{{ total_price | money_format }}</span>
             </div>
           </div>
         {% endif %}
-        <p class="current-price">{{ sale_price | money_format }}</p>
-        <button type="button" data-action="buy-together">
+        <p class="current-price">{{ total_sale_price | money_format }}</p>
+        <button type="sumbit" data-kit-button>
           <svg class="icon">
             <use xlink:href="#icon-cart" />
           </svg>

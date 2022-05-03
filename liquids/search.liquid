@@ -11,7 +11,7 @@
 {% load_products q: params_search per_page: 24 sort: params_sort %}
 
 <div class="container"> 
-  {% render "partials/tag/breadcrumb" %}
+  {% render "partials/tag/breadcrumb", q: params_search %}
   <div class="content">
     {% render 'partials/components/products/grid', products: products, per_page: 24, show_empty_state: true, params_sort: params_sort, params_sort: params_sort, params_type: params_type, params_property: params_property, search_url: search_url, pagination: pagination, infinity: true %}
   </div>

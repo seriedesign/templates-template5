@@ -56,7 +56,8 @@
         {{ product.name }}
       </a>
     </h3>
-
+    <input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
+    <input type="hidden" name="quantity" value="1">
     <div class="price" data-was-processed="false" 
       data-sku="" data-init-price=
       '{ 

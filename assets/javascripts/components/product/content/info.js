@@ -46,7 +46,7 @@ export const info = {
         },
       })
         .done(function (response) {
-          console.info(response);
+          // console.info(response);
 
           if (typeof addItemResult == 'function') {
             addItemResult(form, 'produto-adicionado', response, boxResponse);
