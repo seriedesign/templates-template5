@@ -29,7 +29,7 @@
                 {% assign video_address = banner.url | split: "?v=" | last %}
                 {% assign video_code = video_address | split: '&' | first | strip %}
 
-                {% assign video_url = video_code | prepend: "https://www.youtube.com/embed/" | append: "?autoplay=1&rel=0&mute=1&muted=1" %}
+                {% assign video_url = video_code | prepend: "https://www.youtube.com/embed/" | append: "?autoplay=0&rel=0&mute=1&muted=1" %}
               {% elsif banner.url contains "vimeo" %}
                 {% assign video_code = banner.url | split: "/" | last | strip %}
 
