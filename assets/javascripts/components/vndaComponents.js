@@ -104,12 +104,19 @@ export function setFilters() {
       options: aggregations.properties.property1,
     };
 
+    // Ordena tamanhos
+    const sizesOrder = ['pp', 'p', 'm', 'g', 'gg', 'xg'];
+    const sizes = aggregations.properties.property2;
+    const newSizes = sizes.sort((optionA, optionB) => {
+      return sizesOrder.indexOf(optionA.value.toLowerCase()) - sizesOrder.indexOf(optionB.value.toLowerCase());
+    });
+
     // Define filtros do segundo atributo
     let property2 = aggregations.properties.property2.length > 0 && {
       title: "Tamanho",
       property: "property2",
       style: "list",
-      options: aggregations.properties.property2,
+      options: newSizes,
     };
 
     // Define filtros do terceiro atributo
