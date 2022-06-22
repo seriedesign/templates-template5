@@ -1,9 +1,9 @@
 {
   "name": "template5",
-  "repository": "gitlab:vnda/setup/template5",
+  "repository": "gitlab:vnda/templates/template5",
   "version": "2.0.0",
   "bugs": {
-    "url": "https://gitlab.com/vnda/setup/template5/-/issues"
+    "url": "https://gitlab.com/vnda/templates/template5/-/issues"
   },
   "config": {
     "liquid": "4.0.3",
@@ -13,8 +13,8 @@
   },
   "scripts": {
     "wiki": "run-script-os",
-    "wiki:default": "git submodule add git@gitlab.com:vnda/setup/$npm_package_name.wiki.git",
-    "wiki:win32": "git submodule add git@gitlab.com:vnda/setup/%npm_package_name%.wiki.git",
+    "wiki:default": "git submodule add git@gitlab.com:vnda/templates/$npm_package_name.wiki.git",
+    "wiki:win32": "git submodule add git@gitlab.com:vnda/templates/%npm_package_name%.wiki.git",
     "dev": "run-script-os",
     "dev:default": "cd ../build && gulp default --store=$npm_package_name --liquid=$npm_package_config_liquid --debug=$npm_package_config_debug  --preview=$npm_config_preview",
     "dev:win32": "cd ../build && gulp default --store=%npm_package_name% --liquid=%npm_package_config_liquid% --debug=%npm_package_config_debug% --preview=%npm_config_preview%",
