@@ -1,0 +1,144 @@
+.fullbanner {
+  position: relative;
+
+  &.desktop {
+    display: none;
+
+    @include media("sm") {
+      display: block;
+    }
+
+    &.secundario {
+      .image::after,
+      .video::after {
+        padding-bottom: 36%;
+      }
+    }
+  }
+
+  &.mobile {
+    &.secundario {
+      .image::after,
+      .video::after {
+        padding-bottom: 100%;
+      }
+    }
+
+    @include media("sm") {
+      display: none;
+    }
+  }
+
+  // config text
+  .text {
+    align-items: center;
+    background-color: var(--white);
+    color: var(--fb-color, #312f4f);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    padding: 4rem;
+    position: absolute;
+    width: 80%;
+
+    @include media("sm") {
+      width: fit-content;
+      max-width: 50%;
+    }
+
+    .title {
+      margin-bottom: 1rem;
+    }
+
+    .fb-button {
+      background-color: var(--fb-color, #312f4f);
+      border-color: var(--fb-color, #312f4f);
+      color: var(--white);
+      margin-right: auto;
+      margin-top: 2rem;
+      width: fit-content;
+
+      &:hover {
+        background-color: transparent;
+        color: var(--fb-color, #312f4f);
+      }
+    }
+
+    &.left-center,
+    &.left-top,
+    &.left-bottom {
+      left: 5%;
+    }
+
+    &.right-center,
+    &.right-top,
+    &.right-bottom {
+      right: 5%;
+    }
+
+    &.center-top,
+    &.center-bottom {
+      left: 50%;
+      text-align: center;
+      transform: translateX(-50%);
+
+      .fb-button {
+        margin-left: auto;
+      }
+    }
+
+    &.right-top,
+    &.left-top,
+    &.center-top {
+      top: 5%;
+    }
+
+    &.right-bottom,
+    &.left-bottom,
+    &.center-bottom {
+      bottom: 5%;
+    }
+
+    &.right-center,
+    &.left-center {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &.center-center {
+      left: 50%;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      top: 50%;
+
+      .fb-button {
+        margin-left: auto;
+      }
+    }
+  }
+
+  // swiper config
+  .swiper-button-next {
+    right: 2rem;
+
+    @include media("lg") {
+      right: 4rem;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 2rem;
+
+    @include media("lg") {
+      left: 4rem;
+    }
+  }
+
+  .swiper-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+  }
+}

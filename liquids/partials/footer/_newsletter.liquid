@@ -4,28 +4,32 @@
   <div class="newsletter">
     {% if banner.subtitle %}
       <div class="content">
-        <h3>{{ banner.subtitle }}</h3>
-        <p> {{ banner.description | strip_html }} </p>
+        <h3 class="subtitle">{{ banner.subtitle }}</h3>
+        <p>
+          {{ banner.description | strip_html }}
+        </p>
       </div>
 
-      <form method="post" data-webform="newsletter">
+      <form class="form-newsletter" data-webform="newsletter" method="post">
         <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
-        <input type="hidden" name="reply_to" id="reply_to" value="">
-        <input type="hidden" name="vnda" type="text">
+        <input id="reply_to" name="reply_to" type="hidden" value="">
+        <input name="vnda" type="hidden" type="text">
 
-        <input required type="email" placeholder="Digite seu e-mail..." name="email-newsletter">
+        <input class="input" name="email" placeholder="Digite seu e-mail..." required type="email">
 
-        <button type="submit" class="btn-submit">
+        <button class="action btn-2" type="submit">
           ENVIAR
         </button>
 
-        <div class="msg-return" data-msg-return="">
-          <div class="msg-error" data-msg-error="">
-            <p>Problema ao enviar, tente novamente.</p>
+        <div class="msg-response">
+          <div class="msg-error">
+            Problema ao enviar, tente novamente.
+          </div>
+          <div class="msg-success">
+            Obrigado por se inscrever em nossa newsletter!
           </div>
         </div>
       </form>
     {% endif %}
   </div>
-{% endfor %} 
-
+{% endfor %}

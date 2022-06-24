@@ -2,35 +2,22 @@
 
 <div class="categories">
   {% for menu in loaded_menus %}
-    <div class="category close">
-      <h3>
+    <div class="category" data-action="toggle-category-footer">
+      <h3 class="category-title">
         {{ menu.title }}
-        <div class="arrow"></div>
+        <div class="arrow -down"></div>
       </h3>
 
-      <ul class="close">
+      <ul class="menu-footer" data-action="toggle-menu">
         {% for menu in menu.children %}
-          <li>
-            <a 
-              href="{{ menu.url }}" 
-              {% if menu.external %} 
-                rel="external"  
-                target="_blank" 
-              {% endif %}
-            >
+          <li class="menu-footer-item">
+            <a aria-label="Menu {{ menu.title }}" classs="menu-footer-title" href="{{ menu.url }}" {% if menu.external %} rel="external" target="_blank" {% endif %}>
               {{ menu.title }}
             </a>
           </li>
         {% endfor %}
-        <li>
-          <a 
-            href="{{ menu.url }}" 
-            {% if menu.external %} 
-              rel="external" 
-              target="_blank" 
-            {% endif %}
-            class="arrow"
-          >
+        <li class="menu-footer-item">
+          <a aria-label="Veja mais do menu {{ menu.title }}" class="arrow -right" href="{{ menu.url }}" {% if menu.external %} rel="external" target="_blank" {% endif %}>
             VEJA MAIS
           </a>
         </li>

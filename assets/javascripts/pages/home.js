@@ -1,25 +1,29 @@
-import Swiper, { Navigation, Pagination } from 'swiper';
+import Swiper, { Navigation, Pagination, Lazy } from 'swiper';
+import InfinityScroll from '../components/infinityScroll';
+import setCarousel from '../components/carousel';
 
-import { pagination } from '../components/products/content/pagination.js';
+Swiper.use([Navigation, Pagination, Lazy]);
 
-const home = {
-  setBannerRotative: () => {
-    const bannerRotative = document.querySelectorAll('[data-banner-rotative]');
+const Home = {
+  setFullbanner: () => {
+    const fullbanner = document.querySelectorAll('[data-fullbanner]');
 
-    bannerRotative.forEach((section) => {
+    fullbanner.forEach((section) => {
       const carousel = section.querySelector('.swiper');
       const pagination = section.querySelector('.swiper-pagination');
       const next = section.querySelector('.swiper-button-next');
       const prev = section.querySelector('.swiper-button-prev');
 
       new Swiper(carousel, {
-        modules: [Navigation, Pagination],
         slidesPerView: 1,
-        spaceBetween: 0,
         watchOverflow: true,
-        autoHeight: true,
         preloadImages: false,
-        lazy: true,
+        speed: 1000,
+        lazy: {
+          loadPrevNext: true,
+          loadPrevNextAmount: 1,
+          loadOnTransitionStart: true,
+        },
         navigation: {
           nextEl: next,
           prevEl: prev,
@@ -32,59 +36,46 @@ const home = {
       });
     });
   },
-  setProductsCarousel: function () {
-    const productsCarousel = document.querySelectorAll(
-      '[data-products-carousel]'
-    );
-
-    productsCarousel.forEach((section) => {
-      const carousel = section.querySelector('.swiper');
-      const pagination = section.querySelector('.swiper-pagination');
-      const next = section.querySelector('.swiper-button-next');
-      const prev = section.querySelector('.swiper-button-prev');
-
-      new Swiper(carousel, {
-        modules: [Navigation, Pagination],
-        slidesPerView: 3,
-        spaceBetween: 16,
-        watchOverflow: true,
-        preloadImages: false,
-        lazy: true,
-        breakpoints: {
-          768: {
-            slidesPerView: 3,
-            spaceBetween: 24,
-          },
-          1024: {
-            slidesPerView: 4,
-            spaceBetween: 24,
-          },
-          1440: {
-            slidesPerView: 4,
-            spaceBetween: 36,
-          },
+  setInstagramSwiper: function () {
+    const instagramSwiper = new Swiper('[data-instagram-swiper]', {
+      slidesPerView: 2.3,
+      slidesPerGroup: 2,
+      spaceBetween: 10,
+      preloadImages: false,
+      speed: 1000,
+      lazy: {
+        loadPrevNext: true,
+        loadOnTransitionStart: true,
+        loadPrevNextAmount: 4,
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 3,
+          slidesPerGroup: 3,
+          spaceBetween: 20,
         },
-        mousewheel: {
-          forceToAxis: true,
+        992: {
+          slidesPerView: 4,
+          slidesPerGroup: 4,
+          spaceBetween: 20,
         },
-        pagination: {
-          el: pagination,
-          type: 'bullets',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: next,
-          prevEl: prev,
-        },
-      });
+      },
+      pagination: {
+        el: '[data-instagram-swiper] .swiper-pagination',
+        type: 'bullets',
+        clickable: true,
+      },
     });
   },
   init: function () {
-    this.setBannerRotative();
-    this.setProductsCarousel();
+    const _this = this;
 
-    pagination.init();
+    _this.setFullbanner();
+    _this.setInstagramSwiper();
+
+    setCarousel();
+    InfinityScroll.init();
   },
 };
 
-export default home;
+export default Home;

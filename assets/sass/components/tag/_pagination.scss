@@ -31,19 +31,10 @@
   }
 
   button {
-    border: 2px solid $color-accent;
-    border-radius: 4px;
-    color: $color-accent;
-    padding: 0.5rem;
-    align-items: center;
-    transition: .3s;
-    &:hover{
-      background: $color-accent;
-      color: $white;
-    }
+    width: 100%;
 
-    @include media("xs") {
-      width: 100%;
+    @include media("sm") {
+      width: fit-content;
     }
   }
 

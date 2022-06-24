@@ -1,0 +1,20 @@
+.instagram > .container {
+  > .content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 4rem;
+
+    .title {
+      margin-bottom: 1rem;
+    }
+  }
+
+  > .swiper {
+    padding-bottom: 6rem;
+    .swiper-pagination {
+      bottom: 2rem;
+    }
+  }
+}

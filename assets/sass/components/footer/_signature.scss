@@ -1,31 +1,14 @@
 .signature {
+  align-items: center;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  font-size: var(--fs-small);
+  gap: 0.5rem;
   grid-area: signature;
-  opacity: 0.7;
-  font-size: $font-size-small;
-  padding-bottom: 1rem;
+  margin-bottom: 2rem;
 
-  p {
-    opacity: 0.7;
-    font-size: $font-size-small;
-  }
-
-  :last-child {
-    text-align: right;
-    margin: 0;
-
-    @include media("xs") {
-      text-align: center;
-    }
-  }
-
-  @include media("xs") {
-    flex-direction: column;
-    text-align: center;
-
-    p {
-      margin-bottom: 1rem;
-    }
+  @include media("sm") {
+    flex-direction: row;
+    justify-content: space-between;
   }
 }

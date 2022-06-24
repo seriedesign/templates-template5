@@ -1,56 +1,86 @@
-@import "../../base/variables", 
-        "../../base/mixins";
-
-.banner.hightlights {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  :nth-child(even) {
-    flex-direction: row-reverse;
-
-    figure {
-      margin-right: 0;
-    }
-  }
-
-  .banner.hightlight.item {
-    height: 100%;
+.hightlights > .container {
+  .hightlight-item {
     width: 100%;
-    margin-left: auto;
-    margin-right: auto;
     display: flex;
-    margin-bottom: 4.2rem;
+    flex-direction: column;
+    margin-bottom: 4rem;
 
-    .card {
-      justify-content: flex-start;
+    @include media("sm") {
+      flex-direction: row;
+    }
 
-      .content {
-        margin: 2.5rem 0;
-      }
+    &:last-child {
+      margin-bottom: 0;
+    }
 
-      @include media("xs") {
-        .content {
-          h1 {
-            font-size: 1.6rem;
-          }
+    &:nth-child(odd) {
+      flex-direction: row-reverse;
+
+      .text {
+        @include media("sm") {
+          margin-left: 0;
+          margin-right: 4rem;
         }
       }
     }
 
-    figure {
-      height: 22rem;
+    .image {
+      width: 100%;
+
+      @include media("sm") {
+        width: 50%;
+      }
+    }
+
+    .text {
+      align-items: flex-start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      margin-top: 2rem;
+
+      > .title {
+        margin-bottom: 1rem;
+      }
+
+      > .btn-1 {
+        background-color: var(--hl-color, #312f4f);
+        border-color: var(--hl-color, #312f4f);
+        color: var(--white);
+        margin-right: auto;
+        margin-top: 2rem;
+        width: fit-content;
+
+        &:hover {
+          background-color: transparent;
+          color: var(--hl-color, #312f4f);
+        }
+      }
+
+      @include media("sm") {
+        width: 50%;
+        margin-top: 0;
+        margin-left: 4rem;
+      }
     }
   }
-}
 
-@include media("xs") {
-  .banner.hightlight.item {
-    margin-left: 0;
-    margin-right: 0;
-    width: auto;
-    margin-bottom: 2rem;
-    flex-direction: column;
-    margin-bottom: 1.2rem;
+  @include media("xs") {
+    .hightlight-item {
+      &:nth-child(odd) {
+        flex-direction: column;
+      }
+
+      .lazyload-container {
+        width: 100%;
+      }
+
+      .card {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
   }
 }

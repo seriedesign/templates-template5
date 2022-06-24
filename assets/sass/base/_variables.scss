@@ -1,17 +1,51 @@
+//// CSS VARIABLES ////
+
+:root {
+  //// TYPOGRAPHY ////
+
+  --ff-body: "Montserrat", sans-serif;
+  --fw-body: 500;
+  --ff-title: "Montserrat", sans-serif;
+
+  --line-height: 1.5;
+
+  --fs-small: 1.2rem;
+  --fs-big: 1.6rem;
+  --fs-base: 1.4rem;
+  --fs-title: 2.8rem;
+  --fs-subtitle: 2rem;
+
+  //// COLORS ////
+  --white: #fff;
+  --black: #000;
+
+  --gray-1: #f5f5f5;
+  --gray-2: #808080;
+  --gray-3: #383838;
+
+  --highlight-1: #312f4f;
+  --highlight-2: #696d8c;
+
+  //////////////////////////////////////////////////////////////////
+  //// TRANSITIONS
+  //////////////////////////////////////////////////////////////////
+  --transition: all 0.6s ease;
+}
+
 // Cores
 $black: #9499b3;
-$white: #ffffff; 
+$white: #ffffff;
 
 $lightgray: #efefef;
-$mediumgray: #F5F5FB;
-$darkgray: #312F4F;
+$mediumgray: #f5f5fb;
+$darkgray: #312f4f;
 
 $color-accent: #312f4f;
 $color-details: #696d8c;
 
 // Fontes
-$font-family-body: "Montserrat", sans-serif; 
-$font-family-title: "Montserrat", cursive; 
+$font-family-body: "Montserrat", sans-serif;
+$font-family-title: "Montserrat", cursive;
 
 $font-size-base: 14px;
 $font-line-height: 1.5;

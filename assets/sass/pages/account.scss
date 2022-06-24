@@ -1,10 +1,9 @@
-@import "../base/variables", 
-        "../base/mixins";
+@import "../base/variables", "../base/mixins";
 
 .page-account {
   .account-wrapper {
     margin-bottom: 3.571rem;
-    
+
     .vndaAccountWidgetRow {
       display: flex;
       align-items: flex-start;

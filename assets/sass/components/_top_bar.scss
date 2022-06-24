@@ -1,40 +1,29 @@
 .top-bar {
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-
+  background: var(--bg-top-bar, #312f4f);
+  height: 2.8rem;
   text-align: center;
-  padding-bottom: 0.357rem;
-  padding-top: 0.357rem;
-  position: relative;
-  z-index: 50;
-  padding-right: 5%;
-  padding-left: 5%;
+  padding: 0.5rem 5%;
   display: flex;
+  align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  background: $color-accent;
+  position: relative;
+}
 
-  a,
-  p {
-    color: #ffffff;
-    margin-left: 0.179rem;
-    margin-right: 0.179rem;
-    margin-bottom: 0;
-    font-size: $font-size-small;
-    line-height: 1.286rem;
-    letter-spacing: 1px;
-  }
+.top-bar a,
+.top-bar p {
+  color: var(--white);
+  font-size: var(--fs-small);
+}
 
-  .close {
-    position: absolute;
-    top: 0;
-    bottom: 0.143rem;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    color: #ffffff;
-    font-size: 1.429rem;
-    line-height: 1rem;
-    right: 5%;
-  }
+.top-bar > .close {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  color: var(--white);
+  font-size: 1.6rem;
+  right: 5%;
 }

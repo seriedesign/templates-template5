@@ -1,7 +1,20 @@
 <div class="actions">
-  {% render 'partials/header/account',
-    account_url: account_url,
-  %} 
-  
-  {% render 'partials/header/cart' %}
+  <div class="account">
+    <a aria-label="Minha Conta" href="{{ account_url }}">
+      <svg class="icon">
+        <use xlink:href="#icon-account"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="cart">
+    <button aria-label="Abrir carrinho" class="btn-cart" data-action="open-cart" data-toggle-cart type="button">
+      <svg class="icon">
+        <use xlink:href="#icon-cart"/>
+      </svg>
+      <span class="count" data-cart-count>
+        0
+      </span>
+    </button>
+  </div>
 </div>

@@ -1,198 +1,197 @@
 .menu {
-  position: relative;
-
-  // width: 70%;
+  display: none;
   left: 50%;
+  min-width: 60%;
+  position: relative;
   transform: translateX(-50%);
 
-  @include media("xs") {
-    display: none;
+  @include media("md") {
+    display: block;
+  }
+}
+
+.menu .menu-list {
+  align-items: center;
+  display: flex;
+  font-size: 1.4rem;
+  justify-content: center;
+}
+
+.menu .menu-list .menu-list-item {
+  margin-right: 1rem;
+  padding: 2.5rem 0;
+
+  &:last-of-type {
+    margin-right: 0;
   }
 
-  .list {
-    display: flex;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    align-items: center;
-    justify-content: center;
-  
-    &.menu-vertical {
-      flex-direction: column;
+  .arrow {
+    &::after {
+      content: "";
+      border: solid var(--menu-color, #312f4f);
+      border-width: 0 0 1px 1px;
+      display: inline-block;
+      margin: 3px 3px 1px 8px;
+      padding: 3px;
+      transform: rotate(-45deg);
     }
-  
-    & > li {
-      margin: 0 10px;
-      z-index: 1;
-      padding: 25px 0;
-  
-      > a,
-      > h2 {
-        padding: 0 5px;
-      }
-  
-      &:hover {
-        z-index: 2;
-      }
-    }
-  
-    a {
-      text-decoration: none;
-      font-family: $font-family-body;
-      font-size: .9rem;
-      line-height: 1.357rem;
-      color: $color-accent;
-    }
-  
-    li > a,
-    h2 {
-      transition: all 300ms ease;
-  
-      &:hover {
-        opacity: 0.5;
-      }
-    }
-  
-    > .has-submenu {
-      &:hover > .submenu,
-      .submenu:hover {
-        opacity: 1;
-        visibility: visible;
-        transition: all 300ms ease;
-        pointer-events: all;
-      }
-  
-      > a:focus + .submenu {
-        opacity: 1;
-        visibility: visible;
-        transition: all 300ms ease;
-        pointer-events: all;
-      }
-  
-      .items {
-        width: 25%;
-  
-        li {
-          font-weight: bold;
-          margin-bottom: 1rem;
-        }
-      }
-  
-      .bold {
-        font-weight: bold;
-  
-        &.arrow {
-          &::after {
-            border-width: 0 2px 2px 0;
-          }
-        }
-      }
-  
-      > .arrow {
-        &::after {
-          content: "";
-          border: solid var(--menu-tooltip, $color-accent);
-          border-width: 0 1px 1px 0;
-          display: inline-block;
-          padding: 3px;
-          transform: rotate(45deg);
-          margin: 3px 3px 3px 8px;
-        }
-      }
-  
-      > .submenu {
-        position: absolute;
-        margin-left: 0;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 300ms ease;
-        background-color: $white;
-        border-bottom: 1px solid #efeaea;
-        border-top: 1px solid #efeaea;
-        pointer-events: none;
-        padding: 2rem 5%;
-        top: 98%;
-        width: 100vw;
-        left: 50%;
-        transform: translateX(-50%);
+  }
 
-  
-        .arrow {
-          font-size: 0.75rem;
-  
-          &::after {
+  > .menu-title {
+    color: var(--menu-color, #312f4f);
+    padding: 0 0.5rem;
+    transition: var(--transition);
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &.has-submenu > .submenu {
+    background-color: $white;
+    border-bottom: 1px solid var(--gray-1);
+    border-top: 1px solid var(--gray-1);
+    left: 50%;
+    margin-left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 98%;
+    transform: translateX(-50%);
+    transition: var(--transition);
+    visibility: hidden;
+    width: 100vw;
+
+    > .content {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      padding: 2rem 5%;
+    }
+
+    > .content .submenu-list {
+      display: flex;
+    }
+
+    > .content > .submenu-list .submenu-list-item {
+      margin-right: 3rem;
+      min-width: 16rem;
+
+      &:last-child {
+        margin-right: 0;
+      }
+
+      .submenu-title {
+        display: block;
+        font-weight: 700;
+        font-size: var(--fs-big);
+        margin-bottom: 1rem;
+
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+    }
+
+    > .content > .submenu-list .submenu-list-item .sub-list {
+      .sub-list-item {
+        margin-bottom: 1rem;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    > .content .banner-menu {
+      display: none;
+      width: 25%;
+
+      @include media("md") {
+        display: block;
+      }
+
+      > .banner {
+        &:hover .image img {
+          transform: scale(1.2);
+        }
+
+        .image {
+          overflow: hidden;
+          position: relative;
+
+          &::before {
             content: "";
-            border: solid $color-accent;
-            border-width: 0 1px 1px 0;
-            display: inline-block;
-            padding: 3px;
-            transform: rotate(-45deg);
-            margin: 3px 3px 1px 8px;
-          }
-        }
-  
-        > .content {
-          display: flex;
-          flex-direction: row;
-          margin-bottom: 3rem;
-  
-          > .sub-items {
-            display: flex;
-            width: 75%;
-  
-            margin: 0;
-            list-style: none;
-            min-width: 140px;
-  
-            ul {
-              margin-top: 1rem;
-            }
-  
-            li {
-              margin-bottom: 1rem;
-            }
-  
-            & > li {
-              width: 100%;
-  
-              & > a,
-              & > h2 {
-                font-weight: bold;
-                margin-bottom: 1.5rem;
-              }
-  
-              .arrow {
-                font-size: 0.75rem;
-              }
-            }
-          }
-  
-          .has-submenu {
-            &:hover {
-              & > a {
-                &::after {
-                  opacity: 1;
-                }
-              }
-  
-              & > .submenu {
-                z-index: 11;
-              }
-            }
-  
-            li {
-              margin-bottom: 1rem;
-            }
-          }
-  
-          .submenu {
-            font-weight: normal;
+            display: block;
+            padding-bottom: 68%;
           }
 
-          @import 'components/home/menu/desktop';
+          img {
+            height: 100%;
+            left: 0;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            width: 100%;
+          }
+        }
+
+        .image img {
+          object-fit: cover;
+          transition: var(--transition);
+          width: 100%;
+        }
+
+        .text {
+          padding-top: 1rem;
+
+          > h2,
+          > h3,
+          > h4,
+          > h5,
+          > h6 {
+            font-size: 1.8rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+          }
+        }
+
+        > .arrow {
+          display: block;
+          font-size: 1.3rem;
+          font-weight: 700;
+          padding-top: 1.4rem;
+
+          &::after {
+            border-bottom-width: 2px;
+            border-left-width: 0;
+            border-right-width: 2px;
+          }
+        }
+      }
+    }
+
+    > .all-link {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 0 5% 2rem;
+
+      &.arrow {
+        &::after {
+          border-bottom-width: 2px;
+          border-left-width: 0;
+          border-right-width: 2px;
         }
       }
     }
   }
 }
 
+.menu .menu-list .menu-list-item:hover {
+  > .submenu {
+    opacity: 1;
+    pointer-events: all;
+    visibility: visible;
+  }
+}

@@ -1,130 +1,53 @@
-{% if banner == blank %}
-  {% if limit != blank %}
-    {% load_banners position: position | limit: limit  %}
-  {% else %}
-    {% load_banners position: position %}
-  {% endif %}
+{% load_banners position: position limit: limit %}
 
-  {% capture html_highlight_banner %}
-    {% for banner in loaded_banners %}
-      {{ html_highlight_banner }}
-      {% if banner.subtitle contains '|' %}
-        {% assign parts = banner.subtitle | split: '|' %}
-        {% assign subtitle = parts[0] %}
-        {% assign text_btn = parts[1] %}
-        {% assign title_text = parts[2] %}
-      {% endif %} 
+{% if loaded_banners.size > 0 %}
+  <section class="section hightlights">
+    <div class="container">
+      {% for banner in loaded_banners %}
+        <div class="hightlight-item">
+          {% capture srcset_image %}
+            {{ banner.file_url | resize: '290x' }}
+            290w,
+            {{ banner.file_url | resize: '340x' }}
+            340w,
+            {{ banner.file_url | resize: '350x' }}
+            350w,
+            {{ banner.file_url | resize: '450x' }}
+            450w,
+            {{ banner.file_url | resize: '650x' }}
+            650w,
+            {{ banner.file_url | resize: '850x' }}
+            850w,
+            {{ banner.file_url | resize: '1000x' }}
+            1000w,
+          {% endcapture %}
 
-      <div class="banner hightlight item">
-        <figure>
-          <img 
-            class="lazy" 
-            data-src="{{ banner.file_url | resize:'2000x' }}" 
-            alt="{{ banner.title }}"
-            loading="lazy"
-          />
-          <div class="skeleton"></div>
-        </figure>
+          {% assign srcset_image = srcset_image | strip %}
 
-        <div class="card"> 
-          <div class="content">
-            {% if subtitle != blank %}
-              <h2>{{ subtitle }}</h2>
-            {% endif %}
+          <figure class="image -horizontal">
+            <img class="lazy" data-srcset="{{ srcset_image }}" data-sizes="(max-width: 320px) 290px,
+                                                                                                                                                                                                                                                      (max-width: 375px) 340px,
+                                                                                                                                                                                                                                                      (max-width: 768px) 350px,
+                                                                                                                                                                                                                                                      (max-width: 1024px) 450px,
+                                                                                                                                                                                                                                                      (max-width: 1440px) 650px,
+                                                                                                                                                                                                                                                      (max-width: 1920px) 850px,
+                                                                                                                                                                                                                                                      (min-width: 1921px) 1000px" alt="{{ banner.title }}"/>
+            <div class="skeleton"></div>
+          </figure>
 
-            <h1    
-              {% if banner.color %}
-                style="color: {{ banner.color }}" 
-              {% endif %}
-            >
-              {{ title_text }}
-            </h1>
-            
+          <div class="text">
             {% if banner.description != blank %}
-              <div class="description">
-                {{ banner.description }}
-              </div>
+              {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
             {% endif %}
 
-            {% if text_btn != blank %}
-              <a 
-                {% if banner.color %}
-                  style="background-color: {{ banner.color }}" 
-                {% endif %}
-                {% if banner.external %}
-                  target="_blank"
-                {% endif %}
-                href="{{ banner.url }}" 
-              >
-                {{ text_btn }}
+            {% if banner.subtitle != blank %}
+              <a class="btn-1" {% if banner.color != blank %} style="--hl-color: {{ banner.color }}" {% endif %} {% if banner.external %} target="_blank" {% endif %} href="{{ banner.url }}">
+                {{ banner.subtitle }}
               </a>
             {% endif %}
           </div>
         </div>
-      </div>
-    {% endfor %}
-  {% endcapture %}
-
-  {% if html_highlight_banner %}
-    <div class="banner hightlights">
-      {{ html_highlight_banner }}
+      {% endfor %}
     </div>
-  {% endif %}
-{% else %}
-  <div class="banner hightlight item">
-    <figure>
-      <img 
-        class="lazy" 
-        data-src="{{ banner.file_url | resize:'2000x' }}" 
-        alt="{{ banner.title }}"
-        loading="lazy"
-      />
-      <div class="skeleton"></div>
-    </figure>
-
-    <div class="card"> 
-      <div class="content">
-        {% assign subtitle = banner.subtitle %}
-        {% if banner.subtitle contains '|' %}
-          {% assign parts = banner.subtitle | split: '|' %}
-          {% assign subtitle = parts[0] %}
-          {% assign title_text = parts[1] %}          
-        {% endif %}
-
-        {% if subtitle != blank %}
-          <h2>{{ subtitle }}</h2>
-        {% endif %}
-
-        {% if title_text %}
-          <h1    
-            {% if banner.color %}
-              style="color: {{ banner.color }}" 
-            {% endif %}
-          >
-            {{ title_text }}
-          </h1>
-        {% endif %}
-        
-        {% if banner.description != blank %}
-          <div class="description">
-            {{ banner.description }}
-          </div>
-        {% endif %}
-
-        {% if text_btn != blank %}
-          <a 
-            {% if banner.color %}
-              style="background-color: {{ banner.color }}" 
-            {% endif %}
-            {% if banner.external %}
-              target="_blank"
-            {% endif %}
-            href="{{ banner.url }}" 
-          >
-            {{ text_btn }}
-          </a>
-        {% endif %} 
-      </div>
-    </div>
-  </div>
+  </section>
 {% endif %}

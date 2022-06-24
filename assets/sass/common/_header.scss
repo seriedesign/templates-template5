@@ -1,68 +1,53 @@
-.top-bar + .header.on-top {
-  top: 30px;
-}
+@import "../base/mixins";
 
 #header {
-  // padding-top: 45px;
-  background: $white;
+  background-color: var(--white);
   position: sticky;
   top: 0;
-  z-index: 999;
-  transition: .3s;
+  transition: var(--transition);
   width: 100%;
+  z-index: 20;
 
   &:not(.on-top) {
-    padding-top: 0rem;
     .content {
       position: relative;
     }
-    .search{
+    .search {
       display: none;
     }
-    .menu{
+    .menu {
       position: absolute;
-      top: 0px;
+      top: 0;
     }
   }
 
-  .content {
+  > .content {
+    align-items: center;
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
 
-    .hamburger-logo{
-      transition: .3s;
-      width: 15%;
-      @include media('xs'){
-        width: 85%;
-      }
+    @include media("md") {
+      justify-content: space-between;
     }
 
-    @include media("xs") {
-      flex-wrap: wrap;
-      flex-direction: row;
-      align-items: center;
+    .hamburger-logo {
+      display: flex;
+      width: 85%;
 
-      .hamburger-logo {
-        display: flex;
-        flex-direction: row;
+      @include media("md") {
+        width: 15%;
+
+        .hamburger {
+          display: none;
+        }
       }
     }
 
     @import "../components/header/logo";
     @import "../components/header/search";
     @import "../components/header/actions";
-    @import "../components/header/account";
-    @import "../components/header/cart";
   }
 }
 
-@import '../components/menu/desktop';
-@import '../components/menu/mobile';
-@import '../components/menu/icon';
-
-// main{
-//   padding-top: 165px;
-//   @include media("xs") {
-//     padding-top: 115px;
-//   }
-// }
+@import "../components/menu/desktop";
+@import "../components/menu/mobile";

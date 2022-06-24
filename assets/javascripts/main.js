@@ -1,31 +1,78 @@
-import { pages } from './pages/main.js';
-import { INSTITUCIONAL } from './utils/constants.js';
-import FixedHeader from './common/fixedHeader';
+import Webforms from './common/webforms';
+import MenuMobile from './common/menuMobile';
+import CartDrawer from './common/cartDrawer';
+import Header from './common/header';
+import Popup from './components/popup';
+import Footer from './common/footer';
 
-window.addEventListener(
-  'DOMContentLoaded',
-  async () => {
-    let page = $('body').data('page');
+import { setNewsletterPopup } from './components/vndaComponents.js';
 
-    pages.init();
-    FixedHeader.init();
-    
-    if (page !== 'page') {
-      (await import(`./pages/${page}`)).default.init();
-    } else {
-      page = document.location.href.split('/').pop();
+const page = document.querySelector('body').getAttribute('data-page');
 
-      if (INSTITUCIONAL[page] !== undefined) {
-        (
-          await import(`./pages/institucional/${INSTITUCIONAL[page]}`)
-        ).default.init();
-      }
-    }
-
-    console.info(
-      '%cVnda - Tecnologia em Ecommerce',
-      'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
-    );
-  },
-  { passive: true }
+// ==========================================
+// Inicialização
+// ==========================================
+console.log(
+  '%cVnda - Tecnologia em Ecommerce',
+  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
 );
+
+window.addEventListener('DOMContentLoaded', () => {
+  Popup.init();
+  Webforms.init();
+  CartDrawer.init();
+  MenuMobile.init();
+  Header.init();
+  Footer.init();
+  setNewsletterPopup();
+
+  if (page == 'home') {
+    import('./pages/home')
+      .then(({ default: Home }) => {
+        Home.init();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }
+
+  if (page == 'product') {
+    import('./pages/product')
+      .then(({ default: Product }) => {
+        Product.init();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }
+
+  if (page == 'tag') {
+    import('./pages/tag')
+      .then(({ default: Tag }) => {
+        Tag.init();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }
+
+  if (page == 'login') {
+    import('./pages/login')
+      .then(({ default: Login }) => {
+        Login.init();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }
+
+  if (page == 'page') {
+    import('./pages/pages')
+      .then(({ default: Pages }) => {
+        Pages.init();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }
+});

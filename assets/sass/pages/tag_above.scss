@@ -1,12 +1,10 @@
-@import "../base/variables", 
-        "../base/mixins";
+@import "../base/variables", "../base/mixins";
 
-@import "../components/home/categories/item", 
-        "../components/products/grid",
-        "../components//tag/filters",
-        "../components/tag/breadcrumb";
+@import "../components/products/grid", "../components//tag/filters",
+  "../components/tag/breadcrumb";
 
-.page-tag, .page-search {
+.page-tag,
+.page-search {
   main {
     > div {
       margin-bottom: 30px;
@@ -82,7 +80,7 @@
           width: 100%;
 
           .content {
-            @include media('xs'){
+            @include media("xs") {
               width: 100%;
             }
             > div {

@@ -2,7 +2,6 @@
 {% for banner in loaded_banners limit: 1 %}
 
   <link rel="stylesheet" href="{{ 'newsletter-popup.v2.css' | component_path }}">
-
   <script src="{{ 'newsletter-popup.v2.js' | component_path }}"></script>
 
   {% assign successMessage = 'Obrigado!' %}
@@ -33,5 +32,5 @@
   </script>
 
   <div id="component-popup-newsletter-root"></div>
-  
+
 {% endfor %}

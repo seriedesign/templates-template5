@@ -1,135 +1,45 @@
 .newsletter {
-  grid-area: newsletter;
   display: flex;
+  flex-direction: column;
+  grid-area: newsletter;
   justify-content: space-around;
-  margin-top: 3.5rem;
+  margin-top: 1.8rem;
 
-  .content {
-    margin: 0 1.5rem;
+  @include media("sm") {
+    flex-direction: row;
+    margin-top: 3.5rem;
+  }
+
+  > .content {
     display: flex;
     flex-direction: column;
-    width: 40%;
+    margin: 0 0 2rem 0;
+    width: auto;
 
-    h3 {
+    @include media("sm") {
+      margin: 0 3rem 0 0;
+      width: 40%;
+    }
+
+    > .subtitle {
       text-transform: uppercase;
-      padding-bottom: 0.5rem;
-      font-weight: 400;
     }
   }
 
-  form {
+  .form-newsletter {
     display: flex;
-    height: 3rem;
-    width: 60%;
-
-    .msg-return {
-      div {
-        display: none;
-      }
-
-      .visible {
-        display: inline-block;
-      }
-    }
-
-    input {
-      background: transparent;
-      border: 1px solid $white;
-      border-radius: 3px;
-      margin-right: 0.5rem;
-      width: 90%;
-      padding: 10px;
-      font-size: 12px;
-    }
-
-    button {
-      border: 1px solid $white;
-      border-radius: 3px;
-      width: 8rem;
-      transition: .3s;
-      &:hover{
-        background: $white;
-        color: $color-accent;
-      }
-      @include media('xs'){
-        padding: 7px;
-        font-size: 12px;
-      }
-    }
-
-    &.sended {
-      input {
-        border-color: #55ce55;
-      }
-
-      .btn-submit {
-        background-color: #55ce55;
-      }
-    }
-
-    &.error {
-      input {
-        border-color: #ce5555;
-      }
-
-      .btn-submit {
-        background-color: #ce5555;
-      }
-    }
-
-    @include media("md") {
-      flex-direction: column;
-      height: auto;
-
-      input {
-        margin-bottom: 1rem;
-        width: 100%;
-        height: 2.5rem;
-      }
-
-      button {
-        width: 100%;
-        height: 2.5rem;
-      }
-    }
-  }
-
-  .msg-return {
-    margin-left: 0.5rem;
-    text-align: center;
-
-    div[data-msg] {
-      margin-top: 0;
-    }
-  }
-
-  @include media("xs") {
     flex-direction: column;
-    margin-top: 1.8rem;
+    width: 100%;
 
-    .content {
-      width: auto;
-      margin: 0 0 1rem 0;
+    @include media("sm") {
+      width: 60%;
     }
 
-    form {
-      flex-direction: column;
-      height: auto;
-      width: 80%;
-
-      input {
-        margin: 0 0 1rem 0;
-        width: auto;
-      }
-
-      button {
-        width: auto;
-      }
+    > .input {
+      margin-bottom: 1rem;
     }
-  }
 
-  @include media("xs") {
-    form {
+    > .action {
       width: 100%;
     }
   }

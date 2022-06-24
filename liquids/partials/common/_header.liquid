@@ -2,14 +2,26 @@
   <div class="container content">
     <div class="hamburger-logo">
       <button class="hamburger" data-action="open-menu-mobile">
-        <span class="hamburger-icon"></span>
-      </button>     
-      {% render "partials/header/logo", current_shop: current_shop, img_logo: img_logo, template: template %}
+        <svg class="icon">
+          <use href="#icon-hamburger"/>
+        </svg>
+      </button>
+      {% render "partials/header/logo", 
+        current_shop: current_shop,
+        img_logo: img_logo,
+        template: template,
+        home_url: home_url 
+      %}
     </div>
-    
+
     {% render "partials/header/search", search_url: search_url %}
     {% render "partials/header/actions", account_url: account_url %}
   </div>
-  {% render 'partials/header/menu', template: template, search_url: search_url, account_url: account_url, img_logo: img_logo %}
+
+  {% render 'partials/header/menu', 
+    template: template, 
+    search_url: search_url, 
+    account_url: account_url, 
+    img_logo: img_logo 
+  %}
 </header>
-  

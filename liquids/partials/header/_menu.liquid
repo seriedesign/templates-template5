@@ -1,18 +1,16 @@
-{% load_menus position: 'principal' %} 
+{% load_menus position: 'principal' %}
 
-<div class="menu">
-  <nav>
-    <ul class="list">
-      {% for menu in loaded_menus %} 
-        {% if menu.title == blank %} 
-          {% continue %} 
-        {% endif %} 
+<nav class="menu">
+  <ul class="menu-list">
+    {% for menu in loaded_menus %}
+      {% if menu.title == blank %}
+        {% continue %}
+      {% endif %}
 
-        {% render 'partials/header/menu_desktop', menu: menu %} 
-      {% endfor %}
-    </ul>
-  </nav>
-</div>
+      {% render 'partials/header/menu_desktop', menu: menu %}
+    {% endfor %}
+  </ul>
+</nav>
 
 
 {% render "partials/header/menu_mobile", 
@@ -20,6 +18,6 @@
   account_url: account_url, 
   loaded_menus: loaded_menus,
   img_logo: img_logo,
-  template: template
-%} 
-
+  template: template, 
+  home_url: home_url
+%}

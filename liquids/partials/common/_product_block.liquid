@@ -7,7 +7,7 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
-<div class="product {{ class_sold_out }}">
+<div class="product-block {{ class_sold_out }}">
   <div class="image">
     <a href="{{ product.url }}">
       <div class="images">
@@ -25,7 +25,7 @@
               <img
                 alt="{{ product.name }}" 
                 title="Foto do produto {{ product.name }}"
-                class="lazy"
+                class="{{ lazyClass }}"
                 data-srcset="{{ srcset_image }}"
                 data-sizes="
                   (max-width: 1920px) 480px,
@@ -33,7 +33,7 @@
                   (max-width: 767px) 480px,
                   (max-width: 480px) 480px,
                   (min-width: 1921px) 800px" 
-                loading="lazy"
+                
               />
                 <div class="skeleton"></div>
             </figure>

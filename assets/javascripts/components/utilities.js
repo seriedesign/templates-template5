@@ -1,0 +1,187 @@
+// ===============================================================
+// SERIALIZE ARRAY
+// ===============================================================
+export function serializeArray(form) {
+  // Create a new FormData object
+  const formData = new FormData(form);
+
+  // Create an array to hold the name/value pairs
+  const pairs = [];
+
+  // Add each name/value pair to the array
+  for (const [name, value] of formData) {
+    pairs.push({ name, value });
+  }
+
+  // Return the array
+  return pairs;
+}
+
+// ===============================================================
+// PREÇO POR AJAX
+// ===============================================================
+export function getPriceProd() {
+  var selectors = document.querySelectorAll('[data-update-price]');
+  var attr = 'update-price';
+
+  if (selectors.length() > 0) {
+    selectors.forEach((selector) => {
+      var prodId = selector.dataset(attr);
+      var url = '/produto/preco/' + prodId;
+
+      if (prodId != '' && prodId != null) {
+        $.ajax({
+          url: url,
+          type: 'GET',
+        })
+          .done((resp) => {
+            selector.innerHTML = resp;
+          })
+          .fail((resp) => {
+            console.error(resp);
+          });
+      }
+    });
+  }
+}
+
+// ===============================================================
+// DEBOUNCE
+// ===============================================================
+/*
+  Debounce retorna uma função que enquanto continuar sendo chamada não é executada
+  A função só será executada quando para de ser chamada por N milisegundos
+  Útil para melhorar a performance de códigos que são executados muitas vezes por segundo, como o $(window).resize()
+
+  Ex:
+  
+  $(window).resize(debounce(function() {
+    // código a ser executado
+  }, 500))
+  
+  No exemplo acima a função só será executada 500ms depois do último resize
+  Abra o link abaixo e redimensione a janela branca e acompanhe o output do console
+  Exemplo codepen: https://codepen.io/valkervieira/pen/oNgqyWY
+
+  Um caso comum de uso é em lojas onde a seleção de um filtro na página de tag recarrega automáticamente a página
+  Com o debounce o usuário pode escolher vários filtros rapidamente e a página só recarrega quando parar de escolher
+*/
+
+export function debounce(func, wait, immediate) {
+  var timeout;
+  immediate || (immediate = true);
+
+  return function () {
+    var context = this,
+      args = arguments;
+
+    var later = function () {
+      timeout = null;
+      if (!immediate) func.apply(context, args);
+    };
+
+    var callNow = immediate && !timeout;
+
+    clearTimeout(timeout);
+
+    timeout = setTimeout(later, wait);
+
+    if (callNow) func.apply(context, args);
+  };
+}
+
+// ===============================================================
+// THROTTLE
+// ===============================================================
+/*
+  Throttle diminui a frequencia que uma função é executada
+  Enquanto no debounce a função só é executada quando para de ser chamada, no throttle ela
+  continua sendo executada só que em um intervalo mínimo de N milisegundos (default = 250)
+
+  Ex:
+
+  $(window).resize(throttle() {
+    // código a ser executado
+  }, 500)
+
+  No exemplo acima a função resize é chamada várias vezes por segundo mas só é executada 1 vez a cada 500ms
+  Abra o link abaixo, redimensione a janela branca e acompanhe o console
+  Exemplo codepen: https://codepen.io/valkervieira/pen/yLyKEPW
+
+  Um caso comum de uso é checar se o scroll passou de um determinado ponto, para fixar um header ou alterar algum elemento do DOM
+*/
+export function throttle(fn, threshhold, scope) {
+  threshhold || (threshhold = 250);
+  var last, deferTimer;
+  return function () {
+    var context = scope || this;
+
+    var now = +new Date(),
+      args = arguments;
+    if (last && now < last + threshhold) {
+      // hold on to it
+      clearTimeout(deferTimer);
+      deferTimer = setTimeout(function () {
+        last = now;
+        fn.apply(context, args);
+      }, threshhold);
+    } else {
+      last = now;
+      fn.apply(context, args);
+    }
+  };
+}
+
+// ===============================================================
+// FORMAT MONEY
+// ===============================================================
+export function formatMoney(value) {
+  // FORMATA UM VALOR
+  return (
+    'R$ ' +
+    value
+      .toFixed(2)
+      .replace('.', ',')
+      .replace(/(\d)(?=(\d{3})+\,)/g, '$1.')
+  );
+}
+
+// ===============================================================
+// FORMAT VALUE
+// ===============================================================
+
+export const formatValue = function (value = '') {
+  let parsedValue = value;
+  if (typeof value === 'number') {
+    parsedValue = value.toFixed(2).toString();
+  }
+  return parsedValue.replace('.', ',');
+};
+
+// ===============================================================
+// VALIDA QUANTIDADE
+// ===============================================================
+export function validateQuantity(_val) {
+  // VALIDA SE A QUANTIDADE INFORMADA É UM NÚMERO
+  if (!isNaN(_val)) {
+    if (parseInt(_val) > 0) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// ===============================================================
+// CLEAR NUMBER
+// ===============================================================
+export function getClearNumber(_val) {
+  // RETORNA UM NÚMERO LIMPO COMO INT
+  if (!isNaN(_val)) {
+    var clearNumber = parseInt(_val);
+
+    return clearNumber;
+  }
+
+  return false;
+}

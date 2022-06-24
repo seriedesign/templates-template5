@@ -1,42 +1,42 @@
-.banner {
-  &.icons {
+.icons {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .item {
     display: flex;
-    justify-content: space-between;
-    color: $color-accent;
+    align-items: center;
+    flex: 1;
+    margin-bottom: 2rem;
 
-    .item {
-      display: flex;
-      flex-direction: row;
+    @include media("sm") {
+      margin-bottom: 0;
+      margin-right: 4rem;
+    }
 
-      align-items: center;
-      align-self: center;
+    &:last-child {
+      margin-right: 0;
+    }
 
-      .text {
-        margin-right: 16px;
-        h2{
-          font-weight: 400;
-          font-size: 16px;
-          line-height: 24px;
-        }
-      }
+    figure {
+      height: 100px;
+      margin-right: 1rem;
+      width: 30%;
+      position: relative;
 
-      figure {
-        position: relative;
-        width: 48px;
+      img {
+        object-fit: contain;
         height: 100%;
-        margin-right: 0.85rem;
+        width: 100%;
       }
     }
 
-    @include media("xs") {
-      flex-direction: column;
-
-      > .item {
-        margin-bottom: 1.8rem;
-        flex-direction: row;
-        align-self: flex-start;
-        justify-content: initial;
-      }
+    .text {
+      width: 70%;
     }
+  }
+
+  @include media("sm") {
+    flex-direction: row;
   }
 }

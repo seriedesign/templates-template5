@@ -1,19 +1,37 @@
 .paragraph {
+  border-bottom: 2px solid;
   display: flex;
-  grid-area: paragraph;
   flex-direction: column;
-  border-right: 2px solid;
-  font-size: 0.75rem;
+  grid-area: paragraph;
   margin-bottom: 1rem;
+  padding-bottom: 2rem;
 
-  h4, p, strong {
-    width: 90%;
-    margin-bottom: 1rem;
-    font-weight: 500;
+  @include media("sm") {
+    border-bottom: 0;
+    border-right: 2px solid;
+    margin-bottom: 2rem;
+    padding-bottom: 0;
   }
 
-  @include media("xs") {
-    border-right: 0;
-    border-bottom: 2px solid;
+  @include media("md") {
+    margin-right: 1rem;
+    padding-right: 1.5rem;
+  }
+
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  > p {
+    margin-bottom: 1rem;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
   }
 }
