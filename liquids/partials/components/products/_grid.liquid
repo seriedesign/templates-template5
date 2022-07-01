@@ -1,6 +1,6 @@
 {% if tag_type != blank %}
   {% load_tags types: tag_type | limit: 1 %}
-  
+
   {% for tag in loaded_tags %}
     {% assign selected_tag = tag %}
   {% endfor %}
@@ -19,11 +19,12 @@
     <div class="content">
       {% for product in products %}
         {% render 'partials/common/product_block', 
-          product: product 
+          product: product,
+          lazyClass: 'lazy'
         %}
       {% endfor %}
 
-      {% if products.size > per_page %} 
+      {% if products.size > per_page %}
         <button>VEJA MAIS +</button>
       {% endif %}
     </div>
@@ -35,18 +36,6 @@
           infinity: infinity 
         %}
       {% endif %}
-    {% endif %}
-
-    {% if show_empty_state != blank %}
-      {% if products.size == 0 %}
-        {% render "partials/tag/empty",
-          params_sort: params_sort,
-          params_type: params_type,
-          params_property: params_property,
-          params_search: params_search,
-          search_url: search_url 
-        %}
-      {% endif %} 
     {% endif %}
   </div>
 {% endif %}

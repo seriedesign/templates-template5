@@ -97,6 +97,10 @@ html {
   color: var(--highlight-1);
   font-size: 62.5%; // 1rem = 10px
   line-height: var(--line-height);
+
+  @include media("lg") {
+    font-size: 75%; // 1rem = 12px
+  }
 }
 
 body {
@@ -247,7 +251,7 @@ img {
 .title {
   font-family: var(--ff-title);
   font-size: var(--fs-title);
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
 }
 
 .subtitle {
@@ -260,6 +264,35 @@ img {
   font-size: var(--fs-big);
   font-weight: 500;
   margin-bottom: 1rem;
+}
+
+.breadcrumb {
+  .breadcrumb-list {
+    display: flex;
+    flex-direction: row;
+
+    .breadcrumb-list-item {
+      color: var(--highlight-2);
+      font-size: 1.3rem;
+      margin-right: 2rem;
+
+      .breadcrumb-link > span {
+        margin-left: 2rem;
+
+        .icon {
+          height: 1rem;
+          width: 1rem;
+          color: var(--highlight-1);
+          stroke: var(--highlight-1);
+        }
+      }
+
+      &:last-child {
+        color: var(--highlight-1);
+        margin-right: auto;
+      }
+    }
+  }
 }
 
 .input {

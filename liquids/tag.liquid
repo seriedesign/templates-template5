@@ -3,25 +3,48 @@
 {% getparam 'property1_values' as params_property %}
 
 {% head %}
-  {% opengraphfor tag %}
+{% opengraphfor tag %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+<link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+<link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
-{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 6 sort: params_sort %}
 
-{% render 'partials/tag/category_item', tag: tag, disable_background: true, limit: 1 %} 
+{% capture html_products %}
+  {% for product in products %}
+    {% render 'partials/common/product_block', product: product, lazyClass: 'lazy' %}
+  {% endfor %}
+{% endcapture %}
 
-<div class="container">
-  {% render "partials/tag/breadcrumb", ent_tag, tag: tag %}
-  <div class="actions">
-    <button data-action="open-filter">
-      FILTRAR
-    </button>
+
+<section class="section section-list-products">
+  {% render 'partials/tag/topo_tag', tag: tag %}
+  {% render "partials/tag/breadcrumb", parent_tag, tag: tag %}
+
+
+  <div class="list-content container">
+    <div class="filter-container">
+      <button class="btn-1" id="open-filter-mobile">
+        <svg class="icon">
+          <use xlink:href="#icon-filter"/>
+        </svg>
+        FILTROS
+      </button>
+      {% render "partials/tag/filters", aggregations: aggregations, template: template %}
+    </div>
+
+    {% if html_products == blank %}
+      {% render "partials/tag/empty", tag: tag, search: false, home_url: home_url, current_url: current_url %}
+    {% else %}
+      <div class="list-products">
+        {{ html_products }}
+      </div>
+    {% endif %}
   </div>
-  <div class="content">
-    {% render "partials/tag/filters", aggregations: aggregations, template: template %}
-    {% render 'partials/components/products/grid', products: products, per_page: 24, show_empty_state: true, params_sort: params_sort, params_sort: params_sort, params_type: params_type, params_property: params_property, search_url: search_url, pagination: pagination, infinity: true %}
-  </div>
-</div>
+
+  {% if pagination.total_pages > 1 %}
+    {% render 'partials/tag/pagination', pagination: pagination, infinity: true, current_url: current_url %}
+  {% endif %}
+</section>

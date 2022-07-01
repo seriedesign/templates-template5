@@ -8,53 +8,56 @@
 {% endunless %}
 
 <div class="product-block {{ class_sold_out }}">
-  <div class="image">
+  <div class="images">
     <a href="{{ product.url }}">
-      <div class="images">
-        {% if image_urls.size > 0 %}
+      {% if image_urls.size > 0 %}
+        <figure class="image -square">
           {% for image in image_urls limit: 2 %}
             {% capture srcset_image %}
-              {{ image | resize: '700x' }} 800w,
-              {{ image | resize: '420x' }} 480w,
-              {{ image | resize: '320x' }} 320w,
-              {{ image | resize: '350x' }} 350w,
-              {{ image | resize: '170x' }} 400w
+              {{ image | resize: '130x' }} 130w,
+              {{ image | resize: '150x' }} 150w,
+              {{ image | resize: '220x' }} 220w,
+              {{ image | resize: '250x' }} 250w,
+              {{ image | resize: '300x' }} 300w,
+              {{ image | resize: '400x' }} 400w,
+              {{ image | resize: '600x' }} 600w,
             {% endcapture %}
-            
-            <figure>
-              <img
-                alt="{{ product.name }}" 
-                title="Foto do produto {{ product.name }}"
-                class="{{ lazyClass }}"
-                data-srcset="{{ srcset_image }}"
-                data-sizes="
-                  (max-width: 1920px) 480px,
-                  (max-width: 1400px) 350px,
-                  (max-width: 767px) 480px,
-                  (max-width: 480px) 480px,
-                  (min-width: 1921px) 800px" 
-                
-              />
-                <div class="skeleton"></div>
-            </figure>
-          {% endfor %}
-        {% else %}
-          <figure>
+
+            {% assign srcset_image = srcset_image | strip %}
+
             <img
               alt="{{ product.name }}" 
               title="Foto do produto {{ product.name }}"
               class="lazy"
-              data-src="//placehold.it/1000x1000" 
-              loading="lazy"
+              data-srcset="{{ srcset_image }}"
+              data-sizes="
+                (max-width: 320px) 130px,
+                (max-width: 375px) 150px,
+                (max-width: 768px) 220px,
+                (max-width: 1024px) 250px,
+                (max-width: 1440px) 300px, 
+                (max-width: 1920px) 400px,
+                (min-width: 1921px) 600px"
             />
+            {% endfor %}
+            
             <div class="skeleton"></div>
           </figure>
-        {% endif %}
-        
-        {% render 'partials/common/flag', 
-          product: product 
-        %}
-      </div>
+      {% else %}
+        <figure>
+          <img
+            alt="{{ product.name }}" 
+            title="Foto do produto {{ product.name }}"
+            class="lazy"
+            data-src="//placehold.it/1000x1000" 
+          />
+          <div class="skeleton"></div>
+        </figure>
+      {% endif %}
+      
+      {% render 'partials/common/flag', 
+        product: product 
+      %}
     </a>
   </div>
 
@@ -66,15 +69,15 @@
     </h3>
 
     <div class="price" data-was-processed="false" 
-      data-sku="" data-init-price=
-      '{ 
+      data-sku="" data-init-price='{ 
         "productId": {{ product.id }}, 
-        "showInstallmentsWithoutInterest": false, 
+        "showInstallmentsWithoutInterest": true, 
         "showInstallmentsWithInterest": false, 
-        "mode": "short",
+        "mode": "medium",
         "htmlTag": "p" 
       }'
     ></div>
+
     <p class="quantity">{{ product.variants.size }} opções disponíveis</p>
   </div>
 </div>

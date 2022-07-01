@@ -19,6 +19,10 @@
     <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 
     {{ content_for_head }}
+
+    <script>
+      var filterRange = [];
+    </script>
   </head>
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}

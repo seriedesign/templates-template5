@@ -1,0 +1,75 @@
+.product-block {
+  transition: var(--transition);
+
+  &:hover .images figure img:nth-child(2) {
+    opacity: 1;
+  }
+
+  &.sold-out {
+    position: relative;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  > .images {
+    margin-bottom: 1rem;
+
+    figure {
+      transition: var(--transition);
+
+      img:nth-child(2) {
+        opacity: 0;
+      }
+    }
+  }
+
+  > .description {
+    .name {
+      transition: var(--transition);
+
+      a {
+        font-size: var(--fs-big);
+      }
+    }
+
+    .price {
+      margin-top: 1rem;
+
+      .cmp-price-container {
+        p {
+          font-size: var(--fs-big);
+          font-weight: 700;
+        }
+
+        .cmp-price-sold-out ~ *,
+        .cmp-price-original-price-prefix,
+        .cmp-price-sale-price-prefix,
+        .cmp-price-slip-discount {
+          display: none;
+        }
+
+        .cmp-price-sale-price {
+          text-decoration: none;
+        }
+
+        .cmp-price-original-price {
+          font-size: var(--fs-small);
+          font-weight: 400;
+          text-decoration: line-through;
+          display: block;
+        }
+        .cmp-price-installments {
+          font-size: var(--fs-small);
+          font-weight: 400;
+        }
+      }
+    }
+
+    .quantity {
+      font-size: var(--fs-base);
+      margin-top: 1rem;
+    }
+  }
+
+  @import "../components/product/tag_flag";
+}

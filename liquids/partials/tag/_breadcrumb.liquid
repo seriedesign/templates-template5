@@ -1,42 +1,42 @@
-<div class="breadcrumb">
+<div class="section breadcrumb container">
   <nav>
-    <ol>
-      <li>
-        <a href="/">
-          Home 
-          {% if tag.name  %}  
-            <span> > </span> 
+    <ul class="breadcrumb-list">
+      <li class="breadcrumb-list-item">
+        <a class="breadcrumb-link" href="/">
+          Home
+          {% if tag.title  %}
+            <span>
+              <svg class="icon">
+                <use href="#icon-arrow-right"/>
+              </svg>
+            </span>
           {% endif %}
         </a>
       </li>
 
-      {% if q != blank %}
-        <li>
-          Busca por: "{{ q }}"
-          </a>
-        </li>
-      {% endif %}
-    
-      {% if tag.name %}
-        <li>
-          <a href="/{{ tag.name }}">
-            {{ tag.title }} 
-
-            {% if parent_tag.name  %}  
-              <span> > </span> 
-            {% endif %}
-          </a>
-        </li>
-      {% endif %}
-
       {% if parent_tag.name %}
-        <li>
-          <a href="/{{ parent_tag.name }}">
+        <li class="breadcrumb-list-item">
+          <a class="breadcrumb-link" href="/{{ parent_tag.name }}">
             {{ parent_tag.title }}
+
+            <span>
+              <svg class="icon">
+                <use href="#icon-arrow-right"/>
+              </svg>
+            </span>
           </a>
         </li>
       {% endif %}
-      
-    </ol>
+
+      {% if tag.name %}
+        <li class="breadcrumb-list-item">
+          <a class="breadcrumb-link" href="/{{ tag.name }}">
+            {{ tag.title }}
+
+            {% if parent_tag.name  %}{% endif %}
+          </a>
+        </li>
+      {% endif %}
+    </ul>
   </nav>
 </div>

@@ -97,9 +97,13 @@ export function setFilters() {
 
   // Define filtros do primeiro atributo
   let property1 = aggregations.properties.property1.length > 0 && {
-    title: 'Tamanho',
+    title: 'Cor',
     property: 'property1',
-    style: 'list',
+    style: 'colors',
+    colorsProps: {
+      showTitle: true,
+      showColor: true,
+    },
     options: aggregations.properties.property1,
   };
 
@@ -109,13 +113,9 @@ export function setFilters() {
 
   // Define filtros do segundo atributo
   let property2 = aggregations.properties.property2.length > 0 && {
-    title: 'Cor',
+    title: 'Tamanho',
     property: 'property2',
-    style: 'colors',
-    colorsProps: {
-      showTitle: true,
-      showColor: true,
-    },
+    style: 'list',
     options: aggregations.properties.property2,
   };
 
@@ -125,12 +125,9 @@ export function setFilters() {
 
   // Define filtros do terceiro atributo
   let property3 = aggregations.properties.property3.length > 0 && {
-    title: 'Tecido',
+    title: 'Fragrância',
     property: 'property3',
-    style: 'grid',
-    gridProps: {
-      columns: 4,
-    },
+    style: 'list',
     options: aggregations.properties.property3,
   };
 
@@ -138,8 +135,7 @@ export function setFilters() {
     properties.push(property3);
   }
 
-  // Define frete grátis
-  const range_price = root.getAttribute('data-range');
+  // Define os ranges dos preçõs
 
   window.addEventListener('load', () => {
     var windowSize = window.outerWidth;
@@ -204,12 +200,10 @@ export function setFilters() {
     //atualiza o modo do filtro
     if (windowSize >= 992 && componentFilters.mode == 'drawer') {
       componentFilters.mode = 'vertical';
-      componentFilters.filterOnClick = true;
       componentFilters.rerender();
       openMobile.removeEventListener('click', componentFilters.toggle);
     } else if (windowSize < 992 && componentFilters.mode == 'vertical') {
       componentFilters.mode = 'drawer';
-      componentFilters.filterOnClick = false;
       componentFilters.rerender();
       openMobile.addEventListener('click', componentFilters.toggle);
     }

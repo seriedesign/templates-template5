@@ -1,12 +1,11 @@
 <div class="pagination">
   {% if infinity == blank %}
-    <ul class="animate fadeInUp" data-wow-delay="0.4s">
-
+    <ul class="pagination-list">
       {% if pagination.prev_url and pagination.current_page != 1 %}
-        <li class="prev">
+        <li class="pagination-list-item -prev">
           <a href="{{ pagination.prev_url }}" aria-label="Anterior">
             <svg class="icon">
-              <use xlink:href="#icon-prev"/>
+              <use xlink:href="#icon-arrow-left"/>
             </svg>
           </a>
         </li>
@@ -14,11 +13,11 @@
 
       {% for page in pagination.pages  %}
         {% if current_url == page.url %}
-          <li class="current">
+          <li class="pagination-list-item -current">
             <span>{{ page.number }}</span>
           </li>
         {% else %}
-          <li>
+          <li class="pagination-list-item">
             <a href="{{ page.url }}">
               <span>{{ page.number }}</span>
             </a>
@@ -27,7 +26,7 @@
       {% endfor %}
 
       {% if pagination.next_url and pagination.current_page != pagination.total_pages %}
-        <li class="next">
+        <li class="pagination-list-item -next">
           <a href="{{ pagination.next_url }}" aria-label="Próximo" title="Próximo">
             <svg class="icon">
               <use xlink:href="#icon-arrow-right"/>
@@ -59,6 +58,8 @@
       console.log(window)
     </script>
 
-    <button aria-label="Carregar mais produtos" class="btn-1" data-load-more type="button">{{ btn_txt }}</button>
+    <button aria-label="Carregar mais produtos" class="btn-1" data-load-more type="button">
+      VEJA MAIS +
+    </button>
   {% endif %}
 </div>
