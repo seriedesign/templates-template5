@@ -1,0 +1,24 @@
+{% render 'partials/product/product_name_price', product: product %}
+
+<div class="short-description">
+  {{ descricao_curta }}
+</div>
+
+<div class="infos-compra">
+  {% render 'partials/common/purchase', product: product, show_qtd_selector: true, showButton: true,  text_string: 'Adicionar ao Carrinho' %}
+</div>
+
+<div class="form-notify">
+  {% render 'partials/product/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
+</div>
+
+<div class="divider"></div>
+
+{% render 'partials/product/shipping' %}
+
+<div class="divider"></div>
+
+<div class="share-wrapper">
+  <p class="share-title">compartilhar</p>
+  {% render 'partials/product/share', product: product, home_url: home_url %}
+</div>

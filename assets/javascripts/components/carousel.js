@@ -1,7 +1,7 @@
 import Swiper, { Navigation, Pagination, Lazy } from 'swiper';
 Swiper.use([Navigation, Pagination, Lazy]);
 
-function setCarousel() {
+export default function setCarousel() {
   const productsCarousel = document.querySelectorAll(
     '[data-products-carousel]'
   );
@@ -48,5 +48,3 @@ function setCarousel() {
     }
   });
 }
-
-export default setCarousel;

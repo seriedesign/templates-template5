@@ -3,15 +3,11 @@
     <button class="close" data-action="close-popup" data-popup="guia-medidas"></button>
     <div class="content">
       <div class="image">
-        <img 
-          class="lazy" 
-          data-src="{{ tag_medidas.image_url }}" 
-          alt="Guia de medidas"
-          loading="lazy"
-        />
+        <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '600x' }}" alt="Guia de medidas"/>
+        <div class="skeleton"></div>
       </div>
       <div class="text">
-        <div class="text-wrapper">          
+        <div class="text-wrapper">
           {{ tag_medidas.description | replace: '<table', '<div class="table-responsive"><table class="table table-bordered"' | replace: '</table>', '</table></div>' }}
         </div>
       </div>

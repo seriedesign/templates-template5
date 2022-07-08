@@ -1,16 +1,12 @@
 <div class="shipping" data-shipping-calculator>
-  <form action="">
-    <div class="form-group">
-      <div class="zip-header">
-        <label for="cep">
-          calcular frete e prazo
-        </label>
-      </div>
-      <div class="cep-wrapper">
-        <input name="cep" maxlength="9" placeholder="CEP" type="text" required class="cep"/>
-        <button type="submit" class="btn-submit" text-original="calcular" text-progress="calculando">calcular</button>
-      </div>
+  <form action="" class="shipping-form">
+    <label class="shipping-title" for="cep">
+      calcular frete e prazo
+    </label>
+    <div class="field">
+      <input class="input" maxlength="9" name="cep" placeholder="CEP" required type="text"/>
+      <button class="action btn-1" type="submit">calcular</button>
     </div>
-  </form> 
-  <div class="list-shipping" data-list-shipping></div>
+  </form>
+  <div class="shipping-list-wrapper" data-list-shipping></div>
 </div>

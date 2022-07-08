@@ -266,6 +266,13 @@ img {
   margin-bottom: 1rem;
 }
 
+.divider {
+  background-color: var(--highlight-1);
+  height: 1px;
+  align-self: stretch;
+  margin: 3rem 0;
+}
+
 .breadcrumb {
   .breadcrumb-list {
     display: flex;
@@ -310,7 +317,7 @@ img {
 .icon {
   width: 2rem;
   height: 2rem;
-  color: var(--highlight-1);
+  color: currentColor;
 }
 
 .msg-response {

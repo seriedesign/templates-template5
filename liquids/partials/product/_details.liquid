@@ -20,42 +20,9 @@
   {% endif %}
 
   {% if product.description == blank %}
-  <div class="invisible-divider"></div>
+    <div class="invisible-divider"></div>
   {% endif %}
-  <div class="dimensions" data-product-dimensions>
-    {% if product.variants[0].height %}
-      <div class="dimension height">
-        <p class="dimension-title">altura</p>
-        <p class="dimension-value">
-          {{ product.variants[0].height | replace: '.', ',' | remove: ',0' }} cm
-        </p>
-      </div>
-    {% endif %}
-    {% if product.variants[0].width %}
-      <div class="dimension width">
-        <p class="dimension-title">largura</p>
-        <p class="dimension-value">
-          {{ product.variants[0].width | replace: '.', ',' | remove: ',0' }} cm
-        </p>
-      </div>
-    {% endif %}
-    {% if product.variants[0].length %}
-      <div class="dimension length">
-        <p class="dimension-title">comprimento</p>
-        <p class="dimension-value">
-          {{ product.variants[0].length | replace: '.', ',' | remove: ',0' }} cm
-        </p>
-      </div>
-    {% endif %}
-    {% if product.variants[0].weight %}
-      <div class="dimension weight">
-        <p class="dimension-title">peso</p>
-        <p class="dimension-value">
-          {{ product.variants[0].weight | replace: '.', ',' | remove: ',0' }} kg
-        </p>
-      </div>
-    {% endif %}
-  </div>
+
   <div class="divider"></div>
 
 </div>

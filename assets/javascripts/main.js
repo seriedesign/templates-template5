@@ -1,9 +1,10 @@
-import Webforms from './common/webforms';
-import MenuMobile from './common/menuMobile';
 import CartDrawer from './common/cartDrawer';
-import Header from './common/header';
-import Popup from './components/popup';
 import Footer from './common/footer';
+import Header from './common/header';
+import MenuMobile from './common/menuMobile';
+import Popup from './components/popup';
+import Webforms from './common/webforms';
+import ProductPurchase from './components/productPurchase';
 
 import { setNewsletterPopup } from './components/vndaComponents.js';
 
@@ -24,6 +25,8 @@ window.addEventListener('DOMContentLoaded', () => {
   MenuMobile.init();
   Header.init();
   Footer.init();
+  ProductPurchase.init();
+
   setNewsletterPopup();
 
   if (page == 'home') {

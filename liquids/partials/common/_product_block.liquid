@@ -7,6 +7,10 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
+{% if product.discount_rule != null and product.discount_rule.type == 'percentage' %}
+  {% assign discount_amount = product.discount_rule.amount %}
+{% endif %}
+
 <div class="product-block {{ class_sold_out }}">
   <div class="images">
     <a href="{{ product.url }}">
@@ -68,16 +72,33 @@
       </a>
     </h3>
 
-    <div class="price" data-was-processed="false" 
-      data-sku="" data-init-price='{ 
-        "productId": {{ product.id }}, 
-        "showInstallmentsWithoutInterest": true, 
+    {% capture price_settings %}
+      {
+        "productId": {{ product.id }},
+        "showInstallmentsWithoutInterest": true,
         "showInstallmentsWithInterest": false, 
         "mode": "medium",
-        "htmlTag": "p" 
-      }'
-    ></div>
+        "htmlTag": "p"
+      }
+    {% endcapture %}
+
+    <div class="price-wrapper">
+      <div 
+        class="product-price price" 
+        data-was-processed="false" 
+        data-sku="" 
+        data-init-price='{{ price_settings }}'
+        data-price="{{ product.price }}"
+      ></div>
+
+      {% if discount_amount %}
+        <div class="discount-wrapper">
+          <div class="discount-percent"> -{{ discount_amount }}% </div>
+        </div>
+      {% endif %}
+    </div>
 
     <p class="quantity">{{ product.variants.size }} opções disponíveis</p>
+    
   </div>
 </div>

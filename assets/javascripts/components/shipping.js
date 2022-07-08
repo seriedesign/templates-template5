@@ -46,7 +46,7 @@ const Shipping = {
             var methods = JSON.parse(resp.methods),
               address = resp.address_details,
               result =
-                '<h4>' +
+                '<h4 class="street">' +
                 address.street_name +
                 ' - ' +
                 address.neighborhood +
@@ -56,7 +56,7 @@ const Shipping = {
                 address.state +
                 '</h4>';
 
-            result += '<ul>';
+            result += '<ul class="shipping-list">';
 
             methods.forEach(function (method) {
               //console.log(method)
@@ -66,11 +66,11 @@ const Shipping = {
               price = price == 0 ? 'Grátis' : formatMoney(price);
 
               result +=
-                '<li>' +
+                '<li class="shipping-list-item" ><div class="method"><p class="type">' +
                 method.name +
-                ' - ' +
+                '</p><p class="price">' +
                 price +
-                '<span class="prazo">' +
+                '</p></div><span class="prazo">' +
                 method.description +
                 '</span></li>';
             });

@@ -4,19 +4,13 @@ import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
 import Store from '../components/store';
 import Variants from '../components/variants';
-import ShopKit from '../components/shopKit';
+import setCarousel from '../components/carousel';
+import GroupShop from '../components/groupShop.js';
 
 import { validateQuantity, getClearNumber } from '../components/utilities';
 
-import Swiper, {
-  Navigation,
-  FreeMode,
-  Mousewheel,
-  Thumbs,
-  Lazy,
-  Pagination,
-} from 'swiper';
-Swiper.use([Navigation, FreeMode, Mousewheel, Thumbs, Lazy, Pagination]);
+import Swiper, { Navigation, Thumbs, Lazy, Pagination } from 'swiper';
+Swiper.use([Navigation, Thumbs, Lazy, Pagination]);
 
 window.sliderProduct = [];
 
@@ -44,9 +38,9 @@ const Product = {
         Todas as imagens sem skus são exibidas sempre
       */
 
-      $imagesWithoutSkus.removeClass('inactive').addClass('active');
+      $imagesWithoutSkus.removeClass('-inactive').addClass('-active');
 
-      $thumbsWithoutSkus.removeClass('inactive').addClass('active');
+      $thumbsWithoutSkus.removeClass('-inactive').addClass('-active');
     } else {
       /* 
         Percorre todas as variantes
@@ -58,15 +52,15 @@ const Product = {
           // Procura a imagem que contém o sku e a exibe
           _this.$sliderProduct
             .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
-            .addClass('active')
-            .removeClass('inactive');
+            .addClass('-active')
+            .removeClass('-inactive');
 
           _this.$thumbsProduct
             .find(
               '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
             )
-            .addClass('active')
-            .removeClass('inactive');
+            .addClass('-active')
+            .removeClass('-inactive');
         }
       }
     }
@@ -75,15 +69,14 @@ const Product = {
     var _this = this;
 
     var thumbs = new Swiper('.swiper[data-slider-thumbs]', {
-      direction: 'horizontal',
-      slidesPerView: 4.5,
-      spaceBetween: 7,
-      freeMode: true,
+      direction: 'vertical',
+      slidesPerView: 'auto',
+      spaceBetween: 10,
+      speed: 1000,
+      autoHeight: true,
       preloadImages: false,
       lazy: true,
-      watchSlidesVisibility: true,
       watchSlidesProgress: true,
-      simulateTouch: true,
       watchOverflow: true,
       navigation: {
         nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
@@ -92,18 +85,21 @@ const Product = {
     });
 
     const gallery = new Swiper('.swiper[data-main-slider]', {
-      direction: 'vertical',
-      slidesPerView: 'auto',
-      autoHeight: true,
-      freeMode: true,
-      mousewheel: true,
-      spaceBetween: 7,
-      watchSlidesVisibility: true,
-      watchSlidesProgress: true,
-      simulateTouch: false,
+      direction: 'horizontal',
+      slidesPerView: 1,
       watchOverflow: true,
+      speed: 1000,
       thumbs: {
         swiper: thumbs,
+      },
+      navigation: {
+        nextEl: '.swiper[data-main-slider] .swiper-button-next',
+        prevEl: '.swiper[data-main-slider] .swiper-button-prev',
+      },
+      pagination: {
+        el: '.wrapper-slider .swiper-pagination',
+        clickable: true,
+        type: 'bullets',
       },
     });
 
@@ -179,57 +175,21 @@ const Product = {
       $(this).parent().closest('.secondary-infos').find(id).addClass('active');
     });
   },
-  setReletedCarousel: function () {
-    const productsCarousel = document.querySelectorAll(
-      '[data-related-carousel]'
-    );
-
-    productsCarousel.forEach((section) => {
-      const carousel = section.querySelector('.swiper');
-      const pagination = section.querySelector('.swiper-pagination');
-      const next = section.querySelector('.swiper-button-next');
-      const prev = section.querySelector('.swiper-button-prev');
-
-      new Swiper(carousel, {
-        slidesPerView: 2.3,
-        spaceBetween: 10,
-        watchOverflow: true,
-        breakpoints: {
-          768: {
-            slidesPerView: 3,
-            spaceBetween: 24,
-          },
-          1024: {
-            slidesPerView: 4,
-            spaceBetween: 24,
-          },
-          1440: {
-            slidesPerView: 4,
-            spaceBetween: 36,
-          },
-        },
-        pagination: {
-          el: pagination,
-          type: 'bullets',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: next,
-          prevEl: prev,
-        },
-      });
-    });
-  },
   init: function () {
     this.showFirstImages();
     this.setGallery();
     this.setQuantityProduct();
     this.setProductTabs();
-    this.setReletedCarousel();
-    Variants.init();
+
+    // Variants.init();
     FormNotify.init();
     Shipping.init();
-    ShopKit.init();
+
+    setCarousel();
+
+    window.onload = () => {
+      GroupShop.init();
+    };
 
     $(document).on('submit', '[data-form-product]', function (event) {
       event.preventDefault();

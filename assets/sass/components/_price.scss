@@ -1,0 +1,91 @@
+.price-wrapper {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+
+  > .discount-wrapper {
+    display: flex;
+  }
+
+  > .discount-wrapper .discount-percent {
+    align-items: center;
+    background-color: var(--red);
+    border-radius: 33px;
+    color: var(--white);
+    display: flex;
+    font-size: 1.3rem;
+    font-weight: 700;
+    height: 3rem;
+    justify-content: center;
+    padding: 0.4rem 1.2rem;
+    text-align: center;
+  }
+
+  > .discount-wrapper .original-price {
+    color: var(--red);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-left: 1rem;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  > .price {
+    font-size: var(--fs-subtitle);
+    font-weight: 700;
+  }
+
+  .cmp-price-container {
+    > h2 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: var(--subtitle);
+      font-weight: 700;
+    }
+
+    > h2 .cmp-price-sale-price {
+      font-size: var(--fs-subtitle);
+    }
+
+    p {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-weight: 700;
+    }
+
+    .cmp-price-original-price-prefix,
+    .cmp-price-sale-price-prefix {
+      display: none;
+    }
+
+    .cmp-price-sold-out {
+      font-size: var(--fs-subtitle);
+    }
+
+    .cmp-price-sold-out + .cmp-price-price {
+      display: none;
+    }
+
+    .cmp-price-sale-price {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .cmp-price-original-price {
+      font-size: var(--fs-small);
+      text-decoration: line-through;
+      color: var(--red);
+      font-weight: 500;
+    }
+
+    .cmp-price-installments {
+      font-size: var(--fs-small);
+      font-weight: 500;
+    }
+  }
+}

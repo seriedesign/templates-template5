@@ -1,8 +1,7 @@
-@import "base/variables", 
-        "fonts";
+@import "base/variables", "fonts";
 
 html {
-  font-size: $font-size-big;
+  font-size: var(--fs-base);
 }
 
 #wrapper {

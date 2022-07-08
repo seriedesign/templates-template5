@@ -1,5 +1,6 @@
 .product-block {
   transition: var(--transition);
+  width: 100%;
 
   &:hover .images figure img:nth-child(2) {
     opacity: 1;
@@ -13,6 +14,7 @@
 
   > .images {
     margin-bottom: 1rem;
+    position: relative;
 
     figure {
       transition: var(--transition);
@@ -29,39 +31,6 @@
 
       a {
         font-size: var(--fs-big);
-      }
-    }
-
-    .price {
-      margin-top: 1rem;
-
-      .cmp-price-container {
-        p {
-          font-size: var(--fs-big);
-          font-weight: 700;
-        }
-
-        .cmp-price-sold-out ~ *,
-        .cmp-price-original-price-prefix,
-        .cmp-price-sale-price-prefix,
-        .cmp-price-slip-discount {
-          display: none;
-        }
-
-        .cmp-price-sale-price {
-          text-decoration: none;
-        }
-
-        .cmp-price-original-price {
-          font-size: var(--fs-small);
-          font-weight: 400;
-          text-decoration: line-through;
-          display: block;
-        }
-        .cmp-price-installments {
-          font-size: var(--fs-small);
-          font-weight: 400;
-        }
       }
     }
 

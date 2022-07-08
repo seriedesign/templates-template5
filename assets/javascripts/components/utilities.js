@@ -18,6 +18,26 @@ export function serializeArray(form) {
 }
 
 // ===============================================================
+// SERIALIZE ARRAY
+// ===============================================================
+export function getElementIndex(element) {
+  console.log('element', element);
+  if (!element) {
+    return -1;
+  }
+  var currentElement = element,
+    index = 0;
+
+  while (currentElement.previousElementSibling) {
+    index++;
+    currentElement = currentElement.previousElementSibling;
+  }
+  return index;
+}
+
+getElementIndex(document.getElementById('#bar'));
+
+// ===============================================================
 // PREÇO POR AJAX
 // ===============================================================
 export function getPriceProd() {

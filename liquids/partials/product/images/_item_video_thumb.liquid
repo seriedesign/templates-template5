@@ -1,19 +1,15 @@
 {% assign class_without_sku = '' %}
 {% assign data_skus = '' %}
 
-{% if image.skus == blank %}
+{% if video.skus == blank %}
   {% assign class_without_sku = 'image-without-sku' %}
 {% else %}
   {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
 {% endif %}
 
-<div class="image-thumb {{ class_without_sku }} inactive swiper-slide" {{ data_skus }} data-image-thumb data-index="{{ qnt_images }}">
-  <figure>
-    <img 
-      class="lazy" 
-      data-src="{{ video.thumbnail_url }}" 
-      alt="{{ product.name }}"
-      loading="lazy"
-    />
+<div class="image-thumb {{ class_without_sku }} swiper-slide" {{ data_skus }} data-image-thumb data-index="{{ qnt_images }}">
+  <figure class="image -custom">
+    <img class="swiper-lazy" data-src="{{ video.thumbnail_url | resize: '150x'}}" alt="{{ product.name }}"/>
+    <div class="skeleton"></div>
   </figure>
 </div>

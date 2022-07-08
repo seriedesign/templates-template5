@@ -24,7 +24,7 @@ const Webforms = {
         },
       })
         .done(function () {
-          console.info('foi');
+          console.info('Enviado com sucesso');
 
           form.classList.add('sent');
           form.querySelector('.msg-success').classList.add('visible');
@@ -39,7 +39,7 @@ const Webforms = {
           form.reset();
         })
         .fail(function () {
-          console.info('foi, mas deu ruim');
+          console.info('Enviado, mas deu erro no processo');
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('visible');

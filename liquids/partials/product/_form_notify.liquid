@@ -1,21 +1,28 @@
-<form action="/lista_de_espera" method="post" class="notify-when-arrives {{ classNotify }}" data-form-notify>
-  <label for="email-notify-when-arrives">Avise-me quando chegar</label>
+<form action="/lista_de_espera" class="notify-when-arrives {{ classNotify }}" data-form-notify method="post">
   <div class="form-wrapper">
     <input type="hidden" name="key" value="{{ current_shop.subdomain }}-avise-me">
     <input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
     <input type="hidden" name="nome" value="{{ product.name }}">
     <input type="hidden" name="url" value="{{ product.url }}">
     <input type="hidden" name="referencia" value="{{ product.reference }}">
-    <input class="email" type="email" name="email" id="email-notify-when-arrives" placeholder="seu email" required>
-    <button aria-label="Enviar e-mail para receber o aviso" type="submit">Enviar</button>
+
+    <label class="notify-title" for="email-notify-when-arrives">Avise-me quando chegar</label>
+
+    <div class="field">
+      <input class="input" id="email-notify-when-arrives" name="email" placeholder="seu email" required type="email">
+      <button aria-label="Enviar e-mail para receber o aviso" class="action btn-1" type="submit">Enviar</button>
+    </div>
+
     <div class="msg-retorno" data-msg-retorno="">
       <div data-msg=""></div>
-      <div class="msg-success" data-msg-success="">
-        <p>Obrigado! Enviado com sucesso.</p>
-      </div>
-      <div class="msg-error" data-msg-error="">
-        <p>Problema ao enviar, tente novamente.</p>
+      <div class="msg-response">
+        <div class="msg-error">
+          Problema ao enviar, tente novamente.
+        </div>
+        <div class="msg-success">
+          Você receberá um e-mail quando o produto estiver disponível
+        </div>
       </div>
     </div>
-  </div>   
+  </div>
 </form>

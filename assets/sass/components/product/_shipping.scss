@@ -1,99 +1,63 @@
 .shipping {
-  .list-shipping {
-    margin-bottom: 30px;
-    margin-top: 30px;
-    h4 {
-      margin-bottom: 15px;
-      font-size: 14px;
-      line-height: 26px;
-    }
-    ul li {
-      margin-bottom: 10px;
-      font-size: 14px;
-      line-height: 26px;
-      span {
-        display: block;
-        font-size: 12px;
-      }
+  width: 100%;
+
+  > .shipping-form .shipping-title {
+    display: flex;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+    white-space: nowrap;
+  }
+
+  > .shipping-form .field {
+    display: flex;
+  }
+
+  > .shipping-form .field .input {
+    border: 1px solid var(--highlight-1);
+    height: 3.8rem;
+    margin-right: 1rem;
+    padding: 1rem;
+    width: 100%;
+
+    @include media("sm") {
+      width: 70%;
     }
   }
-  .zip-header {
-    margin-bottom: 10px;
+
+  > .shipping-form .field .btn-1 {
+    width: 100%;
+
+    @include media("sm") {
+      width: 30%;
+    }
+  }
+
+  > .shipping-list-wrapper .street {
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .shipping-list-wrapper .shipping-list {
+    font-size: var(--fs-small);
+  }
+  > .shipping-list-wrapper .shipping-list .shipping-list-item {
+    border: solid var(--highlight-1);
+    border-width: 1px 1px 0 1px;
+    padding: 1rem;
+
+    &:last-child {
+      border-bottom-width: 1px;
+    }
+  }
+
+  > .shipping-list-wrapper .shipping-list .shipping-list-item .method {
+    align-items: center;
     display: flex;
+    font-size: 1.3rem;
+    font-weight: 700;
     justify-content: space-between;
-
-    label {
-      display: flex;
-      white-space: nowrap;
-      font-size: 16px;
-      font-weight: 700;
-    }
-  }
-
-  .cep-wrapper {
-    display: flex;
-    & > * {
-      font-weight: 500;
-      font-size: 14px;
-      line-height: 120%;
-    }
-
-    input {
-      border: 1px solid $color-accent;
-      border-radius: 4px;
-      width: 60%;
-      padding: 12px;
-
-      @include media("md") {
-        height: 32px;
-        padding: 0 12px;
-      }
-
-      @include media("xs") {
-        width: 50%;
-      }
-
-      @include media("xs") {
-        width: 60%;
-      }
-    }
-
-    button {
-      border: 1px solid $color-accent;
-      background-color: $white;
-      color: $color-accent;
-
-      border-radius: 4px;
-      padding: 0 24px;
-      margin-left: 8px;
-      font-weight: 700;
-      width: 40%;
-
-      text-transform: uppercase;
-      transition: all 300ms ease;
-      cursor: pointer;
-
-      @include media("md") {
-        height: 32px;
-        padding: 0 12px;
-      }
-
-      @include media("xs") {
-        width: 50%;
-      }
-
-      @include media("xs") {
-        width: 40%;
-      }
-
-      @include media("xxs") {
-        width: 60%;
-      }
-
-      &:hover {
-        border: 2px solid lighten($color-accent, 50%);
-        transition: all 300ms ease;
-      }
-    }
+    margin-bottom: 1rem;
   }
 }

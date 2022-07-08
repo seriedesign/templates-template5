@@ -1,107 +1,109 @@
+import { event } from 'jquery';
+import { serializeArray } from '../components/utilities';
+
 const FormNotify = {
-  submit: function (_$form) {
-    var formData = _$form.serialize();
-  
-    if (!_$form.hasClass('sending')) {
+  submit: function (form) {
+    var formData = serializeArray(form);
+    var btnTextDefault = form.querySelector('.action').innerHTML;
+
+    if (!form.classList.contains('sending')) {
       $.ajax({
-        url: _$form.attr('action'),
+        url: '/lista_de_espera',
         type: 'post',
         dataType: 'json',
         data: formData,
-        beforeSend: function () {
-          _$form.addClass('sending');
+        beforeSend: () => {
+          form.classList.remove('error');
+          form.classList.add('sending');
+          form.querySelector('.action').innerHTML = 'Enviando';
         },
       })
-      .done(function (resp) {
-        //console.log("success");
-        //console.info(resp);
+        .done((resp) => {
+          console.info('Enviado com sucesso');
 
-        var msgSuccess =
-          'Você receberá um e-mail quando o produto estiver disponível';
+          // Envia um email para o email da loja para saber que o usuário solicitou o avise-me
+          // Necessário cadastrar no admin o forms - avise-me
 
-        // Envia um email para o cliente saber que o usuário solicitou o avise-me
-        $.ajax({
-          url: '/webform',
-          type: 'POST',
-          data: {
-            key: _$form.find('[name="key"]').val(),
-            reply_to: _$form.find('[name="email"]').val(),
-            email: _$form.find('[name="email"]').val(),
-            product_name: _$form.find('[name="nome"]').val(),
-            referencia: _$form.find('[name="referencia"]').val(),
-            sku: _$form.find('[name="sku"]').val(),
-          },
+          $.ajax({
+            url: '/webform',
+            type: 'POST',
+            data: {
+              key: form.querySelector('[name="key"]').val(),
+              reply_to: form.querySelector('[name="email"]').val(),
+              email: form.querySelector('[name="email"]').val(),
+              product_name: form.querySelector('[name="nome"]').val(),
+              referencia: form.querySelector('[name="referencia"]').val(),
+              sku: form.querySelector('[name="sku"]').val(),
+            },
+          })
+            .done((resp) => {
+              console.info('Enviado com sucesso email para o contato da loja');
+
+              form.classList.add('sent');
+              form.querySelector('.msg-success').classList.add('visible');
+              form.querySelector('.action').innerHTML = 'Enviado';
+
+              setTimeout(() => {
+                form.classList.remove('sent');
+                form.querySelector('.msg-success').classList.remove('visible');
+                form.querySelector('.action').innerHTML = btnTextDefault;
+              }, 3500);
+
+              form.reset();
+            })
+            .fail((error) => {
+              console.info(
+                'Falha ao enviar. Verificar de o form foi criado no admin'
+              );
+
+              form.classList.add('error');
+              form.querySelector('.msg-error').classList.add('visible');
+              form.querySelector('.action').innerHTML = 'Enviado';
+
+              setTimeout(() => {
+                form.classList.remove('error');
+                form.querySelector('.msg-error').classList.remove('visible');
+                form.querySelector('.action').innerHTML = btnTextDefault;
+              }, 3500);
+
+              form.reset();
+            })
+            .always(() => {});
+
+          if (resp.error) {
+          }
         })
-          .done(function (resp) {
-            _$form.find('button[type=submit]').text('Enviado');
-            setTimeout(function () {
-              _$form.find('button[type=submit]').text('Enviar');
-            }, 3500);
-            _$form[0].reset();
-          })
-          .fail(function (error) {
-            _$form.find('button[type=submit]').text('Falha ao enviar');
-            setTimeout(function () {
-              _$form.find('button[type=submit]').text('Enviar');
-            }, 3500);
-          })
-          .always(function () {});
+        .fail((resp) => {
+          console.info('Falha ao enviar. Verificar integração');
 
-        if (resp.error) {
-          _$form.find('.msg-response').removeClass('happy').addClass('error');
-          _$form.find('.msg-response span').html(resp.error);
-          _$form.find('.msg-response').slideDown(350);
+          form.classList.add('error');
+          form.querySelector('.msg-error').classList.add('visible');
+          form.querySelector('.action').innerHTML = 'Enviado';
 
-          setTimeout(function () {
-            _$form
-              .find('.msg-response')
-              .removeClass('happy')
-              .removeClass('error');
-            _$form.find('.msg-response span').empty();
+          setTimeout(() => {
+            form.classList.remove('error');
+            form.querySelector('.msg-error').classList.remove('visible');
+            form.querySelector('.action').innerHTML = btnTextDefault;
           }, 3500);
-        } else {
-          _$form.find('.msg-response').addClass('happy').removeClass('error');
-          _$form.find('.msg-response span').html(msgSuccess);
 
-          setTimeout(function () {
-            _$form
-              .find('.msg-response')
-              .removeClass('happy')
-              .removeClass('error');
-            _$form.find('.msg-response span').empty();
-          }, 3500);
-        }
-      })
-      .fail(function (resp) {
-        //console.log("error");
-        //console.error(resp);
-        //console.error(resp.responseText);
-        //console.error(resp.responseText.error);
-
-        var errorText = JSON.parse(resp.responseText);
-        //console.info(errorText);
-
-        _$form.find('.msg-response').removeClass('happy');
-        _$form.find('.msg-response span').html(errorText.error);
-        _$form.find('.msg-response').slideDown(350);
-
-        setTimeout(function () {
-          _$form.find('.msg-response').slideUp(350);
-        }, 3500);
-      })
-      .always(function () {
-        _$form.removeClass('sending');
-      });
+          form.reset();
+        })
+        .always(() => {
+          form.classList.remove('sending');
+        });
     }
   },
-  init: function() {
+  init: function () {
     var _this = this;
 
-    $(document).on('submit', '[data-form-notify]', function (event) {
-      event.preventDefault();
-      _this.submit($(this));
+    var notifyform = document.querySelector('[data-form-notify]');
+
+    notifyform.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      _this.submit(notifyform);
     });
-  }
-}
+  },
+};
 
 export default FormNotify;

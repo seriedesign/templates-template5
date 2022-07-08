@@ -1,192 +1,237 @@
 .attributes {
-  @include media("xs") {
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-template-rows: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  gap: 3rem;
+
+  > .prod-option .option-title {
+    font-weight: 700;
+    font-size: var(--fs-small);
+    margin-bottom: 0.5rem;
+    text-transform: lowercase;
   }
 
-  @include media("xs") {
-    display: grid;
-    grid-template-columns: auto;
-    grid-template-rows: auto;
+  > .prod-option .inner {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
-  .prod-option {
-    margin-bottom: 1.071rem;
+  > .prod-option .btn-medidas {
+    font-size: 0.857rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    color: var(--highlight-1);
+    padding: 0;
 
-    .option-title {
-      font-size: 1rem;
-      line-height: 1.357rem;
-      color: $black;
-      margin-bottom: 0.714rem;
-
-      .atribute-title {
-        color: $color-accent;
-        font-weight: 700;
-        text-transform: lowercase;
-        font-size: 1rem;
-        line-height: 1.5rem;
+    .arrow {
+      &:after {
+        content: "";
+        display: inline-block;
+        padding: 3px;
+        transform: rotate(-45deg);
+        border-width: 0 2px 2px 0;
+        margin: 3px 3px 1px 8px;
+        border-color: var(--highlight-1);
+        border-style: solid;
+        transition: var(--transition);
       }
-    }
-
-    .inner {
-      display: flex;
-      justify-content: flex-start;
-      flex-wrap: wrap;
     }
   }
 
-  .prod-option {
-    input[type="radio"] {
-      display: none;
+  > .prod-option input[type="radio"] {
+    display: none;
+  }
+
+  > .prod-option input[type="radio"]:checked + .label {
+    .color,
+    .text {
+      color: var(--white);
+      background-color: var(--highlight-1);
     }
 
-    input[type="radio"]:checked + .label {
-      .color,
-      .text {
-        color: $white;
-        background-color: $color-accent;
-      }
-
-      .outside-color {
-        border: 3px solid $color-accent;
-      }
+    .outside-color {
+      border-color: var(--highlight-1);
+      border-width: 2px;
+      height: 38px;
+      position: relative;
+      width: 38px;
     }
 
-    .label {
-      border-radius: 4px;
-      cursor: pointer;
-      margin-right: 0.5rem;
+    .crossed,
+    .crossed:after,
+    .crossed:before {
+      border-color: var(--white);
+    }
+  }
 
-      &.unavailable,
-      &.disable {
-        cursor: default;
-        opacity: 0.5;
+  > .prod-option .label {
+    cursor: pointer;
+    margin-right: 0.5rem;
 
-        .crossed {
-          width: 15px;
-          height: 15px;
-          position: relative;
-          border: 1px solid #888;
-          border-radius: 8px;
-          margin-right: 4px;
-        }
-        .crossed:after {
-          content: "";
-          border-left: 1px solid #888;
-          position: absolute;
-          transform: rotate(45deg);
-          height: 11px;
-          left: 6px;
-          top: 1px;
-        }
+    &.-unavailable,
+    &.-disable {
+      cursor: default;
+      opacity: 0.6;
+      color: #888;
 
-        .crossed:before {
-          content: "";
-          border-left: 1px solid #888;
-          position: absolute;
-          transform: rotate(-45deg);
-          height: 11px;
-          left: 6px;
-          top: 1px;
-        }
-      }
-
-      &:hover {
-        color: $color-accent;
-
-        &.unavailable,
-        &.disable {
-          background-color: #0000;
-        }
-      }
-
-      .text {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 5px;
-        border-radius: 4px;
-        min-width: 2.5rem;
-        text-align: center;
-        transition: all 200ms ease;
-      }
-
-      .outside-color {
-        border: 3px solid $black;
-        padding: 2px;
+      .crossed {
+        width: 15px;
+        height: 15px;
+        position: relative;
+        border: 1px solid #888;
         border-radius: 8px;
-        height: 36px;
+        margin-right: 4px;
+      }
+      .crossed:after {
+        content: "";
+        border-left: 1px solid #888;
+        position: absolute;
+        transform: rotate(45deg);
+        height: 11px;
+        left: 6px;
+        top: 1px;
+      }
+
+      .crossed:before {
+        content: "";
+        border-left: 1px solid #888;
+        position: absolute;
+        transform: rotate(-45deg);
+        height: 11px;
+        left: 6px;
+        top: 1px;
       }
 
       .color {
-        display: inline-block;
-        width: 100%;
-        height: 26px;
-        width: 26px;
-        border-radius: 4px;
         position: relative;
-        box-shadow: 0 0 5px #d1d1d1;
-        transition: all 200ms ease;
+      }
 
-        &.is-white {
-          border-color: #888;
-        }
+      .color::after {
+        content: "";
+        background-color: var(--white);
+        content: "";
+        height: 20px;
+        left: 50%;
+        position: absolute;
+        top: 4px;
+        transform: rotate(45deg);
+        width: 2px;
+      }
 
-        .tooltip {
-          position: absolute;
-          white-space: nowrap;
-          bottom: 120%;
-          left: 50%;
-          transform: translateX(-50%) scale(0.8);
-          background-color: $black;
-          border-radius: 4px;
-          padding: 2px 6px;
-          font-size: 0.7rem;
-          color: $white;
-          opacity: 0;
-          transition: all 200ms ease;
-        }
+      .color::before {
+        content: "";
+        background-color: var(--white);
+        content: "";
+        height: 20px;
+        left: 50%;
+        position: absolute;
+        top: 4px;
+        transform: rotate(-45deg);
+        width: 2px;
+      }
+    }
+  }
 
-        &:hover .tooltip {
-          opacity: 1;
-          transform: translateX(-50%);
-        }
+  > .prod-option .label:hover {
+    color: var(--highlight-1);
 
-        &.many-colors {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-direction: row;
-          overflow: hidden;
+    &.-unavailable,
+    &.-disable {
+      color: #888;
+      background-color: #0000;
+    }
+  }
 
-          & > .part-color {
-            height: 100%;
-            display: block;
-          }
+  > .prod-option .label .text {
+    align-items: center;
+    border-radius: 6px;
+    display: flex;
+    height: 32px;
+    justify-content: center;
+    min-width: 32px;
+    padding: 0.5rem;
+    text-align: center;
+    transition: var(--transition);
+  }
 
-          &.w-2-colors {
-            & > .part-color {
-              width: 50%;
-            }
-          }
+  > .prod-option .label .outside-color {
+    border: 1px solid var(--highlight-2);
+    padding: 3px;
+    border-radius: 6px;
+    height: 36px;
+    width: 36px;
+  }
 
-          &.w-3-colors {
-            & > .part-color {
-              width: 33.3333333%;
-            }
-          }
+  > .prod-option .label .outside-color .color {
+    display: inline-block;
+    width: 100%;
+    height: 28px;
+    width: 28px;
+    border-radius: 3px;
+    position: relative;
+    box-shadow: 0 0 5px var(--gray-2);
+    transition: var(--transition);
 
-          &.w-4-colors {
-            flex-wrap: wrap;
+    &.is-white {
+      border-color: var(--gray-2);
+    }
 
-            & > .part-color {
-              width: 50%;
-              height: 50%;
-            }
-          }
+    &.many-colors {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: row;
+      overflow: hidden;
+
+      & > .part-color {
+        height: 100%;
+        display: block;
+      }
+
+      &.w-2-colors {
+        & > .part-color {
+          width: 50%;
         }
       }
+
+      &.w-3-colors {
+        & > .part-color {
+          width: 33.3333333%;
+        }
+      }
+
+      &.w-4-colors {
+        flex-wrap: wrap;
+
+        & > .part-color {
+          width: 50%;
+          height: 50%;
+        }
+      }
+    }
+  }
+
+  > .prod-option .label .outside-color .tooltip {
+    background-color: var(--highlight-2);
+    border-radius: 4px;
+    bottom: 120%;
+    color: var(--white);
+    font-size: 1rem;
+    left: 50%;
+    opacity: 0;
+    padding: 2px 6px;
+    position: absolute;
+    transform: translateX(-50%) scale(0.8);
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  > .prod-option .label:hover {
+    .tooltip {
+      background-color: red;
+      opacity: 1;
+      transform: translateX(-50%);
     }
   }
 }

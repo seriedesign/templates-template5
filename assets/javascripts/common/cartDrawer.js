@@ -33,7 +33,6 @@ const CartDrawer = {
     $(this.attr).html(items);
     $(this.text).html(items);
   },
-
   handleOpen: function () {
     const buttons = document.querySelectorAll('[data-action="open-cart"]');
 
@@ -48,6 +47,9 @@ const CartDrawer = {
         }
       });
     });
+  },
+  show: function () {
+    window.componentCartDrawer.open();
   },
   init: function () {
     const _this = this;

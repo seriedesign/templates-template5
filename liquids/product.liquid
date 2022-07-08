@@ -1,64 +1,60 @@
-{% gtm product_detail: product %} 
-{% head %} 
-  {% opengraphfor product %}
+{% gtm product_detail: product %}
+{% head %}
+{% opengraphfor product %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/product_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endhead %} 
+<link href="pages/product_above.css" inline rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+{% endhead %}
 
-{% body %}
-  <script>
-    const mzOptions = {
-      expand: 'off',
-      zoomOn: 'click',
-      zoomPosition: 'inner',
-      expandZoomMode: 'off',
-      textHoverZoomHint: '',
-      textClickZoomHint: 'Clique para dar zoom',
-    };
+{% assign current_product = product %}
 
-    const mzMobileOptions = {
-      zoomWidth: 30,
-      zoomOn: 'click',
-      zoomPosition: 'inner',
-      expand: 'off',
-      expandZoomMode: 'off',
-      textClickZoomHint: 'Dois toques para o zoom',
-    };
-  </script>
-{% endbody %} 
+{% assign descricao_curta = '' %}
+{% assign descricao_parts = false %}
 
-{% assign descricao_curta = '' %} 
-{% assign descricao_parts = false %} 
-
-{% if product.description contains '<hr />' %} 
-  {% assign descricao_curta = product.description | split: '<hr />' | first %} 
-  {% assign descricao_parts = product.description | split: '<hr />' %} 
-{% else %} 
-  {% assign descricao_curta = product.description %} 
+{% if product.description contains '<hr/>' %}
+  {% assign descricao_curta = product.description | split: '<hr/>' | first %}
+  {% assign descricao_parts = product.description | split: '<hr/>' %}
+{% else %}
+  {% assign descricao_curta = product.description %}
 {% endif %}
 
-{% assign current_product = product %} 
 {% assign tag_medidas = product.tags | where: 'type', 'guia-medidas' | first %}
+{% assign relacionado =  product.tags | where: 'type', 'relacionado' | first %}
 
-<div class="container product-section" data-section-product>
-  <div class="mobile-only">
-    {% render 'partials/product/product_name_price', product: product %}
-  </div>
-  <div class="product-images" data-product-images>
-    {% render 'partials/product/images/images', product: product %}
-  </div>
-  <div class="product-info">
-    <div class="desktop-only">
-      {% render 'partials/product/product_name_price', product: product %}
+
+<section class="section product-section container" data-product-box data-section-product>
+  <div class="product-wrap">
+    <div class="left-container">
+      <div class="product-images" data-product-images>
+        {% render 'partials/product/images/images', product: product %}
+      </div>
+      <div class="desktop-only">
+        <div class="secondary-infos">
+          {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts %}
+        </div>
+      </div>
     </div>
-    {% render 'partials/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop, home_url: home_url %}
-  </div>
-  {% render 'partials/product/details', product: product %}
-</div>
 
-<div class="container">
-  {% render 'partials/product/banner', product: product %}
-  {% render 'partials/product/buy_together', current_product: product %}
-  {% render 'partials/components/products/carousel', tag_type: 'relacionado' %}
-</div>
+    <div class="right-container">
+      <div class="product-infos">
+        {% render 'partials/product/infos/infos', product: product, descricao_curta: descricao_curta, tag_medidas: tag_medidas, current_shop: current_shop, home_url: home_url %}
+      </div>
+      <div class="mobile-only">
+        <div class="secondary-infos">
+          {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% render 'partials/product/banner', current_product: product %}
+{% render 'partials/product/group_shop', current_product: product %}
+{% render 'partials/components/carousel', tag_name: relacionado.name %}
+{% render 'partials/product/size_guide', product: product, tag_medidas: tag_medidas %}
+
+{% body %}
+<script>
+    productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+  </script>
+{% endbody %}

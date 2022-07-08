@@ -1,0 +1,93 @@
+{% assign tabs = '' %}
+{% assign content = '' %}
+
+{% comment %} Tabs por Descrição Content {% endcomment %}
+{% for part in descricao_parts %}
+  {% unless forloop.first %}
+    {% if forloop.index == 2 %}
+      {% assign class = "active" %}
+    {% else %}
+      {% assign class = "" %}
+    {% endif %}
+    {% if part contains "</h2>" %}
+      {% assign p = part | split:"</h2>" %}
+      {% capture tabs %}
+        {{ tabs }}
+        <span class="titulo {{class}}" data-content="#id-{{forloop.index}}">
+          {{ p[0] | strip_html }}
+        </span>
+      {% endcapture %}
+      {% capture content %}
+        {{ content }}
+        <div class="content {{class}}" id="id-{{forloop.index}}">
+          {{ p[1] | replace: '<table', '<table class="table"' }}
+        </div>
+      {% endcapture %}
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+
+{% comment %} Dimensions Tab {% endcomment %}
+
+{% capture dimentions_tab %}
+  <span class="titulo" data-content="#id-dimensions">
+    Dimensões
+  </span>
+{% endcapture %}
+
+{% comment %} Dimensions Content {% endcomment %}
+{% capture dimensions_content %}
+  <div class="content" id="id-dimensions">
+    <div class="dimensions" data-product-dimensions>
+      {% if product.variants[0].height %}
+        <div class="dimension height">
+          <p class="dimension-title">altura</p>
+          <p class="dimension-value">
+            {{ product.variants[0].height | replace: '.', ',' | remove: ',0' }}
+            cm
+          </p>
+        </div>
+      {% endif %}
+      {% if product.variants[0].width %}
+        <div class="dimension width">
+          <p class="dimension-title">largura</p>
+          <p class="dimension-value">
+            {{ product.variants[0].width | replace: '.', ',' | remove: ',0' }}
+            cm
+          </p>
+        </div>
+      {% endif %}
+      {% if product.variants[0].length %}
+        <div class="dimension length">
+          <p class="dimension-title">comprimento</p>
+          <p class="dimension-value">
+            {{ product.variants[0].length | replace: '.', ',' | remove: ',0' }}
+            cm
+          </p>
+        </div>
+      {% endif %}
+      {% if product.variants[0].weight %}
+        <div class="dimension weight">
+          <p class="dimension-title">peso</p>
+          <p class="dimension-value">
+            {{ product.variants[0].weight | replace: '.', ',' | remove: ',0' }}
+            kg
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endcapture %}
+
+{% if tabs and tabs != "" %}
+  <div class="tabs">
+    {{ tabs }}
+    {{ dimentions_tab }}
+  </div>
+{% endif %}
+{% if content and content != "" %}
+  <div class="contents">
+    {{ content }}
+    {{ dimensions_content }}
+  </div>
+{% endif %}
