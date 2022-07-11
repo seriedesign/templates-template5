@@ -1,7 +1,3 @@
-{% if language == "en" %}
-  {% assign position = position | append: "_en" %}
-{% endif %}
-
 {% load_banners position: position %}
 
 {% if loaded_banners.size > 0 %}

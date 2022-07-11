@@ -18,7 +18,7 @@
   {% assign descricao_curta = product.description %}
 {% endif %}
 
-{% assign tag_medidas = product.tags | where: 'type', 'guia-medidas' | first %}
+{% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
 {% assign relacionado =  product.tags | where: 'type', 'relacionado' | first %}
 
 
@@ -30,7 +30,7 @@
       </div>
       <div class="desktop-only">
         <div class="secondary-infos">
-          {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts %}
+          {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts, tag_medidas: tag_medidas %}
         </div>
       </div>
     </div>

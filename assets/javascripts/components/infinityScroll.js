@@ -26,13 +26,11 @@ const InfinityScroll = {
   },
   loadProducts: async function () {
     const nextUrl = this.params.nextUrl;
-    console.log(nextUrl);
     const response = await fetch(nextUrl);
     const data = await response.text();
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(data, 'text/html');
-    console.log(doc.querySelectorAll('.product-block'));
     return doc.querySelectorAll('.product-block');
   },
   updatePrice: function () {
@@ -47,8 +45,6 @@ const InfinityScroll = {
       this.productsWrapper.classList.add('searching');
 
       const newProducts = await this.loadProducts();
-
-      console.log(newProducts);
 
       newProducts.forEach((product) => {
         productWrapper.appendChild(product);
@@ -73,7 +69,6 @@ const InfinityScroll = {
           'click',
           () => {
             this.getNextPage();
-            console.log('aqui');
           },
           { passive: true }
         );

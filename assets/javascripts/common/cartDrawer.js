@@ -2,10 +2,22 @@ import { setCartDrawer } from '../components/vndaComponents.js';
 
 const CartDrawer = {
   button: document.querySelectorAll('[data-toggle-cart]'),
-  selector: '[data-cart-count]',
-  attr: '[data-cart-count-attr]',
-  text: '[data-cart-item-text]',
+  countWrapper: document.querySelector('[data-cart-count]'),
 
+  getCart: async function () {
+    try {
+      const cart = await $.ajax({
+        url: '/carrinho',
+        type: 'GET',
+        dataType: 'json',
+      });
+
+      return cart;
+    } catch (error) {
+      console.error('Erro ao buscar a quantidade de produtos do carrinho');
+      console.error(error);
+    }
+  },
   getCartItens: async function () {
     try {
       const itens = await $.ajax({
@@ -20,18 +32,15 @@ const CartDrawer = {
       console.error(error);
     }
   },
-
   updateCartCount: async function (_itemsCount = null) {
     let items = _itemsCount;
+    let cart;
+
     if (_itemsCount == null) {
       items = await this.getCartItens();
     }
 
-    $(this.attr).data('cart-count-attr', items);
-    $(this.attr).attr('data-cart-count-attr', items);
-
-    $(this.attr).html(items);
-    $(this.text).html(items);
+    this.countWrapper.innerHTML = items;
   },
   handleOpen: function () {
     const buttons = document.querySelectorAll('[data-action="open-cart"]');

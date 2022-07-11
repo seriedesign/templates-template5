@@ -1,5 +1,5 @@
 const Footer = {
-  handleFooterCategories: function () {
+  handleCategories: function () {
     // toggle menu footer nivel 1
     const level1 = document.querySelectorAll(
       '[data-action="toggle-category-footer"]'
@@ -8,7 +8,6 @@ const Footer = {
     level1.forEach((level) => {
       level.addEventListener('click', () => {
         level.classList.toggle('open');
-        console.log('aqui');
       });
     });
 
@@ -24,7 +23,9 @@ const Footer = {
     });
   },
   init: function () {
-    this.handleFooterCategories();
+    const _this = this;
+
+    _this.handleCategories();
   },
 };
 

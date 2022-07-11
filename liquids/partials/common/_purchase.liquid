@@ -15,7 +15,7 @@
 <form action="{{ cart_item_url }}" class="add-to-cart" enctype="multipart/form-add" method="post" data-product-purchase data-product-id="{{ product.id }}" data-processed="false">
 
   <div class="attributes" data-product-attributes>
-    {% render 'partials/product/variants/variants', product: product, random: random, language: language %}
+    {% render 'partials/product/variants/variants', product: product, random: random, tag_medidas: tag_medidas %}
   </div>
 
   <div class="actions-wrapper">

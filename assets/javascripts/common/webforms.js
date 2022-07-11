@@ -2,15 +2,15 @@ import { serializeArray } from '../components/utilities';
 
 const Webforms = {
   submitForm: (form, _email) => {
+    var formData = serializeArray(form);
+    var textBtnDefault = form.querySelector('.action').innerHTML;
+
     if (typeof _email != 'undefined' && _email != '') {
       form.querySelector('[name="reply_to"]').value = _email;
     } else {
       var _email = form.querySelector('[name="email"]').value;
       form.querySelector('[name="reply_to"]').value = _email;
     }
-
-    var formData = serializeArray(form);
-    var btnTextDefault = form.querySelector('.action').innerHTML;
 
     if (!form.classList.contains('sending')) {
       $.ajax({
@@ -33,7 +33,7 @@ const Webforms = {
           setTimeout(function () {
             form.classList.remove('sent');
             form.querySelector('.msg-success').classList.remove('visible');
-            form.querySelector('.action').innerHTML = btnTextDefault;
+            form.querySelector('.action').innerHTML = textBtnDefault;
           }, 3500);
 
           form.reset();
@@ -48,7 +48,7 @@ const Webforms = {
           setTimeout(function () {
             form.classList.remove('error');
             form.querySelector('.msg-error').classList.remove('visible');
-            form.querySelector('.action').innerHTML = btnTextDefault;
+            form.querySelector('.action').innerHTML = textBtnDefault;
           }, 3500);
 
           form.reset();
@@ -60,13 +60,12 @@ const Webforms = {
   },
   init: function () {
     const _this = this;
-
     const webform = document.querySelector('[data-webform]');
 
     webform.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      var honeyPot = webform.querySelector('[name="vnda"');
+      let honeyPot = webform.querySelector('[name="vnda"');
 
       if (honeyPot.length > 0) {
         if (honeyPot.value != '') {
