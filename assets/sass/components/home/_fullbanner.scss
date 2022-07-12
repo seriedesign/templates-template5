@@ -32,7 +32,6 @@
   // config text
   .text {
     align-items: center;
-    background-color: var(--white);
     color: var(--fb-color, #312f4f);
     display: flex;
     flex-direction: column;
@@ -41,6 +40,10 @@
     padding: 4rem;
     position: absolute;
     width: 80%;
+
+    &.-white {
+      background-color: var(--white);
+    }
 
     @include media("sm") {
       width: fit-content;
@@ -65,12 +68,20 @@
     &.left-top,
     &.left-bottom {
       left: 5%;
+
+      &.text {
+        align-items: flex-start;
+      }
     }
 
     &.right-center,
     &.right-top,
     &.right-bottom {
       right: 5%;
+
+      &.text {
+        align-items: flex-start;
+      }
     }
 
     &.center-top,

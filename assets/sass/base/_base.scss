@@ -42,19 +42,6 @@
   }
 }
 
-.lazy {
-  opacity: 0;
-  transition: all 300ms ease;
-
-  &.loaded {
-    opacity: 1;
-
-    & + .skeleton {
-      opacity: 0;
-    }
-  }
-}
-
 .visible-xs {
   display: none !important;
 

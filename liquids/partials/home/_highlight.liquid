@@ -5,33 +5,26 @@
     <div class="container">
       {% for banner in loaded_banners %}
         <div class="hightlight-item">
-          {% capture srcset_image %}
-            {{ banner.file_url | resize: '290x' }}
-            290w,
-            {{ banner.file_url | resize: '340x' }}
-            340w,
-            {{ banner.file_url | resize: '350x' }}
-            350w,
-            {{ banner.file_url | resize: '450x' }}
-            450w,
-            {{ banner.file_url | resize: '650x' }}
-            650w,
-            {{ banner.file_url | resize: '850x' }}
-            850w,
-            {{ banner.file_url | resize: '1000x' }}
-            1000w,
+          {% capture data_srcset %}
+            {{ tag.image_url | resize: '260x' }} 320w,
+            {{ tag.image_url | resize: '350x' }} 450w,
+            {{ tag.image_url | resize: '450x' }} 768w,
+            {{ tag.image_url | resize: '650x' }} 1024w,
+            {{ tag.image_url | resize: '850x' }} 1440w,
+            {{ tag.image_url }} 1920w,
           {% endcapture %}
 
-          {% assign srcset_image = srcset_image | strip %}
+          {% capture data_sizes %}
+            (max-width: 320px) 320px,
+            (max-width: 450px) 450px,
+            (max-width: 768px) 768px,
+            (max-width: 1024px) 1024px,
+            (max-width: 1440px) 1440px,
+            (min-width: 1920px) 1920px,
+          {% endcapture %}
 
           <figure class="image -horizontal">
-            <img class="lazy" data-srcset="{{ srcset_image }}" data-sizes="(max-width: 320px) 290px,
-                                                                                                                                                                                                                                                      (max-width: 375px) 340px,
-                                                                                                                                                                                                                                                      (max-width: 768px) 350px,
-                                                                                                                                                                                                                                                      (max-width: 1024px) 450px,
-                                                                                                                                                                                                                                                      (max-width: 1440px) 650px,
-                                                                                                                                                                                                                                                      (max-width: 1920px) 850px,
-                                                                                                                                                                                                                                                      (min-width: 1921px) 1000px" alt="{{ banner.title }}"/>
+            <img class="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ tag.title }}"/>
             <div class="skeleton"></div>
           </figure>
 

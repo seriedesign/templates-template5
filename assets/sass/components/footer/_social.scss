@@ -14,8 +14,8 @@
 
   img {
     height: 4rem;
-    width: 16rem;
     object-fit: contain;
+    width: 16rem;
   }
 
   > .social-icons {
@@ -28,35 +28,34 @@
       justify-content: flex-end;
       margin-top: 0;
     }
+  }
 
-    a {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: $white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 0;
-      margin-right: 15px;
+  > .social-icons a {
+    align-items: center;
+    background-color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    height: 30px;
+    justify-content: center;
+    margin-left: 0;
+    margin-right: 1.5rem;
+    padding: 0.5rem;
+    width: 30px;
 
-      @include media("sm") {
-        margin-left: 15px;
-        margin-right: 0;
-      }
-
-      &:hover {
-        svg {
-          color: var(--highlight-2);
-        }
-      }
-
-      svg {
-        width: 1.4rem;
-        height: 1.4rem;
-        color: var(--highlight-1);
-        transition: var(--transition);
-      }
+    @include media("sm") {
+      margin-left: 1.5rem;
+      margin-right: 0;
     }
+  }
+
+  > .social-icons a .icon {
+    color: var(--highlight-1);
+    height: 1.4rem;
+    transition: var(--transition);
+    width: 1.4rem;
+  }
+
+  > .social-icons a:hover .icon {
+    color: var(--highlight-2);
   }
 }

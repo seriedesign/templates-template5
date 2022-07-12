@@ -1,15 +1,15 @@
 .payment {
-  grid-area: payment;
   display: flex;
+  grid-area: payment;
   flex-direction: column;
   justify-content: flex-start;
-  margin-top: 1.5rem;
   margin-bottom: 1.5rem;
+  margin-top: 1.5rem;
 
   @include media("sm") {
+    align-items: center;
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
   }
 
   > .safe-icons {
@@ -46,9 +46,9 @@
 
     > .payment-img {
       height: 3rem;
-      width: 5rem;
-      object-fit: contain;
       margin-right: 1rem;
+      object-fit: contain;
+      width: 5rem;
 
       @include media("sm") {
         margin-left: 1rem;

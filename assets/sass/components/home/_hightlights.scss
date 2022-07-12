@@ -1,4 +1,4 @@
-.hightlights > .container {
+.hightlights .container {
   .hightlight-item {
     width: 100%;
     display: flex;
@@ -12,71 +12,61 @@
     &:last-child {
       margin-bottom: 0;
     }
+  }
 
-    &:nth-child(odd) {
-      flex-direction: row-reverse;
+  .hightlight-item .image {
+    width: 100%;
 
-      .text {
-        @include media("sm") {
-          margin-left: 0;
-          margin-right: 4rem;
-        }
-      }
-    }
-
-    .image {
-      width: 100%;
-
-      @include media("sm") {
-        width: 50%;
-      }
-    }
-
-    .text {
-      align-items: flex-start;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      width: 100%;
-      margin-top: 2rem;
-
-      > .btn-1 {
-        background-color: var(--hl-color, #312f4f);
-        border-color: var(--hl-color, #312f4f);
-        color: var(--white);
-        margin-right: auto;
-        margin-top: 2rem;
-        width: fit-content;
-
-        &:hover {
-          background-color: transparent;
-          color: var(--hl-color, #312f4f);
-        }
-      }
-
-      @include media("sm") {
-        width: 50%;
-        margin-top: 0;
-        margin-left: 4rem;
-      }
+    @include media("sm") {
+      width: 50%;
     }
   }
 
-  @include media("xs") {
-    .hightlight-item {
-      &:nth-child(odd) {
-        flex-direction: column;
-      }
+  .hightlight-item .text {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
 
-      .lazyload-container {
-        width: 100%;
-      }
+    @include media("sm") {
+      justify-content: flex-start;
+      margin-top: 0;
+      margin-left: 4rem;
+      text-align: left;
+      width: 50%;
+    }
+  }
+  .hightlight-item .text .btn-1 {
+    background-color: var(--hl-color, #312f4f);
+    border-color: var(--hl-color, #312f4f);
+    color: var(--white);
+    margin-right: auto;
+    margin-left: auto;
+    margin-top: 2rem;
+    width: fit-content;
 
-      .card {
-        width: 100%;
-        text-align: center;
-        justify-content: center;
-      }
+    @include media("sm") {
+      margin-left: initial;
+    }
+
+    &:hover {
+      background-color: transparent;
+      color: var(--hl-color, #312f4f);
+    }
+  }
+
+  .hightlight-item:nth-child(odd) {
+    @include media("sm") {
+      flex-direction: row-reverse;
+    }
+  }
+  .hightlight-item:nth-child(odd) .text {
+    @include media("sm") {
+      margin-left: 0;
+      margin-right: 4rem;
     }
   }
 }
