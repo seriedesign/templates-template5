@@ -5,7 +5,6 @@
 
 import GroupShop from './groupShop';
 import Store from './store';
-import { getElementIndex } from './utilities';
 
 const ProductPurchase = {
   productVariants,
@@ -14,13 +13,7 @@ const ProductPurchase = {
   // Verifica as combinações possíveis entre os atributos, com base no atributo que foi clicado
   checkCombinations: function (currentProduct, selectedAttribute) {
     const productId = currentProduct.getAttribute('data-product-id');
-    const selectedAttr = Number(
-      selectedAttribute.getAttribute('data-attribute-index')
-    );
-    const selectedAttrValue = selectedAttribute.getAttribute(
-      'data-attribute-value'
-    );
-
+    const selectedAttr = Number(selectedAttribute.getAttribute('data-attribute-index'));
     const variants = ProductPurchase.productVariants[`${productId}`];
 
     // Busca todos os atributos do produto
@@ -30,63 +23,118 @@ const ProductPurchase = {
       attr3: currentProduct.querySelectorAll('[data-attribute-index="3"]'),
     };
 
-    // Busca as variantes que possuem o atributo que foi selecionado
-    const validVariants = variants.filter((variant) => {
-      const property = `property${selectedAttr}`;
+    // Busca os atuais atributos selecionados
+    const selectedAttributes = {
+      attr1: currentProduct.querySelector('[data-attribute="1"] input:checked + label'),
+      attr2: currentProduct.querySelector('[data-attribute="2"] input:checked + label'),
+      attr3: currentProduct.querySelector('[data-attribute="3"] input:checked + label')
+    }
 
-      if (variant.properties[property].value == selectedAttrValue) {
-        return variant;
-      }
-    });
+    // Altera o selected para o atributo que foi clicado
+    selectedAttributes[`attr${selectedAttr}`] = selectedAttribute;
 
     // Atualiza as classes dos atributos disponíveis/indisponíveis
+    // Ao clicar em uma opção de attr1, atualiza os attrs 2 e 3
     switch (selectedAttr) {
       case 1:
-        // console.log('case 1');
-        // ProductPurchase.markAttributes([...attributes.attr1], 1, validVariants);
-        ProductPurchase.markAttributes([...attributes.attr2], 2, validVariants);
-        ProductPurchase.markAttributes([...attributes.attr3], 3, validVariants);
+        ProductPurchase.markAttributes([...attributes.attr2], 2, variants, selectedAttributes, currentProduct);
+        ProductPurchase.markAttributes([...attributes.attr3], 3, variants, selectedAttributes, currentProduct);
         break;
 
       case 2:
-        // console.log('case 2');
-        // ProductPurchase.markAttributes([...attributes.attr1], 1, validVariants)
-        // ProductPurchase.markAttributes([...attributes.attr2], 2, validVariants)
-        ProductPurchase.markAttributes([...attributes.attr3], 3, validVariants);
+        ProductPurchase.markAttributes([...attributes.attr3], 3, variants, selectedAttributes, currentProduct);
         break;
 
       case 3:
-        // console.log('case 3');
-        // ProductPurchase.markAttributes([...attributes.attr1], 1, validVariants)
-        // ProductPurchase.markAttributes([...attributes.attr2], 2, validVariants)
-        // ProductPurchase.markAttributes([...attributes.attr3], 3, validVariants)
         break;
     }
   },
 
   // Marca os atributos como disponiveis/indisponiveis com base nas combinações do checkCombinations
-  markAttributes: function (attributes, index, variants) {
-    // Marca os atributos como disponíveis/indisponíveis, com base na array de variants
+  markAttributes: function (attributes, index, variants, selectedAttributes, currentProduct) {
     if (attributes != null && attributes.length > 0) {
+
+      // Remove os atributos já selecionados que não devem ser analizados,
+      //com base no index do atributo que está sendo analizado. Usado para filtrar
+      //as variantes e diminuir o número de possíveis combinações que definem como disponível/indisponível
+      switch (index) {
+        case 1:
+          selectedAttributes.attr2 = null;
+          selectedAttributes.attr3 = null;
+          break;
+  
+        case 2:
+          selectedAttributes.attr3 = null;
+          break;
+  
+        case 3:
+          break;
+      }
+
       attributes.forEach((attr) => {
         const value = attr.getAttribute('data-attribute-value');
         const property = `property${index}`;
         let available = false;
 
-        variants.forEach((variant) => {
-          if (variant.properties[property].value == value) {
-            variant.available == false
-              ? (available = false)
-              : (available = true);
-          }
-        });
+        // Adiciona o atributo iterado nos atributos usados para buscar variantes válidas
+        const attrsToCheck = {
+          ...selectedAttributes,
+          [`attr${index}`]: attr,
+        }
 
-        if (available) {
-          attr.classList.add('-available');
-          attr.classList.remove('-unavailable');
-        } else {
-          attr.classList.remove('-available');
-          attr.classList.add('-unavailable');
+        // Filtra as variantes para somente as que possuem a combinação de atributos válida
+        const validVariants = variants.filter(variant => {
+          const properties = variant.properties;
+          let validAttr1 = false;
+          let validAttr2 = false;
+          let validAttr3 = false;
+
+          if (attrsToCheck.attr1 == null) validAttr1 = true;
+          if (attrsToCheck.attr2 == null) validAttr2 = true;
+          if (attrsToCheck.attr3 == null) validAttr3 = true;
+
+          if (validAttr1 == false) {
+            const valueToCheck = attrsToCheck.attr1.getAttribute('data-attribute-value');
+            if (properties.property1.value == valueToCheck) validAttr1 = true;
+          }
+
+          if (validAttr2 == false) {
+            const valueToCheck = attrsToCheck.attr2.getAttribute('data-attribute-value');
+            if (properties.property2.value == valueToCheck) validAttr2 = true;
+          }
+
+          if (validAttr3 == false) {
+            const valueToCheck = attrsToCheck.attr3.getAttribute('data-attribute-value');
+            if (properties.property3.value == valueToCheck) validAttr3 = true;
+          }
+
+          if (validAttr1 && validAttr2 && validAttr3) return variant;
+        })
+
+        attr.classList.remove('-available');
+        attr.classList.remove('-unavailable');
+        attr.classList.remove('-disabled')
+
+        if (validVariants.length > 0) {
+          // Encontrou variantes, marca como disponível/indisponível com base nas variantes
+          validVariants.forEach((variant) => {
+            if (variant.properties[property].value == value) {
+              variant.available == false
+                ? (available = false)
+                : (available = true);
+            }
+          });
+
+          available ? attr.classList.add('-available') : attr.classList.add('-unavailable')
+
+        } else if (validVariants.length === 0) {
+          // Não encontrou nenhuma variante, então desabilita a opção
+          //e clica na primeira opção disponível
+          attr.classList.add('-disabled');
+          setTimeout(() => {
+            const firstAvailable = currentProduct.querySelector(`label[data-attribute-index="${index}"]:not(.-disabled)`);
+            if (firstAvailable) firstAvailable.click()
+          }, 50)
         }
       });
     }
@@ -149,7 +197,7 @@ const ProductPurchase = {
         if (variant.available) {
           ProductPurchase.setAvailable(currentProduct);
         } else {
-          ProductPurchase.setUnavailable(currentProduct);
+          ProductPurchase.setUnavailable(currentProduct, true, variant.sku);
         }
 
         ProductPurchase.updatePrice(currentProduct, variant);
@@ -158,12 +206,13 @@ const ProductPurchase = {
     }
 
     // Quando não encontra variante
-    if (!available) ProductPurchase.setUnavailable(currentProduct);
+    if (!available) ProductPurchase.setUnavailable(currentProduct, false);
   },
 
   // Define produto como disponível pra compra
   setAvailable: function (currentProduct) {
     const addButton = currentProduct.querySelector('[data-action="add-cart"]');
+    const formNotify = currentProduct.closest('[data-product-box]').querySelector('[data-form-notify]');
 
     if (addButton) {
       // addButton.setAttribute('data-available', true);
@@ -171,17 +220,31 @@ const ProductPurchase = {
       addButton.classList.remove('-unavailable');
       addButton.innerHTML = addButton.getAttribute('data-text-available');
     }
+
+    if (formNotify) formNotify.classList.remove('-active');
   },
 
   // Define produto como indisponível pra compra
-  setUnavailable: function (currentProduct) {
+  setUnavailable: function (currentProduct, showNotify, sku) {
+
     const addButton = currentProduct.querySelector('[data-action="add-cart"]');
+    const showFormNotify = showNotify || false;
+    const formNotify = currentProduct.closest('[data-product-box]').querySelector('[data-form-notify]');
 
     if (addButton) {
       // addButton.setAttribute('data-available', false);
       addButton.classList.remove('-available');
       addButton.classList.add('-unavailable');
       addButton.innerHTML = addButton.getAttribute('data-text-unavailable');
+    }
+
+    if (formNotify) {
+      if (showFormNotify && sku != undefined && sku != null) {
+        formNotify.classList.add('-active');
+        formNotify.querySelector('[name="sku"]').value = sku
+      } else {
+        formNotify.classList.remove('-active')
+      }
     }
   },
 
@@ -339,7 +402,9 @@ const ProductPurchase = {
 
             ProductPurchase.checkSelection(currentProduct);
 
-            break;
+          } else {
+            // O produto não tem variantes disponíveis
+            attribute.classList.add('-unavailable');
           }
         }
       }
