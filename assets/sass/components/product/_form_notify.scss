@@ -3,7 +3,7 @@
 }
 
 .notify-when-arrives {
-  &:not(.active) {
+  &:not(.-active) {
     overflow: hidden;
     height: 0;
   }
