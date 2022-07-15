@@ -1,38 +1,41 @@
-{% load_tag name: tag_name %}
-{% assign tag = loaded_tag %}
+{% if tagRelated and tagRelated != blank %}
+  {% load_tag name: tagRelated.name %}
 
-{% if tag and tag != blank %}
-  {% load_products tag: tag.name %}
+  {% assign tag = loaded_tag %}
 
-  <section class="section products carousel">
-    <div class="container">
-      <div class="header">
-        {% if tag.title != blank %}
-          <h2 class="title">
-            {{ tag.title }}
-          </h2>
-        {% endif %}
+  {% if tag and tag != blank %}
+    {% load_products tag: tag.name %}
 
-        {% if tag.subtitle != blank %}
-          <a class="btn-1" href="/{{tag.name}}">VEJA MAIS +</a>
-        {% endif %}
-      </div>
+    <section class="section products carousel">
+      <div class="container">
+        <div class="header">
+          {% if tag.title != blank %}
+            <h2 class="title">
+              {{ tag.title }}
+            </h2>
+          {% endif %}
 
-      <div class="content" data-products-carousel>
-        <div class="swiper">
-          <div class="swiper-wrapper">
-            {% for product in products %}
-              <div class="item swiper-slide" data-item>
-                {% render 'partials/common/product_block', product: product, lazyClass: 'swiper-lazy' %}
-              </div>
-            {% endfor %}
-          </div>
+          {% if tag.subtitle != blank %}
+            <a class="btn-1" href="/{{tag.name}}">VEJA MAIS +</a>
+          {% endif %}
         </div>
 
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-pagination"></div>
+        <div class="content" data-products-carousel>
+          <div class="swiper">
+            <div class="swiper-wrapper">
+              {% for product in products %}
+                <div class="item swiper-slide" data-item>
+                  {% render 'partials/common/product_block', product: product, lazyClass: 'swiper-lazy' %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  {% endif %}
 {% endif %}

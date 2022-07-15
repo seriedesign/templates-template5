@@ -34,7 +34,12 @@
 
   > .infos-compra .actions-wrapper {
     display: flex;
+    flex-direction: column;
     margin-top: 2rem;
+
+    @include media("sm") {
+      flex-direction: row;
+    }
   }
 
   > .infos-compra .actions-wrapper .quantity-selector {

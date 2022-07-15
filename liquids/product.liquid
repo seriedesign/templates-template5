@@ -28,29 +28,34 @@
       <div class="product-images" data-product-images>
         {% render 'partials/product/images/images', product: product %}
       </div>
-      <div class="desktop-only">
-        <div class="secondary-infos">
-          {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts, tag_medidas: tag_medidas %}
+      {% if descricao_parts %}
+        <div class="desktop-only">
+          <div class="secondary-infos">
+            {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts, tag_medidas: tag_medidas %}
+          </div>
         </div>
-      </div>
+      {% endif %}
     </div>
 
     <div class="right-container">
       <div class="product-infos">
         {% render 'partials/product/infos/infos', product: product, descricao_curta: descricao_curta, tag_medidas: tag_medidas, current_shop: current_shop, home_url: home_url %}
       </div>
-      <div class="mobile-only">
-        <div class="secondary-infos">
-          {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts %}
+
+      {% if descricao_parts %}
+        <div class="mobile-only">
+          <div class="secondary-infos">
+            {% render 'partials/product/secondary_infos', product: product, descricao_parts: descricao_parts %}
+          </div>
         </div>
-      </div>
+      {% endif %}
     </div>
   </div>
 </section>
 
 {% render 'partials/product/banner', current_product: product %}
 {% render 'partials/product/group_shop', current_product: product %}
-{% render 'partials/components/carousel', tag_name: relacionado.name %}
+{% render 'partials/components/carousel', tagRelated: relacionado %}
 {% render 'partials/product/size_guide', product: product, tag_medidas: tag_medidas %}
 
 {% body %}

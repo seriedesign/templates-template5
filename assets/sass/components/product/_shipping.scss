@@ -12,17 +12,24 @@
 
   > .shipping-form .field {
     display: flex;
+    flex-direction: column;
+
+    @include media("sm") {
+      flex-direction: row;
+    }
   }
 
   > .shipping-form .field .input {
     border: 1px solid var(--highlight-1);
     height: 3.8rem;
-    margin-right: 1rem;
+    margin-bottom: 1rem;
     padding: 1rem;
     width: 100%;
 
     @include media("sm") {
-      width: 70%;
+      margin-bottom: 0;
+      margin-right: 1rem;
+      width: calc(70% - 1rem);
     }
   }
 
