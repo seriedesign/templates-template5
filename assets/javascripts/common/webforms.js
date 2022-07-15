@@ -39,7 +39,7 @@ const Webforms = {
           form.reset();
         })
         .fail(function () {
-          console.info('Enviado, mas deu erro no processo');
+          // console.info('Enviado, mas deu erro no processo');
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('visible');

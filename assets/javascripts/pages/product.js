@@ -3,7 +3,6 @@ import Zoom from '../components/zoom.min.js';
 import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
 import Store from '../components/store';
-import Variants from '../components/variants';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
 
@@ -87,8 +86,9 @@ const Product = {
     const gallery = new Swiper('.swiper[data-main-slider]', {
       direction: 'horizontal',
       slidesPerView: 1,
-      watchOverflow: true,
       speed: 1000,
+      simulateTouch: false,
+      watchOverflow: true,
       thumbs: {
         swiper: thumbs,
       },

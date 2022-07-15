@@ -44,8 +44,8 @@
 
   {% capture json_props %}
     {{ json_props }},{
-    "value": "{{ value }}",
-    "sort":
+        "value": "{{ value }}",
+        "sort":
     {{ sort }}
     }
   {% endcapture %}
@@ -80,7 +80,7 @@
 
     {% if tag_medidas %}
       <button class="btn-medidas" data-action="toggle-popup" data-popup="guia-de-medidas" type="button">
-        GUIA DE TAMANHOS
+        Guia de tamanhos
         <span class="arrow"></span>
       </button>
     {% endif %}

@@ -57,6 +57,7 @@
     {{ content_for_body }}
 
     <script src="{{ 'main.js' | javascript_path }}"></script>
+    
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
@@ -77,6 +78,7 @@
         { passive: true }
       );
     </script>
+
     <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
   </body>
   </body>

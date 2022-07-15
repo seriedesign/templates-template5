@@ -1,4 +1,3 @@
-import { event } from 'jquery';
 import { serializeArray } from '../components/utilities';
 
 const FormNotify = {

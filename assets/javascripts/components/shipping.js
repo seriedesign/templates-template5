@@ -1,31 +1,33 @@
 import { formatMoney } from '../components/utilities';
 
 const Shipping = {
-  submit: function (_$form) {
-    var shippingBox = $('[data-shipping-calculator]'),
-      formShipping = shippingBox.find('form'),
-      inputValue = shippingBox.find('[name=cep]'),
-      btnSubmit = shippingBox.find('[type=submit]'),
-      printResults = shippingBox.find('[data-list-shipping]'),
-      zipcode = '';
+  setShipping: function () {
+    let form = document.querySelector('[name="shipping-form"]');
+    let inputValue = form.querySelector('.input');
+    let btnSubmit = form.querySelector('.action');
+    var textBtnDefault = form.querySelector('.action').innerHTML;
+    let printResults = document.querySelector('[data-list-shipping]');
+    let zipcode = '';
 
-    inputValue.on('input', function (e) {
+    inputValue.addEventListener('input', (e) => {
       var x = e.target.value.replace(/\D/g, '').match(/(\d{0,5})(\d{0,3})/);
       e.target.value = !x[2] ? x[1] : x[1] + '-' + x[2];
     });
 
-    formShipping.on('submit', function (e) {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      var sku = $('[data-box-produto]').find('input[name="sku"]').val(),
-        quantity = $('[data-box-produto]').find('[name=quantity]').val(),
-        zipcode = inputValue.val();
+      console.log(document.querySelector('[data-product-box]'));
 
+      var sku = document.querySelector('[data-product-box] [name="sku"]').value;
+      var quantity = document.querySelector(
+        '[data-product-box] [name="quantity"]'
+      ).value;
+
+      zipcode = inputValue.value;
       zipcode = zipcode.replace('-', '');
 
       if (zipcode.length == 8) {
-        //console.log('sku:', '"' + sku + '"', typeof sku, 'quantidade:', quantity, 'cep:', zipcode)
-
         $.ajax({
           url: '/frete_produto',
           cache: false,
@@ -37,7 +39,9 @@ const Shipping = {
             quantity: quantity,
           },
           beforeSend: function () {
-            btnSubmit.html('Calculando...');
+            form.classList.remove('error');
+            form.classList.add('sending');
+            btnSubmit.innerHTML = 'Enviando';
           },
         })
           .done(function (resp) {
@@ -77,27 +81,40 @@ const Shipping = {
 
             result += '</ul>';
 
-            printResults.html(result);
+            printResults.innerHTML = result;
             //console.log(methods, address)
           })
           .fail(function (error) {
-            console.info('Ocorreu um erro');
-            printResults.html(
-              '<div class="content"><p>Ocorreu um erro</p></div>'
-            );
+            form.classList.add('error');
+            form.querySelector('.msg-error').classList.add('visible');
+            form.querySelector('.msg-error').innerHTML =
+              ' Ocorreu um erro ao calcular o frete, favor verifique seu cep.';
+            btnSubmit.innerHTML = 'Enviado';
+
+            setTimeout(function () {
+              form.classList.remove('error');
+              form.querySelector('.msg-error').classList.remove('visible');
+              btnSubmit.innerHTML = textBtnDefault;
+            }, 3500);
+
+            form.reset();
           })
           .always(function () {
-            btnSubmit.html('Enviar');
+            form.classList.remove('sending');
+            btnSubmit.innerHTML = textBtnDefault;
           });
       } else {
-        printResults.html(
-          '<div class="content"><p>Formato de CEP inválido</p></div>'
-        );
+        form.classList.add('error');
+        form.querySelector('.msg-error').classList.add('visible');
+        form.querySelector('.msg-error').innerHTML = 'Formato de CEP inválido';
+        btnSubmit.innerHTML = 'Enviado';
       }
     });
   },
   init: function () {
-    Shipping.submit();
+    var _this = this;
+
+    _this.setShipping();
   },
 };
 

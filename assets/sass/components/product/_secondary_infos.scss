@@ -65,35 +65,33 @@
 
     thead {
       height: 40px;
+    }
 
-      th {
-        padding: 0;
-        border-top: 2px solid var(--highlight-1);
-        border-bottom: 2px solid var(--highlight-1);
-        font-weight: 500;
-        font-size: var(--fs-small);
+    thead th {
+      padding: 0;
+      border-top: 2px solid var(--highlight-1);
+      border-bottom: 2px solid var(--highlight-1);
+      font-weight: 500;
+      font-size: var(--fs-small);
 
-        strong {
-          font-weight: 700;
-        }
+      strong {
+        font-weight: 700;
       }
     }
 
-    tbody {
-      tr {
-        height: 40px;
+    tbody tr {
+      height: 40px;
 
-        td {
-          border-bottom: 1px solid var(--gray-2);
+      &:last-child td {
+        border-bottom: 0;
+      }
+    }
 
-          em {
-            font-weight: 700;
-          }
-        }
+    tbody tr td {
+      border-bottom: 1px solid var(--gray-2);
 
-        &:last-child td {
-          border-bottom: 0;
-        }
+      em {
+        font-weight: 700;
       }
     }
   }
