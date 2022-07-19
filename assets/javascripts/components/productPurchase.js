@@ -253,7 +253,7 @@ const ProductPurchase = {
   setAvailable: function (currentProduct) {
     const addButton = currentProduct.querySelector('[data-action="add-cart"]');
     const currentProductWrapper = currentProduct.closest('[data-product-box]');
-    let formNotify;
+    let formNotify = null;
 
     if (currentProductWrapper) {
       formNotify = currentProductWrapper.querySelector('[data-form-notify]');
@@ -272,10 +272,13 @@ const ProductPurchase = {
   // Define produto como indisponível pra compra
   setUnavailable: function (currentProduct, showNotify, sku) {
     const addButton = currentProduct.querySelector('[data-action="add-cart"]');
+    const currentProductWrapper = currentProduct.closest('[data-product-box]');
     const showFormNotify = showNotify || false;
-    const formNotify = currentProduct
-      .closest('[data-product-box]')
-      .querySelector('[data-form-notify]');
+    let formNotify = null;
+
+    if (currentProductWrapper) {
+      formNotify = currentProductWrapper.querySelector('[data-form-notify]');
+    }
 
     if (addButton) {
       // addButton.setAttribute('data-available', false);
@@ -310,7 +313,6 @@ const ProductPurchase = {
 
     const discount = priceEl.dataset.discountPercent;
 
-    console.log(typeof discount);
     // discount
     if (discount != '0') {
       priceEl.style.setProperty('--discount', `'-${discount}%'`);
@@ -377,7 +379,8 @@ const ProductPurchase = {
     }
   },
 
-  // Marca a primeira variante disponível, com base na ordem de exibição dos atributos
+  // Marca o primeiro atributo como disponível/indisponível, além de marcar
+  //a primeira variante disponível
   markFirstVariant: function (currentProduct) {
     const productId = currentProduct.getAttribute('data-product-id');
 
@@ -461,6 +464,14 @@ const ProductPurchase = {
           } else {
             // O produto não tem variantes disponíveis
             attribute.classList.add('-unavailable');
+          }
+        }
+
+        // Clica no primeiro atributo disponível
+        for (const attribute of attrToCheck.options) {
+          if (!attribute.classList.contains('-unavailable')) {
+            attribute.click()
+            break;
           }
         }
       }
@@ -582,6 +593,7 @@ const ProductPurchase = {
       });
     },
   },
+  
   init: function (update) {
     const triggerUpdate = update || false;
     if (triggerUpdate) {
