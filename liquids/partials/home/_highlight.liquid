@@ -6,12 +6,12 @@
       {% for banner in loaded_banners %}
         <div class="hightlight-item">
           {% capture data_srcset %}
-            {{ tag.image_url | resize: '260x' }} 320w,
-            {{ tag.image_url | resize: '350x' }} 450w,
-            {{ tag.image_url | resize: '450x' }} 768w,
-            {{ tag.image_url | resize: '650x' }} 1024w,
-            {{ tag.image_url | resize: '850x' }} 1440w,
-            {{ tag.image_url }} 1920w,
+            {{ banner.file_url | resize: '260x' }} 320w,
+            {{ banner.file_url | resize: '350x' }} 450w,
+            {{ banner.file_url | resize: '450x' }} 768w,
+            {{ banner.file_url | resize: '650x' }} 1024w,
+            {{ banner.file_url | resize: '850x' }} 1440w,
+            {{ banner.file_url }} 1920w,
           {% endcapture %}
 
           {% capture data_sizes %}

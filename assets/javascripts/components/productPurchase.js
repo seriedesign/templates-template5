@@ -13,7 +13,9 @@ const ProductPurchase = {
   // Verifica as combinações possíveis entre os atributos, com base no atributo que foi clicado
   checkCombinations: function (currentProduct, selectedAttribute) {
     const productId = currentProduct.getAttribute('data-product-id');
-    const selectedAttr = Number(selectedAttribute.getAttribute('data-attribute-index'));
+    const selectedAttr = Number(
+      selectedAttribute.getAttribute('data-attribute-index')
+    );
     const variants = ProductPurchase.productVariants[`${productId}`];
 
     // Busca todos os atributos do produto
@@ -25,10 +27,16 @@ const ProductPurchase = {
 
     // Busca os atuais atributos selecionados
     const selectedAttributes = {
-      attr1: currentProduct.querySelector('[data-attribute="1"] input:checked + label'),
-      attr2: currentProduct.querySelector('[data-attribute="2"] input:checked + label'),
-      attr3: currentProduct.querySelector('[data-attribute="3"] input:checked + label')
-    }
+      attr1: currentProduct.querySelector(
+        '[data-attribute="1"] input:checked + label'
+      ),
+      attr2: currentProduct.querySelector(
+        '[data-attribute="2"] input:checked + label'
+      ),
+      attr3: currentProduct.querySelector(
+        '[data-attribute="3"] input:checked + label'
+      ),
+    };
 
     // Altera o selected para o atributo que foi clicado
     selectedAttributes[`attr${selectedAttr}`] = selectedAttribute;
@@ -37,12 +45,30 @@ const ProductPurchase = {
     // Ao clicar em uma opção de attr1, atualiza os attrs 2 e 3
     switch (selectedAttr) {
       case 1:
-        ProductPurchase.markAttributes([...attributes.attr2], 2, variants, selectedAttributes, currentProduct);
-        ProductPurchase.markAttributes([...attributes.attr3], 3, variants, selectedAttributes, currentProduct);
+        ProductPurchase.markAttributes(
+          [...attributes.attr2],
+          2,
+          variants,
+          selectedAttributes,
+          currentProduct
+        );
+        ProductPurchase.markAttributes(
+          [...attributes.attr3],
+          3,
+          variants,
+          selectedAttributes,
+          currentProduct
+        );
         break;
 
       case 2:
-        ProductPurchase.markAttributes([...attributes.attr3], 3, variants, selectedAttributes, currentProduct);
+        ProductPurchase.markAttributes(
+          [...attributes.attr3],
+          3,
+          variants,
+          selectedAttributes,
+          currentProduct
+        );
         break;
 
       case 3:
@@ -51,22 +77,27 @@ const ProductPurchase = {
   },
 
   // Marca os atributos como disponiveis/indisponiveis com base nas combinações do checkCombinations
-  markAttributes: function (attributes, index, variants, selectedAttributes, currentProduct) {
+  markAttributes: function (
+    attributes,
+    index,
+    variants,
+    selectedAttributes,
+    currentProduct
+  ) {
     if (attributes != null && attributes.length > 0) {
-
       // Remove os atributos já selecionados que não devem ser analizados,
-      //com base no index do atributo que está sendo analizado. Usado para filtrar
-      //as variantes e diminuir o número de possíveis combinações que definem como disponível/indisponível
+      // com base no index do atributo que está sendo analizado. Usado para filtrar
+      // as variantes e diminuir o número de possíveis combinações que definem como disponível/indisponível
       switch (index) {
         case 1:
           selectedAttributes.attr2 = null;
           selectedAttributes.attr3 = null;
           break;
-  
+
         case 2:
           selectedAttributes.attr3 = null;
           break;
-  
+
         case 3:
           break;
       }
@@ -80,10 +111,10 @@ const ProductPurchase = {
         const attrsToCheck = {
           ...selectedAttributes,
           [`attr${index}`]: attr,
-        }
+        };
 
         // Filtra as variantes para somente as que possuem a combinação de atributos válida
-        const validVariants = variants.filter(variant => {
+        const validVariants = variants.filter((variant) => {
           const properties = variant.properties;
           let validAttr1 = false;
           let validAttr2 = false;
@@ -94,26 +125,32 @@ const ProductPurchase = {
           if (attrsToCheck.attr3 == null) validAttr3 = true;
 
           if (validAttr1 == false) {
-            const valueToCheck = attrsToCheck.attr1.getAttribute('data-attribute-value');
+            const valueToCheck = attrsToCheck.attr1.getAttribute(
+              'data-attribute-value'
+            );
             if (properties.property1.value == valueToCheck) validAttr1 = true;
           }
 
           if (validAttr2 == false) {
-            const valueToCheck = attrsToCheck.attr2.getAttribute('data-attribute-value');
+            const valueToCheck = attrsToCheck.attr2.getAttribute(
+              'data-attribute-value'
+            );
             if (properties.property2.value == valueToCheck) validAttr2 = true;
           }
 
           if (validAttr3 == false) {
-            const valueToCheck = attrsToCheck.attr3.getAttribute('data-attribute-value');
+            const valueToCheck = attrsToCheck.attr3.getAttribute(
+              'data-attribute-value'
+            );
             if (properties.property3.value == valueToCheck) validAttr3 = true;
           }
 
           if (validAttr1 && validAttr2 && validAttr3) return variant;
-        })
+        });
 
         attr.classList.remove('-available');
         attr.classList.remove('-unavailable');
-        attr.classList.remove('-disabled')
+        attr.classList.remove('-disabled');
 
         if (validVariants.length > 0) {
           // Encontrou variantes, marca como disponível/indisponível com base nas variantes
@@ -125,16 +162,19 @@ const ProductPurchase = {
             }
           });
 
-          available ? attr.classList.add('-available') : attr.classList.add('-unavailable')
-
+          available
+            ? attr.classList.add('-available')
+            : attr.classList.add('-unavailable');
         } else if (validVariants.length === 0) {
           // Não encontrou nenhuma variante, então desabilita a opção
           //e clica na primeira opção disponível
           attr.classList.add('-disabled');
           setTimeout(() => {
-            const firstAvailable = currentProduct.querySelector(`label[data-attribute-index="${index}"]:not(.-disabled)`);
-            if (firstAvailable) firstAvailable.click()
-          }, 50)
+            const firstAvailable = currentProduct.querySelector(
+              `label[data-attribute-index="${index}"]:not(.-disabled)`
+            );
+            if (firstAvailable) firstAvailable.click();
+          }, 50);
         }
       });
     }
@@ -212,7 +252,12 @@ const ProductPurchase = {
   // Define produto como disponível pra compra
   setAvailable: function (currentProduct) {
     const addButton = currentProduct.querySelector('[data-action="add-cart"]');
-    const formNotify = currentProduct.closest('[data-product-box]').querySelector('[data-form-notify]');
+    const currentProductWrapper = currentProduct.closest('[data-product-box]');
+    let formNotify;
+
+    if (currentProductWrapper) {
+      formNotify = currentProductWrapper.querySelector('[data-form-notify]');
+    }
 
     if (addButton) {
       // addButton.setAttribute('data-available', true);
@@ -226,10 +271,11 @@ const ProductPurchase = {
 
   // Define produto como indisponível pra compra
   setUnavailable: function (currentProduct, showNotify, sku) {
-
     const addButton = currentProduct.querySelector('[data-action="add-cart"]');
     const showFormNotify = showNotify || false;
-    const formNotify = currentProduct.closest('[data-product-box]').querySelector('[data-form-notify]');
+    const formNotify = currentProduct
+      .closest('[data-product-box]')
+      .querySelector('[data-form-notify]');
 
     if (addButton) {
       // addButton.setAttribute('data-available', false);
@@ -241,9 +287,9 @@ const ProductPurchase = {
     if (formNotify) {
       if (showFormNotify && sku != undefined && sku != null) {
         formNotify.classList.add('-active');
-        formNotify.querySelector('[name="sku"]').value = sku
+        formNotify.querySelector('[name="sku"]').value = sku;
       } else {
-        formNotify.classList.remove('-active')
+        formNotify.classList.remove('-active');
       }
     }
   },
@@ -251,14 +297,24 @@ const ProductPurchase = {
   // Atualiza o componente de preço do produto
   updatePrice: function (currentProduct, variant) {
     const productMainContainer = currentProduct.closest('[data-product-box]');
+
     if (productMainContainer == null) return;
 
     const priceEl = productMainContainer.querySelector('[data-init-price]');
+
     if (priceEl == null) return;
 
     priceEl.setAttribute('data-sku', variant.sku);
     priceEl.setAttribute('data-price', variant.price);
     priceEl.dispatchEvent(new Event('change'));
+
+    const discount = priceEl.dataset.discountPercent;
+
+    console.log(typeof discount);
+    // discount
+    if (discount != '0') {
+      priceEl.style.setProperty('--discount', `'-${discount}%'`);
+    }
 
     // atualiza preço final do compre junto se existir
     GroupShop.updateFinalPrice();
@@ -266,7 +322,6 @@ const ProductPurchase = {
 
   // Se tiver um carrossel de imagens, faz o slide pra imagem da variante
   slideToImage: function (sku, currentProduct) {
-    console.log(sku);
     let sliders = [];
     if (window.sliderProduct) sliders = window.sliderProduct;
 
@@ -372,9 +427,11 @@ const ProductPurchase = {
 
             if (firstVariant.properties.property1 != null) {
               const value = firstVariant.properties.property1.value;
+
               currentProduct.querySelector(
                 `input[value="${value}"]`
               ).checked = true;
+
               currentProduct
                 .querySelector(`input[value="${value}"] + .label`)
                 .click();
@@ -401,7 +458,6 @@ const ProductPurchase = {
             }
 
             ProductPurchase.checkSelection(currentProduct);
-
           } else {
             // O produto não tem variantes disponíveis
             attribute.classList.add('-unavailable');
@@ -443,22 +499,89 @@ const ProductPurchase = {
 
       if (groupShop == null) {
         // Adição normal de produto - Compre Junto é controlado em outro componente
-        var $form = $(currentProduct);
-        var $parent = $form.closest('[data-product-box]');
+        var form = currentProduct;
+        var parent = form.closest('[data-product-box]');
 
-        var respValidated = Store.validateFormProduct($form);
-        var $boxResponse = $parent.find('.msg-response');
+        var respValidated = Store.validateFormProduct(form);
+        var boxResponse = parent.qurySelector('.msg-response');
 
         if (respValidated.validated) {
-          Store.addItem($form, $parent);
+          Store.addItem(form, parent);
         } else {
           //console.info('não foi');
-          Store.setRespValidateProduct(respValidated, $form, $boxResponse);
+          Store.setRespValidateProduct(respValidated, form, boxResponse);
         }
       }
     });
   },
 
+  // Lida com popup de compra rápida, retirar ou comentar caso não for utilizado
+  popupPurchase: {
+    popupEl: document.querySelector('[data-popup-purchase]'),
+    currentOpenProduct: false,
+
+    open: function (productBox) {
+      // Salva o produto atual para referência futura
+      ProductPurchase.popupPurchase.currentOpenProduct = productBox;
+
+      // Clona elementos do produto e referencia o form de compra dele
+      const clonedImages = productBox.querySelector('.images').cloneNode(true);
+      const clonedName = productBox.querySelector('.name').cloneNode(true);
+      const clonedPrice = productBox
+        .querySelector('.price-wrapper')
+        .cloneNode(true);
+      const purchaseForm = productBox.querySelector('[data-product-purchase]');
+
+      // Joga os elementos do produto dentro do popup
+      const contentBox = this.popupEl.querySelector('.product');
+      const leftBox = document.createElement('div');
+      const rightBox = document.createElement('div');
+
+      leftBox.appendChild(clonedImages);
+      leftBox.appendChild(clonedPrice);
+      rightBox.appendChild(clonedName);
+      rightBox.appendChild(purchaseForm);
+
+      contentBox.appendChild(leftBox);
+      contentBox.appendChild(rightBox);
+
+      // Atualiza o componente de preço dentro do popup e exibe
+      clonedPrice.setAttribute('data-was-processed', false);
+      window.Vnda.Component.Price.update();
+
+      this.popupEl.classList.add('-active');
+    },
+
+    close: function () {
+      // CHAMAR UMA ÚNICA VEZ
+      // Instancia funcionamento ao clicar no botão de fechar o popup
+      const popup = this.popupEl;
+      const closeButtons = popup.querySelectorAll(
+        '[data-close-popup-purchase]'
+      );
+
+      closeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          popup.classList.remove('-active');
+
+          setTimeout(() => {
+            // Retorna o formulário para o produto correspondente
+            const purchaseForm = popup.querySelector('[data-product-purchase]');
+            ProductPurchase.popupPurchase.currentOpenProduct.appendChild(
+              purchaseForm
+            );
+            ProductPurchase.popupPurchase.currentOpenProduct = false;
+
+            // Limpa os dados do produto do popup
+            const popupProductEl = popup.querySelector('.product');
+            while (popupProductEl.firstChild) {
+              popupProductEl.removeChild(popupProductEl.firstChild);
+            }
+          }, 300);
+        });
+      });
+    },
+  },
   init: function (update) {
     const triggerUpdate = update || false;
     if (triggerUpdate) {
@@ -474,6 +597,9 @@ const ProductPurchase = {
       submitForm,
       setQuantitySelector,
     } = this;
+
+    // Instancia funcionamento de fechar o popup de compra rápida, retirar ou comentar caso não for utilizado
+    ProductPurchase.popupPurchase.close();
 
     if (products.length > 0)
       products.forEach((product) => {
@@ -501,6 +627,16 @@ const ProductPurchase = {
           markFirstVariant(product);
           submitForm(product);
           product.setAttribute('data-processed', true);
+
+          // Abre o popup de compra rápida, retirar ou comentar caso não for utilizado
+          const openPopupPurchaseButton = product.parentElement.querySelector(
+            '[data-open-popup-purchase]'
+          );
+          if (openPopupPurchaseButton != null) {
+            openPopupPurchaseButton.addEventListener('click', () => {
+              ProductPurchase.popupPurchase.open(product.parentElement);
+            });
+          }
         }
       });
   },

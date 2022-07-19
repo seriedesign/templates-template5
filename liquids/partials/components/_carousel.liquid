@@ -1,5 +1,5 @@
-{% if tagRelated and tagRelated != blank %}
-  {% load_tag name: tagRelated.name %}
+{% if tag_name and tag_name != blank %}
+  {% load_tag name: tag_name %}
 
   {% assign tag = loaded_tag %}
 
@@ -37,5 +37,13 @@
         </div>
       </div>
     </section>
+
+    {% body %}
+      <script>
+        {% for product in products %}
+          productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+        {% endfor %}
+      </script>
+    {% endbody %}
   {% endif %}
 {% endif %}

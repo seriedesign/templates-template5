@@ -17,8 +17,6 @@ const Shipping = {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      console.log(document.querySelector('[data-product-box]'));
-
       var sku = document.querySelector('[data-product-box] [name="sku"]').value;
       var quantity = document.querySelector(
         '[data-product-box] [name="quantity"]'

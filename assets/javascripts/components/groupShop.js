@@ -37,7 +37,7 @@ const GroupShop = {
 
     // Muda sinalização do botão
     const button = product.querySelector('.add-to-group');
-    button.classList.add('-group-selected');
+    if (button) button.classList.add('-group-selected');
 
     // Bloqueia troca de atributo
     product.querySelector('[data-product-attributes]').classList.add('-locked');
@@ -57,7 +57,7 @@ const GroupShop = {
       if (selectedProduct.ref == product.getAttribute('data-prod-ref')) {
         // Muda sinalização do botão
         const button = product.querySelector('.add-to-group');
-        button.classList.remove('-group-selected');
+        if (button) button.classList.remove('-group-selected');
 
         // Libera troca de atributo
         product
@@ -234,9 +234,11 @@ const GroupShop = {
 
       // Lida com o clique no botão de adicionar/remover produto
       products.forEach((product) => {
-        product.querySelector('.add-to-group').addEventListener('click', () => {
-          handleSelection(product);
-        });
+        const button = product.querySelector('.add-to-group');
+        if (button)
+          button.addEventListener('click', () => {
+            handleSelection(product);
+          });
       });
 
       // Lida com o botão de adicionar os produtos do compre junto

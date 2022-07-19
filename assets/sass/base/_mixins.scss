@@ -56,7 +56,13 @@
     color: var(--white);
   }
 
-  &.adding {
+  &.-adding {
+    pointer-events: none;
+  }
+
+  &.-unavailable {
+    border-color: var(--mediumgray);
+    color: var(--mediumgray);
     pointer-events: none;
   }
 }

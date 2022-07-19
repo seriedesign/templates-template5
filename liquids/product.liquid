@@ -8,7 +8,7 @@
 
 {% assign current_product = product %}
 
-{% assign descricao_curta = '' %}
+{% assign descricao_curta = false %}
 {% assign descricao_parts = false %}
 
 {% if product.description contains '<hr/>' %}
@@ -55,7 +55,11 @@
 
 {% render 'partials/product/banner', current_product: product %}
 {% render 'partials/product/group_shop', current_product: product %}
-{% render 'partials/components/carousel', tagRelated: relacionado %}
+
+{% if relacionado %}
+  {% render 'partials/components/carousel', tag_name: relacionado.name %}
+{% endif %}
+
 {% render 'partials/product/size_guide', product: product, tag_medidas: tag_medidas %}
 
 {% body %}

@@ -48,3 +48,11 @@
     {% render 'partials/tag/pagination', pagination: pagination, infinity: true, current_url: current_url %}
   {% endif %}
 </section>
+
+{% body %}
+  <script>
+    {% for product in products %}
+      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+    {% endfor %}
+  </script>
+{% endbody %}

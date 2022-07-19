@@ -31,4 +31,12 @@
       {% endif %}
     </div>
   </section>
+
+  {% body %}
+    <script>
+      {% for product in products %}
+        productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+      {% endfor %}
+    </script>
+  {% endbody %}
 {% endif %}

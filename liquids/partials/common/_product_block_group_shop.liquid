@@ -18,12 +18,14 @@ data-prod-ref="{{ product.reference }}"
 data-price="{{ product.price }}"
 data-discount-percent="{{ discount_amount | default: 0 }}"  
 >
-  <button class="add-to-group">
-    <span class="icon"></span>
-  </button>
+  {% if showDelete %}  
+    <button class="add-to-group">
+      <span class="icon"></span>
+    </button>
+  {% endif %}
 
   <div class="images">
-  
+
     <a href="{{ product.url }}">
       {% if image_urls.size > 0 %}
         <figure class="image -square">
@@ -77,40 +79,44 @@ data-discount-percent="{{ discount_amount | default: 0 }}"
   </div>
 
   <div class="description">
-      <h3 class="name">
-        <a href="{{ product.url }}">
-          {{ product.name }}
-        </a>
-      </h3>
+    <h3 class="name">
+      <a href="{{ product.url }}">
+        {{ product.name }}
+      </a>
+    </h3>
 
-      {% capture price_settings %}
-        {
-          "productId": {{ product.id }},
-          "showInstallmentsWithoutInterest": true,
-          "showInstallmentsWithInterest": false, 
-          "mode": "medium",
-          "htmlTag": "p"
-        }
-      {% endcapture %}
+    {% capture price_settings %}
+      {
+        "productId": {{ product.id }},
+        "showInstallmentsWithoutInterest": true,
+        "showInstallmentsWithInterest": false, 
+        "mode": "medium",
+        "htmlTag": "p"
+      }
+    {% endcapture %}
 
-      <div class="price-wrapper">
-        <div 
-          class="product-price price" 
-          data-was-processed="false" 
-          data-sku="" 
-          data-init-price='{{ price_settings }}'
-          data-price="{{ product.price }}"
-        ></div>
-
-        {% if discount_amount %}
-          <div class="discount-wrapper">
-            <div class="discount-percent"> -{{ discount_amount }}% </div>
-          </div>
-        {% endif %}
-      </div>
-
-      {% if showAttributes %}
-        {% render 'partials/common/purchase', product: product, showButton: false, text_string: text_string %}
-      {% endif %}
+    <div class="price-wrapper">
+      <div 
+        class="product-price price" 
+        data-was-processed="false" 
+        data-sku="" 
+        data-init-price='{{ price_settings }}'
+        data-price="{{ product.price }}"
+        data-discount-percent="{{ discount_amount | default: 0 }}"  
+      ></div>
+    </div>
   </div>
+
+  {% if product.available %}
+    <button type="button" class="btn-1" aria-label="Adicionar produto ao carrinho" data-open-popup-purchase>
+      <span class="text">ESCOLHER CARACTERÍSTICAS</span>
+    </button>
+  {% else %}
+    <button type="button" class="btn-1 -unavailable" aria-label="Produto indisponível">
+      <span class="text">PRODUTO INDISPONÍVEL</span>
+    </button>
+  {% endif %}
+
+  {% render 'partials/product/purchase', product: product, showButton: false %}
 </div>
+

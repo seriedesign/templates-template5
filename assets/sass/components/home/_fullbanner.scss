@@ -43,6 +43,7 @@
 
     &.-white {
       background-color: var(--white);
+      border-radius: 3px;
     }
 
     @include media("sm") {

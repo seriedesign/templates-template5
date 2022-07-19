@@ -1,6 +1,7 @@
 import Swiper, { Navigation, Pagination, Lazy } from 'swiper';
 import InfinityScroll from '../components/infinityScroll';
 import setCarousel from '../components/carousel';
+import { updatePriceBlock } from '../components/utilities';
 
 Swiper.use([Navigation, Pagination, Lazy]);
 
@@ -74,6 +75,7 @@ const Home = {
     _this.setInstagramSwiper();
 
     setCarousel();
+    updatePriceBlock();
     InfinityScroll.init();
   },
 };

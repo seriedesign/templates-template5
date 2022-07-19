@@ -6,7 +6,11 @@ import Store from '../components/store';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
 
-import { validateQuantity, getClearNumber } from '../components/utilities';
+import {
+  validateQuantity,
+  getClearNumber,
+  updatePriceBlock,
+} from '../components/utilities';
 
 import Swiper, { Navigation, Thumbs, Lazy, Pagination } from 'swiper';
 Swiper.use([Navigation, Thumbs, Lazy, Pagination]);
@@ -116,7 +120,6 @@ const Product = {
     var quantityInput = document.querySelectorAll('[data-quantity-selector]');
 
     if (quantityInput) {
-      // console.log('1oieeeee entrouu');
       $(document).on(
         'click',
         '[data-quantity-selector] [data-plus-quantity]',
@@ -176,39 +179,42 @@ const Product = {
     });
   },
   init: function () {
-    this.showFirstImages();
-    this.setGallery();
-    this.setQuantityProduct();
-    this.setProductTabs();
+    var _this = this;
 
-    // Variants.init();
+    _this.showFirstImages();
+    _this.setGallery();
+    _this.setQuantityProduct();
+    _this.setProductTabs();
+
     FormNotify.init();
     Shipping.init();
 
     setCarousel();
+    updatePriceBlock();
 
+    // Inicializa o compre junto apenas após o loas
     window.onload = () => {
       GroupShop.init();
     };
 
-    $(document).on('submit', '[data-form-product]', function (event) {
-      event.preventDefault();
+    // Lida com envio do formulário da compra do produto principal
+    // const productForm = document.querySelector('[data-product-purchase]');
 
-      var $form = $(this);
-      var $parent = $form.closest('[data-box-produto]');
+    // console.log(productForm);
 
-      var $btnComprar = $parent.find('[data-action="add-cart"]');
+    // productForm.addEventListener('submit', (e) => {
+    //   e.preventDefault();
 
-      var respValidated = Store.validateFormProduct($form);
-      var $boxResponse = $parent.find('.msg-response');
+    //   let parent = productForm.closest('[data-box-produto]');
+    //   let respValidated = Store.validateFormProduct(productForm);
+    //   let boxResponse = parent.querySelector('.msg-response');
 
-      if (respValidated.validated) {
-        Store.addItem($form, $parent);
-      } else {
-        //console.info('não foi');
-        Store.setRespValidateProduct(respValidated, $form, $boxResponse);
-      }
-    });
+    //   if (respValidated.validated) {
+    //     Store.addItem(productForm, parent);
+    //   } else {
+    //     Store.setRespValidateProduct(respValidated, productForm, boxResponse);
+    //   }
+    // });
   },
 };
 

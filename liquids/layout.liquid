@@ -51,13 +51,19 @@
       {% render 'partials/common/icons' %}
     </div>
 
+    {% comment %}
+      Renderiza popup de compra rápida
+      Retirar ou comentar caso não for utilizado
+    {% endcomment %}
+    {% render 'partials/product/popup_purchase' %}
+
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
     <script async src="{{ 'price.v6.js' | component_path }}"></script>
 
     {{ content_for_body }}
 
     <script src="{{ 'main.js' | javascript_path }}"></script>
-    
+
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",

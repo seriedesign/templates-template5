@@ -32,3 +32,11 @@
     {% render 'partials/tag/pagination', pagination: pagination, infinity: true, btn_txt: 'VEJA MAIS +' %}
   {% endif %}
 </section>
+
+{% body %}
+  <script>
+    {% for product in products %}
+      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+    {% endfor %}
+  </script>
+{% endbody %}

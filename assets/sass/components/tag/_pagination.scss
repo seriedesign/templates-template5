@@ -6,11 +6,6 @@
   justify-content: center;
   flex-wrap: wrap;
 
-  @include media("md") {
-    margin-left: auto;
-    width: 80%;
-  }
-
   .pagination-list {
     display: flex;
   }

@@ -40,5 +40,14 @@
     }
   }
 
+  > .btn-1 {
+    margin-top: 2rem;
+    width: 100%;
+  }
+
+  > .add-to-cart {
+    display: none;
+  }
+
   @import "../components/product/tag_flag";
 }

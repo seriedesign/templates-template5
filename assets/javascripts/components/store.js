@@ -1,143 +1,61 @@
 import CartDrawer from '../common/cartDrawer';
+import { serializeArray } from './utilities';
 
 const Store = {
   openCartDrawer: true,
   openCartDrawerMobile: true,
 
-  addItem: async function (_$form, _$parent, callback) {
+  addItem: async function (form, parent, callback) {
     var _this = this;
-    var $btnComprar = _$parent.find('[data-action="add-cart"]');
+
+    var btnComprar = parent.querySelector('[data-action="add-cart"]');
     var urlAdd = '/carrinho/adicionar';
     var urlUpdate = '/carrinho';
     var url = urlAdd;
-    var form = _$form.serialize();
-    var $boxResponse = _$parent.find(
+
+    var form = serializeArray(form);
+    var boxResponse = parent.querySelector(
       '[data-form-product] .msg-response:not(.resp-validate)'
     );
 
     //console.info('addItem');
     //console.info('addItem', _$form.serializeArray());
 
-    if (!$btnComprar.hasClass('adding')) {
+    if (!btnComprar.hasClass('-adding')) {
       $.ajax({
         url: url,
         type: 'POST',
         dataType: 'json',
         data: form,
         beforeSend: function () {
-          $btnComprar.addClass('adding');
+          btnComprar.addClass('-adding');
         },
       })
         .done(function (resp) {
-          // console.log('success');
+          console.log('success');
           console.info(resp);
 
           if (typeof callback == 'function') {
-            callback(_$form, 'produto-adicionado', resp, $boxResponse);
+            callback(form, 'produto-adicionado', resp, boxResponse);
           } else {
-            _this.addItemResult(
-              _$form,
-              'produto-adicionado',
-              resp,
-              $boxResponse
-            );
+            _this.addItemResult(form, 'produto-adicionado', resp, boxResponse);
           }
         })
         .fail(function (resp) {
-          //console.log("error");
-          //console.error(resp);
-          //console.error(resp.responseText);
-          //console.error(resp.responseText.error);
+          console.log('error');
+          console.error(resp);
+          console.error(resp.responseText);
+          console.error(resp.responseText.error);
 
           if (typeof callback == 'function') {
-            callback(_$form, 'erro-adicionar', resp, $boxResponse);
+            callback(form, 'erro-adicionar', resp, boxResponse);
           } else {
-            addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
+            addItemResult(form, 'erro-adicionar', resp, boxResponse);
           }
         })
         .always(function () {
           //console.log("complete");
-          $btnComprar.removeClass('adding');
-        });
-    }
-  },
-  addItemKit: function (products = [], _$parent, addItemResult) {
-    var _this = this;
-    var $btnComprar = _$parent.find('[add-kit-button]');
-    var $boxResponse = _$parent.find(
-      '[data-form-product-kit] .msg-response:not(.resp-validate)'
-    );
-    var urlUpdate = '/carrinho';
-
-    const data = {
-      items: [],
-    };
-
-    products.forEach((product) => {
-      var sku = product.querySelector('[name="sku"]').value;
-      var qty = product.querySelector('[name="quantity"]').value;
-
-      if (!product.classList.contains('-disabled') && sku) {
-        data.items.push({
-          sku: sku,
-          quantity: qty,
-        });
-      }
-    });
-
-    const json_data = JSON.stringify(data);
-
-    if (!$btnComprar.hasClass('adding')) {
-      $.ajax({
-        url: '/carrinho/adicionar/kit',
-        type: 'POST',
-        dataType: 'json',
-        contentType: 'application/json; charset=utf-8',
-        xhrFields: {
-          withCredentials: true,
-        },
-        cache: false,
-        data: json_data,
-        beforeSend: function () {
-          $btnComprar.addClass('adding');
-        },
-      })
-        .done(function (resp) {
-          if (typeof _this.addItemResult == 'function') {
-            _this.addItemResult(
-              _$parent,
-              'produto-adicionado',
-              resp.items_count,
-              $boxResponse
-            );
-          } else {
-            _this.addItemResultDefault(
-              _$parent,
-              'produto-adicionado',
-              resp,
-              $boxResponse
-            );
-          }
-        })
-        .fail(function (resp) {
-          if (typeof _this.addItemResult == 'function') {
-            _this.addItemResult(
-              _$parent,
-              'erro-adicionar',
-              resp.items_count,
-              $boxResponse
-            );
-          } else {
-            _this.addItemResultDefault(
-              _$parent,
-              'erro-adicionar',
-              resp,
-              $boxResponse
-            );
-          }
-        })
-        .always(function () {
-          $btnComprar.removeClass('adding');
+          btnComprar.removeClass('-adding');
         });
     }
   },
@@ -182,26 +100,24 @@ const Store = {
         });
     }
   },
-  validateFormProduct: function (_$form) {
+  validateFormProduct: function (form) {
     // VALIDA O FORM DE PRODUTO PARA VER SE O PRODUTO PODE SER ADICIONADO
-    var $parent = _$form.closest('[data-box-produto]');
-    var $btnComprar = _$form.find('[data-action="add-cart"]');
+    var btnComprar = form.querySelector('[data-action="add-cart"]');
     var validated = true;
     var errors = [];
 
-    if ($btnComprar.data('available') == 'false') {
+    if (btnComprar.dataset.available == 'false') {
       validated = false;
       errors.push('');
     } else {
       //  verifica se o sku foi selecionado
-      if (_$form.find('[name="sku"]').val() == '') {
+      if (form.querySelector('[name="sku"]').value == '') {
         validated = false;
         errors.push('Selecione um atributo para o produto');
       }
 
       //  verifica se a quantidade é válida
-
-      if (_$form.find('input[name="quantity"]').val() <= 0) {
+      if (form.querySelector('input[name="quantity"]').value <= 0) {
         validated = false;
         errors.push('Quantidade indisponível');
       }
@@ -209,19 +125,16 @@ const Store = {
 
     return { validated, errors };
   },
-  setRespValidateProduct: function (_resp, _$form, _$boxResponse) {
-    // var $boxResult = _$form.find('.resp-validate');
-    var $boxResult = _$boxResponse;
-    var htmlErrors = '';
+  setRespValidateProduct: function (resp, form, boxResponse) {
+    let htmlErrors = '';
 
-    if (_resp.validated) {
-      $boxResult.empty();
+    if (resp.validated) {
+      boxResponse.innerHTML = '';
     } else {
-      for (var i = _resp.errors.length - 1; i >= 0; i--) {
-        htmlErrors += '<span class="msg error">' + _resp.errors[i] + '</span>';
+      for (var i = resp.errors.length - 1; i >= 0; i--) {
+        htmlErrors += '<span class="msg error">' + resp.errors[i] + '</span>';
       }
-
-      $boxResult.html(htmlErrors);
+      boxResponse.innerHTML = htmlErrors;
     }
   },
   addItemResult: function (_$form, _typeResult, _result, _$boxResponse) {
@@ -257,6 +170,13 @@ const Store = {
             window.location.href = urlCart;
           }, 150);
         }
+      }
+
+      // Verifica se há popup de compra rápida ativo. Se tiver, fecha ele, retirar ou comentar se não for utilizado
+      const popupPurchase = document.querySelector('[data-popup-purchase]');
+      if (popupPurchase != null) {
+        if (popupPurchase.classList.contains('-active'))
+          popupPurchase.querySelector('[data-close-popup-purchase]').click();
       }
     } else if (_typeResult == 'erro-adicionar') {
       var errorText = JSON.parse(_result.responseText);

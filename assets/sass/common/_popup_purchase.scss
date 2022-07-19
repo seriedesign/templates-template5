@@ -1,0 +1,164 @@
+@import "../components/product/attributes";
+
+.popup-purchase {
+  position: fixed;
+  z-index: 99;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+
+  &.-active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  > .background {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  > .content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 50rem;
+    padding: 2.5rem;
+    background-color: var(--white);
+    border-radius: 5px;
+    @include media("sm") {
+      border-radius: 10px;
+      padding: 3.2rem;
+    }
+    @include media("md") {
+      max-width: 60rem;
+    }
+  }
+
+  > .content .title-popup {
+    font-size: var(--fs-big);
+    margin-bottom: 2rem;
+  }
+
+  > .content .close {
+    position: absolute;
+    z-index: 3;
+    top: 1rem;
+    right: 1rem;
+    color: var(--highlight-1);
+    width: 1.5rem;
+    height: 1.5rem;
+    cursor: pointer;
+
+    @include media("sm") {
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .icon {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  > .content .product {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+
+    @include media("sm") {
+      align-items: unset;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  > .content .images {
+    padding-bottom: 1rem;
+    position: relative;
+    width: 100%;
+
+    @import "../components/product/tag_flag";
+
+    &:hover {
+      .image:nth-child(2) {
+        opacity: 1;
+        background-color: var(--white);
+      }
+    }
+  }
+
+  > .content .images .image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    &::after {
+      content: "";
+      display: block;
+      padding-bottom: 100%;
+    }
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &:nth-child(2) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+  }
+
+  > .content .name {
+    display: inline-block;
+    width: 100%;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin: 2rem 0;
+    @include media("sm") {
+      margin: 0 0 2rem 0;
+      font-size: var(--fs-subtitle);
+      font-weight: 600;
+    }
+  }
+
+  > .content .price {
+    width: 100%;
+    min-height: 4rem;
+    margin-bottom: 1rem;
+
+    @include media("sm") {
+      width: unset;
+      margin-bottom: unset;
+    }
+  }
+
+  @import "../components/price";
+
+  > .content .add-to-cart {
+    width: 100%;
+
+    .btn-1 {
+      margin-top: 4rem;
+      padding: 0.5rem 2rem;
+      width: 100%;
+    }
+  }
+}

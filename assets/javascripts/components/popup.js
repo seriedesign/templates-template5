@@ -3,8 +3,6 @@ const Popup = {
     document
       .querySelector(`[data-popup="${popupType}"].popup`)
       .classList.toggle('-open');
-
-    console.log('aquii');
   },
   init: function () {
     var _this = this;

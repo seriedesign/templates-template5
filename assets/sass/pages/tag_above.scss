@@ -31,3 +31,10 @@
     @import "../common/product_block";
   }
 }
+
+.pagination {
+  @include media("md") {
+    margin-left: auto;
+    width: 80%;
+  }
+}

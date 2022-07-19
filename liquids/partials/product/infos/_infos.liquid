@@ -1,11 +1,13 @@
 {% render 'partials/product/product_name_price', product: product %}
 
-<div class="short-description">
-  {{ descricao_curta }}
-</div>
+{% if descricao_curta %}
+  <div class="short-description">
+    {{ descricao_curta }}
+  </div>
+{% endif %}
 
 <div class="infos-compra">
-  {% render 'partials/common/purchase', product: product, show_qtd_selector: true, showButton: true,  text_string: 'Adicionar ao Carrinho', tag_medidas: tag_medidas %}
+  {% render 'partials/product/purchase', product: product, show_qtd_selector: true, showButton: true,  text_string: 'Adicionar ao Carrinho', tag_medidas: tag_medidas %}
 </div>
 
 <div class="form-notify">

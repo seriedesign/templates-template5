@@ -27,13 +27,7 @@
       data-sku="" 
       data-init-price='{{ price_settings }}'
       data-price="{{ product.price }}"
-      data-discount-percent="{{ discount_amount | default: 0 }}"
+      data-discount-percent="{{ discount_amount | default: 0 }}"  
     ></div>
-
-    {% if discount_amount %}
-      <div class="discount-wrapper">
-        <div class="discount-percent"> -{{ discount_amount }}%</div>
-      </div>
-    {% endif %}
   </div>
 </div>

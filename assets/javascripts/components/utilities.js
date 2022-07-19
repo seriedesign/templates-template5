@@ -18,10 +18,9 @@ export function serializeArray(form) {
 }
 
 // ===============================================================
-// SERIALIZE ARRAY
+// GET ELEMENT INDEX
 // ===============================================================
 export function getElementIndex(element) {
-  console.log('element', element);
   if (!element) {
     return -1;
   }
@@ -36,6 +35,28 @@ export function getElementIndex(element) {
 }
 
 getElementIndex(document.getElementById('#bar'));
+
+// ===============================================================
+// UPDATE DISCOUNT IN PRODUCT BLOCK
+// ===============================================================
+
+export function updatePriceBlock(element) {
+  const priceEls = document.querySelectorAll('[data-init-price]');
+
+  if (priceEls == null) return;
+
+  priceEls.forEach((priceEl) => {
+    const discount = priceEl.dataset.discountPercent;
+
+    priceEl.dispatchEvent(new Event('change'));
+
+    console.log(typeof discount);
+    // discount
+    if (discount != '0') {
+      priceEl.style.setProperty('--discount', `'-${discount}%'`);
+    }
+  });
+}
 
 // ===============================================================
 // PREÇO POR AJAX
