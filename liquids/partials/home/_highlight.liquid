@@ -34,7 +34,7 @@
             {% endif %}
 
             {% if banner.subtitle != blank %}
-              <a class="btn-1" {% if banner.color != blank %} style="--hl-color: {{ banner.color }}" {% endif %} {% if banner.external %} target="_blank" {% endif %} href="{{ banner.url }}">
+              <a class="button-highlight -outlined" {% if banner.color != blank %} style="--hl-color: {{ banner.color }}" {% endif %} {% if banner.external %} target="_blank" {% endif %} href="{{ banner.url }}">
                 {{ banner.subtitle }}
               </a>
             {% endif %}

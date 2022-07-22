@@ -27,12 +27,12 @@ const Webforms = {
           console.info('Enviado com sucesso');
 
           form.classList.add('sent');
-          form.querySelector('.msg-success').classList.add('visible');
+          form.querySelector('.msg-success').classList.add('-visible');
           form.querySelector('.action').innerHTML = 'Enviado';
 
           setTimeout(function () {
             form.classList.remove('sent');
-            form.querySelector('.msg-success').classList.remove('visible');
+            form.querySelector('.msg-success').classList.remove('-visible');
             form.querySelector('.action').innerHTML = textBtnDefault;
           }, 3500);
 
@@ -42,12 +42,12 @@ const Webforms = {
           // console.info('Enviado, mas deu erro no processo');
 
           form.classList.add('error');
-          form.querySelector('.msg-error').classList.add('visible');
+          form.querySelector('.msg-error').classList.add('-visible');
           form.querySelector('.action').innerHTML = 'Enviado';
 
           setTimeout(function () {
             form.classList.remove('error');
-            form.querySelector('.msg-error').classList.remove('visible');
+            form.querySelector('.msg-error').classList.remove('-visible');
             form.querySelector('.action').innerHTML = textBtnDefault;
           }, 3500);
 

@@ -155,7 +155,27 @@
   > .content .add-to-cart {
     width: 100%;
 
-    .btn-1 {
+    .last-units {
+      align-items: center;
+      background-color: var(--highlight-2);
+      border-radius: 33px;
+      color: var(--white);
+      display: none;
+      font-size: 1.2rem;
+      font-weight: 600;
+      height: 2.6rem;
+      justify-content: center;
+      line-height: 1;
+      margin-top: 2rem;
+      padding: 0.6rem 1rem;
+      width: fit-content;
+
+      &.-visible {
+        display: flex;
+      }
+    }
+
+    .button-highlight {
       margin-top: 4rem;
       padding: 0.5rem 2rem;
       width: 100%;

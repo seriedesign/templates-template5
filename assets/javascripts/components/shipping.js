@@ -84,14 +84,14 @@ const Shipping = {
           })
           .fail(function (error) {
             form.classList.add('error');
-            form.querySelector('.msg-error').classList.add('visible');
+            form.querySelector('.msg-error').classList.add('-visible');
             form.querySelector('.msg-error').innerHTML =
               ' Ocorreu um erro ao calcular o frete, favor verifique seu cep.';
             btnSubmit.innerHTML = 'Enviado';
 
             setTimeout(function () {
               form.classList.remove('error');
-              form.querySelector('.msg-error').classList.remove('visible');
+              form.querySelector('.msg-error').classList.remove('-visible');
               btnSubmit.innerHTML = textBtnDefault;
             }, 3500);
 
@@ -103,7 +103,7 @@ const Shipping = {
           });
       } else {
         form.classList.add('error');
-        form.querySelector('.msg-error').classList.add('visible');
+        form.querySelector('.msg-error').classList.add('-visible');
         form.querySelector('.msg-error').innerHTML = 'Formato de CEP inválido';
         btnSubmit.innerHTML = 'Enviado';
       }

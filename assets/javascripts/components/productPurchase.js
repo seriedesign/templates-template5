@@ -232,14 +232,41 @@ const ProductPurchase = {
       if (attr1 && attr2 && attr3) {
         available = true;
         currentProduct.querySelector('[name="sku"]').value = variant.sku;
+
+        // Reinicializa o input de quantidade para 1
+        currentProduct.querySelector('[name="quantity"]').value = 1;
+
+        // Remove a mensagem de quantidade máxima quando altera a variante
+        if (
+          currentProduct
+            .querySelector('.msg-response .msg-error')
+            .classList.contains('-visible')
+        ) {
+          currentProduct.querySelector('.msg-response .msg-error').innerHTML =
+            '';
+          currentProduct
+            .querySelector('.msg-response .msg-error')
+            .classList.remove('-visible');
+        }
+
+        // Configura a quantidade máxima do input conforme a variante selecionada
+        currentProduct
+          .querySelector('[name="quantity"]')
+          .setAttribute('data-available-quantity', variant.quantity);
+
         ProductPurchase.slideToImage(variant.sku, currentProduct);
 
+        // Configura produto disponível/indisponível
         if (variant.available) {
           ProductPurchase.setAvailable(currentProduct);
         } else {
           ProductPurchase.setUnavailable(currentProduct, true, variant.sku);
         }
 
+        // Atualiza as últimas quantidades disponíveis
+        ProductPurchase.setLastUnits(currentProduct, variant);
+
+        // Atualiza o preço do componente
         ProductPurchase.updatePrice(currentProduct, variant);
         break;
       }
@@ -301,22 +328,28 @@ const ProductPurchase = {
   updatePrice: function (currentProduct, variant) {
     const productMainContainer = currentProduct.closest('[data-product-box]');
 
+    console.log(productMainContainer);
+
     if (productMainContainer == null) return;
 
-    const priceEl = productMainContainer.querySelector('[data-init-price]');
+    const priceEls = productMainContainer.querySelectorAll('[data-init-price]');
 
-    if (priceEl == null) return;
+    console.log(priceEls);
 
-    priceEl.setAttribute('data-sku', variant.sku);
-    priceEl.setAttribute('data-price', variant.price);
-    priceEl.dispatchEvent(new Event('change'));
+    if (priceEls == null) return;
 
-    const discount = priceEl.dataset.discountPercent;
+    priceEls.forEach((priceEl) => {
+      priceEl.setAttribute('data-sku', variant.sku);
+      priceEl.setAttribute('data-price', variant.price);
+      priceEl.dispatchEvent(new Event('change'));
 
-    // discount
-    if (discount != '0') {
-      priceEl.style.setProperty('--discount', `'-${discount}%'`);
-    }
+      const discount = priceEl.dataset.discountPercent;
+
+      // Coloca a porcentagem de desconto no produto
+      if (discount != '0') {
+        priceEl.style.setProperty('--discount', `'-${discount}%'`);
+      }
+    });
 
     // atualiza preço final do compre junto se existir
     GroupShop.updateFinalPrice();
@@ -380,7 +413,7 @@ const ProductPurchase = {
   },
 
   // Marca o primeiro atributo como disponível/indisponível, além de marcar
-  //a primeira variante disponível
+  // a primeira variante disponível
   markFirstVariant: function (currentProduct) {
     const productId = currentProduct.getAttribute('data-product-id');
 
@@ -470,31 +503,69 @@ const ProductPurchase = {
         // Clica no primeiro atributo disponível
         for (const attribute of attrToCheck.options) {
           if (!attribute.classList.contains('-unavailable')) {
-            attribute.click()
+            attribute.click();
             break;
           }
         }
       }
     }
   },
+  setLastUnits: function (currentProduct, variant) {
+    var lastUnitsWrapper = currentProduct.querySelector('.last-units');
+    var availableQuantity = variant.quantity;
 
+    // Configura a mesagem de ultimas unidades disponíveis
+    if (availableQuantity <= 5) {
+      if (!availableQuantity) {
+        lastUnitsWrapper.innerHTML = '';
+        lastUnitsWrapper.classList.remove('-visible');
+      } else if (availableQuantity > 1) {
+        lastUnitsWrapper.innerHTML = `Últimas ${availableQuantity} unidades disponíveis`;
+        lastUnitsWrapper.classList.add('-visible');
+      } else {
+        lastUnitsWrapper.innerHTML = 'Última unidade disponível';
+        lastUnitsWrapper.classList.add('-visible');
+      }
+    } else {
+      lastUnitsWrapper.innerHTML = '';
+      lastUnitsWrapper.classList.remove('-visible');
+    }
+  },
   setQuantitySelector: function (currentProduct) {
+    const error = currentProduct.querySelector('.msg-response .msg-error');
     const buttonPlus = currentProduct.querySelector('[data-qtd-plus]');
     const buttonMinus = currentProduct.querySelector('[data-qtd-minus]');
-    const input = currentProduct.querySelector(`[name="quantity"]`);
+    const input = currentProduct.querySelector('[name="quantity"]');
 
     if (buttonPlus != null && buttonMinus != null) {
       buttonPlus.addEventListener('click', () => {
-        const current = Number(input.value);
-        input.value = current + 1;
-        input.setAttribute('value', current + 1);
+        const current = Number(input.value) + 1;
+        const availableQuantity = Number(input.dataset.availableQuantity);
+
+        if (!availableQuantity) {
+          error.innerHTML = 'Produto em falta no estoque';
+          error.classList.add('-visible');
+        } else if (current > availableQuantity) {
+          // Se o produto atingiu a quantidade máxima em estoque mostra uma mensagem
+          error.innerHTML = 'Quantidade máxima em estoque.';
+          error.classList.add('-visible');
+        } else {
+          input.value = current;
+          input.setAttribute('value', current);
+        }
       });
 
       buttonMinus.addEventListener('click', () => {
-        const current = Number(input.value);
-        if (current > 1) {
-          input.value = current - 1;
-          input.setAttribute('value', current - 1);
+        const current = Number(input.value) - 1;
+
+        if (current > 0) {
+          input.value = current;
+          input.setAttribute('value', current);
+
+          // Se está mostrando a mensagem de quantidade máxima, remove ela
+          if (error.classList.contains('-visible')) {
+            error.classList.remove('-visible');
+          }
         }
       });
     }
@@ -514,7 +585,7 @@ const ProductPurchase = {
         var parent = form.closest('[data-product-box]');
 
         var respValidated = Store.validateFormProduct(form);
-        var boxResponse = parent.qurySelector('.msg-response');
+        var boxResponse = parent.querySelector('.msg-response');
 
         if (respValidated.validated) {
           Store.addItem(form, parent);
@@ -593,7 +664,7 @@ const ProductPurchase = {
       });
     },
   },
-  
+
   init: function (update) {
     const triggerUpdate = update || false;
     if (triggerUpdate) {

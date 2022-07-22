@@ -114,26 +114,6 @@ const GroupShop = {
         '[data-section-product] [data-price]'
       );
 
-      let currProdPrice = Number(
-        currProdPriceWrapper.getAttribute('data-price')
-      );
-      let currProdDiscountPercent = Number(
-        currProdPriceWrapper.getAttribute('data-discount-percent')
-      );
-
-      originalPrice += currProdPrice;
-
-      if (currProdDiscountPercent != 0) {
-        const discount = currProdPrice * (currProdDiscountPercent / 100);
-        currProdPrice = currProdPrice - discount;
-
-        discountTotal = discountTotal + currProdDiscountPercent;
-        productsWithDiscount++;
-      }
-
-      total = total + currProdPrice;
-      discountTotal = discountTotal / productsWithDiscount;
-
       document.querySelector(
         '.group-shop .purchase .text'
       ).innerText = `Compre os ${selectedProducts.length + 1} produtos por`;
@@ -177,9 +157,6 @@ const GroupShop = {
     });
 
     const json_data = JSON.stringify(data);
-
-    console.info('addItemKit', data);
-    console.info('addItemKit', json_data);
 
     if (!btnComprar.classList.contains('-adding')) {
       $.ajax({

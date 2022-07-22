@@ -18,7 +18,7 @@
       </form>
     </div>
 
-    <a class="btn-1" href="/">VOLTAR</a>
+    <a class="button-highlight -outlined" href="/">VOLTAR</a>
   </div>
 {% else %}
   <div class="empty-state container-fluid">
@@ -30,9 +30,9 @@
     </h3>
 
     {% if current_url and current_url contains '?' and current_url contains '=' %}
-      <a class="btn-1" href="{{ tag.name }}">LIMPAR FILTRO</a>
+      <a class="button-highlight -outlined" href="{{ tag.name }}">LIMPAR FILTRO</a>
     {% else %}
-      <a class="btn-1" href="{{ home_url }}">VOLTAR</a>
+      <a class="button-highlight -outlined" href="{{ home_url }}">VOLTAR</a>
     {% endif %}
   </div>
 {% endif %}

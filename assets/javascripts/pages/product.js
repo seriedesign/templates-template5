@@ -2,7 +2,6 @@ import Zoom from '../components/zoom.min.js';
 
 import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
-import Store from '../components/store';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
 
@@ -18,12 +17,12 @@ Swiper.use([Navigation, Thumbs, Lazy, Pagination]);
 window.sliderProduct = [];
 
 const Product = {
-  $sectionProduct: $('[data-section-product]'),
-  $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
-  $sliderProduct: $('[data-section-product]').find(
+  sectionProduct: document.querySelector('[data-section-product]'),
+  wrapperImages: document.querySelector('[data-product-images]'),
+  sliderProduct: document.querySelector(
     '[data-product-images] [data-main-slider]'
   ),
-  $thumbsProduct: $('[data-section-product]').find(
+  thumbsProduct: document.querySelector(
     '[data-product-images] [data-slider-thumbs]'
   ),
   /* 
@@ -33,37 +32,42 @@ const Product = {
   showFirstImages: function () {
     var _this = this;
     var variants = vnda.variants.all();
-    var $imagesWithoutSkus = _this.$sliderProduct.find('.image-without-sku');
-    var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
+    var imagesWithoutSkus =
+      _this.sliderProduct.querySelector('.image-without-sku');
+    var thumbsWithoutSkus =
+      _this.thumbsProduct.querySelector('.image-without-sku');
 
-    if ($imagesWithoutSkus.length > 0) {
-      /* 
-        Todas as imagens sem skus são exibidas sempre
-      */
+    if (imagesWithoutSkus.length > 0) {
+      /* Todas as imagens sem skus são exibidas sempre */
+      imagesWithoutSkus.classList.remove('-inactive');
+      imagesWithoutSkus.classList('-inactive').classList.add('-active');
 
-      $imagesWithoutSkus.removeClass('-inactive').addClass('-active');
-
-      $thumbsWithoutSkus.removeClass('-inactive').addClass('-active');
+      thumbsWithoutSkus.classList.remove('-inactive');
+      thumbsWithoutSkus.classList('-inactive').classList.add('-active');
     } else {
-      /* 
-        Percorre todas as variantes
-      */
+      /* Percorre todas as variantes */
       for (var i = 0; i < variants.length; i++) {
         if (variants[i].main) {
           //console.info(variants[i]);
 
-          // Procura a imagem que contém o sku e a exibe
-          _this.$sliderProduct
-            .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
-            .addClass('-active')
-            .removeClass('-inactive');
+          /* Procura a imagem que contém o sku e a exibe */
+          var imagesWithSku = _this.sliderProduct.querySelectorAll(
+            '[data-image][data-skus-image*="' + variants[i].sku + '"]'
+          );
 
-          _this.$thumbsProduct
-            .find(
-              '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
-            )
-            .addClass('-active')
-            .removeClass('-inactive');
+          imagesWithSku.forEach((image) => {
+            image.classList.remove('-inactive');
+            image.classList.add('-active');
+          });
+
+          var thumbsWithoutSku = _this.thumbsProduct.querySelectorAll(
+            '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
+          );
+
+          thumbsWithoutSku.forEach((thumb) => {
+            thumb.classList.remove('-inactive');
+            thumb.classList.add('-active');
+          });
         }
       }
     }
@@ -107,55 +111,14 @@ const Product = {
       },
     });
 
-    $(document).on('click', '[data-image-thumb]:visible', function (event) {
-      event.preventDefault();
+    $(document).on('click', '[data-image-thumb]:visible', function (e) {
+      e.preventDefault();
 
       gallery.slideTo($(this).index('[data-image-thumb]:visible'));
     });
 
     window.sliderProduct.push(gallery);
     window.sliderProduct.push(thumbs);
-  },
-  setQuantityProduct: function () {
-    var quantityInput = document.querySelectorAll('[data-quantity-selector]');
-
-    if (quantityInput) {
-      $(document).on(
-        'click',
-        '[data-quantity-selector] [data-plus-quantity]',
-        function (event) {
-          event.preventDefault();
-
-          var $box = $(this).closest('[data-quantity-selector]');
-          var $input = $box.find('input[name="quantity"]');
-          var val = $input.val();
-
-          if (validateQuantity(val)) {
-            var clearNumber = getClearNumber(val);
-            $input.val(parseInt(clearNumber) + 1);
-          }
-        }
-      );
-
-      $(document).on(
-        'click',
-        '[data-quantity-selector] [data-minus-quantity]',
-        function (event) {
-          event.preventDefault();
-
-          var $box = $(this).closest('[data-quantity-selector]');
-          var $input = $box.find('input[name="quantity"]');
-          var val = $input.val();
-
-          if (validateQuantity(val)) {
-            var clearNumber = getClearNumber(val);
-            if (parseInt(clearNumber) - 1 > 0) {
-              $input.val(parseInt(clearNumber) - 1);
-            }
-          }
-        }
-      );
-    }
   },
   setProductTabs: function () {
     $('.tabs .titulo').on('click', function (event) {
@@ -183,7 +146,6 @@ const Product = {
 
     _this.showFirstImages();
     _this.setGallery();
-    _this.setQuantityProduct();
     _this.setProductTabs();
 
     FormNotify.init();
@@ -196,25 +158,6 @@ const Product = {
     window.onload = () => {
       GroupShop.init();
     };
-
-    // Lida com envio do formulário da compra do produto principal
-    // const productForm = document.querySelector('[data-product-purchase]');
-
-    // console.log(productForm);
-
-    // productForm.addEventListener('submit', (e) => {
-    //   e.preventDefault();
-
-    //   let parent = productForm.closest('[data-box-produto]');
-    //   let respValidated = Store.validateFormProduct(productForm);
-    //   let boxResponse = parent.querySelector('.msg-response');
-
-    //   if (respValidated.validated) {
-    //     Store.addItem(productForm, parent);
-    //   } else {
-    //     Store.setRespValidateProduct(respValidated, productForm, boxResponse);
-    //   }
-    // });
   },
 };
 

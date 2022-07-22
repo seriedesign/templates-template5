@@ -6,7 +6,7 @@
     width: 20%;
   }
 
-  > .btn-1 {
+  > .button-highlight {
     margin-bottom: 2rem;
     width: 100%;
 
@@ -170,7 +170,7 @@
     .vnda-products-filter-vertical-button-apply,
     .vnda-products-filter-vertical-button-clear {
       margin-top: 1.4rem;
-      @extend %btn-1;
+      @extend %button-highlight;
     }
   }
 
@@ -347,7 +347,7 @@
     .vnda-products-filter-drawer-button-apply,
     .vnda-products-filter-drawer-button-clear {
       flex: 1;
-      @extend %btn-1;
+      @extend %button-highlight;
     }
   }
 }

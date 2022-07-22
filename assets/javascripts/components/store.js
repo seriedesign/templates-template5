@@ -7,28 +7,27 @@ const Store = {
 
   addItem: async function (form, parent, callback) {
     var _this = this;
-
     var btnComprar = parent.querySelector('[data-action="add-cart"]');
     var urlAdd = '/carrinho/adicionar';
     var urlUpdate = '/carrinho';
     var url = urlAdd;
 
-    var form = serializeArray(form);
+    var formData = serializeArray(form);
     var boxResponse = parent.querySelector(
       '[data-form-product] .msg-response:not(.resp-validate)'
     );
 
-    //console.info('addItem');
-    //console.info('addItem', _$form.serializeArray());
+    console.info('addItem');
+    console.info('addItem', formData);
 
-    if (!btnComprar.hasClass('-adding')) {
+    if (!btnComprar.classList.contains('-adding')) {
       $.ajax({
         url: url,
         type: 'POST',
         dataType: 'json',
-        data: form,
+        data: formData,
         beforeSend: function () {
-          btnComprar.addClass('-adding');
+          btnComprar.classList.add('-adding');
         },
       })
         .done(function (resp) {
@@ -55,30 +54,30 @@ const Store = {
         })
         .always(function () {
           //console.log("complete");
-          btnComprar.removeClass('-adding');
+          btnComprar.classList.remove('-adding');
         });
     }
   },
-  deleteItem: async function (_itemId, _$item, removeItemResult) {
+  deleteItem: async function (itemId, item, removeItemResult) {
     var _this = this;
 
-    if (!_$item.hasClass('removing')) {
+    if (!item.classList.conatins('-removing')) {
       await $.ajax({
         url: '/carrinho',
         type: 'POST',
         dataType: 'json',
         data: {
           _method: 'delete',
-          item_id: _itemId,
+          item_id: itemId,
         },
         beforeSend: function () {
-          _$item.addClass('removing');
+          item.classList.add('-removing');
         },
       })
         .done(function (_cart) {
-          // console.log('success');
+          console.log('success');
 
-          if ($('body').width() > 768) {
+          if (window.innerWidth > 768) {
             if (_this.openCartDrawer) {
               CartDrawer.updateCartCount(_cart);
             }
@@ -89,14 +88,14 @@ const Store = {
           }
 
           if (typeof removeItemResult == 'function') {
-            removeItemResult(_$item, _cart);
+            removeItemResult(item, cart);
           }
         })
         .fail(function (error) {
           // console.log('erro ao remover', error.responseText);
         })
         .always(function () {
-          _$item.removeClass('removing');
+          item.classList.remove('-removing');
         });
     }
   },
@@ -137,24 +136,24 @@ const Store = {
       boxResponse.innerHTML = htmlErrors;
     }
   },
-  addItemResult: function (_$form, _typeResult, _result, _$boxResponse) {
+  addItemResult: function (form, typeResult, result, boxResponse) {
     const _this = this;
 
-    if (_typeResult == 'produto-adicionado') {
-      var $btnComprar = _$form.find('[data-action="add-cart"]');
+    console.log(form);
 
-      $btnComprar.addClass('success');
+    if (typeResult == 'produto-adicionado') {
+      var btnComprar = form.querySelector('[data-action="add-cart"]');
+
+      btnComprar.classList.add('success');
 
       setTimeout(function () {
-        // _$form.find('.msg-response').slideUp(350);
-        $btnComprar
-          .removeClass('success')
-          .html($btnComprar.data('text-available'));
+        btnComprar.classList.remove('success');
+        btnComprar.innerHTML = btnComprar.dataset.textAvailable;
       }, 3500);
 
-      CartDrawer.updateCartCount(_result.items_count);
+      CartDrawer.updateCartCount(result.items_count);
 
-      if ($('body').width() > 768) {
+      if (window.innerWidth > 768) {
         if (_this.openCartDrawer) {
           CartDrawer.show();
         } else {
@@ -175,31 +174,25 @@ const Store = {
       // Verifica se há popup de compra rápida ativo. Se tiver, fecha ele, retirar ou comentar se não for utilizado
       const popupPurchase = document.querySelector('[data-popup-purchase]');
       if (popupPurchase != null) {
-        if (popupPurchase.classList.contains('-active'))
+        if (popupPurchase.classList.contains('-active')) {
           popupPurchase.querySelector('[data-close-popup-purchase]').click();
+        }
       }
-    } else if (_typeResult == 'erro-adicionar') {
-      var errorText = JSON.parse(_result.responseText);
+    } else if (typeResult == 'erro-adicionar') {
+      var errorText = JSON.parse(result.responseText);
 
-      if (typeof _$boxResponse != 'undefined' && _$boxResponse.length > 0) {
-        $('html,body').animate(
-          {
-            scrollTop: _$boxResponse.offset().top,
-          },
-          '250'
-        );
+      if (typeof boxResponse != 'undefined' && boxResponse.length > 0) {
+        window.scrollTo({
+          top: boxResponse.offsetTop,
+          behavior: 'smooth',
+        });
 
         console.info(errorText);
 
-        _$boxResponse.addClass('error');
-        _$boxResponse.removeClass('success');
+        boxResponse.classList.add('error');
+        boxResponse.classList.remove('success');
 
-        _$boxResponse.find('span').html(errorText.error);
-        _$boxResponse.slideDown(350);
-
-        setTimeout(function () {
-          _$boxResponse.slideUp(350);
-        }, 3500);
+        boxResponse.querySelector('span').innerHTML = errorText.error;
       }
     }
   },

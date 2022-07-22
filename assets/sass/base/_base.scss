@@ -211,12 +211,12 @@ img {
   @extend %input;
 }
 
-.btn-1 {
-  @extend %btn-1;
+.button-highlight {
+  @extend %button-highlight;
 }
 
-.btn-2 {
-  @extend %btn-2;
+.button-white {
+  @extend %button-white;
 }
 
 .icon {
@@ -232,7 +232,7 @@ img {
     font-size: 1.2rem;
     margin-top: 1rem;
 
-    &.visible {
+    &.-visible {
       display: block;
     }
   }

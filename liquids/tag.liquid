@@ -26,7 +26,7 @@
 
   <div class="list-content container">
     <div class="filter-container">
-      <button class="btn-1" id="open-filter-mobile">
+      <button class="button-highlight -outlined" id="open-filter-mobile">
         <svg class="icon">
           <use xlink:href="#icon-filter"/>
         </svg>
@@ -50,7 +50,7 @@
 </section>
 
 {% body %}
-  <script>
+<script>
     {% for product in products %}
       productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
     {% endfor %}

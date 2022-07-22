@@ -11,7 +11,7 @@
     justify-content: space-between;
     align-items: flex-start;
 
-    > .btn-1 {
+    > .button-highlight {
       width: calc(100% - 10%);
       position: absolute;
       bottom: 0;
@@ -30,6 +30,10 @@
     padding-bottom: 6rem;
 
     @import "../common/product_block";
+
+    .swiper-slide {
+      height: 100%;
+    }
 
     //config swiper navigation e pagination
     .swiper-button-prev {
