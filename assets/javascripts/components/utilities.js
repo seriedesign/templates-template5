@@ -50,7 +50,6 @@ export function updatePriceBlock(element) {
 
     priceEl.dispatchEvent(new Event('change'));
 
-    console.log(typeof discount);
     // discount
     if (discount != '0') {
       priceEl.style.setProperty('--discount', `'-${discount}%'`);

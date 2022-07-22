@@ -109,14 +109,11 @@ const GroupShop = {
         total = total + prodPrice;
       });
 
-      // Verifica se há desconto no produto principal
-      const currProdPriceWrapper = document.querySelector(
-        '[data-section-product] [data-price]'
-      );
+      discountTotal = discountTotal / selectedProducts.length;
 
       document.querySelector(
         '.group-shop .purchase .text'
-      ).innerText = `Compre os ${selectedProducts.length + 1} produtos por`;
+      ).innerText = `Compre os ${selectedProducts.length} produtos por`;
       document.querySelector('.group-shop .purchase .price').innerText =
         formatMoney(total);
 
@@ -174,7 +171,7 @@ const GroupShop = {
         },
       })
         .done(function (resp) {
-          console.log('success');
+          // console.log('success');
           console.info(resp);
 
           Store.addItemResult(
@@ -185,15 +182,15 @@ const GroupShop = {
           );
         })
         .fail(function (resp) {
-          console.log('error');
-          console.error(resp);
-          console.error(resp.responseText);
-          console.error(resp.responseText.error);
+          // console.log('error');
+          // console.error(resp);
+          // console.error(resp.responseText);
+          // console.error(resp.responseText.error);
 
           Store.addItemResult($(product), 'erro-adicionar', resp, $(product));
         })
         .always(function () {
-          console.log('complete');
+          // console.log('complete');
           btnComprar.classList.remove('-adding');
         });
     }
@@ -209,7 +206,7 @@ const GroupShop = {
         handleSelection(product);
       });
 
-      // Lida com o clique no botão de adicionar/remover produto
+      // Lida com o clique no botão de adicionar/remover produto do compre junto
       products.forEach((product) => {
         const button = product.querySelector('.add-to-group');
         if (button)
@@ -218,7 +215,7 @@ const GroupShop = {
           });
       });
 
-      // Lida com o botão de adicionar os produtos do compre junto
+      // Lida com o botão de adicionar os produtos do compre junto no carrinho
       document
         .querySelector('[data-group-shop-add]')
         .addEventListener('click', () => {
