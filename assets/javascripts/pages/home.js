@@ -21,8 +21,8 @@ const Home = {
         preloadImages: false,
         speed: 1000,
         lazy: {
-          loadPrevNext: true,
-          loadPrevNextAmount: 1,
+          checkInView: true,
+          loadPrevNext: false,
           loadOnTransitionStart: true,
         },
         navigation: {

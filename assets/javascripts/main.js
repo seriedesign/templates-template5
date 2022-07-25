@@ -19,63 +19,50 @@ console.log(
 );
 
 window.addEventListener('DOMContentLoaded', () => {
-  Popup.init();
-  Webforms.init();
-  CartDrawer.init();
   MenuMobile.init();
   Header.init();
-  Footer.init();
-  ProductPurchase.init();
 
-  setNewsletterPopup();
+  window.addEventListener('load', () => {
+    Popup.init();
+    setNewsletterPopup();
+    CartDrawer.init();
+    ProductPurchase.init();
+    Webforms.init();
+    Footer.init();
+  })
 
-  if (page == 'home') {
-    import('./pages/home')
-      .then(({ default: Home }) => {
-        Home.init();
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+  switch (page) {
+    case 'home':
+      import('./pages/home')
+        .then(({ default: Home }) => { Home.init() })
+        .catch((error) => { console.error(error) });
+      break;
 
-  if (page == 'product') {
-    import('./pages/product')
-      .then(({ default: Product }) => {
-        Product.init();
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+    case 'product':
+      import('./pages/product')
+        .then(({ default: Product }) => { Product.init() })
+        .catch((error) => { console.error(error) });
+      break;
 
-  if (page == 'tag') {
-    import('./pages/tag')
-      .then(({ default: Tag }) => {
-        Tag.init();
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+    case 'tag':
+      import('./pages/tag')
+        .then(({ default: Tag }) => { Tag.init() })
+        .catch((error) => { console.error(error) });
+      break;
 
-  if (page == 'login') {
-    import('./pages/login')
-      .then(({ default: Login }) => {
-        Login.init();
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+    case 'login':
+      import('./pages/login')
+        .then(({ default: Login }) => { Login.init() })
+      .catch((error) => { console.error(error) });
+      break;
 
-  if (page == 'page') {
-    import('./pages/pages')
-      .then(({ default: Pages }) => {
-        Pages.init();
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    case 'page':
+      import('./pages/pages')
+      .then(({ default: Pages }) => { Pages.init() })
+      .catch((error) => { console.error(error) });
+      break;
+  
+    default:
+      break;
   }
 });

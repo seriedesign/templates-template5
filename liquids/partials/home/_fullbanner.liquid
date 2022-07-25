@@ -34,17 +34,13 @@
 
               {% if video_url %}
                 <div class="video {% if resolution == 'mobile' %}-vertical {% else %} -horizontal {% endif %}">
-                  {% if forloop.first %}
-                    <iframe aria-label="{{ banner.title }}" alt="{{ banner.title }}" src="{{ video_url }}" frameborder="0" allow="autoplay;  picture-in-picture" allowfullscreen></iframe>
-                  {% else %}
-                    <iframe aria-label="{{ banner.title }}" alt="{{ banner.title }}" class="swiper-lazy" data-src="{{ video_url }}" frameborder="0" allow="autoplay;  picture-in-picture" allowfullscreen></iframe>
-                  {% endif %}
+                  <iframe aria-label="{{ banner.title }}" alt="{{ banner.title }}" class="swiper-lazy" data-src="{{ video_url }}" frameborder="0" allow="autoplay;  picture-in-picture" allowfullscreen></iframe>
                   <div class="skeleton"></div>
                 </div>
               {% endif %}
             {% else %}
               {% capture data_srcset %}
-                {{ banner.file_url | resize: '350x' }} 350w,
+                {{ banner.file_url | resize: '360x' }} 360w,
                 {{ banner.file_url | resize: '600x' }} 767w,
                 {{ banner.file_url | resize: '800x' }} 991w,
                 {{ banner.file_url | resize: '1280x' }} 1280w,
@@ -54,7 +50,7 @@
               {% endcapture %}
 
               {% capture data_sizes %}
-                (max-width: 350px) 350px,
+                (max-width: 360px) 360px,
                 (max-width: 767px) 767px,
                 (max-width: 991px) 991px,
                 (max-width: 1280px) 1280px,

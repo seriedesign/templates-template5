@@ -327,14 +327,9 @@ const ProductPurchase = {
   // Atualiza o componente de preço do produto
   updatePrice: function (currentProduct, variant) {
     const productMainContainer = currentProduct.closest('[data-product-box]');
-
-    console.log(productMainContainer);
-
     if (productMainContainer == null) return;
 
     const priceEls = productMainContainer.querySelectorAll('[data-init-price]');
-
-    console.log(priceEls);
 
     if (priceEls == null) return;
 

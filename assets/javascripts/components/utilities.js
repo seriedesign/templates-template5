@@ -34,8 +34,6 @@ export function getElementIndex(element) {
   return index;
 }
 
-getElementIndex(document.getElementById('#bar'));
-
 // ===============================================================
 // UPDATE DISCOUNT IN PRODUCT BLOCK
 // ===============================================================
@@ -50,7 +48,6 @@ export function updatePriceBlock(element) {
 
     priceEl.dispatchEvent(new Event('change'));
 
-    console.log(typeof discount);
     // discount
     if (discount != '0') {
       priceEl.style.setProperty('--discount', `'-${discount}%'`);
