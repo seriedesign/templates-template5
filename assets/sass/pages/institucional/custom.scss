@@ -1,5 +1,7 @@
+@import "../../base/mixins";
+
 .page-custom {
-  color: $color-accent;
+  color: var(--highlight-1);
 
   > div {
     margin-bottom: 8.4rem;
@@ -16,7 +18,7 @@
       margin-bottom: 5.8rem;
     }
 
-    border-bottom: solid 2px $color-accent;
+    border-bottom: solid 2px var(--highlight-1);
   }
 
   p {

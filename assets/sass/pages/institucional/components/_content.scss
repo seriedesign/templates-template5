@@ -1,0 +1,15 @@
+.content-text {
+  max-width: 920px;
+
+  @include media("lg") {
+    max-width: 1298px;
+  }
+
+  > *:not(:last-child) {
+    margin-bottom: 2rem;
+  }
+
+  > hr {
+    border-color: var(--highlight-1);
+  }
+}

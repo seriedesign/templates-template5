@@ -1,4 +1,6 @@
 .product-block {
+  display: flex;
+  flex-direction: column;
   transition: var(--transition);
   width: 100%;
 
@@ -15,29 +17,31 @@
   > .images {
     margin-bottom: 1rem;
     position: relative;
+  }
 
-    figure {
-      transition: var(--transition);
+  > .images figure {
+    transition: var(--transition);
 
-      img:nth-child(2) {
-        opacity: 0;
-      }
+    img:nth-child(2) {
+      opacity: 0;
     }
   }
 
   > .description {
-    .name {
-      transition: var(--transition);
+    margin-bottom: auto;
+  }
 
-      a {
-        font-size: var(--fs-big);
-      }
-    }
+  > .description .quantity {
+    font-size: var(--fs-small);
+    margin-top: 1rem;
+  }
 
-    .quantity {
-      font-size: var(--fs-small);
-      margin-top: 1rem;
-    }
+  > .description .name {
+    transition: var(--transition);
+  }
+
+  > .description .name a {
+    font-size: var(--fs-big);
   }
 
   > .button-highlight {

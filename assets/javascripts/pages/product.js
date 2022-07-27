@@ -32,6 +32,7 @@ const Product = {
   showFirstImages: function () {
     var _this = this;
     var variants = vnda.variants.all();
+
     var imagesWithoutSkus =
       _this.sliderProduct.querySelector('.image-without-sku');
     var thumbsWithoutSkus =

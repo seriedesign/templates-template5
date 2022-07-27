@@ -1,0 +1,13 @@
+{% load_banners position: position limit: 1 %}
+
+{% for banner in loaded_banners %}
+  <section class="section container content-text">
+    {% if banner.subtitle %}
+      <h2 class="title">
+        {{banner.subtitle}}
+      </h2>
+    {% endif %}
+
+    {{ banner.description | replace: '<h2', '<h2 class="subtitle"' }}
+  </section>
+{% endfor %}

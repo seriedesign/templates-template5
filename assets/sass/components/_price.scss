@@ -39,6 +39,10 @@
   > .price {
     font-size: var(--fs-subtitle);
     font-weight: 700;
+
+    &.-discount {
+      min-height: 6.8rem;
+    }
   }
 
   .cmp-price-container {

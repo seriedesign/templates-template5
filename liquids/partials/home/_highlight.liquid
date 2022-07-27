@@ -23,7 +23,7 @@
             (min-width: 1920px) 1920px,
           {% endcapture %}
 
-          <figure class="image -horizontal">
+          <figure class="image -custom">
             <img class="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ tag.title }}"/>
             <div class="skeleton"></div>
           </figure>

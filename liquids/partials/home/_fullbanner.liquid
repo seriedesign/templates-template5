@@ -64,7 +64,7 @@
               {% endcapture %}
 
               <figure class="image {% if resolution == 'mobile' %}-vertical {% else %} -horizontal {% endif %}">
-                <img class="swiper-lazy" alt="{{ banner.title }}" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" data-sizes="{{ data_sizes }}"/>
+                <img class="swiper-lazy" alt="{{ banner.title }}" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}"/>
                 <div class="skeleton"></div>
               </figure>
 

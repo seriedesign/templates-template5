@@ -17,6 +17,10 @@
   .hightlight-item .image {
     width: 100%;
 
+    &.-custom::after {
+      padding-bottom: 56%;
+    }
+
     @include media("sm") {
       width: 50%;
     }

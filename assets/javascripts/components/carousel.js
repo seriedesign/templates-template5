@@ -14,6 +14,7 @@ export default function setCarousel() {
 
     if (carousel) {
       new Swiper(carousel, {
+        autoHeight: true,
         slidesPerView: 2.3,
         spaceBetween: 10,
         watchOverflow: true,

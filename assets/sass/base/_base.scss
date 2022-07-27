@@ -16,6 +16,10 @@ body {
   overflow-x: hidden;
 }
 
+main {
+  min-height: 50vh;
+}
+
 a {
   color: currentColor;
   text-decoration: none;
@@ -207,7 +211,8 @@ img {
   }
 }
 
-.input {
+.input,
+.text-area {
   @extend %input;
 }
 
