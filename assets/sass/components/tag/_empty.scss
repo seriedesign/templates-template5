@@ -34,7 +34,7 @@
         border: 0 solid transparent;
         width: 85%;
         letter-spacing: 0.5px;
-        font-size: $font-size-small;
+        font-size: var(--fs-small);
         box-shadow: 0 2px 0 transparent;
         transition: all 500ms ease;
         font-weight: 500;
@@ -45,7 +45,7 @@
         }
 
         &::placeholder {
-          color: $color-details;
+          color: var(--highlight-2);
         }
       }
     }

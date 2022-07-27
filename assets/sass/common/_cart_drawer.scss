@@ -169,11 +169,11 @@
     @extend .btn-primary !optional;
     display: flex;
     background-color: var(--highlight-1);
-    color: $white;
+    color: var(--white);
     border-radius: 0;
 
     &:hover {
-      background-color: $black;
+      background-color: var(--black);
     }
   }
 }

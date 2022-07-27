@@ -20,7 +20,7 @@
     border: 1px solid transparent;
     box-shadow: 0 0 20px #00000017;
     &:focus {
-      border: 1px solid $black;
+      border: 1px solid var(--black);
       box-shadow: 0 0 20px #00000017;
     }
   }
@@ -28,11 +28,11 @@
     padding: 10px;
   }
   button.cmp-login-block {
-    background: $black;
-    color: $white;
+    background: var(--black);
+    color: var(--white);
     &:hover {
       background: var(--highlight-1);
-      color: $white;
+      color: var(--white);
     }
   }
   .cmp-login-w-4\/5 {
