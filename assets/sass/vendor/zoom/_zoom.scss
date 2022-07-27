@@ -118,7 +118,7 @@ figure.mz-figure {
   transform: translate3d(0, 0, 0);
 }
 .mz-zoom-window.mz-magnifier {
-  -webkit-mask-image: -webkit-radial-gradient(circle, $white, black);
+  -webkit-mask-image: -webkit-radial-gradient(circle, white, black);
   -webkit-mask-clip: content;
   cursor: none;
 }
