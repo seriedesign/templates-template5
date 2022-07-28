@@ -107,16 +107,6 @@ data-discount-percent="{{ discount_amount | default: 0 }}"
     </div>
   </div>
 
-  {% if product.available %}
-    <button type="button" class="button-highlight -outlined" aria-label="Adicionar produto ao carrinho" data-open-popup-purchase>
-      <span class="text">ESCOLHER CARACTERÍSTICAS</span>
-    </button>
-  {% else %}
-    <button type="button" class="button-highlight -outlined -unavailable" aria-label="Produto indisponível">
-      <span class="text">PRODUTO INDISPONÍVEL</span>
-    </button>
-  {% endif %}
-
   {% render 'partials/product/purchase', product: product, showButton: false %}
 </div>
 

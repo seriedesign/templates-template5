@@ -61,10 +61,14 @@
         transform: rotate(90deg);
       }
     }
-  }
 
-  .-group-shop .price-wrapper {
-    display: none;
+    .-group-shop .price-wrapper {
+      display: none;
+    }
+
+    .group-shop > .add-to-cart {
+      display: none;
+    }
   }
 
   .attributes {
@@ -81,7 +85,7 @@
     z-index: 10;
 
     @include media("md") {
-      top: 22%;
+      top: 33%;
     }
   }
 
@@ -147,7 +151,7 @@
 
   .purchase .text {
     font-weight: 500;
-    font-size: var(--fs-big);
+    font-size: var(--font-size-big);
     margin-bottom: 1rem;
     text-transform: uppercase;
   }
@@ -169,5 +173,14 @@
 
   .purchase .button-highlight .icon {
     margin-right: 1rem;
+  }
+
+  .purchase .msg-response .msg-error {
+    background: var(--red);
+    border-radius: 6px;
+    color: var(--white);
+    font-weight: 600;
+    padding: 1rem;
+    text-align: center;
   }
 }

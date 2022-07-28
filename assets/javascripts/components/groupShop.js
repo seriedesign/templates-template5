@@ -27,7 +27,6 @@ const GroupShop = {
 
   // Adiciona item na array para adição futura
   addItemToBuy: function (product) {
-    const sku = product.querySelector(`[name="sku"]`).value;
     const ref = product.getAttribute('data-prod-ref');
 
     const price = Number(
@@ -39,11 +38,8 @@ const GroupShop = {
     const button = product.querySelector('.add-to-group');
     if (button) button.classList.add('-group-selected');
 
-    // Bloqueia troca de atributo
-    product.querySelector('[data-product-attributes]').classList.add('-locked');
-
     // Adiciona produto na array
-    GroupShop.selectedProducts.push({ ref, sku, price, discountPercent });
+    GroupShop.selectedProducts.push({ product, ref, price, discountPercent });
 
     // Atualiza Preço
     GroupShop.updateFinalPrice();
@@ -58,11 +54,6 @@ const GroupShop = {
         // Muda sinalização do botão
         const button = product.querySelector('.add-to-group');
         if (button) button.classList.remove('-group-selected');
-
-        // Libera troca de atributo
-        product
-          .querySelector('[data-product-attributes]')
-          .classList.remove('-locked');
 
         // Remove produto da array de adição
         GroupShop.selectedProducts.splice(index, 1);
@@ -109,7 +100,7 @@ const GroupShop = {
         total = total + prodPrice;
       });
 
-      discountTotal = discountTotal / selectedProducts.length;
+      discountTotal = discountTotal / productsWithDiscount;
 
       document.querySelector(
         '.group-shop .purchase .text'
@@ -139,19 +130,18 @@ const GroupShop = {
 
     // Produtos selecionados no compre junto
     for (let index = 0; index < GroupShop.selectedProducts.length; index++) {
-      const product = GroupShop.selectedProducts[index];
+      const product = GroupShop.selectedProducts[index].product;
+      const sku = product.querySelector('input[name="sku"]').value;
+
       data.items.push({
-        sku: product.sku,
+        sku: sku,
         quantity: 1,
       });
     }
 
     // Produto principal da página
-    const product = document.querySelector('[data-section-product]');
-    data.items.push({
-      sku: product.querySelector(`[name="sku"]`).value,
-      quantity: product.querySelector(`[name="quantity"]`).value,
-    });
+    const purchaseWrapper = document.querySelector('.purchase');
+    const boxResponse = purchaseWrapper.querySelector('.msg-response');
 
     const json_data = JSON.stringify(data);
 
@@ -175,19 +165,18 @@ const GroupShop = {
           console.info(resp);
 
           Store.addItemResult(
-            $(product),
             'produto-adicionado',
             resp,
-            $(product)
+            boxResponse,
+            btnComprar
           );
         })
         .fail(function (resp) {
-          // console.log('error');
-          // console.error(resp);
-          // console.error(resp.responseText);
-          // console.error(resp.responseText.error);
+          console.log('error');
+          console.error(resp);
+          console.error(resp.responseJSON.message);
 
-          Store.addItemResult($(product), 'erro-adicionar', resp, $(product));
+          Store.addItemResult('erro-adicionar', resp, boxResponse, btnComprar);
         })
         .always(function () {
           // console.log('complete');
@@ -221,8 +210,6 @@ const GroupShop = {
         .addEventListener('click', () => {
           addProducts();
         });
-
-      // atualiza o preço final se algum dos componentes de preço mudar
     }
   },
 };

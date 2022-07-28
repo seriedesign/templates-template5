@@ -3,7 +3,7 @@
 
   > .shipping-form .shipping-title {
     display: flex;
-    font-size: var(--fs-small);
+    font-size: var(--font-size-small);
     font-weight: 700;
     line-height: 1;
     margin-bottom: 1rem;
@@ -47,7 +47,7 @@
   }
 
   .shipping-list-wrapper .shipping-list {
-    font-size: var(--fs-small);
+    font-size: var(--font-size-small);
   }
   > .shipping-list-wrapper .shipping-list .shipping-list-item {
     border: solid var(--highlight-1);

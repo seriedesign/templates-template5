@@ -45,7 +45,7 @@
   }
 
   > .contents .content > h3 {
-    font-size: var(--fs-small);
+    font-size: var(--font-size-small);
   }
 
   > .contents .content > ul li {
@@ -72,7 +72,7 @@
       border-top: 2px solid var(--highlight-1);
       border-bottom: 2px solid var(--highlight-1);
       font-weight: 500;
-      font-size: var(--fs-small);
+      font-size: var(--font-size-small);
 
       strong {
         font-weight: 700;

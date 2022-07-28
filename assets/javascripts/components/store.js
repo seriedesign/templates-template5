@@ -37,19 +37,23 @@ const Store = {
           if (typeof callback == 'function') {
             callback(form, 'produto-adicionado', resp, boxResponse);
           } else {
-            _this.addItemResult(form, 'produto-adicionado', resp, boxResponse);
+            _this.addItemResult(
+              'produto-adicionado',
+              resp,
+              boxResponse,
+              btnComprar
+            );
           }
         })
         .fail(function (resp) {
           console.log('error');
           console.error(resp);
-          console.error(resp.responseText);
-          console.error(resp.responseText.error);
+          console.error(resp.responseJSON.message);
 
           if (typeof callback == 'function') {
             callback(form, 'erro-adicionar', resp, boxResponse);
           } else {
-            addItemResult(form, 'erro-adicionar', resp, boxResponse);
+            addItemResult('erro-adicionar', resp, boxResponse, btnComprar);
           }
         })
         .always(function () {
@@ -136,20 +140,19 @@ const Store = {
       boxResponse.innerHTML = htmlErrors;
     }
   },
-  addItemResult: function (form, typeResult, result, boxResponse) {
+  addItemResult: function (typeResult, result, boxResponse, btnComprar) {
     const _this = this;
 
-    console.log(form);
-
     if (typeResult == 'produto-adicionado') {
-      var btnComprar = form.querySelector('[data-action="add-cart"]');
-
       btnComprar.classList.add('success');
 
       setTimeout(function () {
         btnComprar.classList.remove('success');
         btnComprar.innerHTML = btnComprar.dataset.textAvailable;
       }, 3500);
+
+      boxResponse.querySelector('.msg-error').classList.remove('-visible');
+      boxResponse.querySelector('.msg-error').innerHTML = errorText;
 
       CartDrawer.updateCartCount(result.items_count);
 
@@ -179,20 +182,11 @@ const Store = {
         }
       }
     } else if (typeResult == 'erro-adicionar') {
-      var errorText = JSON.parse(result.responseText);
+      var errorText = result.responseJSON.message;
 
-      if (typeof boxResponse != 'undefined' && boxResponse.length > 0) {
-        window.scrollTo({
-          top: boxResponse.offsetTop,
-          behavior: 'smooth',
-        });
-
-        console.info(errorText);
-
-        boxResponse.classList.add('error');
-        boxResponse.classList.remove('success');
-
-        boxResponse.querySelector('span').innerHTML = errorText.error;
+      if (typeof boxResponse != 'undefined' && boxResponse) {
+        boxResponse.querySelector('.msg-error').classList.add('-visible');
+        boxResponse.querySelector('.msg-error').innerHTML = errorText;
       }
     }
   },

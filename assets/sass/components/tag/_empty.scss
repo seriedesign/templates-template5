@@ -19,7 +19,7 @@
   }
 
   .warning {
-    font-size: var(--fs-big);
+    font-size: var(--font-size-big);
     font-weight: 400;
   }
 
@@ -34,7 +34,7 @@
         border: 0 solid transparent;
         width: 85%;
         letter-spacing: 0.5px;
-        font-size: var(--fs-small);
+        font-size: var(--font-size-small);
         box-shadow: 0 2px 0 transparent;
         transition: all 500ms ease;
         font-weight: 500;

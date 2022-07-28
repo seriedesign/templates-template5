@@ -37,7 +37,7 @@
   }
 
   > .price {
-    font-size: var(--fs-subtitle);
+    font-size: var(--font-size-subtitle);
     font-weight: 700;
 
     &.-discount {
@@ -50,12 +50,12 @@
       align-items: flex-start;
       display: flex;
       flex-wrap: wrap;
-      font-size: var(--fs-subtitle);
+      font-size: var(--font-size-subtitle);
       font-weight: 700;
     }
 
     > h2 .cmp-price-sale-price {
-      font-size: var(--fs-subtitle);
+      font-size: var(--font-size-subtitle);
     }
 
     > p {
@@ -75,7 +75,7 @@
     }
 
     .cmp-price-sold-out {
-      font-size: var(--fs-subtitle);
+      font-size: var(--font-size-subtitle);
     }
 
     .cmp-price-sold-out + .cmp-price-price {
@@ -91,7 +91,7 @@
     .cmp-price-original-price {
       align-items: center;
       display: flex;
-      font-size: var(--fs-small);
+      font-size: var(--font-size-small);
       color: var(--red);
       font-weight: 500;
       margin-bottom: 0.3rem;
@@ -118,7 +118,7 @@
     }
 
     .cmp-price-installments {
-      font-size: var(--fs-small);
+      font-size: var(--font-size-small);
       font-weight: 500;
       width: 100%;
     }
