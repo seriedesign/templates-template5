@@ -26,7 +26,7 @@
   background: transparent;
   border: 1px solid var(--white);
   border-radius: 0.3rem;
-  font-size: var(--fs-small);
+  font-size: var(--font-size-small);
   height: 3.8rem;
   padding: 1rem;
 
@@ -42,6 +42,7 @@
   border: 1px solid var(--highlight-1);
   border-radius: 0.3rem;
   color: var(--white);
+  cursor: pointer;
   display: flex;
   font-size: 1.2rem;
   font-weight: 600;
@@ -81,12 +82,13 @@
 
 %button-white {
   align-items: center;
-  background-color: transparent;
+  background-color: white;
   border: 1px solid var(--white);
   border-radius: 0.3rem;
-  color: var(--white);
+  color: var(--highlight-1);
   display: flex;
   font-size: 1.2rem;
+  font-weight: 600;
   height: 3.8rem;
   justify-content: center;
   padding: 0.5rem 2rem;
@@ -94,15 +96,19 @@
   transition: var(--transition);
 
   &:hover {
-    background-color: var(--white);
-    border-color: var(--white);
-    color: var(--highlight-1);
+    background-color: transparent;
+    color: var(--white);
   }
 
   &.-outlined {
     background-color: transparent;
     border: 1px solid var(--white);
     color: var(--white);
+
+    &:hover {
+      background-color: var(--white);
+      color: var(--highlight-1);
+    }
   }
 }
 

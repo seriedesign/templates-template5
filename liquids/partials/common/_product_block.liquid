@@ -84,7 +84,7 @@
 
     <div class="price-wrapper">
       <div 
-        class="product-price price" 
+        class="product-price price {% if discount_amount %} -discount {% endif %}" 
         data-was-processed="false" 
         data-sku="" 
         data-init-price='{{ price_settings }}'

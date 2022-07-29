@@ -1,28 +1,18 @@
-{% head %} 
-  {% opengraphfor page %}
+{% head %}
+{% opengraphfor page %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/institucional.css" inline>
-{% endhead %} 
+<link href="pages/page_above.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
 
-<div class="container">
-  {% if page.slug == "onde-encontrar" %} 
-    {% render "partials/pages/stores", 
-      page: page 
-    %} 
-  {% elsif page.slug == 'atendimento'  %} 
-    {% render "partials/pages/contact", 
-      page: page,
-      current_shop: current_shop 
-    %} 
-  {% elsif page.slug == 'sobre'  %} 
-    {% render "partials/pages/about", 
-      page: page,
-      current_shop: current_shop 
-    %} 
-  {% else %}
-    {% render "partials/pages/custom", 
-      page: page,
-      current_shop: current_shop 
-    %} 
-  {% endif %}
-</div>
+
+{% if page.slug == "onde-encontrar" %}
+  {% render "partials/pages/stores", page: page %}
+{% elsif page.slug == 'fale-conosco'  %}
+  {% render "partials/pages/contact", page: page, current_shop: current_shop %}
+{% elsif page.slug == 'sobre-nos'  %}
+  {% render "partials/pages/about", page: page %}
+{% elsif page.slug == 'perguntas-frequentes'  %}
+  {% render "partials/pages/faq", page: page %}
+{% else %}
+  {% render "partials/pages/custom", page: page, current_shop: current_shop %}
+{% endif %}

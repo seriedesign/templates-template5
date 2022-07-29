@@ -48,7 +48,7 @@
   }
 
   > .content .title-popup {
-    font-size: var(--fs-big);
+    font-size: var(--font-size-big);
     margin-bottom: 2rem;
   }
 
@@ -134,7 +134,7 @@
     margin: 2rem 0;
     @include media("sm") {
       margin: 0 0 2rem 0;
-      font-size: var(--fs-subtitle);
+      font-size: var(--font-size-subtitle);
       font-weight: 600;
     }
   }

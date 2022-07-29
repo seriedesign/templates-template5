@@ -327,24 +327,23 @@ const ProductPurchase = {
   // Atualiza o componente de preço do produto
   updatePrice: function (currentProduct, variant) {
     const productMainContainer = currentProduct.closest('[data-product-box]');
+
     if (productMainContainer == null) return;
 
-    const priceEls = productMainContainer.querySelectorAll('[data-init-price]');
+    const priceEl = productMainContainer.querySelector('[data-init-price]');
 
-    if (priceEls == null) return;
+    if (priceEl == null) return;
 
-    priceEls.forEach((priceEl) => {
-      priceEl.setAttribute('data-sku', variant.sku);
-      priceEl.setAttribute('data-price', variant.price);
-      priceEl.dispatchEvent(new Event('change'));
+    priceEl.setAttribute('data-sku', variant.sku);
+    priceEl.setAttribute('data-price', variant.price);
+    priceEl.dispatchEvent(new Event('change'));
 
-      const discount = priceEl.dataset.discountPercent;
+    const discount = priceEl.dataset.discountPercent;
 
-      // Coloca a porcentagem de desconto no produto
-      if (discount != '0') {
-        priceEl.style.setProperty('--discount', `'-${discount}%'`);
-      }
-    });
+    // Coloca a porcentagem de desconto no produto
+    if (discount != '0') {
+      priceEl.style.setProperty('--discount', `'-${discount}%'`);
+    }
 
     // atualiza preço final do compre junto se existir
     GroupShop.updateFinalPrice();
@@ -608,18 +607,19 @@ const ProductPurchase = {
       // Clona elementos do produto e referencia o form de compra dele
       const clonedImages = productBox.querySelector('.images').cloneNode(true);
       const clonedName = productBox.querySelector('.name').cloneNode(true);
-      const clonedPrice = productBox
-        .querySelector('.price-wrapper')
-        .cloneNode(true);
+      const clonedPrice = productBox.querySelector('.price').cloneNode();
       const purchaseForm = productBox.querySelector('[data-product-purchase]');
 
       // Joga os elementos do produto dentro do popup
       const contentBox = this.popupEl.querySelector('.product');
       const leftBox = document.createElement('div');
       const rightBox = document.createElement('div');
+      let priceWrapper = document.createElement('div');
+      priceWrapper.classList.add('price-wrapper');
+      priceWrapper.appendChild(clonedPrice);
 
       leftBox.appendChild(clonedImages);
-      leftBox.appendChild(clonedPrice);
+      leftBox.appendChild(priceWrapper);
       rightBox.appendChild(clonedName);
       rightBox.appendChild(purchaseForm);
 

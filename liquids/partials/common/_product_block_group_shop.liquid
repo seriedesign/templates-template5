@@ -11,7 +11,7 @@
   {% assign discount_amount = product.discount_rule.amount %}
 {% endif %}
 
-<div class="product-block -group-shop {{ class_sold_out }}"
+<div class="product-block -group-shop-block {{ class_sold_out }}"
 data-product-box
 data-prod-group-shop
 data-prod-ref="{{ product.reference }}"
@@ -97,7 +97,7 @@ data-discount-percent="{{ discount_amount | default: 0 }}"
 
     <div class="price-wrapper">
       <div 
-        class="product-price price" 
+        class="product-price price {% if discount_amount %} -discount {% endif %}" 
         data-was-processed="false" 
         data-sku="" 
         data-init-price='{{ price_settings }}'
@@ -106,16 +106,6 @@ data-discount-percent="{{ discount_amount | default: 0 }}"
       ></div>
     </div>
   </div>
-
-  {% if product.available %}
-    <button type="button" class="button-highlight -outlined" aria-label="Adicionar produto ao carrinho" data-open-popup-purchase>
-      <span class="text">ESCOLHER CARACTERÍSTICAS</span>
-    </button>
-  {% else %}
-    <button type="button" class="button-highlight -outlined -unavailable" aria-label="Produto indisponível">
-      <span class="text">PRODUTO INDISPONÍVEL</span>
-    </button>
-  {% endif %}
 
   {% render 'partials/product/purchase', product: product, showButton: false %}
 </div>

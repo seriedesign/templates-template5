@@ -135,7 +135,7 @@ const Store = {
       boxResponse.innerHTML = htmlErrors;
     }
   },
-  addItemResult: function (form, typeResult, result, boxResponse) {
+  addItemResult: function (typeResult, result, boxResponse, btnComprar) {
     const _this = this;
 
     if (typeResult == 'produto-adicionado') {

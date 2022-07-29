@@ -9,11 +9,15 @@ html {
 }
 
 body {
-  font-size: var(--fs-base);
-  font-family: var(--ff-body);
-  font-weight: var(--fw-body);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-body);
 
   overflow-x: hidden;
+}
+
+main {
+  min-height: 50vh;
 }
 
 a {
@@ -148,25 +152,24 @@ img {
 
 /* Text Formatter */
 .upper-title {
-  font-family: var(--ff-title);
-  font-size: var(--fs-small);
+  font-size: var(--font-size-small);
   text-transform: uppercase;
 }
 
 .title {
-  font-family: var(--ff-title);
-  font-size: var(--fs-title);
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-title);
   margin-bottom: 1rem;
 }
 
 .subtitle {
-  font-size: var(--fs-subtitle);
+  font-size: var(--font-size-subtitle);
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
 .description {
-  font-size: var(--fs-big);
+  font-size: var(--font-size-big);
   font-weight: 500;
   margin-bottom: 1rem;
 }
@@ -207,7 +210,8 @@ img {
   }
 }
 
-.input {
+.input,
+.text-area {
   @extend %input;
 }
 

@@ -39,6 +39,8 @@
 
   > .menu-title {
     color: var(--menu-color, #312f4f);
+    font-size: 1.4rem;
+    font-weight: 500;
     padding: 0 0.5rem;
     transition: var(--transition);
 
@@ -48,7 +50,7 @@
   }
 
   &.has-submenu > .submenu {
-    background-color: $white;
+    background-color: var(--white);
     border-bottom: 1px solid var(--gray-1);
     border-top: 1px solid var(--gray-1);
     left: 50%;
@@ -84,7 +86,7 @@
       .submenu-title {
         display: block;
         font-weight: 700;
-        font-size: var(--fs-big);
+        font-size: var(--font-size-big);
         margin-bottom: 1rem;
 
         &:hover {

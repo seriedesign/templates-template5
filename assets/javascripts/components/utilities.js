@@ -54,25 +54,39 @@ export function urlencodeFormData(formData){
 // ===============================================================
 // GET ELEMENT INDEX
 // ===============================================================
-export function getElementIndex(element) {
-  if (!element) {
-    return -1;
-  }
-  var currentElement = element,
-    index = 0;
+export function slideToggle(contentWrapper, content, duration = 500) {
+  let initialHeight = window.getComputedStyle(contentWrapper).height;
 
-  while (currentElement.previousElementSibling) {
-    index++;
-    currentElement = currentElement.previousElementSibling;
+  if (initialHeight == '0px') {
+    return slideDown(contentWrapper, content, duration);
+  } else {
+    return slideUp(contentWrapper, duration);
   }
-  return index;
+}
+
+// ===============================================================
+// SLIDE TOGGLE
+// ===============================================================
+export function slideUp(contentWrapper, duration = 500) {
+  contentWrapper.style.height = '0px';
+  contentWrapper.style.transition = `height ${duration} ease`;
+}
+
+// ===============================================================
+// SLIDE TOGGLE
+// ===============================================================
+export function slideDown(contentWrapper, content, duration = 500) {
+  let innerHeight = content.clientHeight;
+
+  contentWrapper.style.height = `${innerHeight}px`;
+  contentWrapper.style.transition = `height ${duration} ease`;
 }
 
 // ===============================================================
 // UPDATE DISCOUNT IN PRODUCT BLOCK
 // ===============================================================
 
-export function updatePriceBlock(element) {
+export function updatePriceBlock() {
   const priceEls = document.querySelectorAll('[data-init-price]');
 
   if (priceEls == null) return;

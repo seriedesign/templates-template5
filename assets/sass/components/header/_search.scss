@@ -1,6 +1,6 @@
 .search {
   align-self: center;
-  border: 1px solid $color-accent;
+  border: 1px solid var(--highlight-1);
   border-radius: 0.3rem;
 
   flex: 1 0 100%;
@@ -24,8 +24,8 @@
     border: 0;
     box-shadow: 0 2px 0 transparent;
     height: 3.8rem;
-    font-size: var(--fs-small);
-    font-weight: var(--fw-body);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-body);
     padding: 0;
     transition: var(--transition);
     width: 26rem;

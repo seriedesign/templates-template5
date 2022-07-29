@@ -1,15 +1,11 @@
-{% load_banners position: 'loja-logo' limit: 1 %}
+{% load_banners position: 'rodape-logo-principal' limit: 1 %}
 
 {% for banner in loaded_banners %}
   <div class="banner">
     <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
-      <img 
-        class="lazy"
-        data-src="{{ banner.file_url | resize: '300x' }}" 
-        alt="{{ banner.title }}" 
-        loading="lazy"
-      />
+      <figure class="image -square">
+        <img class="lazy" data-src="{{ banner.file_url | resize: '300x' }}" alt="{{ banner.title }}" loading="lazy"/>
+      </figure>
     </a>
   </div>
 {% endfor %}
-

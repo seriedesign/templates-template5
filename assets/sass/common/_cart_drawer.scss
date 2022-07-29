@@ -162,18 +162,18 @@
   background-color: #ffffff8c;
 
   .cmp-cart-drawer-free-shipping-progress-complete {
-    background-color: $color-accent;
+    background-color: var(--highlight-1);
   }
 
   .card-drawer-cta {
     @extend .btn-primary !optional;
     display: flex;
-    background-color: $color-accent;
-    color: $white;
+    background-color: var(--highlight-1);
+    color: var(--white);
     border-radius: 0;
 
     &:hover {
-      background-color: $black;
+      background-color: var(--black);
     }
   }
 }
