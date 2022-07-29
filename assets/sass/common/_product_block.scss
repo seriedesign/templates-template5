@@ -1,6 +1,7 @@
 .product-block {
   display: flex;
   flex-direction: column;
+  position: relative;
   transition: var(--transition);
   width: 100%;
 

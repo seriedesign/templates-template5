@@ -1,7 +1,7 @@
 {% if menu.children.size > 0 %}
   <li class="menu-list-item has-submenu" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
     {% if menu.url == "#" %}
-      <h2 class="menu-title">{{ menu.title }}</h2>
+      <h2 class="menu-title arrow">{{ menu.title }}</h2>
     {% else %}
       <a aria-label="Menu {{ menu.title }}" class="menu-title arrow" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
         {{ menu.title }}
@@ -46,9 +46,11 @@
         {% render 'partials/header/banner_menu', menu: menu %}
       </div>
 
-      <a aria-label="Todos os produtos" class="all-link arrow" href="{{ menu.url }}">
-        TODOS OS PRODUTOS
-      </a>
+      {% if menu.url != '#' %}
+        <a aria-label="Todos os produtos" class="all-link arrow" href="{{ menu.url }}">
+          TODOS OS PRODUTOS
+        </a>
+      {% endif %}
     </div>
   </li>
 {% else %}
