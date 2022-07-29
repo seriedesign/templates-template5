@@ -21,12 +21,12 @@ console.log(
 window.addEventListener('DOMContentLoaded', () => {
   MenuMobile.init();
   Header.init();
+  ProductPurchase.init();
 
   window.addEventListener('load', () => {
     Popup.init();
     setNewsletterPopup();
     CartDrawer.init();
-    ProductPurchase.init();
     Webforms.init();
     Footer.init();
   })

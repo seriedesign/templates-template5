@@ -1,35 +1,4 @@
 // ===============================================================
-// CART DRAWER
-// ===============================================================
-export function setCartDrawer() {
-  window.addEventListener('load', () => {
-    // Seleciona o elemento
-    const root = document.querySelector('#component-cart-drawer-root');
-
-    // Define frete grátis
-    const free_shipping_value = root.getAttribute('data-free');
-
-    // Inicia o componente
-    const componentCartDrawer = new Vnda.Component.CartDrawer({
-      anchor: 'right',
-      display: 'list',
-      startOpen: false,
-      titleCart: 'Carrinho de compras',
-      disableShippingCalculation: true,
-      freeShipping: free_shipping_value,
-    });
-
-    // Renderiza o componente
-    componentCartDrawer.render(root);
-
-    // Adiciona o componente ao escopo global
-    window.componentCartDrawer = componentCartDrawer;
-
-    // Evento de abertura está no arquivo cartDrawer.js
-  });
-}
-
-// ===============================================================
 // NEWSLETTER POPUP
 // ===============================================================
 export function setNewsletterPopup() {
