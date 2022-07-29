@@ -1,4 +1,19 @@
 // ===============================================================
+// BUSCA O CARRINHO ATIVO
+// ===============================================================
+export async function getCart() {
+  try {
+    const response = await fetch('/carrinho');
+    const cart = await response.json()
+    return cart;
+
+  } catch (error) {
+    console.error('Erro ao buscar os dados do carrinho');
+    console.error(error);
+  }
+}
+
+// ===============================================================
 // SERIALIZE ARRAY
 // ===============================================================
 export function serializeArray(form) {
@@ -18,7 +33,26 @@ export function serializeArray(form) {
 }
 
 // ===============================================================
-// SLIDE TOGGLE
+// URL ENCODE FORM DATA
+// ===============================================================
+export function urlencodeFormData(formData){
+  let string = '';
+  
+  function encode(s) {
+    return encodeURIComponent(s).replace(/%20/g,'+')
+  }
+
+  for(const pair of formData.entries()) {
+    if(typeof pair[1] == 'string') {
+      string += (string ? '&' : '') + encode(pair[0]) + '=' + encode(pair[1])
+    }
+  }
+  return string;
+}
+
+
+// ===============================================================
+// GET ELEMENT INDEX
 // ===============================================================
 export function slideToggle(contentWrapper, content, duration = 500) {
   let initialHeight = window.getComputedStyle(contentWrapper).height;

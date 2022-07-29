@@ -354,6 +354,8 @@ const ProductPurchase = {
     let sliders = [];
     if (window.sliderProduct) sliders = window.sliderProduct;
 
+    if (currentProduct.closest('[data-product-box]') == null) return;
+
     if (sliders.length > 0) {
       // Lida com imagens da galeria principal
       const imagesMainSlider = currentProduct
@@ -451,6 +453,8 @@ const ProductPurchase = {
             )
               return variant;
           });
+
+          console.log('availableVariants', availableVariants);
 
           if (availableVariants.length > 0) {
             const firstVariant = availableVariants[0];
@@ -575,11 +579,11 @@ const ProductPurchase = {
 
       if (groupShop == null) {
         // Adição normal de produto - Compre Junto é controlado em outro componente
-        var form = currentProduct;
-        var parent = form.closest('[data-product-box]');
+        const form = currentProduct;
+        const parent = form.closest('[data-product-box]');
 
-        var respValidated = Store.validateFormProduct(form);
-        var boxResponse = parent.querySelector('.msg-response');
+        const respValidated = Store.validateFormProduct(form);
+        const boxResponse = parent.querySelector('.msg-response');
 
         if (respValidated.validated) {
           Store.addItem(form, parent);

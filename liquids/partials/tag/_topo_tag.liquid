@@ -8,7 +8,7 @@
   <div class="banner-topo {{ no_image }} -tag">
     {% if tag.image_url != blank %}
       {% capture data_srcset %}
-        {{ tag.image_url | resize: '350x' }} 350w,
+        {{ tag.image_url | resize: '360x' }} 360w,
         {{ tag.image_url | resize: '600x' }} 767w,
         {{ tag.image_url | resize: '800x' }} 991w,
         {{ tag.image_url | resize: '1280x' }} 1280w,
@@ -18,7 +18,7 @@
       {% endcapture %}
 
       {% capture data_sizes %}
-        (max-width: 350px) 350px,
+        (max-width: 360px) 360px,
         (max-width: 767px) 767px,
         (max-width: 991px) 991px,
         (max-width: 1280px) 1280px,
