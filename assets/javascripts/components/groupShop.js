@@ -98,8 +98,6 @@ const GroupShop = {
         const salePrice = parseFloat(product.productEl.getAttribute('data-sale-price'));
         const available = product.productEl.getAttribute('data-available')
 
-        console.log(prodPrice, salePrice, available)
-
         if (available === 'false') {
           unavailableProducts ++;
 
@@ -118,8 +116,6 @@ const GroupShop = {
       if (priceTotal !== salePriceTotal) {
         discountTotal = 100 - ((salePriceTotal * 100) / priceTotal)
       }
-
-      console.log(priceTotal, salePriceTotal, discountTotal);
 
       // Exibe os valores finais calculados em tela
       const textEl = document.querySelector('.group-shop .purchase .text');
