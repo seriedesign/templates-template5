@@ -179,6 +179,12 @@
     .discount-wrapper {
       margin-bottom: 0.5rem;
     }
+
+    .warning {
+      font-size: 1.2rem;
+      color: var(--red);
+      opacity: 0.5;
+    }
   }
 
   .purchase .button-highlight {

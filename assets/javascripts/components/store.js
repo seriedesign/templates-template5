@@ -34,9 +34,9 @@ const Store = {
         console.log('success');
 
         if (typeof callback == 'function') {
-          callback(form, 'produto-adicionado', html, boxResponse);
+          callback('produto-adicionado', html, boxResponse, form);
         } else {
-          _this.addItemResult(form, 'produto-adicionado', html, boxResponse);
+          _this.addItemResult('produto-adicionado', html, boxResponse, form);
         }
 
         
@@ -45,9 +45,9 @@ const Store = {
         console.error(error);
 
         if (typeof callback == 'function') {
-          callback(form, 'erro-adicionar', error, boxResponse);
+          callback('erro-adicionar', error, boxResponse, form);
         } else {
-          _this.addItemResult(form, 'erro-adicionar', error, boxResponse);
+          _this.addItemResult('erro-adicionar', error, boxResponse, form);
         }
       }
 
@@ -135,17 +135,17 @@ const Store = {
       boxResponse.innerHTML = htmlErrors;
     }
   },
-  addItemResult: function (typeResult, result, boxResponse, btnComprar) {
+  addItemResult: function (typeResult, result, boxResponse, form) {
     const _this = this;
 
     if (typeResult == 'produto-adicionado') {
       const btnComprar = form.querySelector('[data-action="add-cart"]');
 
-      btnComprar.classList.add('success');
+      if (btnComprar) btnComprar.classList.add('success');
 
       setTimeout(function () {
-        btnComprar.classList.remove('success');
-        btnComprar.innerHTML = btnComprar.dataset.textAvailable;
+        if (btnComprar) btnComprar.classList.remove('success');
+        if (btnComprar) btnComprar.innerHTML = btnComprar.dataset.textAvailable;
       }, 3500);
 
       CartDrawer.updateCartCount();

@@ -5,6 +5,7 @@ import { formatMoney } from '../components/utilities';
 const GroupShop = {
   products: document.querySelectorAll('[data-prod-group-shop]'),
   selectedProducts: [],
+
   //Marca/desmarca o produto para adição
   handleSelection: function (currentProduct) {
     const { selectedProducts, addItemToBuy, removeItem } = GroupShop;
@@ -29,9 +30,9 @@ const GroupShop = {
   addItemToBuy: function (product) {
     const ref = product.getAttribute('data-prod-ref');
 
-    const price = Number(
-      product.querySelector('[data-price]').getAttribute('data-price')
-    );
+    const price = Number(product.getAttribute('data-price'));
+    const salePrice = Number(product.getAttribute('data-sale-price'));
+    const available = product.getAttribute('data-available');
     const discountPercent = product.getAttribute('data-discount-percent');
 
     // Muda sinalização do botão
@@ -39,7 +40,14 @@ const GroupShop = {
     if (button) button.classList.add('-group-selected');
 
     // Adiciona produto na array
-    GroupShop.selectedProducts.push({ product, ref, price, discountPercent });
+    GroupShop.selectedProducts.push({
+      productEl: product,
+      ref,
+      price,
+      salePrice,
+      available,
+      discountPercent
+    });
 
     // Atualiza Preço
     GroupShop.updateFinalPrice();
@@ -72,57 +80,75 @@ const GroupShop = {
 
     if (selectedProducts.length == 0) {
       if (purchaseWrapper) purchaseWrapper.classList.add('-hidden');
-    } else {
-      document
-        .querySelector('.group-shop .purchase')
-        .classList.remove('-hidden');
 
-      let total = 0;
+    } else {
+      document.querySelector('.group-shop .purchase').classList.remove('-hidden');
+
+      let priceTotal = 0.0;
+      let salePriceTotal = 0.0;
       let discountTotal = 0;
-      let productsWithDiscount = 0;
-      let originalPrice = 0;
+      let unavailableProducts = 0;
 
       // Soma os valores dos produtos selecionados, já considerando se tem desconto informado
-      selectedProducts.forEach((product) => {
-        let prodPrice = product.price;
-        let discountPercent = Number(product.discountPercent);
+      //e se a variante escolhida está disponível ou não
+      console.log(selectedProducts)
 
-        originalPrice += prodPrice;
+      selectedProducts.forEach(product => {
+        const prodPrice = parseFloat(product.productEl.getAttribute('data-price'));
+        const salePrice = parseFloat(product.productEl.getAttribute('data-sale-price'));
+        const available = product.productEl.getAttribute('data-available')
 
-        if (discountPercent != 0) {
-          const discount = prodPrice * (discountPercent / 100);
+        console.log(prodPrice, salePrice, available)
 
-          prodPrice = prodPrice - discount;
-          discountTotal = discountTotal + discountPercent;
-          productsWithDiscount++;
+        if (available === 'false') {
+          unavailableProducts ++;
+
+        } else {
+          if (prodPrice != salePrice) {
+            priceTotal = priceTotal + prodPrice
+            salePriceTotal = salePriceTotal + salePrice
+
+          } else {
+            priceTotal = priceTotal + prodPrice
+            salePriceTotal = salePriceTotal + prodPrice
+          }
         }
-
-        total = total + prodPrice;
       });
 
-      discountTotal = discountTotal / productsWithDiscount;
+      if (priceTotal !== salePriceTotal) {
+        discountTotal = 100 - ((salePriceTotal * 100) / priceTotal)
+      }
 
-      document.querySelector(
-        '.group-shop .purchase .text'
-      ).innerText = `Compre os ${selectedProducts.length} produtos por`;
-      document.querySelector('.group-shop .purchase .price').innerText =
-        formatMoney(total);
+      console.log(priceTotal, salePriceTotal, discountTotal);
+
+      // Exibe os valores finais calculados em tela
+      const textEl = document.querySelector('.group-shop .purchase .text');
+      const priceEl = document.querySelector('.group-shop .purchase .price');
+      const totalProducts = selectedProducts.length - unavailableProducts;
+
+      textEl.innerText = `Compre os ${totalProducts} produtos por`;
+      priceEl.innerText = formatMoney(salePriceTotal);
 
       if (discountTotal != 0) {
-        document.querySelector(
-          '.group-shop .purchase .original-price'
-        ).innerText = formatMoney(originalPrice);
+        const originalPriceEl = document.querySelector('.group-shop .purchase .original-price');
+        const discountEl = document.querySelector('.group-shop .purchase .discount-percent');
+        const warning = document.querySelector('.group-shop .purchase .warning');
+        originalPriceEl.innerText = formatMoney(priceTotal);
+        discountEl.innerText = `-${discountTotal.toFixed(2)}%`;
 
-        document.querySelector(
-          '.group-shop .purchase .discount-percent'
-        ).innerText = `-${discountTotal.toFixed(1)}%`;
+        if (unavailableProducts > 0) {
+          warning.innerText = `Atenção! ${unavailableProducts} ${unavailableProducts > 1 ? 'produtos estão indisponíveis' : 'produto está indisponível'} `
+        } else {
+          warning.innerText = ''
+        }
       }
     }
   },
 
   // Adiciona os produtos selecionados e o produto principal
-  addProducts: function () {
-    var btnComprar = document.querySelector('[data-group-shop-add]');
+  addProducts: async function () {
+    const btnComprar = document.querySelector('[data-group-shop-add]');
+    const mainForm = document.querySelector('[data-form-product-group-shop]')
 
     let data = {
       items: [],
@@ -130,58 +156,55 @@ const GroupShop = {
 
     // Produtos selecionados no compre junto
     for (let index = 0; index < GroupShop.selectedProducts.length; index++) {
-      const product = GroupShop.selectedProducts[index].product;
+      const product = GroupShop.selectedProducts[index].productEl;
       const sku = product.querySelector('input[name="sku"]').value;
+      const available = product.getAttribute('data-available');
 
-      data.items.push({
-        sku: sku,
-        quantity: 1,
-      });
+      if (available === 'true') {
+        data.items.push({
+          sku: sku,
+          quantity: 1,
+        });
+      }
     }
+
+    const json_data = JSON.stringify(data);
 
     // Produto principal da página
     const purchaseWrapper = document.querySelector('.purchase');
     const boxResponse = purchaseWrapper.querySelector('.msg-response');
 
-    const json_data = JSON.stringify(data);
-
     if (!btnComprar.classList.contains('-adding')) {
-      $.ajax({
-        url: '/carrinho/adicionar/kit',
-        type: 'POST',
-        dataType: 'json',
-        contentType: 'application/json; charset=utf-8',
-        xhrFields: {
-          withCredentials: true,
-        },
-        cache: false,
-        data: json_data,
-        beforeSend: function () {
-          btnComprar.classList.add('-adding');
-        },
-      })
-        .done(function (resp) {
-          // console.log('success');
-          console.info(resp);
 
-          Store.addItemResult(
-            'produto-adicionado',
-            resp,
-            boxResponse,
-            btnComprar
-          );
+      btnComprar.classList.add('-adding');
+
+      try {
+        const response = await fetch('/carrinho/adicionar/kit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: json_data
         })
-        .fail(function (resp) {
+
+        if (response.ok) {
+          console.log('success');
+          const html = await response.text();
+          Store.addItemResult('produto-adicionado', html, boxResponse, mainForm);
+
+        } else {
           console.log('error');
-          console.error(resp);
-          console.error(resp.responseJSON.message);
+          console.error(`Erro ao adicionar os produtos do compre junto. Status ${response.status}`)
+          Store.addItemResult('erro-adicionar', null, boxResponse, mainForm);
+        }
 
-          Store.addItemResult('erro-adicionar', resp, boxResponse, btnComprar);
-        })
-        .always(function () {
-          // console.log('complete');
-          btnComprar.classList.remove('-adding');
-        });
+      } catch (error) {
+        console.error('Erro ao enviar os produtos do compre junto.')
+        console.error(error)
+        Store.addItemResult('erro-adicionar', null, boxResponse, mainForm);
+      }
+
+      btnComprar.classList.remove('-adding')
     }
   },
 
@@ -189,19 +212,23 @@ const GroupShop = {
     const { products, handleSelection, addProducts } = GroupShop;
 
     if (products.length > 0) {
-      //Adiciona todos os produtos no compre junto no load da loja
-
       products.forEach((product) => {
+
+        // Adiciona todos os produtos no compre junto no load da loja
         handleSelection(product);
-      });
 
-      // Lida com o clique no botão de adicionar/remover produto do compre junto
-      products.forEach((product) => {
+        // Lida com o clique no botão de adicionar/remover produto do compre junto
         const button = product.querySelector('.add-to-group');
-        if (button)
+        if (button) {
           button.addEventListener('click', () => {
             handleSelection(product);
           });
+        }
+
+        // Lida com o evento de atualização de preço
+        product.addEventListener('vnda:group-shop-price-update', () => {
+          GroupShop.updateFinalPrice();
+        })
       });
 
       // Lida com o botão de adicionar os produtos do compre junto no carrinho
