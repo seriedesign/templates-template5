@@ -5,11 +5,7 @@ import Shipping from '../components/shipping';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
 
-import {
-  validateQuantity,
-  getClearNumber,
-  updatePriceBlock,
-} from '../components/utilities';
+import { updatePriceBlock } from '../components/utilities';
 
 import Swiper, { Navigation, Thumbs, Lazy, Pagination } from 'swiper';
 Swiper.use([Navigation, Thumbs, Lazy, Pagination]);
@@ -19,24 +15,18 @@ window.sliderProduct = [];
 const Product = {
   sectionProduct: document.querySelector('[data-section-product]'),
   wrapperImages: document.querySelector('[data-product-images]'),
-  sliderProduct: document.querySelector(
-    '[data-product-images] [data-main-slider]'
-  ),
-  thumbsProduct: document.querySelector(
-    '[data-product-images] [data-slider-thumbs]'
-  ),
+  sliderProduct: document.querySelector('[data-product-images] [data-main-slider]'),
+  thumbsProduct: document.querySelector('[data-product-images] [data-slider-thumbs]'),
   /* 
     Exibe as primeiras imagens do produto
     ** Importante para quando houver imagem por sku **
   */
   showFirstImages: function () {
-    var _this = this;
-    var variants = vnda.variants.all();
-
-    var imagesWithoutSkus =
-      _this.sliderProduct.querySelector('.image-without-sku');
-    var thumbsWithoutSkus =
-      _this.thumbsProduct.querySelector('.image-without-sku');
+    const _this = this;
+    const id = document.querySelector('[data-section-product] [data-product-id]').getAttribute('data-product-id');
+    const variants = window.productVariants[id];
+    const imagesWithoutSkus = _this.sliderProduct.querySelector('.image-without-sku');
+    const thumbsWithoutSkus = _this.thumbsProduct.querySelector('.image-without-sku');
 
     if (imagesWithoutSkus.length > 0) {
       /* Todas as imagens sem skus são exibidas sempre */
@@ -52,7 +42,7 @@ const Product = {
           //console.info(variants[i]);
 
           /* Procura a imagem que contém o sku e a exibe */
-          var imagesWithSku = _this.sliderProduct.querySelectorAll(
+          const imagesWithSku = _this.sliderProduct.querySelectorAll(
             '[data-image][data-skus-image*="' + variants[i].sku + '"]'
           );
 
@@ -61,7 +51,7 @@ const Product = {
             image.classList.add('-active');
           });
 
-          var thumbsWithoutSku = _this.thumbsProduct.querySelectorAll(
+          const thumbsWithoutSku = _this.thumbsProduct.querySelectorAll(
             '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
           );
 
@@ -74,9 +64,9 @@ const Product = {
     }
   },
   setGallery: function () {
-    var _this = this;
+    const _this = this;
 
-    var thumbs = new Swiper('.swiper[data-slider-thumbs]', {
+    const thumbs = new Swiper('.swiper[data-slider-thumbs]', {
       direction: 'vertical',
       slidesPerView: 'auto',
       spaceBetween: 10,
@@ -112,38 +102,50 @@ const Product = {
       },
     });
 
-    $(document).on('click', '[data-image-thumb]:visible', function (e) {
-      e.preventDefault();
+    window.addEventListener('click', event => {
+      const element = event.target;
 
-      gallery.slideTo($(this).index('[data-image-thumb]:visible'));
-    });
+      if (element.getAttribute('data-image-thumb') != null) {
+        let slideIndex = 0;
+        const allVisibleThumbs = document.querySelectorAll(
+          '[data-image-thumb].-active, [data-image-thumb].image-without-sku'
+        );
+
+        for (let index = 0; index < allVisibleThumbs.length; index++) {
+          const thumb = allVisibleThumbs[index];
+          if (thumb === element) {
+            slideIndex = index;
+            break;
+          }
+        }
+
+        gallery.slideTo(slideIndex);
+      }
+    })
 
     window.sliderProduct.push(gallery);
     window.sliderProduct.push(thumbs);
   },
   setProductTabs: function () {
-    $('.tabs .titulo').on('click', function (event) {
-      event.preventDefault();
+    const tabs = document.querySelectorAll('.tabs .titulo');
+    const contents = document.querySelectorAll('.secondary-infos .content');
 
-      var id = $(this).data('content');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', event => {
+        event.preventDefault();
 
-      $(this)
-        .parent()
-        .closest('.secondary-infos')
-        .find('.tabs .titulo')
-        .removeClass('active');
-      $(this).addClass('active');
+        tabs.forEach(checkTab => checkTab.classList.remove('active'));
+        tab.classList.add('active');
 
-      $(this)
-        .parent()
-        .closest('.secondary-infos')
-        .find('.contents .content')
-        .removeClass('active');
-      $(this).parent().closest('.secondary-infos').find(id).addClass('active');
-    });
+        const id = tab.getAttribute('data-content');
+        contents.forEach(content => { content.classList.remove('active') })
+        document.querySelector(id).classList.add('active')
+
+      })
+    })
   },
   init: function () {
-    var _this = this;
+    const _this = this;
 
     _this.showFirstImages();
     _this.setGallery();
@@ -155,10 +157,10 @@ const Product = {
     setCarousel();
     updatePriceBlock();
 
-    // Inicializa o compre junto apenas após o loas
-    window.onload = () => {
+    // Inicializa o compre junto apenas após o load
+    window.addEventListener('load', () => {
       GroupShop.init();
-    };
+    })
   },
 };
 
