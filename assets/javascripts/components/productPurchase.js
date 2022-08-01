@@ -1,9 +1,5 @@
 // "productVariants" é inicializado em layout.liquid, e todos os arquivos liquid que montam
-// um addFromTag populam este objeto com as variantes dos produtos em tela
-
-// ESTA É UMA TENTATIVA DE REMOVER O VARIANTS ANTIGO POR UMA ESTRUTURA MAIS SIMPLES, E QUE FUNCIONE EM QUALQUER PÁGINA
-
-import GroupShop from './groupShop';
+// product_block populam este objeto com as variantes dos produtos em tela
 import Store from './store';
 
 const ProductPurchase = {
@@ -13,9 +9,7 @@ const ProductPurchase = {
   // Verifica as combinações possíveis entre os atributos, com base no atributo que foi clicado
   checkCombinations: function (currentProduct, selectedAttribute) {
     const productId = currentProduct.getAttribute('data-product-id');
-    const selectedAttr = Number(
-      selectedAttribute.getAttribute('data-attribute-index')
-    );
+    const selectedAttr = Number(selectedAttribute.getAttribute('data-attribute-index'));
     const variants = ProductPurchase.productVariants[`${productId}`];
 
     // Busca todos os atributos do produto
@@ -27,15 +21,9 @@ const ProductPurchase = {
 
     // Busca os atuais atributos selecionados
     const selectedAttributes = {
-      attr1: currentProduct.querySelector(
-        '[data-attribute="1"] input:checked + label'
-      ),
-      attr2: currentProduct.querySelector(
-        '[data-attribute="2"] input:checked + label'
-      ),
-      attr3: currentProduct.querySelector(
-        '[data-attribute="3"] input:checked + label'
-      ),
+      attr1: currentProduct.querySelector('[data-attribute="1"] input:checked + label'),
+      attr2: currentProduct.querySelector('[data-attribute="2"] input:checked + label'),
+      attr3: currentProduct.querySelector('[data-attribute="3"] input:checked + label'),
     };
 
     // Altera o selected para o atributo que foi clicado
@@ -77,13 +65,7 @@ const ProductPurchase = {
   },
 
   // Marca os atributos como disponiveis/indisponiveis com base nas combinações do checkCombinations
-  markAttributes: function (
-    attributes,
-    index,
-    variants,
-    selectedAttributes,
-    currentProduct
-  ) {
+  markAttributes: function (attributes, index, variants, selectedAttributes, currentProduct) {
     if (attributes != null && attributes.length > 0) {
       // Remove os atributos já selecionados que não devem ser analizados,
       // com base no index do atributo que está sendo analizado. Usado para filtrar
@@ -125,23 +107,17 @@ const ProductPurchase = {
           if (attrsToCheck.attr3 == null) validAttr3 = true;
 
           if (validAttr1 == false) {
-            const valueToCheck = attrsToCheck.attr1.getAttribute(
-              'data-attribute-value'
-            );
+            const valueToCheck = attrsToCheck.attr1.getAttribute('data-attribute-value');
             if (properties.property1.value == valueToCheck) validAttr1 = true;
           }
 
           if (validAttr2 == false) {
-            const valueToCheck = attrsToCheck.attr2.getAttribute(
-              'data-attribute-value'
-            );
+            const valueToCheck = attrsToCheck.attr2.getAttribute('data-attribute-value');
             if (properties.property2.value == valueToCheck) validAttr2 = true;
           }
 
           if (validAttr3 == false) {
-            const valueToCheck = attrsToCheck.attr3.getAttribute(
-              'data-attribute-value'
-            );
+            const valueToCheck = attrsToCheck.attr3.getAttribute('data-attribute-value');
             if (properties.property3.value == valueToCheck) validAttr3 = true;
           }
 
@@ -165,16 +141,22 @@ const ProductPurchase = {
           available
             ? attr.classList.add('-available')
             : attr.classList.add('-unavailable');
+
         } else if (validVariants.length === 0) {
-          // Não encontrou nenhuma variante, então desabilita a opção
-          //e clica na primeira opção disponível
+          // Não encontrou nenhuma variante, então desabilita a opção.
+          // Se esta opção estava selecionada, clica na primeira opção disponível entre os demais
           attr.classList.add('-disabled');
-          setTimeout(() => {
-            const firstAvailable = currentProduct.querySelector(
-              `label[data-attribute-index="${index}"]:not(.-disabled)`
-            );
-            if (firstAvailable) firstAvailable.click();
-          }, 50);
+          const value = attr.getAttribute('data-attribute-value');
+          const input = currentProduct.querySelector(`[data-attribute="${index}"] input[value="${value}"]`);
+          if (input.checked) {
+            input.checked = false;
+            setTimeout(() => {
+              const firstAvailable = currentProduct.querySelector(
+                `label[data-attribute-index="${index}"]:not(.-disabled)`
+              );
+              if (firstAvailable) firstAvailable.click();
+            }, 50);
+          }
         }
       });
     }
@@ -198,9 +180,9 @@ const ProductPurchase = {
       let attr1 = false;
       let attr2 = false;
       let attr3 = false;
-      let prop1Value = null;
-      let prop2Value = null;
-      let prop3Value = null;
+      let attr1Value = null;
+      let attr2Value = null;
+      let attr3Value = null;
 
       // Verifica se algum dos atributos é inexistente no cadastro
       if (variant.properties.property1 == null) attr1 = true;
@@ -209,23 +191,23 @@ const ProductPurchase = {
 
       //Salva o valor de cada um dos atributos/propriedes da própria variante em questão
       if (variant.properties.property1)
-        prop1Value = variant.properties.property1.value;
+        attr1Value = variant.properties.property1.value;
       if (variant.properties.property2)
-        prop2Value = variant.properties.property2.value;
+        attr2Value = variant.properties.property2.value;
       if (variant.properties.property3)
-        prop3Value = variant.properties.property3.value;
+        attr3Value = variant.properties.property3.value;
 
       // Verifica se a variante possui os atributos selecionados
-      if (!attr1 && prop1Value != null) {
-        if (prop1Value == selectedAttrs.attr1.value) attr1 = true;
+      if (!attr1 && attr1Value != null && selectedAttrs.attr1 != null) {
+        if (attr1Value == selectedAttrs.attr1.value) attr1 = true;
       }
 
-      if (!attr2 && prop2Value != null) {
-        if (prop2Value == selectedAttrs.attr2.value) attr2 = true;
+      if (!attr2 && attr2Value != null && selectedAttrs.attr2 != null) {
+        if (attr2Value == selectedAttrs.attr2.value) attr2 = true;
       }
 
-      if (!attr3 && prop3Value != null) {
-        if (prop3Value == selectedAttrs.attr3.value) attr3 = true;
+      if (!attr3 && attr3Value != null && selectedAttrs.attr3 != null) {
+        if (attr3Value == selectedAttrs.attr3.value) attr3 = true;
       }
 
       // Se achou variante compatível com os atributos selecionados, atualiza
@@ -254,6 +236,7 @@ const ProductPurchase = {
           .querySelector('[name="quantity"]')
           .setAttribute('data-available-quantity', variant.quantity);
 
+        // Atualiza as imagens do produto no carrossel de imagens
         ProductPurchase.slideToImage(variant.sku, currentProduct);
 
         // Configura produto disponível/indisponível
@@ -334,6 +317,8 @@ const ProductPurchase = {
 
     if (priceEl == null) return;
 
+    const groupShop = productMainContainer.getAttribute('data-prod-group-shop');
+
     priceEl.setAttribute('data-sku', variant.sku);
     priceEl.setAttribute('data-price', variant.price);
     priceEl.dispatchEvent(new Event('change'));
@@ -346,7 +331,13 @@ const ProductPurchase = {
     }
 
     // atualiza preço final do compre junto se existir
-    GroupShop.updateFinalPrice();
+    if (groupShop != null) {
+      productMainContainer.setAttribute('data-price', variant.price);
+      productMainContainer.setAttribute('data-sale-price', variant.sale_price);
+      productMainContainer.setAttribute('data-available', variant.available);
+      productMainContainer.dispatchEvent(new Event('vnda:group-shop-price-update'))
+    }
+    
   },
 
   // Se tiver um carrossel de imagens, faz o slide pra imagem da variante
@@ -408,8 +399,8 @@ const ProductPurchase = {
     }
   },
 
-  // Marca o primeiro atributo como disponível/indisponível, além de marcar
-  // a primeira variante disponível
+  // Marca o primeiro atributo como disponível/indisponível, e seleciona os atributos
+  // da primeira variante disponível
   markFirstVariant: function (currentProduct) {
     const productId = currentProduct.getAttribute('data-product-id');
 
@@ -454,65 +445,58 @@ const ProductPurchase = {
               return variant;
           });
 
-          console.log('availableVariants', availableVariants);
-
           if (availableVariants.length > 0) {
-            const firstVariant = availableVariants[0];
+            attribute.classList.add('-available')
 
-            if (firstVariant.properties.property1 != null) {
-              const value = firstVariant.properties.property1.value;
-
-              currentProduct.querySelector(
-                `input[value="${value}"]`
-              ).checked = true;
-
-              currentProduct
-                .querySelector(`input[value="${value}"] + .label`)
-                .click();
-            }
-
-            if (firstVariant.properties.property2 != null) {
-              const value = firstVariant.properties.property2.value;
-              currentProduct.querySelector(
-                `input[value="${value}"]`
-              ).checked = true;
-              currentProduct
-                .querySelector(`input[value="${value}"] + .label`)
-                .click();
-            }
-
-            if (firstVariant.properties.property3 != null) {
-              const value = firstVariant.properties.property3.value;
-              currentProduct.querySelector(
-                `input[value="${value}"]`
-              ).checked = true;
-              currentProduct
-                .querySelector(`input[value="${value}"] + .label`)
-                .click();
-            }
-
-            ProductPurchase.checkSelection(currentProduct);
           } else {
             // O produto não tem variantes disponíveis
             attribute.classList.add('-unavailable');
           }
         }
 
-        // Clica no primeiro atributo disponível
+        // Marca os atributos da primeira variante disponível,
+        //com base na ordem que os atributos se apresentam na tela
         for (const attribute of attrToCheck.options) {
-          if (!attribute.classList.contains('-unavailable')) {
+          if (attribute.classList.contains('-available')) {
             attribute.click();
+
+            if (attrToCheck.index == 'property1') {
+              for (const attr2 of allAttr2) {
+                if (attr2.classList.contains('-available')) {
+                  attr2.click()
+                  break;
+                }
+              }
+
+              for (const attr3 of allAttr3) {
+                if (attr3.classList.contains('-available')) {
+                  attr3.click()
+                  break;
+                }
+              }
+            }
+
+            if (attrToCheck.index == 'property2') {
+              for (const attr3 of allAttr3) {
+                if (attr3.classList.contains('-available')) {
+                  attr3.click()
+                  break;
+                }
+              }
+            }
+
             break;
           }
         }
       }
     }
   },
+
+  // Configura a mesagem de ultimas unidades disponíveis
   setLastUnits: function (currentProduct, variant) {
     var lastUnitsWrapper = currentProduct.querySelector('.last-units');
     var availableQuantity = variant.quantity;
 
-    // Configura a mesagem de ultimas unidades disponíveis
     if (availableQuantity <= 5) {
       if (!availableQuantity) {
         lastUnitsWrapper.innerHTML = '';
@@ -529,6 +513,8 @@ const ProductPurchase = {
       lastUnitsWrapper.classList.remove('-visible');
     }
   },
+
+  // Configura o seletor de quantidade e suas mensagens
   setQuantitySelector: function (currentProduct) {
     const error = currentProduct.querySelector('.msg-response .msg-error');
     const buttonPlus = currentProduct.querySelector('[data-qtd-plus]');
@@ -569,6 +555,7 @@ const ProductPurchase = {
     }
   },
 
+  // Envia o formulário de compra
   submitForm: function (currentProduct) {
     currentProduct.addEventListener('submit', (event) => {
       event.preventDefault();

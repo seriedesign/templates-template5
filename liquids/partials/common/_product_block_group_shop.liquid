@@ -16,6 +16,8 @@ data-product-box
 data-prod-group-shop
 data-prod-ref="{{ product.reference }}"
 data-price="{{ product.price }}"
+data-sale-price="{{ product.sale_price }}"
+data-available="{{ product.available }}"
 data-discount-percent="{{ discount_amount | default: 0 }}"  
 >
   {% if showDelete %}  
