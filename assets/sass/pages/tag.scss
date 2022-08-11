@@ -1,4 +1,10 @@
-@import "../base/variables";
 @import "../base/mixins";
 
-@import "../components/tag/pagination";
+@import "../content/tag/pagination";
+
+.pagination {
+  @include media("md") {
+    margin-left: auto;
+    width: 80%;
+  }
+}

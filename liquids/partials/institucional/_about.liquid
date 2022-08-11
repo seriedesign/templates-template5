@@ -1,0 +1,17 @@
+{% head %}
+<link href="/pages/institucional/about.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
+
+{% assign position_primary_full = 'banner-principal-' | append: page.slug %}
+{% assign position_primary_text = 'banner-conteudo-' | append: page.slug %}
+{% assign position_secondary_text = 'banner-conteudo-secundario-' | append: page.slug %}
+{% assign position_secondary_full = 'banner-secundario-' | append: page.slug %}
+{% assign position_syde_by_side = 'banner-side-' | append: page.slug %}
+{% assign position_review = 'banner-depoimento-' | append: page.slug %}
+
+{% render 'partials/institucional/components/page_fullbanner', page: page, position: position_primary_full, background: false, type: '-custom' %}
+{% render 'partials/institucional/components/content', page: page, position: position_primary_text %}
+{% render 'partials/institucional/components/side_by_side', page: page, position: position_syde_by_side %}
+{% render 'partials/institucional/components/content', page: page, position: position_secondary_text %}
+{% render 'partials/institucional/components/page_fullbanner', page: page, position: position_secondary_full, background: true, type: '-horizontal' %}
+{% render 'partials/institucional/components/review', page: page, position: position_review %}

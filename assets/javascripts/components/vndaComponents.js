@@ -25,7 +25,7 @@ export function setNewsletterPopup() {
         title: title,
         description: description,
         textBtnSubmit: 'Enviar',
-        classBtnSubmit: 'btn-newsletter',
+        classBtnSubmit: 'button-newsletter',
         formKey: `${subdomain}-newsletter`,
         hasNameField: false,
         hasLastNameField: false,

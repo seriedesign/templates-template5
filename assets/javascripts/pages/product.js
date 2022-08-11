@@ -28,7 +28,7 @@ const Product = {
     const imagesWithoutSkus = _this.sliderProduct.querySelector('.image-without-sku');
     const thumbsWithoutSkus = _this.thumbsProduct.querySelector('.image-without-sku');
 
-    if (imagesWithoutSkus.length > 0) {
+    if (imagesWithoutSkus && imagesWithoutSkus.length > 0) {
       /* Todas as imagens sem skus são exibidas sempre */
       imagesWithoutSkus.classList.remove('-inactive');
       imagesWithoutSkus.classList('-inactive').classList.add('-active');
@@ -102,7 +102,7 @@ const Product = {
       },
     });
 
-    window.addEventListener('click', event => {
+    window.addEventListener('click', (event) => {
       const element = event.target;
 
       if (element.getAttribute('data-image-thumb') != null) {
@@ -121,28 +121,36 @@ const Product = {
 
         gallery.slideTo(slideIndex);
       }
-    })
+    });
 
     window.sliderProduct.push(gallery);
     window.sliderProduct.push(thumbs);
   },
   setProductTabs: function () {
-    const tabs = document.querySelectorAll('.tabs .titulo');
-    const contents = document.querySelectorAll('.secondary-infos .content');
+    const sections = document.querySelectorAll('.secondary-infos');
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', event => {
-        event.preventDefault();
+    sections.forEach((section) => {
+      const tabs = section.querySelectorAll('.tabs .titulo');
+      const contentsWrapper = section.querySelector('.contents');
+      const contents = section.querySelectorAll('.content');
 
-        tabs.forEach(checkTab => checkTab.classList.remove('active'));
-        tab.classList.add('active');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', (event) => {
+          event.preventDefault();
 
-        const id = tab.getAttribute('data-content');
-        contents.forEach(content => { content.classList.remove('active') })
-        document.querySelector(id).classList.add('active')
+          const id = tab.getAttribute('data-content');
+          const content = contentsWrapper.querySelector(id);
 
-      })
-    })
+          // remove o active de todas as tabs
+          tabs.forEach((checkTab) => checkTab.classList.remove('-active'));
+          contents.forEach((checkContent) => checkContent.classList.remove('-active'));
+
+          // adiciona active na tab clicada
+          tab.classList.add('-active');
+          content.classList.add('-active');
+        });
+      });
+    });
   },
   init: function () {
     const _this = this;
@@ -160,7 +168,7 @@ const Product = {
     // Inicializa o compre junto apenas após o load
     window.addEventListener('load', () => {
       GroupShop.init();
-    })
+    });
   },
 };
 

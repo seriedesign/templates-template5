@@ -1,5 +1,9 @@
 @import "../base/mixins";
 
+@import "../content/header/top_bar";
+@import "../content/header/desktop";
+@import "../content/header/mobile";
+
 #header {
   background-color: var(--white);
   position: sticky;
@@ -43,11 +47,8 @@
       }
     }
 
-    @import "../components/header/logo";
-    @import "../components/header/search";
-    @import "../components/header/actions";
+    @import "../content/header/logo";
+    @import "../content/header/search";
+    @import "../content/header/actions";
   }
 }
-
-@import "../components/menu/desktop";
-@import "../components/menu/mobile";

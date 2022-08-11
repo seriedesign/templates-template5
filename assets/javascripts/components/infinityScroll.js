@@ -1,3 +1,5 @@
+import ProductPurchase from '../components/productPurchase';
+
 const InfinityScroll = {
   params: window._pagination,
   priceProds: {
@@ -41,8 +43,9 @@ const InfinityScroll = {
     const wrapper = this.productsWrapper;
     const productWrapper = this.productWrapper;
 
-    if (!wrapper.classList.contains('searching')) {
-      this.productsWrapper.classList.add('searching');
+    if (!wrapper.classList.contains('-searching')) {
+      this.productsWrapper.classList.add('-searching');
+      this.button.classList.add('-searching');
 
       const newProducts = await this.loadProducts();
 
@@ -52,11 +55,12 @@ const InfinityScroll = {
 
       this.setCurrentPage(currentPage + 1);
 
+      ProductPurchase.init(true);
       lazyLoadInstance.update();
-
       this.updatePrice();
 
-      wrapper.classList.remove('searching');
+      wrapper.classList.remove('-searching');
+      this.button.classList.remove('-searching');
     }
   },
 

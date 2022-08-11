@@ -13,15 +13,15 @@
 
 {% capture html_products %}
   {% for product in products %}
-    {% render 'partials/common/product_block', product: product, lazyClass: 'lazy' %}
+    {% render 'partials/components/product_block', product: product, lazy: 'lazy' %}
   {% endfor %}
 {% endcapture %}
 
 <section class="section section-list-products">
-  {% render 'partials/tag/topo_search', params_search: params_search, products: products %}
+  {% render 'partials/content/tag/topo_search', params_search: params_search, products: products %}
 
   {% if html_products == blank %}
-    {% render "partials/tag/empty", search: true %}
+    {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
   {% else %}
     <div class="list-products container">
       {{ html_products }}
@@ -29,10 +29,11 @@
   {% endif %}
 
   {% if pagination.total_pages > 1 %}
-    {% render 'partials/tag/pagination', pagination: pagination, infinity: true, btn_txt: 'VEJA MAIS +' %}
+    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, btn_txt: 'VEJA MAIS +' %}
   {% endif %}
 </section>
 
+{% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
 {% body %}
   <script>
     {% for product in products %}

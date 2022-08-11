@@ -1,0 +1,11 @@
+{% head %}
+<link href="pages/institucional/stores.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
+
+{% assign position_full = 'banner-principal-' | append: page.slug %}
+
+{% render 'partials/institucional/components/page_fullbanner', page: page, position: position_full, background: false, type: '-custom' %}
+
+<section class="section container stores">
+  {% render 'partials/institucional/components/maps' %}
+</section>

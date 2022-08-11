@@ -3,19 +3,26 @@
 :root {
   //// TYPOGRAPHY ////
 
-  --font-family-body: "Montserrat", sans-serif;
-  --font-weight-body: 500;
+  --font-family-base: "Montserrat", sans-serif;
+  --font-color-base: #312f4f;
+  --font-weight-base: 500;
 
   --font-family-title: "Montserrat", sans-serif;
+  --font-color-title: #312f4f;
+  --font-size-title: 2.8rem;
   --font-weight-title: 700;
+
+  --font-size-subtitle: 2.2rem;
+  --font-weight-subtitle: 600;
+
+  --font-size-button: 1.3rem;
+  --font-weight-button: 600;
 
   --line-height: 1.5;
 
   --font-size-small: 1.2rem;
   --font-size-base: 1.4rem;
-  --font-size-big: 1.6rem;
-  --font-size-subtitle: 2rem;
-  --font-size-title: 2.8rem;
+  --font-size-big: 1.8rem;
 
   //// COLORS ////
   --white: #fff;

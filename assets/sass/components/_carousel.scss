@@ -6,12 +6,13 @@
     padding-bottom: 0;
   }
 
-  .header {
+  > .header {
+    align-items: flex-start;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    margin-bottom: 2rem;
 
-    > .button-highlight {
+    > .button-default {
       width: calc(100% - 10%);
       position: absolute;
       bottom: 0;
@@ -23,16 +24,21 @@
     }
   }
 
-  .content {
+  > .content {
     position: relative;
 
     //padding para acomodar o swiper-pagination
     padding-bottom: 6rem;
 
-    @import "../common/product_block";
+    @import "../components/product_block";
 
     .product-block {
       height: 100%;
+      padding: 0.2rem;
+    }
+
+    .product-block > .description {
+      margin-bottom: auto;
     }
 
     .swiper-slide {

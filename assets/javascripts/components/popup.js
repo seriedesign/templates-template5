@@ -1,3 +1,5 @@
+// Javascript genérico para qualquer popup que precise ser criado na loja
+
 const Popup = {
   togglePopup: function (popupType) {
     document

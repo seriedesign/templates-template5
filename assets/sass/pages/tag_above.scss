@@ -1,9 +1,8 @@
-@import "../base/variables";
 @import "../base/mixins";
 
-@import "../components/tag/banner_topo";
-@import "../components/tag/filters";
-@import "../components/tag/empty";
+@import "../content/tag/banner_topo";
+@import "../content/tag/filters";
+@import "../content/tag/empty";
 
 .section-list-products {
   .list-content {
@@ -28,13 +27,6 @@
       width: 80%;
     }
 
-    @import "../common/product_block";
-  }
-}
-
-.pagination {
-  @include media("md") {
-    margin-left: auto;
-    width: 80%;
+    @import "../components/product_block";
   }
 }

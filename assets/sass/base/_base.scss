@@ -1,5 +1,5 @@
 html {
-  color: var(--highlight-1);
+  color: var(--font-color-base);
   font-size: 62.5%; // 1rem = 10px
   line-height: var(--line-height);
 
@@ -9,9 +9,9 @@ html {
 }
 
 body {
-  font-size: var(--font-size-base);
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-body);
+  font-size: var(--font-size-base) !important;
+  font-family: var(--font-family-base) !important;
+  font-weight: var(--font-weight-base) !important;
 
   overflow-x: hidden;
 }
@@ -31,8 +31,8 @@ input {
   // para remover as bordas arredondadas do safari mob
   border: 0;
   border-radius: 0;
-  -webkit-appearance: none;
   padding: 0;
+  -webkit-appearance: none;
 
   &:focus {
     //configurar
@@ -50,12 +50,12 @@ img {
 }
 
 .container {
-  padding-left: 5%;
-  padding-right: 5%;
   margin-left: auto;
   margin-right: auto;
+  max-width: calc(1368px + 10%);
+  padding-left: 5%;
+  padding-right: 5%;
   width: 100%;
-  max-width: calc(1298px + 10%);
 }
 
 /* Images e Videos Config */
@@ -64,12 +64,12 @@ img {
 }
 
 .image {
-  position: relative;
   overflow: hidden;
+  position: relative;
 
   &::after {
-    display: block;
     content: "";
+    display: block;
   }
 
   &.-square::after {
@@ -95,12 +95,12 @@ img {
 }
 
 .video {
-  position: relative;
   overflow: hidden;
+  position: relative;
 
   &::after {
-    display: block;
     content: "";
+    display: block;
   }
 
   &.-square::after {
@@ -153,60 +153,64 @@ img {
 /* Text Formatter */
 .upper-title {
   font-size: var(--font-size-small);
+  font-weight: var(--font-weight-subtitle);
+  line-height: 1;
+  margin-bottom: 0.5rem;
   text-transform: uppercase;
 }
 
 .title {
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  line-height: 1.2;
   margin-bottom: 1rem;
 }
 
 .subtitle {
   font-size: var(--font-size-subtitle);
-  font-weight: 600;
+  font-weight: var(--font-weight-subtitle);
+  line-height: 1.2;
   margin-bottom: 1rem;
 }
 
 .description {
-  font-size: var(--font-size-big);
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-base);
   margin-bottom: 1rem;
 }
 
 .divider {
+  align-self: stretch;
   background-color: var(--highlight-1);
   height: 1px;
-  align-self: stretch;
   margin: 3rem 0;
 }
 
-.breadcrumb {
-  .breadcrumb-list {
-    display: flex;
-    flex-direction: row;
+.breadcrumb .breadcrumb-list {
+  display: flex;
+  flex-direction: row;
+}
 
-    .breadcrumb-list-item {
-      color: var(--highlight-2);
-      font-size: 1.3rem;
-      margin-right: 2rem;
+.breadcrumb .breadcrumb-list-item {
+  color: var(--highlight-2);
+  font-size: 1.3rem;
+  margin-right: 2rem;
 
-      .breadcrumb-link > span {
-        margin-left: 2rem;
+  &:last-child {
+    color: var(--highlight-1);
+    margin-right: auto;
+  }
+}
 
-        .icon {
-          height: 1rem;
-          width: 1rem;
-          color: var(--highlight-1);
-          stroke: var(--highlight-1);
-        }
-      }
+.breadcrumb .breadcrumb-link > span {
+  margin-left: 2rem;
 
-      &:last-child {
-        color: var(--highlight-1);
-        margin-right: auto;
-      }
-    }
+  .icon {
+    color: var(--highlight-1);
+    height: 1rem;
+    stroke: var(--highlight-1);
+    width: 1rem;
   }
 }
 
@@ -215,8 +219,8 @@ img {
   @extend %input;
 }
 
-.button-highlight {
-  @extend %button-highlight;
+.button-default {
+  @extend %button-default;
 }
 
 .button-white {
@@ -224,9 +228,9 @@ img {
 }
 
 .icon {
-  width: 2rem;
-  height: 2rem;
   color: currentColor;
+  height: 2rem;
+  width: 2rem;
 }
 
 .msg-response {

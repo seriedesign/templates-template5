@@ -1,8 +1,7 @@
-@import "../base/variables";
 @import "../base/mixins";
-@import "../components/product/banner";
+@import "../content/product/banner";
+@import "../content/product/group_shop";
 @import "../components/carousel";
-@import "../components/product/group_shop";
 
 .mz-zoom-window {
   z-index: 0 !important;

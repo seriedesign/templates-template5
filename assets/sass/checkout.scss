@@ -1,16 +1,33 @@
-@import "base/variables", "fonts";
+@import "./fonts";
+@import "./base/mixins";
+@import "./base/variables";
 
 html {
-  font-size: var(--font-size-base);
+  color: var(--font-color-base);
+  font-size: 14px;
+  font-weight: var(--font-weight-base);
 }
 
 #wrapper {
-  --font-sans: "Roboto", sans-serif;
+  --font-sans: "Montserrat", sans-serif;
   --color-highlight: #828080;
 }
 
 #wrapper .cta-button {
-  @extend .btn-primary !optional;
+  align-items: center;
+  background-color: var(--highlight-1);
+  border-radius: 3px;
+  color: var(--white);
+  display: flex;
+  font-size: 13px;
+  font-weight: var(--font-weight-button);
+  height: 46px;
+  justify-content: center;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: var(--highlight-2);
+  }
 }
 
 #wrapper .logo {

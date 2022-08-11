@@ -25,7 +25,7 @@
       border: 1px solid var(--gray-2);
       border-radius: 5px;
       width: 100%;
-      height: 3.8rem;
+      height: 4.2rem;
       margin-top: 2rem;
       padding: 1rem;
 
@@ -43,7 +43,7 @@
     margin-bottom: 2rem;
 
     .box-select {
-      height: 3.8rem;
+      height: 4.2rem;
       border: 1px solid var(--gray-2);
       border-radius: 5px;
       min-width: 24rem;
@@ -54,7 +54,7 @@
       }
 
       #select-states {
-        height: 3.8rem;
+        height: 4.2rem;
         background-color: transparent;
         border: none;
         text-align: left;
@@ -148,9 +148,9 @@
       border-radius: 2px;
       color: var(--white);
       display: flex;
-      font-weight: 700;
+      font-weight: var(--font-weight-title);
       justify-content: center;
-      height: 3.8rem;
+      height: 4.2rem;
       margin: 0 0 15px 0;
     }
 

@@ -10,26 +10,26 @@ const Store = {
     const btnComprar = parent.querySelector('[data-action="add-cart"]');
     const urlAdd = '/carrinho/adicionar';
     const formData = urlencodeFormData(new FormData(form));
-    const boxResponse = parent.querySelector('[data-form-product] .msg-response:not(.resp-validate)');
+    const boxResponse = parent.querySelector(
+      '[data-form-product] .msg-response:not(.resp-validate)'
+    );
 
-    console.info('addItem');
-    console.info(formData);
+    // console.info('addItem');
+    // console.info(formData);
 
     if (!btnComprar.classList.contains('-adding')) {
-
-      btnComprar.classList.add('-adding')
+      btnComprar.classList.add('-adding');
 
       try {
-
         const response = await fetch(urlAdd, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
           },
           body: formData,
-        })
+        });
 
-        const html = await response.text()
+        const html = await response.text();
 
         console.log('success');
 
@@ -38,8 +38,6 @@ const Store = {
         } else {
           _this.addItemResult('produto-adicionado', html, boxResponse, form);
         }
-
-        
       } catch (error) {
         console.log('error');
         console.error(error);
@@ -51,18 +49,16 @@ const Store = {
         }
       }
 
-      btnComprar.classList.remove('-adding')
+      btnComprar.classList.remove('-adding');
     }
   },
   deleteItem: async function (itemId, item, removeItemResult) {
     const _this = this;
 
     if (!item.classList.contains('-removing')) {
-
-      item.classList.add('-removing')
+      item.classList.add('-removing');
 
       try {
-        
         const response = await fetch('/carrinho', {
           method: 'POST',
           headers: {
@@ -70,9 +66,9 @@ const Store = {
           },
           body: JSON.stringify({
             _method: 'delete',
-            item_id: itemId
+            item_id: itemId,
           }),
-        })
+        });
 
         console.log('success');
 
@@ -89,10 +85,9 @@ const Store = {
         if (typeof removeItemResult == 'function') {
           removeItemResult(item);
         }
-
       } catch (error) {
         console.log('Erro ao remover item do carrinho');
-        console.log(error)
+        console.log(error);
       }
 
       item.classList.remove('-removing');
@@ -175,9 +170,7 @@ const Store = {
           popupPurchase.querySelector('[data-close-popup-purchase]').click();
         }
       }
-
     } else if (typeResult == 'erro-adicionar') {
-
       if (typeof boxResponse != 'undefined' && boxResponse.length > 0) {
         window.scrollTo({
           top: boxResponse.offsetTop,
@@ -186,7 +179,8 @@ const Store = {
 
         boxResponse.classList.add('error');
         boxResponse.classList.remove('success');
-        boxResponse.querySelector('span').innerHTML = 'Ocorreu um erro, tente novamente.';
+        boxResponse.querySelector('span').innerHTML =
+          'Ocorreu um erro, tente novamente.';
       }
     }
   },

@@ -1,4 +1,3 @@
-@import "../../base/variables";
 @import "../../base/mixins";
 
 .contact {
@@ -28,20 +27,19 @@
   }
 
   > .content .description .title-contact {
-    font-size: 2.4rem;
-    font-weight: 700;
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-title);
     margin-bottom: 2rem;
   }
 
   > .content .description .subtitle-contact {
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: var(--font-size-subtitle);
+    font-weight: var(--font-weight-subtitle);
     line-height: 1;
     margin-bottom: 1rem;
   }
 
   > .content .description .text {
-    font-size: 1.3rem;
     line-height: 2;
     margin-bottom: 2rem;
   }
@@ -52,7 +50,7 @@
 
   .form-wrapper .title {
     font-size: 2.6rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-title);
     line-height: 1;
     margin-bottom: 3rem;
   }
@@ -60,7 +58,6 @@
   > .form-wrapper .label {
     display: block;
     font-size: 1.2rem;
-    font-weight: 500;
     margin-bottom: 2rem;
     text-transform: uppercase;
   }
@@ -75,7 +72,7 @@
     width: 100%;
   }
 
-  > .form-wrapper .button-highlight {
+  > .form-wrapper .button-default {
     width: 100%;
   }
 }

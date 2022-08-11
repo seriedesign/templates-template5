@@ -131,7 +131,7 @@
   }
 
   .cart-drawer-text-sm {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     line-height: 2rem;
   }
 
@@ -156,6 +156,7 @@
   }
 }
 
+// Estilo custom cart drawer
 #cart-drawer-el {
   --color-highlight: 235, 184, 199;
 
@@ -165,15 +166,34 @@
     background-color: var(--highlight-1);
   }
 
+  .cart-drawer-tracking-tight > div:first-child {
+    margin-left: 0;
+    margin-right: 0;
+
+    img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .cart-drawer-tracking-tight > div:last-child {
+    flex: 1;
+  }
+
   .card-drawer-cta {
-    @extend .btn-primary !optional;
-    display: flex;
     background-color: var(--highlight-1);
+    border-radius: 3px;
     color: var(--white);
-    border-radius: 0;
+    display: flex;
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-button);
+    height: 4.2rem;
+    justify-content: space-between;
+    text-transform: uppercase;
+    width: 100%;
 
     &:hover {
-      background-color: var(--black);
+      background-color: var(--highlight-2);
     }
   }
 }

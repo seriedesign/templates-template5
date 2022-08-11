@@ -46,7 +46,7 @@ const GroupShop = {
       price,
       salePrice,
       available,
-      discountPercent
+      discountPercent,
     });
 
     // Atualiza Preço
@@ -80,7 +80,6 @@ const GroupShop = {
 
     if (selectedProducts.length == 0) {
       if (purchaseWrapper) purchaseWrapper.classList.add('-hidden');
-
     } else {
       document.querySelector('.group-shop .purchase').classList.remove('-hidden');
 
@@ -91,41 +90,40 @@ const GroupShop = {
 
       // Soma os valores dos produtos selecionados, já considerando se tem desconto informado
       //e se a variante escolhida está disponível ou não
-      console.log(selectedProducts)
 
-      selectedProducts.forEach(product => {
+      selectedProducts.forEach((product) => {
         const prodPrice = parseFloat(product.productEl.getAttribute('data-price'));
         const salePrice = parseFloat(product.productEl.getAttribute('data-sale-price'));
-        const available = product.productEl.getAttribute('data-available')
+        const available = product.productEl.getAttribute('data-available');
 
         if (available === 'false') {
-          unavailableProducts ++;
-
+          unavailableProducts++;
         } else {
           if (prodPrice != salePrice) {
-            priceTotal = priceTotal + prodPrice
-            salePriceTotal = salePriceTotal + salePrice
-
+            priceTotal = priceTotal + prodPrice;
+            salePriceTotal = salePriceTotal + salePrice;
           } else {
-            priceTotal = priceTotal + prodPrice
-            salePriceTotal = salePriceTotal + prodPrice
+            priceTotal = priceTotal + prodPrice;
+            salePriceTotal = salePriceTotal + prodPrice;
           }
         }
       });
 
       if (priceTotal !== salePriceTotal) {
-        discountTotal = 100 - ((salePriceTotal * 100) / priceTotal)
+        discountTotal = 100 - (salePriceTotal * 100) / priceTotal;
       }
 
       // Exibe os valores finais calculados em tela
       const textEl = document.querySelector('.group-shop .purchase .text');
-      const priceEl = document.querySelector('.group-shop .purchase .price');
+      const priceEl = document.querySelector('.group-shop .purchase .price-group');
       const totalProducts = selectedProducts.length - unavailableProducts;
 
       textEl.innerText = `Compre os ${totalProducts} produtos por`;
       priceEl.innerText = formatMoney(salePriceTotal);
 
       if (discountTotal != 0) {
+        document.querySelector('.discount-wrapper').classList.remove('-hidden');
+
         const originalPriceEl = document.querySelector('.group-shop .purchase .original-price');
         const discountEl = document.querySelector('.group-shop .purchase .discount-percent');
         const warning = document.querySelector('.group-shop .purchase .warning');
@@ -133,9 +131,11 @@ const GroupShop = {
         discountEl.innerText = `-${discountTotal.toFixed(2)}%`;
 
         if (unavailableProducts > 0) {
-          warning.innerText = `Atenção! ${unavailableProducts} ${unavailableProducts > 1 ? 'produtos estão indisponíveis' : 'produto está indisponível'} `
+          warning.innerText = `Atenção! ${unavailableProducts} ${
+            unavailableProducts > 1 ? 'produtos estão indisponíveis' : 'produto está indisponível'
+          } `;
         } else {
-          warning.innerText = ''
+          warning.innerText = '';
         }
       }
     }
@@ -144,7 +144,7 @@ const GroupShop = {
   // Adiciona os produtos selecionados e o produto principal
   addProducts: async function () {
     const btnComprar = document.querySelector('[data-group-shop-add]');
-    const mainForm = document.querySelector('[data-form-product-group-shop]')
+    const mainForm = document.querySelector('[data-form-product-group-shop]');
 
     let data = {
       items: [],
@@ -171,7 +171,6 @@ const GroupShop = {
     const boxResponse = purchaseWrapper.querySelector('.msg-response');
 
     if (!btnComprar.classList.contains('-adding')) {
-
       btnComprar.classList.add('-adding');
 
       try {
@@ -180,27 +179,28 @@ const GroupShop = {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: json_data
-        })
+          body: json_data,
+        });
 
         if (response.ok) {
           console.log('success');
           const html = await response.text();
           Store.addItemResult('produto-adicionado', html, boxResponse, mainForm);
-
+          loader.classList.remove('-active');
         } else {
           console.log('error');
-          console.error(`Erro ao adicionar os produtos do compre junto. Status ${response.status}`)
+          console.error(`Erro ao adicionar os produtos do compre junto. Status ${response.status}`);
           Store.addItemResult('erro-adicionar', null, boxResponse, mainForm);
+          loader.classList.remove('-active');
         }
-
       } catch (error) {
-        console.error('Erro ao enviar os produtos do compre junto.')
-        console.error(error)
+        console.error('Erro ao enviar os produtos do compre junto.');
+        console.error(error);
         Store.addItemResult('erro-adicionar', null, boxResponse, mainForm);
+        loader.classList.remove('-active');
       }
 
-      btnComprar.classList.remove('-adding')
+      btnComprar.classList.remove('-adding');
     }
   },
 
@@ -209,7 +209,6 @@ const GroupShop = {
 
     if (products.length > 0) {
       products.forEach((product) => {
-
         // Adiciona todos os produtos no compre junto no load da loja
         handleSelection(product);
 
@@ -224,15 +223,13 @@ const GroupShop = {
         // Lida com o evento de atualização de preço
         product.addEventListener('vnda:group-shop-price-update', () => {
           GroupShop.updateFinalPrice();
-        })
+        });
       });
 
       // Lida com o botão de adicionar os produtos do compre junto no carrinho
-      document
-        .querySelector('[data-group-shop-add]')
-        .addEventListener('click', () => {
-          addProducts();
-        });
+      document.querySelector('[data-group-shop-add]').addEventListener('click', () => {
+        addProducts();
+      });
     }
   },
 };

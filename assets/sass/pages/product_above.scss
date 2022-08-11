@@ -1,4 +1,3 @@
-@import "../base/variables";
 @import "../base/mixins";
 @import "../vendor/zoom/zoom";
 
@@ -51,12 +50,12 @@
     }
   }
 
-  @import "../components/product/images";
-  @import "../components/product/product_name_price";
-  @import "../components/product/attributes";
-  @import "../components/product/infos";
-  @import "../components/product/form_notify";
-  @import "../components/product/secondary_infos";
-  @import "../components/product/shipping";
-  @import "../components/product/tag_flag";
+  @import "../content/product/images";
+  @import "../content/product/product_name_price";
+  @import "../content/product/attributes";
+  @import "../content/product/infos";
+  @import "../content/product/form_notify";
+  @import "../content/product/secondary_infos";
+  @import "../content/product/shipping";
+  @import "../components/flag";
 }

@@ -1,4 +1,4 @@
-@import "../components/product/attributes";
+@import "../content/product/attributes";
 
 .popup-purchase {
   position: fixed;
@@ -31,19 +31,19 @@
   }
 
   > .content {
-    position: relative;
-    z-index: 2;
-    width: 90%;
-    max-width: 50rem;
-    padding: 2.5rem;
     background-color: var(--white);
     border-radius: 5px;
+    max-height: 90%;
+    padding: 2.5rem;
+    position: relative;
+    width: 90%;
+    z-index: 2;
+
     @include media("sm") {
       border-radius: 10px;
+      max-width: 68rem;
       padding: 3.2rem;
-    }
-    @include media("md") {
-      max-width: 60rem;
+      width: fit-content;
     }
   }
 
@@ -53,30 +53,30 @@
   }
 
   > .content .close {
-    position: absolute;
-    z-index: 3;
-    top: 1rem;
-    right: 1rem;
     color: var(--highlight-1);
-    width: 1.5rem;
-    height: 1.5rem;
     cursor: pointer;
+    height: 1.5rem;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    width: 1.5rem;
+    z-index: 3;
 
     @include media("sm") {
-      top: 1.5rem;
       right: 1.5rem;
+      top: 1.5rem;
     }
 
     .icon {
-      width: 100%;
       height: 100%;
+      width: 100%;
     }
   }
 
   > .content .product {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 4rem;
+    grid-template-columns: 1fr;
 
     @include media("sm") {
       align-items: unset;
@@ -84,76 +84,101 @@
     }
   }
 
+  > .content .product > div:first-child {
+    display: none;
+
+    @include media("sm") {
+      display: block;
+    }
+
+    .price-wrapper {
+      min-height: initial;
+    }
+  }
+
+  > .content .product > div:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
   > .content .images {
     padding-bottom: 1rem;
     position: relative;
     width: 100%;
 
-    @import "../components/product/tag_flag";
+    @import "../components/flag";
 
     &:hover {
       .image:nth-child(2) {
-        opacity: 1;
         background-color: var(--white);
+        opacity: 1;
       }
     }
   }
 
   > .content .images .image {
-    width: 100%;
     height: 100%;
     position: relative;
+    width: 100%;
     &::after {
       content: "";
       display: block;
       padding-bottom: 100%;
     }
     img {
+      height: 100%;
+      left: 0;
+      object-fit: cover;
       position: absolute;
       top: 0;
-      left: 0;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     &:nth-child(2) {
-      position: absolute;
-      top: 0;
       left: 0;
       opacity: 0;
+      position: absolute;
+      top: 0;
       transition: opacity 0.2s;
     }
   }
 
   > .content .name {
     display: inline-block;
-    width: 100%;
-    text-transform: uppercase;
+    flex: 1;
     line-height: 1.5;
     margin: 2rem 0;
+    width: 100%;
+
     @include media("sm") {
-      margin: 0 0 2rem 0;
-      font-size: var(--font-size-subtitle);
-      font-weight: 600;
+      font-size: 2rem;
+      margin: 0 0 1rem 0;
     }
   }
 
   > .content .price {
-    width: 100%;
-    min-height: 4rem;
     margin-bottom: 1rem;
+    min-height: 4rem;
+    width: 100%;
 
     @include media("sm") {
+      margin-bottom: 0;
       width: unset;
-      margin-bottom: unset;
     }
   }
 
   @import "../components/price";
 
   > .content .add-to-cart {
+    display: flex;
+    flex: 20;
+    flex-direction: column;
+    justify-content: space-between;
     width: 100%;
+
+    .attributes {
+      gap: 2rem;
+    }
 
     .last-units {
       align-items: center;
@@ -161,8 +186,8 @@
       border-radius: 33px;
       color: var(--white);
       display: none;
-      font-size: 1.2rem;
-      font-weight: 600;
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-subtitle);
       height: 2.6rem;
       justify-content: center;
       line-height: 1;
@@ -175,10 +200,18 @@
       }
     }
 
-    .button-highlight {
-      margin-top: 4rem;
+    .msg-response {
+      display: none;
+    }
+
+    .button-default {
+      margin-top: 2rem;
       padding: 0.5rem 2rem;
       width: 100%;
+
+      @include media("sm") {
+        margin-top: 4rem;
+      }
     }
   }
 }

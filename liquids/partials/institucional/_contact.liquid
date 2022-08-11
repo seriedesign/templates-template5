@@ -1,0 +1,89 @@
+{% head %}
+<link href="/pages/institucional/contact.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
+
+{% load_banners position: 'banner-conteudo-fale-conosco'  limit: 1 %}
+
+<section class="section container contact">
+  <div class="content">
+    {% for banner in loaded_banners %}
+      {% capture data_srcset %}
+        {{ banner.file_url | resize: '360x' }} 360w,
+        {{ banner.file_url | resize: '480x' }} 480w,
+        {{ banner.file_url | resize: '780x' }} 780w,
+        {{ banner.file_url }} 1920w,
+      {% endcapture %}
+
+      {% capture data_sizes %}
+        (max-width: 360px) 360px,
+        (max-width: 767px) 480px,
+        (min-width: 768px) 780px,
+        (min-width: 1920px) 1920px,
+      {% endcapture %}
+
+      <figure class="image -custom">
+        <img class="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ banner.title }}"/>
+        <div class="skeleton"></div>
+      </figure>
+
+      <div class="description">
+        <h3 class="title-contact">
+          {{ banner.subtitle }}</h3>
+
+        <div class="text">
+          {{ banner.description | replace: '<h2', '<h2 class="subtitle-contact"'}}
+        </div>
+
+        {% render 'partials/components/social' %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="form-wrapper">
+    <h1 class="title">{{ page.title }}</h1>
+
+    <form action="" class="contact-form" data-webform="contact" method="post" name="form-contact">
+      <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
+      <input id="reply_to" name="reply_to" type="hidden" value="">
+      <input name="vnda" type="hidden" type="text">
+
+      <label class="label" for="name">
+        <span>nome *</span>
+        <input class="input" id="name" name="name" placeholder="  Seu nome completo..." required type="text">
+      </label>
+
+      <label class="label" for="email">
+        <span>e-mail *</span>
+        <input class="input" id="email" name="email" placeholder="  Seu email..." required type="email">
+      </label>
+
+      <label class="label" for="phone">
+        <span>telefone</span>
+        <input class="input" id="phone" name="phone" placeholder="  Seu telefone..." required type="tel">
+      </label>
+
+      <label class="label" for="subject">
+        <span>assunto *</span>
+        <input class="input" id="subject" name="subject" placeholder="  O assunto..." required type="tel">
+      </label>
+
+      <label class="label" for="message">
+        <span>mensagem *</span>
+        <textarea class="text-area" id="message" name="message" placeholder="  A sua mensagem..." required></textarea>
+      </label>
+
+      <div class="msg-response">
+        <div class="msg-error">
+          Problema ao enviar, tente novamente.
+        </div>
+        <div class="msg-success">
+          Obrigado por se inscrever em nossa newsletter!
+        </div>
+      </div>
+
+      <button aria-label="Enviar formulário de contato" class="action button-default -outlined" type="submit">
+        Enviar Mensagem
+      </button>
+    </form>
+  </div>
+</section>

@@ -13,27 +13,27 @@
       margin-bottom: 4rem;
       overflow: hidden;
     }
+  }
 
-    .text {
-      text-align: center;
+  .review-item .text {
+    text-align: center;
 
-      .primaty-title {
-        font-size: var(--font-size-big);
-        font-weight: 600;
-      }
+    .primaty-title {
+      font-size: var(--font-size-big);
+      font-weight: var(--font-weight-subtitle);
+    }
 
-      .secondary-title {
-        color: var(--highlight-1);
-        font-size: var(--font-size-small);
-        text-transform: uppercase;
-      }
+    .secondary-title {
+      color: var(--highlight-1);
+      font-size: var(--font-size-small);
+      text-transform: uppercase;
+    }
 
-      .description {
-        font-size: 1.4rem;
-        margin-top: 2rem;
-        > *:not(:last-child) {
-          margin-bottom: 1rem;
-        }
+    .description {
+      font-size: 1.4rem;
+      margin-top: 2rem;
+      > *:not(:last-child) {
+        margin-bottom: 1rem;
       }
     }
   }

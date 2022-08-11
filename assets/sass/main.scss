@@ -4,8 +4,8 @@
 @import "./base/normalize";
 @import "./base/variables";
 @import "./base/mixins";
-@import "./assets_above";
 @import "./base/base";
+@import "./assets_above";
 
 /* ==========================================================================
   Componentes da loja
@@ -16,6 +16,4 @@
   Códigos Communs para todas as páginas
 ========================================================================== */
 
-@import "./common/top_bar";
 @import "./common/header";
-@import "./common/popup_purchase";

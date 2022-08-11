@@ -1,0 +1,25 @@
+{% head %}
+<link rel="stylesheet" href="{{ 'products-filter.v7.css' | component_path }}" media="print" onload="this.media='all'"/>
+{% endhead %}
+
+{% load_banners position: 'filtro-preco' limit: 1%}
+
+{% for banner in loaded_banners %}
+  {% if banner.description %}
+    {% assign ranges = banner.description | split: ',' %}
+  {% endif %}
+{% endfor %}
+
+
+{% body %}
+<script> window.aggregations = {{ aggregations | to_json }} </script>
+<script src="{{ 'products-filter.v7.js' | component_path }}"></script>
+
+<script>
+  {% for range in ranges %}
+    filterRange[{{forloop.index0}}] = {{ range | strip_html | strip | split: "-" | to_json }};
+  {% endfor %}
+</script>
+{% endbody %}
+
+<div id="component-products-filter-root" data-range="{{ range_price }}"></div>

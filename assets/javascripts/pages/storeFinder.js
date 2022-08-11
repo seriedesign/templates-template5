@@ -209,9 +209,7 @@ window.storeFinder = {
       var radlat2 = (Math.PI * lat2) / 180;
       var theta = lon1 - lon2;
       var radtheta = (Math.PI * theta) / 180;
-      var dist =
-        Math.sin(radlat1) * Math.sin(radlat2) +
-        Math.cos(radlat1) * Math.cos(radlat2) * Math.cos(radtheta);
+      var dist = Math.sin(radlat1) * Math.sin(radlat2) + Math.cos(radlat1) * Math.cos(radlat2) * Math.cos(radtheta);
 
       if (dist > 1) {
         dist = 1;
@@ -370,7 +368,7 @@ window.storeFinder = {
           <p class="address-line"> ${_place.address_line_1}, ${_place.neighborhood} - ${_place.city} - ${_place.state} </p>
           <p class="address-phone">${_place.first_phone}</p>
           <a class="address-website" href="${_place.home_page}" aria-label="Website ${_place.name}" >Website</p>
-          <a class="address-focus-map button-highlight" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#arrow-next"/></svg> Mostrar no mapa</a>
+          <a class="address-focus-map button-default" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#arrow-next"/></svg> Mostrar no mapa</a>
         </div>
     `;
 
@@ -396,20 +394,17 @@ window.storeFinder = {
 
     // Create a map object and specify the DOM element for display.
     window.geocoder = new google.maps.Geocoder();
-    window.mapPlaces = new google.maps.Map(
-      document.getElementById('map-canvas'),
-      {
-        // Centro do Brasil
-        center: initialLatLang,
-        scrollwheel: true,
-        mapTypeId: 'roadmap',
-        zoom: 4,
-        zoomControlOptions: {
-          position: google.maps.ControlPosition.RIGHT_TOP,
-          style: google.maps.ZoomControlStyle.LARGE,
-        },
-      }
-    );
+    window.mapPlaces = new google.maps.Map(document.getElementById('map-canvas'), {
+      // Centro do Brasil
+      center: initialLatLang,
+      scrollwheel: true,
+      mapTypeId: 'roadmap',
+      zoom: 4,
+      zoomControlOptions: {
+        position: google.maps.ControlPosition.RIGHT_TOP,
+        style: google.maps.ZoomControlStyle.LARGE,
+      },
+    });
 
     // Seta o campo de busca
     const input = document.getElementById('pac-input');
@@ -482,11 +477,7 @@ window.storeFinder = {
         map: window.mapPlaces,
         draggable: false,
         placeId: place.id,
-        labelContent:
-          '<span data-pin-place-id="' +
-          place.id +
-          '">' /*+ (i + 1).toString()*/ +
-          '</span>',
+        labelContent: '<span data-pin-place-id="' + place.id + '">' /*+ (i + 1).toString()*/ + '</span>',
         labelAnchor: new google.maps.Point(point[0], point[1]),
         labelClass: 'pin-label',
         labelInBackground: false,
@@ -527,28 +518,21 @@ window.storeFinder = {
 
     // console.info('buscando por', coordinates);
 
-    window.geocoder.geocode(
-      { location: coordinates, region: 'BR' },
-      function (results, status) {
-        if (status == google.maps.GeocoderStatus.OK) {
-          resultsPlaces = _this.findPlacesInMap(results[0], status);
+    window.geocoder.geocode({ location: coordinates, region: 'BR' }, function (results, status) {
+      if (status == google.maps.GeocoderStatus.OK) {
+        resultsPlaces = _this.findPlacesInMap(results[0], status);
 
-          _this.emptyPlaces();
+        _this.emptyPlaces();
 
-          resultsPlaces.forEach((place, index) => {
-            _this.renderPlace(place, index + 1);
-          });
+        resultsPlaces.forEach((place, index) => {
+          _this.renderPlace(place, index + 1);
+        });
 
-          _this.setQuantityPlaces(resultsPlaces);
-          _this.setPlaceMap(
-            { latitude: coordinates.lat, longitude: coordinates.lng },
-            false,
-            11
-          );
-          _this.resetStateSelection();
-        }
+        _this.setQuantityPlaces(resultsPlaces);
+        _this.setPlaceMap({ latitude: coordinates.lat, longitude: coordinates.lng }, false, 11);
+        _this.resetStateSelection();
       }
-    );
+    });
   },
   findPlacesInMap: function (_placeMap) {
     var _this = this;
@@ -601,30 +585,14 @@ window.storeFinder = {
     } else if (_placeMap.types[0] == 'sublocality_level_1') {
       // Busca para bairros e distritos (proximidade de 10Km)
       closest = _this.origPlaces.filter(function (curr, i) {
-        if (
-          getPlacesByDistance(
-            pointLit.lat,
-            pointLit.lng,
-            curr.latitude,
-            curr.longitude,
-            10
-          )
-        ) {
+        if (getPlacesByDistance(pointLit.lat, pointLit.lng, curr.latitude, curr.longitude, 10)) {
           return curr;
         }
       });
     } else {
       // Busca para o restante dos lugares (proximidade de 20Km)
       closest = _this.origPlaces.filter((curr) => {
-        if (
-          getPlacesByDistance(
-            pointLit.lat,
-            pointLit.lng,
-            curr.latitude,
-            curr.longitude,
-            20
-          )
-        ) {
+        if (getPlacesByDistance(pointLit.lat, pointLit.lng, curr.latitude, curr.longitude, 20)) {
           return curr;
         }
       });
@@ -639,9 +607,7 @@ window.storeFinder = {
     const listWrapper = document.querySelector('[data-results-places]');
 
     _this.origPlaces = JSON.parse(JSON.stringify(_places));
-    _this.origPlacesSortedByState = JSON.parse(
-      JSON.stringify(_this.origPlaces)
-    );
+    _this.origPlacesSortedByState = JSON.parse(JSON.stringify(_this.origPlaces));
     _this.quantityPlaces = _this.origPlaces;
 
     _this.sortPlacesByState();
@@ -666,54 +632,48 @@ window.storeFinder = {
     });
 
     // Quando seleciona o estado
-    document
-      .querySelector('[data-select-states]')
-      .addEventListener('change', (e) => {
-        e.preventDefault();
+    document.querySelector('[data-select-states]').addEventListener('change', (e) => {
+      e.preventDefault();
 
-        const state = e.target.value;
+      const state = e.target.value;
 
-        if (state == 'all') {
-          _this.renderPlacesByState('all');
-        } else {
-          _this.renderPlacesByState({ state: state });
-        }
-      });
+      if (state == 'all') {
+        _this.renderPlacesByState('all');
+      } else {
+        _this.renderPlacesByState({ state: state });
+      }
+    });
 
     // Quando usa geolocalização
-    document
-      .querySelector('[data-geolocation]')
-      .addEventListener('click', (e) => {
-        e.preventDefault();
+    document.querySelector('[data-geolocation]').addEventListener('click', (e) => {
+      e.preventDefault();
 
-        const getLocation = () => {
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(getPosition);
-          } else {
-            x.innerHTML = 'Geolocation is not supported by this browser.';
-          }
-        };
+      const getLocation = () => {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(getPosition);
+        } else {
+          x.innerHTML = 'Geolocation is not supported by this browser.';
+        }
+      };
 
-        const getPosition = (position) => {
-          _this.findPlaceLocation(position);
-        };
+      const getPosition = (position) => {
+        _this.findPlaceLocation(position);
+      };
 
-        getLocation();
-      });
+      getLocation();
+    });
 
     // Lida com a abertura e fechamento da lista e do mapa no mobile
-    document
-      .querySelector('[data-open-list]')
-      .addEventListener('click', (e) => {
-        e.preventDefault();
+    document.querySelector('[data-open-list]').addEventListener('click', (e) => {
+      e.preventDefault();
 
-        if (!listWrapper.classList.contains('open')) {
-          listWrapper.classList.add('open');
-        }
-        if (mapWrapper.classList.contains('open')) {
-          mapWrapper.classList.remove('open');
-        }
-      });
+      if (!listWrapper.classList.contains('open')) {
+        listWrapper.classList.add('open');
+      }
+      if (mapWrapper.classList.contains('open')) {
+        mapWrapper.classList.remove('open');
+      }
+    });
 
     document.querySelector('[data-open-map]').addEventListener('click', (e) => {
       e.preventDefault();

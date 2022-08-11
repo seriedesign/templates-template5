@@ -1,0 +1,25 @@
+<form action="/lista_de_espera" class="notify-when-arrives" data-form-notify method="post">
+  <div class="form-wrapper">
+    <input type="hidden" name="key" value="{{ current_shop.subdomain }}-avise-me">
+    <input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
+    <input type="hidden" name="nome" value="{{ product.name }}">
+    <input type="hidden" name="url" value="{{ product.url }}">
+    <input type="hidden" name="referencia" value="{{ product.reference }}">
+
+    <label class="notify-title" for="email-notify-when-arrives">Avise-me quando chegar</label>
+
+    <div class="field">
+      <input class="input" id="email-notify-when-arrives" name="email" placeholder="seu email" required type="email">
+      <button aria-label="Enviar e-mail para receber o aviso de disponível" class="action button-default -outlined" type="submit">Enviar</button>
+    </div>
+
+    <div class="msg-response">
+      <div class="msg-error">
+        Problema ao enviar, tente novamente.
+      </div>
+      <div class="msg-success">
+        Você receberá um e-mail quando o produto estiver disponível
+      </div>
+    </div>
+  </div>
+</form>
