@@ -24,7 +24,8 @@ const Store = {
         const response = await fetch(urlAdd, {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
+            'Accept': 'application/json, text/javascript, */*; q=0.0',
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           },
           body: formData,
         });

@@ -36,8 +36,8 @@
             {% endcapture %}
 
             <img class="{{ lazy | default: 'lazy' }}" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
-            <div class="skeleton"></div>
           {% endfor %}
+          <div class="skeleton"></div>
         </figure>
       {% else %}
         <figure class="image -square">

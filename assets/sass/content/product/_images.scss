@@ -85,10 +85,8 @@
       transition: var(--transition);
     }
 
-    &.swiper-slide-thumb-active {
-      &:after {
-        opacity: 1;
-      }
+    &.-selected:after {
+      opacity: 1
     }
 
     .image.-custom::after {

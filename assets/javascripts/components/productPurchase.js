@@ -370,47 +370,40 @@ const ProductPurchase = {
     if (currentProduct.closest('[data-product-box]') == null) return;
 
     if (sliders.length > 0) {
-      // Lida com imagens da galeria principal
-      const imagesMainSlider = currentProduct
-        .closest('[data-product-box]')
-        .querySelectorAll('.item-image');
+
+      const allImages = [
+        ...currentProduct.closest('[data-product-box]').querySelectorAll('.item-image'),
+        ...currentProduct.closest('[data-product-box]').querySelectorAll('.image-thumb')
+      ];
 
       // add and remove hidden class
-      imagesMainSlider.forEach((image) => {
+      allImages.forEach((image) => {
         if (!image.classList.contains('image-without-sku')) {
+          image.classList.add('-inactive');
           const imageSkus = image.getAttribute('data-skus-image');
+          const arrSkus = imageSkus.split(',');
+          let hasChanged = false;
 
           // Mostra as imagens que contém o sku
-          if (imageSkus.includes(sku)) {
-            image.classList.remove('-inactive');
-            image.classList.add('-active');
-          } else {
-            image.classList.remove('-active');
+          for (const arrSku of arrSkus) {
+            if (arrSku != '' && arrSku === sku) {
+              image.classList.remove('-inactive');
+              image.classList.add('-active');
+              hasChanged = true;
+              break;
+            }
+          }
+
+          if (!hasChanged) {
             image.classList.add('-inactive');
+            image.classList.remove('-active')
           }
         }
       });
 
-      // Lida com imagens da galeria de thumbs
-      const imagesThumbSlider = currentProduct
-        .closest('[data-product-box]')
-        .querySelectorAll('.image-thumb');
-
-      // add and remove hidden class
-      imagesThumbSlider.forEach((image) => {
-        if (!image.classList.contains('image-without-sku')) {
-          const imageSkus = image.getAttribute('data-skus-image');
-
-          // Mostra as imagens que contém o sku
-          if (imageSkus.includes(sku)) {
-            image.classList.remove('-inactive');
-            image.classList.add('-active');
-          } else {
-            image.classList.remove('-active');
-            image.classList.add('-inactive');
-          }
-        }
-      });
+      const thumbs = currentProduct.closest('[data-product-box]').querySelectorAll('.image-thumb');
+      thumbs.forEach(thumb => thumb.classList.remove('-selected'))
+      currentProduct.closest('[data-product-box]').querySelector('.image-thumb.-active').classList.add('-selected')
 
       // atualiza sliders
       sliders[0].update();
@@ -469,6 +462,7 @@ const ProductPurchase = {
 
           if (availableVariants.length > 0) {
             attribute.classList.add('-available');
+            ProductPurchase.slideToImage(availableVariants[0].sku, currentProduct)
           } else {
             // O produto não tem variantes disponíveis
             attribute.classList.add('-unavailable');
@@ -477,9 +471,11 @@ const ProductPurchase = {
 
         // Marca os atributos da primeira variante disponível,
         //com base na ordem que os atributos se apresentam na tela
+        let hasFirstAvailable = false;
         for (const attribute of attrToCheck.options) {
           if (attribute.classList.contains('-available')) {
             attribute.click();
+            hasFirstAvailable = true;
 
             if (attrToCheck.index == 'property1') {
               for (const attr2 of allAttr2) {
@@ -507,6 +503,20 @@ const ProductPurchase = {
             }
 
             break;
+          }
+        }
+
+        // Quando não há nenhuma first variant com estoque, marca a primeira
+        //opção indisponível, para exibir como indisponível
+        if (!hasFirstAvailable) {
+          attrToCheck.options[0].click();
+          if (attrToCheck.index == 'property1') {
+            if (allAttr2.length > 0) allAttr2[0].click();
+            if (allAttr3.length > 0) allAttr3[0].click();
+          }
+
+          if (attrToCheck.index == 'property2') {
+            if (allAttr3.length > 0) allAttr3[0].click()
           }
         }
       }

@@ -119,6 +119,10 @@ const Product = {
           }
         }
 
+        const allThumbs = document.querySelectorAll('[data-image-thumb]');
+        allThumbs.forEach(thumb => thumb.classList.remove('-selected'))
+        element.classList.add('-selected');
+        
         gallery.slideTo(slideIndex);
       }
     });
