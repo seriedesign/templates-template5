@@ -380,8 +380,9 @@ const ProductPurchase = {
       allImages.forEach((image) => {
         if (!image.classList.contains('image-without-sku')) {
           image.classList.add('-inactive');
+          let arrSkus = [];
           const imageSkus = image.getAttribute('data-skus-image');
-          const arrSkus = imageSkus.split(',');
+          if (imageSkus != null && imageSkus != '') arrSkus = imageSkus.split(',');
           let hasChanged = false;
 
           // Mostra as imagens que contém o sku
@@ -401,9 +402,11 @@ const ProductPurchase = {
         }
       });
 
-      const thumbs = currentProduct.closest('[data-product-box]').querySelectorAll('.image-thumb');
+      // Ajusta a classe selected das thumbs, para efeitos visuais de imagem selecionada
+      const thumbs = [...currentProduct.closest('[data-product-box]').querySelectorAll('.image-thumb')]
+      const firstThumbActive = currentProduct.closest('[data-product-box]').querySelector('.image-thumb.-active')
       thumbs.forEach(thumb => thumb.classList.remove('-selected'))
-      currentProduct.closest('[data-product-box]').querySelector('.image-thumb.-active').classList.add('-selected')
+      if (firstThumbActive) firstThumbActive.classList.add('-selected')
 
       // atualiza sliders
       sliders[0].update();

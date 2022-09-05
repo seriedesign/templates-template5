@@ -24,7 +24,7 @@
       <div class="quantity-selector">
         <label class="quantity" for="quantity">
           <button aria-label="Diminuir quantidade de itens" class="control -minus" data-qtd-minus type="button">&minus;</button>
-          <input class="input" data-available-quantity name="quantity" readonly type="number" value="1"/>
+          <input class="input" data-available-quantity="{{ product.variants[0].quantity }}" name="quantity" readonly type="number" value="1"/>
           <button aria-label="Aumentar quantidade de itens" class="control -plus" data-qtd-plus type="button">&plus;</button>
         </label>
       </div>
