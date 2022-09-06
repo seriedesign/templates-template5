@@ -22,6 +22,7 @@ export default function setCarousel() {
         //lazy load
         preloadImages: false,
         lazy: {
+          checkInView: true,
           loadPrevNext: true,
           loadOnTransitionStart: true,
           loadPrevNextAmount: 1,

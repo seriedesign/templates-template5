@@ -30,7 +30,7 @@
 {% comment %} Se o produto ainda não tem imagem coloca imagem padrão {% endcomment %}
 {% if html_product_images == blank and html_product_videos == blank %}
   {% capture html_product_images %}
-    <div class="item-image swiper-slide" data-image>
+    <div class="item-image swiper-slide image-without-sku" data-image>
       <figure class="image -custom">
         <img class="lazy" alt="{{ product.name }}" data-src="{{ 'placeholder.png' | image_path }}"/>
         <div class="skeleton"></div>
@@ -39,7 +39,7 @@
   {% endcapture %}
 
   {% capture html_thumb %}
-    <div class="item-thumb swiper-slide" data-image-thumb>
+    <div class="item-thumb swiper-slide image-without-sku" data-image-thumb>
       <figure class="image -custom">
         <img class="swiper-lazy" data-src="{{ 'placeholder.png' | image_path }}" alt="{{ product.name }}"/>
         <div class="skeleton"></div>

@@ -63,27 +63,6 @@
     {{ content_for_body }}
 
     <script src="{{ 'main.js' | javascript_path }}"></script>
-    <script>
-      window.lazyLoadOptions = {
-        elements_selector: ".lazy",
-        threshold: 400,
-        callback_loaded: (el) => {
-          const element = el.closest('.MagicZoom');
-          if (element && element.id) {
-            MagicZoom && MagicZoom.refresh(element.id);
-          }
-        },
-      };
-
-      window.addEventListener(
-        "LazyLoad::Initialized",
-        function (event) {
-          window.lazyLoadInstance = event.detail.instance;
-        },
-        { passive: true }
-      );
-    </script>
-
     <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
   </body>
 </html>

@@ -7,9 +7,19 @@ Swiper.use([Navigation, Pagination, Lazy]);
 
 const Home = {
   setFullbanner: () => {
-    const fullbanner = document.querySelectorAll('[data-fullbanner]');
+    const fullbanners = document.querySelectorAll('[data-fullbanner]');
 
-    fullbanner.forEach((section) => {
+    let resolution = 'desktop';
+    if (window.innerWidth > 767) resolution = 'mobile'
+
+    // Remove o fullbanner que não é da resolução do dispositivo
+    fullbanners.forEach(fullbanner => {
+      if (fullbanner.classList.contains(`-${resolution}`)) {
+        fullbanner.parentElement.removeChild(fullbanner)
+      }
+    })
+
+    fullbanners.forEach((section) => {
       const carousel = section.querySelector('.swiper');
       const pagination = section.querySelector('.swiper-pagination');
       const next = section.querySelector('.swiper-button-next');
@@ -45,6 +55,7 @@ const Home = {
       preloadImages: false,
       speed: 1000,
       lazy: {
+        checkInView: true,
         loadPrevNext: true,
         loadOnTransitionStart: true,
         loadPrevNextAmount: 4,

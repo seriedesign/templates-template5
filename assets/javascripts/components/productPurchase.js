@@ -16,9 +16,9 @@ const ProductPurchase = {
 
     // Busca todos os atributos do produto
     const attributes = {
-      attr1: currentProduct.querySelectorAll('[data-attribute-index="1"]'),
-      attr2: currentProduct.querySelectorAll('[data-attribute-index="2"]'),
-      attr3: currentProduct.querySelectorAll('[data-attribute-index="3"]'),
+      attr1: [...currentProduct.querySelectorAll('[data-attribute-index="1"]')],
+      attr2: [...currentProduct.querySelectorAll('[data-attribute-index="2"]')],
+      attr3: [...currentProduct.querySelectorAll('[data-attribute-index="3"]')],
     };
 
     // Busca os atuais atributos selecionados

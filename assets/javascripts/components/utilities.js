@@ -50,7 +50,7 @@ export function urlencodeFormData(formData) {
 }
 
 // ===============================================================
-// GET ELEMENT INDEX
+// SLIDE TOGGLE
 // ===============================================================
 export function slideToggle(contentWrapper, content, duration = 500) {
   let initialHeight = window.getComputedStyle(contentWrapper).height;
@@ -63,7 +63,7 @@ export function slideToggle(contentWrapper, content, duration = 500) {
 }
 
 // ===============================================================
-// SLIDE TOGGLE
+// SLIDE UP
 // ===============================================================
 export function slideUp(contentWrapper, duration = 500) {
   contentWrapper.style.height = '0px';
@@ -71,7 +71,7 @@ export function slideUp(contentWrapper, duration = 500) {
 }
 
 // ===============================================================
-// SLIDE TOGGLE
+// SLIDE DOWN
 // ===============================================================
 export function slideDown(contentWrapper, content, duration = 500) {
   let innerHeight = content.clientHeight;
@@ -83,7 +83,6 @@ export function slideDown(contentWrapper, content, duration = 500) {
 // ===============================================================
 // UPDATE DISCOUNT IN PRODUCT BLOCK
 // ===============================================================
-
 export function updatePriceBlock() {
   const priceEls = document.querySelectorAll('[data-init-price]');
 

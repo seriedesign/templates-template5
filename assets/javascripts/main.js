@@ -9,6 +9,28 @@ import { setNewsletterPopup } from './components/vndaComponents.js';
 
 const page = document.querySelector('body').getAttribute('data-page');
 
+let threshold = 400;
+if (window.innerWidth < 768) threshold = 250
+
+window.lazyLoadOptions = {
+  elements_selector: ".lazy",
+  threshold,
+  callback_loaded: (el) => {
+    const element = el.closest('.MagicZoom');
+    if (element && element.id) {
+      MagicZoom && MagicZoom.refresh(element.id);
+    }
+  },
+};
+
+window.addEventListener(
+  "LazyLoad::Initialized",
+  function (event) {
+    window.lazyLoadInstance = event.detail.instance;
+  },
+  { passive: true }
+);
+
 // ==========================================
 // Inicialização
 // ==========================================
