@@ -1,9 +1,0 @@
-{% head %}
-<link href="/pages/institucional/custom.css" inline rel="stylesheet" type="text/css">
-{% endhead %}
-
-{% assign position_primary_full = 'banner-principal-' | append: page.slug %}
-{% assign position_primary_text = 'banner-conteudo-' | append: page.slug %}
-
-{% render 'partials/institucional/components/page_fullbanner', page: page, position: position_primary_full, background: false, type: '-custom' %}
-{% render 'partials/institucional/components/content', page: page, position: position_primary_text %}

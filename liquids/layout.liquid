@@ -39,7 +39,7 @@
 
   <body class="{{ template_class }}" data-page="{{ template }}">
     <div class="wrapper" id="wrapper">
-      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, img_logo: img_logo %}
+      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, img_logo: img_logo, mobile: mobile %}
 
       <main>
         {{ yield }}

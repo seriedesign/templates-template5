@@ -43,10 +43,11 @@ window.addEventListener('DOMContentLoaded', () => {
   CartDrawer.init();
   Header.init();
   Footer.init();
-  MenuMobile.init();
   Popup.init();
   ProductPurchase.init();
   Webforms.init();
+
+  if (window.innerWidth < 992) MenuMobile.init()
 
   setNewsletterPopup();
 

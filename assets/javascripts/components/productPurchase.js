@@ -9,9 +9,7 @@ const ProductPurchase = {
   // Verifica as combinações possíveis entre os atributos, com base no atributo que foi clicado
   checkCombinations: function (currentProduct, selectedAttribute) {
     const productId = currentProduct.getAttribute('data-product-id');
-    const selectedAttr = Number(
-      selectedAttribute.getAttribute('data-attribute-index')
-    );
+    const selectedAttr = Number(selectedAttribute.getAttribute('data-attribute-index'));
     const variants = ProductPurchase.productVariants[`${productId}`];
 
     // Busca todos os atributos do produto
@@ -23,15 +21,9 @@ const ProductPurchase = {
 
     // Busca os atuais atributos selecionados
     const selectedAttributes = {
-      attr1: currentProduct.querySelector(
-        '[data-attribute="1"] input:checked + label'
-      ),
-      attr2: currentProduct.querySelector(
-        '[data-attribute="2"] input:checked + label'
-      ),
-      attr3: currentProduct.querySelector(
-        '[data-attribute="3"] input:checked + label'
-      ),
+      attr1: currentProduct.querySelector('[data-attribute="1"] input:checked + label'),
+      attr2: currentProduct.querySelector('[data-attribute="2"] input:checked + label'),
+      attr3: currentProduct.querySelector('[data-attribute="3"] input:checked + label'),
     };
 
     // Altera o selected para o atributo que foi clicado
@@ -41,30 +33,12 @@ const ProductPurchase = {
     // Ao clicar em uma opção de attr1, atualiza os attrs 2 e 3
     switch (selectedAttr) {
       case 1:
-        ProductPurchase.markAttributes(
-          [...attributes.attr2],
-          2,
-          variants,
-          selectedAttributes,
-          currentProduct
-        );
-        ProductPurchase.markAttributes(
-          [...attributes.attr3],
-          3,
-          variants,
-          selectedAttributes,
-          currentProduct
-        );
+        ProductPurchase.markAttributes([...attributes.attr2], 2, variants, selectedAttributes, currentProduct);
+        ProductPurchase.markAttributes([...attributes.attr3], 3, variants, selectedAttributes, currentProduct);
         break;
 
       case 2:
-        ProductPurchase.markAttributes(
-          [...attributes.attr3],
-          3,
-          variants,
-          selectedAttributes,
-          currentProduct
-        );
+        ProductPurchase.markAttributes([...attributes.attr3], 3, variants, selectedAttributes, currentProduct);
         break;
 
       case 3:
@@ -73,13 +47,7 @@ const ProductPurchase = {
   },
 
   // Marca os atributos como disponiveis/indisponiveis com base nas combinações do checkCombinations
-  markAttributes: function (
-    attributes,
-    index,
-    variants,
-    selectedAttributes,
-    currentProduct
-  ) {
+  markAttributes: function (attributes, index, variants, selectedAttributes, currentProduct) {
     if (attributes != null && attributes.length > 0) {
       // Remove os atributos já selecionados que não devem ser analizados,
       // com base no index do atributo que está sendo analizado. Usado para filtrar
@@ -120,24 +88,22 @@ const ProductPurchase = {
           if (attrsToCheck.attr2 == null) validAttr2 = true;
           if (attrsToCheck.attr3 == null) validAttr3 = true;
 
+          if (properties.property1 == null) validAttr1 = true;
+          if (properties.property2 == null) validAttr2 = true;
+          if (properties.property3 == null) validAttr3 = true;
+
           if (validAttr1 == false) {
-            const valueToCheck = attrsToCheck.attr1.getAttribute(
-              'data-attribute-value'
-            );
+            const valueToCheck = attrsToCheck.attr1.getAttribute('data-attribute-value');
             if (properties.property1.value == valueToCheck) validAttr1 = true;
           }
 
           if (validAttr2 == false) {
-            const valueToCheck = attrsToCheck.attr2.getAttribute(
-              'data-attribute-value'
-            );
+            const valueToCheck = attrsToCheck.attr2.getAttribute('data-attribute-value');
             if (properties.property2.value == valueToCheck) validAttr2 = true;
           }
 
           if (validAttr3 == false) {
-            const valueToCheck = attrsToCheck.attr3.getAttribute(
-              'data-attribute-value'
-            );
+            const valueToCheck = attrsToCheck.attr3.getAttribute('data-attribute-value');
             if (properties.property3.value == valueToCheck) validAttr3 = true;
           }
 
@@ -151,30 +117,32 @@ const ProductPurchase = {
         if (validVariants.length > 0) {
           // Encontrou variantes, marca como disponível/indisponível com base nas variantes
           validVariants.forEach((variant) => {
-            if (variant.properties[property].value == value) {
-              variant.available == false
-                ? (available = false)
-                : (available = true);
+            if (variant.properties[property]) {
+              if (variant.properties[property].value == value) {
+                (variant.available == false)
+                  ? available = false
+                  : available = true;
+              }
+            } else {
+              available = false
             }
+            
           });
 
           available
             ? attr.classList.add('-available')
             : attr.classList.add('-unavailable');
+
         } else if (validVariants.length === 0) {
           // Não encontrou nenhuma variante, então desabilita a opção.
           // Se esta opção estava selecionada, clica na primeira opção disponível entre os demais
           attr.classList.add('-disabled');
           const value = attr.getAttribute('data-attribute-value');
-          const input = currentProduct.querySelector(
-            `[data-attribute="${index}"] input[value="${value}"]`
-          );
+          const input = currentProduct.querySelector(`[data-attribute="${index}"] input[value="${value}"]`);
           if (input.checked) {
             input.checked = false;
             setTimeout(() => {
-              const firstAvailable = currentProduct.querySelector(
-                `label[data-attribute-index="${index}"]:not(.-disabled)`
-              );
+              const firstAvailable = currentProduct.querySelector(`label[data-attribute-index="${index}"]:not(.-disabled)`);
               if (firstAvailable) firstAvailable.click();
             }, 50);
           }
@@ -240,22 +208,13 @@ const ProductPurchase = {
         currentProduct.querySelector('[name="quantity"]').value = 1;
 
         // Remove a mensagem de quantidade máxima quando altera a variante
-        if (
-          currentProduct
-            .querySelector('.msg-response .msg-error')
-            .classList.contains('-visible')
-        ) {
-          currentProduct.querySelector('.msg-response .msg-error').innerHTML =
-            '';
-          currentProduct
-            .querySelector('.msg-response .msg-error')
-            .classList.remove('-visible');
+        if (currentProduct.querySelector('.msg-response .msg-error').classList.contains('-visible')) {
+          currentProduct.querySelector('.msg-response .msg-error').innerHTML = '';
+          currentProduct.querySelector('.msg-response .msg-error').classList.remove('-visible');
         }
 
         // Configura a quantidade máxima do input conforme a variante selecionada
-        currentProduct
-          .querySelector('[name="quantity"]')
-          .setAttribute('data-available-quantity', variant.quantity);
+        currentProduct.querySelector('[name="quantity"]').setAttribute('data-available-quantity', variant.quantity);
 
         // Atualiza as imagens do produto no carrossel de imagens
         ProductPurchase.slideToImage(variant.sku, currentProduct);
@@ -356,9 +315,7 @@ const ProductPurchase = {
       productMainContainer.setAttribute('data-price', variant.price);
       productMainContainer.setAttribute('data-sale-price', variant.sale_price);
       productMainContainer.setAttribute('data-available', variant.available);
-      productMainContainer.dispatchEvent(
-        new Event('vnda:group-shop-price-update')
-      );
+      productMainContainer.dispatchEvent(new Event('vnda:group-shop-price-update'));
     }
   },
 
@@ -423,21 +380,9 @@ const ProductPurchase = {
     const productId = currentProduct.getAttribute('data-product-id');
 
     if (ProductPurchase.productVariants[`${productId}`]) {
-      const allAttr1 = [
-        ...currentProduct.querySelectorAll(
-          '[data-attribute="1"] [data-attribute-value]'
-        ),
-      ];
-      const allAttr2 = [
-        ...currentProduct.querySelectorAll(
-          '[data-attribute="2"] [data-attribute-value]'
-        ),
-      ];
-      const allAttr3 = [
-        ...currentProduct.querySelectorAll(
-          '[data-attribute="3"] [data-attribute-value]'
-        ),
-      ];
+      const allAttr1 = [...currentProduct.querySelectorAll('[data-attribute="1"] [data-attribute-value]')];
+      const allAttr2 = [...currentProduct.querySelectorAll('[data-attribute="2"] [data-attribute-value]')];
+      const allAttr3 = [...currentProduct.querySelectorAll('[data-attribute="3"] [data-attribute-value]')];
 
       // Prepara para caso o atributo 1 não esteja em uso, scout por outros
       let attrToCheck = { index: false, options: [] };
@@ -453,9 +398,7 @@ const ProductPurchase = {
         for (let index = 0; index < attrToCheck.options.length; index++) {
           const attribute = attrToCheck.options[index];
           const value = attribute.getAttribute('data-attribute-value');
-          const availableVariants = ProductPurchase.productVariants[
-            `${productId}`
-          ].filter((variant) => {
+          const availableVariants = ProductPurchase.productVariants[`${productId}`].filter((variant) => {
             if (
               variant.properties[attrToCheck.index].value == value &&
               variant.available
@@ -707,9 +650,7 @@ const ProductPurchase = {
     if (products.length > 0)
       products.forEach((product) => {
         if (product.getAttribute('data-processed') == 'false') {
-          const attrOptions = product.querySelectorAll(
-            '[data-attribute-value]'
-          );
+          const attrOptions = product.querySelectorAll('[data-attribute-value]');
           const attrInputs = product.querySelectorAll('input');
 
           // Remarca demais atributos ao clicar em uma opção
@@ -732,9 +673,7 @@ const ProductPurchase = {
           product.setAttribute('data-processed', true);
 
           // Abre o popup de compra rápida, retirar ou comentar caso não for utilizado
-          const openPopupPurchaseButton = product.parentElement.querySelector(
-            '[data-open-popup-purchase]'
-          );
+          const openPopupPurchaseButton = product.parentElement.querySelector('[data-open-popup-purchase]');
           if (openPopupPurchaseButton != null) {
             openPopupPurchaseButton.addEventListener('click', () => {
               ProductPurchase.popupPurchase.open(product.parentElement);

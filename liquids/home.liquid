@@ -1,21 +1,25 @@
 {% head %}
-{% if tag != blank %}
-  <meta property="og:description" content="{{ tag.description }}">
-  <meta property="og:image" content="{{ tag.image_url }}"/>
-  <meta property="og:url" content="{{ home_url }}"/>
-  <meta name="description" content="{{ tag.description }}">
-  <meta name="image" content="{{ tag.image_url }}"/>
-  <meta meta="url" content="{{ home_url }}"/>
+  {% if tag != blank %}
+    <meta property="og:description" content="{{ tag.description }}">
+    <meta property="og:image" content="{{ tag.image_url }}"/>
+    <meta property="og:url" content="{{ home_url }}"/>
+    <meta name="description" content="{{ tag.description }}">
+    <meta name="image" content="{{ tag.image_url }}"/>
+    <meta meta="url" content="{{ home_url }}"/>
 
-  <title>{{ tag.title }}</title>
-{% endif %}
+    <title>{{ tag.title }}</title>
+  {% endif %}
 
-<link href="pages/home_above.css" inline rel="stylesheet" type="text/css">
-<link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+  <link href="pages/home_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
-{% render 'partials/content/home/fullbanner', position: 'home-banner-principal', resolution: '-desktop', aux: '-principal' %}
-{% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', resolution: '-mobile', aux: '-principal' %}
+{% if mobile %}
+  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', resolution: '-mobile', aux: '-principal' %}
+{% else %}
+  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', resolution: '-desktop', aux: '-principal' %}
+{% endif %}
+
 {% render 'partials/content/home/icons', position: 'home-banner-icones' %}
 {% render 'partials/components/carousel', tag_name: 'home-produtos-superior' %}
 {% render 'partials/content/home/categories', position: 'home-banner-categorias', limit: 2 %}
