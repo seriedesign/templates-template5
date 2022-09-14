@@ -1,36 +1,9 @@
-{% assign position = page.slug | append: '-institucional' %}
-{% load_banners position: position %} 
+{% head %}
+<link href="/pages/institucional/custom.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
 
-<div class="page-custom">
-  {% if loaded_banners.size > 0 %}
-    {% for banner in loaded_banners %} 
-      {% if banner.description == blank and banner.file_url %}
-        {% render "partials/pages/partials/fullbanner",
-          banner: banner,
-          disable_background: forloop.first,
-        %}
-      {% elsif banner.file_url %}
-        {% render "partials/home/highlight",
-          banner: banner
-        %}
-      {% else %}
-        {% if banner.title %}
-          <section>
-            <h2>
-              {{ banner.subtitle }}
-            </h2>
-            {{ banner.description }}
-          </section>
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-  {% else %}
-    <h1>
-      {{ page.title }}
-    </h1>
-  {% endif %}
+{% assign position_primary_full = page.slug | append: '-banner-principal' %}
+{% assign position_primary_text = page.slug | append: '-banner-conteudo' %}
 
-  <section> 
-    {{ page.body }}
-  </section>
-</div>
+{% render 'partials/pages/components/page_fullbanner', page: page, position: position_primary_full, background: false, type: '-custom' %}
+{% render 'partials/pages/components/content', page: page, position: position_primary_text %}

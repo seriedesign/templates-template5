@@ -1,59 +1,79 @@
+@import "../base/mixins";
+
 .footer {
+  background-color: var(--highlight-1);
+  color: var(--white);
+  font-weight: normal;
   position: relative;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
 
-  background-color: $color-accent;
-  color: $white;
-
-  >.content {
+  > .content {
     display: grid;
     grid-gap: 1rem;
     padding-left: 5%;
     padding-right: 5%;
+
     grid-template-areas:
-    'banner newsletter newsletter '
-    'social social social'
-    'paragraph categories categories'
-    'payment payment payment'
-    'signature signature signature';
+      "banner"
+      "newsletter"
+      "social"
+      "paragraph"
+      "categories"
+      "payment"
+      "signature";
 
-    grid-template-rows: 0.8fr 0.5fr 1fr 0.5fr 0fr;
-    grid-template-columns: 0.8fr 2.2fr;
+    grid-template-rows: 0fr 0.8fr 0.3fr 0.5fr auto 0.3fr 0fr;
+    grid-template-columns: 1fr;
 
-    @include media("xs") {
+    @include media("sm") {
       grid-template-areas:
-      'newsletter banner'
-      'social social'
-      'paragraph paragraph'
-      'categories categories'
-      'payment payment'
-      'signature signature';
+        "newsletter newsletter"
+        "social social"
+        "paragraph paragraph"
+        "categories categories"
+        "payment payment"
+        "signature signature";
 
       grid-template-rows: 1fr 0.5fr 0.5fr auto 0.5fr 0fr;
       grid-template-columns: 1.5fr 0.5fr;
     }
 
-    @include media("xs") {
+    @include media("md") {
       grid-template-areas:
-      'banner'
-      'newsletter'
-      'social'
-      'paragraph'
-      'categories'
-      'payment'
-      'signature';
+        "banner newsletter newsletter "
+        "social social social"
+        "paragraph categories categories"
+        "payment payment payment"
+        "signature signature signature";
 
-      grid-template-rows: 0fr 0.8fr 0.3fr 0.5fr auto 0.3fr 0fr;
-      grid-template-columns: 1fr;
+      grid-template-rows: 0.8fr 0.5fr 1fr 0.5fr 0fr;
+      grid-template-columns: 0.8fr 2.2fr;
     }
 
-    @import "../components/footer/banner";
-    @import "../components/footer/newsletter";
-    @import "../components/footer/social";
-    @import "../components/footer/paragraph";
-    @import "../components/footer/categories";
-    @import "../components/footer/payment";
-    @import "../components/footer/signature";
+    > .main-banner {
+      grid-area: banner;
+      left: auto;
+      position: absolute;
+      top: -2rem;
+      right: 2rem;
+      width: fit-content;
+
+      @include media("sm") {
+        left: 5%;
+        top: -3rem;
+        margin: 0;
+      }
+    }
+
+    > .main-banner .image {
+      height: 12rem;
+      width: 12rem;
+    }
+
+    @import "../content/footer/newsletter";
+    @import "../content/footer/social";
+    @import "../content/footer/paragraph";
+    @import "../content/footer/categories";
+    @import "../content/footer/payment";
+    @import "../content/footer/signature";
   }
 }

@@ -1,49 +1,87 @@
-@import "../base/variables";
 @import "../base/mixins";
 
 .page-login {
   .login-header {
-    padding-top: 2.857rem;
+    padding-top: 6rem;
     text-align: center;
+
+    .title {
+      font-size: 2.8rem;
+    }
   }
 
-  .login-body{
-    padding-bottom: 3rem;
+  .login-body {
+    padding-bottom: 6rem;
   }
 
-  @include media("sm") {
-    .title-login {
-      font-size: 1.714rem;
+  #component-login-static-root {
+    //wrapper do input
+    .cmp-login-mb-6 {
+      margin-bottom: 1rem;
     }
-  }
-  input{
-    border: 1px solid transparent;
-    box-shadow: 0 0 20px #00000017;
-    &:focus{
-      border: 1px solid $black;
-      box-shadow: 0 0 20px #00000017;
+
+    // fonte do label antes de preencher input
+    .cmp-login-text-gray-400 {
+      font-size: 1.5rem;
     }
-  }
-  label{
-    padding: 10px;
-  }
-  button.cmp-login-block{
-    background: $black;
-    color: $white;
-    &:hover{
-      background: $color-accent;
-      color: $white;
+
+    // fonte do label depois de preencher input
+    .cmp-login-text-xs {
+      font-size: 1.2rem;
     }
-  }
-  .cmp-login-w-4\/5{
-    @include media('xs'){
+
+    .cmp-login-text-sm {
+      font-size: 1.2rem;
+    }
+
+    // fonte do label quando o input está focus
+    input:focus + label {
+      font-size: 1.3rem;
+    }
+
+    input {
+      border: 1px solid var(--highlight-2);
+      height: 5rem;
+      font-size: 1.3rem;
+      padding-top: 2.2rem;
+    }
+
+    input:focus {
+      padding-top: 2.5rem;
+      font-size: 1.4rem;
+      outline-color: var(--highlight-1);
+    }
+
+    button.cmp-login-block {
+      @extend %button-default;
+
+      margin-top: 3rem;
+      height: 4.8rem;
+    }
+
+    // tamanho do container do componente
+    .cmp-login-w-4\/5 {
       width: 100%;
+
+      @include media("xlg") {
+        width: 80%;
+      }
     }
-  }
-  .cmp-login-mb-6{
-    margin-bottom: 1rem;
-  }
-  .cmp-login-gap-4{
-    gap: 1rem
+
+    // retira o fundo das divs de login e cadastro
+    .cmp-login-bg-gray-50 {
+      background-color: transparent;
+    }
+
+    // tamanho e cor do botão de esqueci a senha e voltar
+    button[type="button"] {
+      font-size: 1.3rem;
+      color: var(--highlight-2);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--font-color-base);
+      }
+    }
   }
 }

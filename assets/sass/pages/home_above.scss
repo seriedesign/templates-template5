@@ -1,10 +1,5 @@
-@import "../base/variables", 
-        "../base/mixins";
+@import "../base/mixins";
 
-.page-home {
-  main {
-    @import "../components/home/rotative", 
-            "../components/home/hightlights/item",
-            "../components/home/hightlights";
-  }
-}
+@import "../content/home/fullbanner";
+@import "../content/home/icons";
+@import "../components/carousel";

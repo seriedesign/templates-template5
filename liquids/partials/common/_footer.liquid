@@ -1,11 +1,11 @@
 <footer class="footer">
   <div class="content">
-    {% render "partials/footer/banner" %}
-    {% render "partials/footer/newsletter", current_shop: current_shop %}
-    {% render "partials/footer/social", current_shop: current_shop %}
-    {% render "partials/footer/paragraph" %}
-    {% render "partials/footer/categories" %}
-    {% render "partials/footer/payment" %}
-    {% render "partials/footer/signature" %}
+    {% render "partials/content/footer/banner", section: 'main-banner' position: 'rodape-logo-principal', type: '-square', limit: 1 %}
+    {% render "partials/content/footer/newsletter", current_shop: current_shop %}
+    {% render "partials/content/footer/social", position: 'rodape-logo-secundario', current_shop: current_shop, home_url: home_url %}
+    {% render "partials/content/footer/paragraph" %}
+    {% render "partials/content/footer/categories" %}
+    {% render "partials/content/footer/payment" %}
+    {% render "partials/content/footer/signature" %}
   </div>
 </footer>

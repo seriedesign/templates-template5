@@ -1,43 +1,7 @@
-@import "../base/variables", 
-        "../base/mixins";
+@import "../base/mixins";
 
-.page-home {
-  main {
-    .container > div {
-      margin-bottom: 30px;
-    }
-
-    @import "../components/home/icons",
-            "../components/home/categories", 
-            "../components/home/categories/item",
-            "../components/products/carousel", 
-            "../components/products/grid";
-
-    .texto-seo{
-      margin-bottom: 8.4rem;
-      text-align: center;
-      h2 {
-        font-size: 1.5rem;
-        color: $color-accent;
-        margin-bottom: 1.25rem;
-        font-weight: 700;
-      }
-      .arrow {
-        display: flex;
-        align-items: center;
-        font-size: 14px;
-        text-align: center;
-        justify-content: center;
-        text-transform: uppercase;
-        margin-top: 20px;
-        color: $darkgray;
-
-        svg{
-          width: 10px;
-          height: 10px;
-          margin-left: 10px;
-        }
-      }
-    }
-  }
-}
+@import "../content/home/seo";
+@import "../content/home/grid_products";
+@import "../content/home/categories";
+@import "../content/home/hightlights";
+@import "../content/home/instagram";

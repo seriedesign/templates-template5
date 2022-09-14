@@ -1,9 +1,9 @@
-import { setLogin } from "../components/vndaComponents";
+import { setLogin } from '../components/vndaComponents';
 
-const login = {
+const Login = {
   init: function () {
     setLogin();
   },
 };
 
-export default login;
+export default Login;

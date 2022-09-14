@@ -4,15 +4,40 @@
 {% getparam 'q' as params_search %}
 
 {% head %}
-  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+<link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+<link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% load_products q: params_search per_page: 24 sort: params_sort %}
 
-<div class="container"> 
-  {% render "partials/tag/breadcrumb", q: params_search %}
-  <div class="content">
-    {% render 'partials/components/products/grid', products: products, per_page: 24, show_empty_state: true, params_sort: params_sort, params_sort: params_sort, params_type: params_type, params_property: params_property, search_url: search_url, pagination: pagination, infinity: true %}
-  </div>
-</div>
+{% capture html_products %}
+  {% for product in products %}
+    {% render 'partials/components/product_block', product: product, lazy: 'lazy' %}
+  {% endfor %}
+{% endcapture %}
+
+<section class="section section-list-products">
+  {% render 'partials/content/tag/topo_search', params_search: params_search, products: products %}
+
+  {% if html_products == blank %}
+    {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
+  {% else %}
+    <div class="list-products container">
+      {{ html_products }}
+    </div>
+  {% endif %}
+
+  {% if pagination.total_pages > 1 %}
+    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, btn_txt: 'VEJA MAIS +' %}
+  {% endif %}
+</section>
+
+{% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
+{% body %}
+  <script>
+    {% for product in products %}
+      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+    {% endfor %}
+  </script>
+{% endbody %}

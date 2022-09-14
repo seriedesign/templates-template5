@@ -1,26 +1,7 @@
-@import "../base/variables", 
-        "../base/mixins", 
-        "../components/product/banner", 
-        "../components/products/carousel",
-        "../components/product/buy_together";
-
-.page-product {
-  .related {
-    max-width: 1320px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  main {
-    > .container:not(.product-section) > div {
-      margin-bottom: 8.75rem;
-
-      @include media("md") {
-        margin-bottom: 5rem;
-      }
-    }
-  }
-}
+@import "../base/mixins";
+@import "../content/product/banner";
+@import "../content/product/group_shop";
+@import "../components/carousel";
 
 .mz-zoom-window {
   z-index: 0 !important;

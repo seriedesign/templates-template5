@@ -1,0 +1,22 @@
+{% assign class_without_skus = '' %}
+{% assign class_inactive = '-inactive' %}
+
+{% if image.skus.size > 0 %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+{% else %}
+  {% assign class_without_skus = 'image-without-sku' %}
+  {% assign class_inactive = '' %}
+{% endif %}
+
+<div class="item-image {{ class_without_skus }} {{ class_inactive }} swiper-slide" {{ data_skus }} data-image>
+  <a 
+    aria-label="Imagem produto {{ product.name }}"
+    href="{{ image.url | resize: '1000x' }}" 
+    class="MagicZoom"
+    data-gallery="gallery" 
+    data-options="hint:false; zoomMode:off;" 
+    id="image-product-{{ forloop.index0 }}" 
+    data-image-product>
+      <img src="{{ image.url | resize: '800x' }}" alt="{{ product.name }}">
+  </a>
+</div>
