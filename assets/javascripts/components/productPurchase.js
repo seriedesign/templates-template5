@@ -378,8 +378,22 @@ const ProductPurchase = {
   // da primeira variante disponível
   markFirstVariant: function (currentProduct) {
     const productId = currentProduct.getAttribute('data-product-id');
+    const variants = [...ProductPurchase.productVariants[`${productId}`]];
 
-    if (ProductPurchase.productVariants[`${productId}`]) {
+    if (variants.length === 1) {
+      // possui somente uma variante e não possui atributos,
+      // define como disponível/indisponível com base na variante em si
+      if (currentProduct.querySelectorAll('.prod-option').length === 0) {
+        return (variants[0].available) ?
+          ProductPurchase.setAvailable(currentProduct) :
+          ProductPurchase.setUnavailable(currentProduct, true, variants[0].sku);
+      }
+    } else if (variants.length === 0) {
+      // Produto não possui variantes, define como indisponível
+      return ProductPurchase.setUnavailable(currentProduct)
+    }
+
+    if (variants.length > 0) {
       const allAttr1 = [...currentProduct.querySelectorAll('[data-attribute="1"] [data-attribute-value]')];
       const allAttr2 = [...currentProduct.querySelectorAll('[data-attribute="2"] [data-attribute-value]')];
       const allAttr3 = [...currentProduct.querySelectorAll('[data-attribute="3"] [data-attribute-value]')];
