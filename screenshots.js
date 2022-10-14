@@ -7,8 +7,8 @@ const options = {
   delay: 10,
   scaleFactor: 1,
   disableAnimations: true,
-  hideElements: ['[data-popup-newsletter]'],
-  preloadFunction: 'setTimeout(() => lazyLoadInstance.loadAll(), 2000)',
+  hideElements: ['#component-popup-newsletter-root'],
+  preloadFunction: 'setTimeout(() => lazyLoadInstance.loadAll(), 1500)',
   launchOptions: {
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   },
