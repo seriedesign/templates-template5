@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/03-tag.png)
+
 # TAG
 
 | Ícone               | Legenda                                            |
@@ -130,3 +136,5 @@ posição: topo direita
 - base direita
 - base centro
 - base esquerda
+
+***

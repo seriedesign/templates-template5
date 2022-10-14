@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/02-home.png)
+
 # HOME
 
 | Ícone               | Legenda                                            |
@@ -369,3 +375,5 @@ Descrição do banner alinhado à esquerda.
 
 As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
 Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
+
+***

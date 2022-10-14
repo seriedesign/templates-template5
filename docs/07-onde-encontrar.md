@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/07-onde-encontrar.png)
+
 # PÁGINA ONDE ENCONTRAR
 
 | Ícone               | Legenda                                            |
@@ -37,3 +43,5 @@
 | **Telefone principal**        | :black_circle: | Telefone principal do local  |
 | **Latitude**                  | :black_circle: | Latitude do local            |
 | **Longitude**                 | :black_circle: | Longitude do local           |
+
+***

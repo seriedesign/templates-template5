@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/08-pagina-padrao.png)
+
 # PÁGINA PADRÃO
 
 | Ícone               | Legenda                                            |
@@ -95,3 +101,5 @@ Subtítulo vem aqui
 | **URL**       | :no_entry:          |                                                             |
 | **Posição**   | :black_circle:      | `slug-banner-conteudo`. Ex: `pagina-padrao-banner-conteudo` |
 | **Cor**       | :no_entry:          |                                                             |
+
+***

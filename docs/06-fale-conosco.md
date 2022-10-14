@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/06-fale-conosco.png)
+
 # PÁGINA CONTATO
 
 | Ícone               | Legenda                                            |
@@ -80,3 +86,5 @@ Mercês, Curitiba | Brasil
 ## REDES SOCIAIS
 
 Utiliza o mesmo cadastro feito na explicação geral.
+
+***
