@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/05-sobre-nos.png)
+
 # PÁGINA SOBRE
 
 | Ícone               | Legenda                                            |
@@ -219,3 +225,5 @@ Descrição do banner alinhado à esquerda.
 ```md
 Título | Subtítulo
 ```
+
+***

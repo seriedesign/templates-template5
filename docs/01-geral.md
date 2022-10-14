@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/01-geral.png)
+
 # GERAL
 
 | Ícone               | Legenda                                            |
@@ -379,3 +385,5 @@ Exemplo de texto:
 ```md
 © Nome da loja – CNPJ 00.000.000/0000-00
 ```
+
+***
