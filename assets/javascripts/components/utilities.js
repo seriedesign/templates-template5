@@ -16,19 +16,24 @@ export async function getCart() {
 // SERIALIZE ARRAY
 // ===============================================================
 export function serializeArray(form) {
-  // Create a new FormData object
+
   const formData = new FormData(form);
+  const data = {};
 
-  // Create an array to hold the name/value pairs
-  const pairs = [];
-
-  // Add each name/value pair to the array
   for (const [name, value] of formData) {
-    pairs.push({ name, value });
+    data[name] = value
   }
 
-  // Return the array
-  return pairs;
+  const formBody = [];
+
+  for (const key in data) {
+    const encodeKey = encodeURIComponent(key)
+    const encodeValue = encodeURIComponent(data[key])
+    formBody.push(`${encodeKey}=${encodeValue}`)
+  }
+
+  return formBody = formBody.join('&')
+  
 }
 
 // ===============================================================
