@@ -19,7 +19,7 @@ const FormNotify = {
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           },
-          data: formData,
+          body: formData
         })
 
         if (response.ok) {
