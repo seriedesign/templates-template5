@@ -1,6 +1,5 @@
 import Zoom from '../components/zoom.min.js';
 
-import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
@@ -163,7 +162,6 @@ const Product = {
     _this.setGallery();
     _this.setProductTabs();
 
-    FormNotify.init();
     Shipping.init();
 
     setCarousel();

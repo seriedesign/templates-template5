@@ -30,21 +30,24 @@
     }
   }
 
-  > .form-newsletter {
-    display: flex;
-    flex-direction: column;
+  >.form-newsletter {
     width: 100%;
-
+    
     @include media("sm") {
       width: 60%;
     }
 
-    > .input {
-      margin-bottom: 1rem;
-    }
+    > fieldset {
+      display: flex;
+      flex-direction: column;
 
-    > .action {
-      width: 100%;
+      > .input {
+        margin-bottom: 1rem;
+      }
+
+      > .action {
+        width: 100%;
+      }
     }
   }
 }

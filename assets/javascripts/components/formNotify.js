@@ -34,7 +34,7 @@ const FormNotify = {
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('-visible');
-          form.querySelector('.action').innerHTML = 'Enviado';
+          form.querySelector('.action').innerHTML = 'Não enviado';
 
           setTimeout(() => {
             form.classList.remove('error');
@@ -49,7 +49,7 @@ const FormNotify = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Enviado';
+        form.querySelector('.action').innerHTML = 'Não enviado';
 
         setTimeout(() => {
           form.classList.remove('error');
@@ -101,7 +101,7 @@ const FormNotify = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Enviado';
+        form.querySelector('.action').innerHTML = 'Não enviado';
 
         setTimeout(() => {
           form.classList.remove('error');
@@ -116,18 +116,6 @@ const FormNotify = {
       console.error('Erro ao enviar webform pós lista de espera')
       console.error(error);
     }
-  },
-  
-  init: function () {
-    const _this = this;
-
-    const notifyform = document.querySelector('[data-form-notify]');
-
-    notifyform.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      _this.submitNotify(notifyform);
-    });
   },
 };
 

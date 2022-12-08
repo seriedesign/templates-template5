@@ -10,25 +10,29 @@
         </p>
       </div>
 
-      <form class="form-newsletter" data-webform="newsletter" name="newsletter">
-        <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
-        <input id="reply_to" name="reply_to" type="hidden" value="">
-        <input name="vnda" type="hidden" type="text">
+      <form class="form-newsletter" data-webform="newsletter" name="newsletter" id="newsletter-form">
+        <fieldset form="newsletter-form">
+          <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
+          <input id="reply_to" name="reply_to" type="hidden" value="">
 
-        <input class="input" name="email" placeholder="Digite seu e-mail..." required type="email">
+          <input type="text" name="vnda" tabindex="-1" autocomplete="off" required />
 
-        <button aria-label="Se inscrever na newsletter" class="action button-white -outlined" type="submit">
-          ENVIAR
-        </button>
+          <input class="input" name="email" placeholder="Digite seu e-mail..." required type="email">
 
-        <div class="msg-response">
-          <div class="msg-error">
-            Problema ao enviar, tente novamente.
+          <button aria-label="Se inscrever na newsletter" class="action button-white -outlined" type="button">
+            ENVIAR
+          </button>
+
+          <div class="messages" data-msg-retorno>
+            <p class="msg-received" data-msg></p>
+            <p class="msg-received msg-success" data-msg-success>
+              Obrigado! Enviado com sucesso.
+            </p>
+            <p class="msg-received msg-error" data-msg-error>
+              Problema ao enviar, tente novamente.
+            </p>
           </div>
-          <div class="msg-success">
-            Obrigado por se inscrever em nossa newsletter!
-          </div>
-        </div>
+        </fieldset>
       </form>
     {% endif %}
   </div>

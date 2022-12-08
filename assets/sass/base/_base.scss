@@ -233,15 +233,49 @@ img {
   width: 2rem;
 }
 
-.msg-response {
-  .msg-success,
-  .msg-error {
-    display: none;
-    font-size: 1.2rem;
-    margin-top: 1rem;
+// .msg-response {
+//   .msg-success,
+//   .msg-error {
+//     display: none;
+//     font-size: 1.2rem;
+//     margin-top: 1rem;
 
-    &.-visible {
-      display: block;
+//     &.-visible {
+//       display: block;
+//     }
+//   }
+// }
+
+//Webforms - Antispam
+form[data-webform] {
+  position: relative;
+
+  > fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    > [name="vnda"] {
+      position: absolute;
+      left: -90000000px;
+      top: 0;
+      z-index: -9;
+    }
+
+    input,
+    textarea {
+      &.-emphasis::placeholder { color: var(--red) !important }
+    }
+  }
+
+  [data-msg-retorno] {
+    width: 100%;
+
+    .msg-received {
+      display: none;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      &.-visible { display: block }
     }
   }
 }

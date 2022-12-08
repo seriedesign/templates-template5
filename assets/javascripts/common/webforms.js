@@ -1,4 +1,5 @@
 import { serializeArray } from '../components/utilities';
+import FormNotify from '../components/formNotify';
 
 const Webforms = {
   submitForm: async function(form, email) {
@@ -47,7 +48,7 @@ const Webforms = {
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('-visible');
-          form.querySelector('.action').innerHTML = 'Enviado';
+          form.querySelector('.action').innerHTML = 'Falha ao enviar';
 
           setTimeout(function () {
             form.classList.remove('error');
@@ -63,7 +64,7 @@ const Webforms = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Enviado';
+        form.querySelector('.action').innerHTML = 'Falha ao enviar';
 
         setTimeout(function () {
           form.classList.remove('error');
@@ -75,28 +76,63 @@ const Webforms = {
       form.classList.remove('sending');
     }
   },
-  init: function () {
-    const _this = this;
-    const webforms = document.querySelectorAll('[data-webform]');
+  submitWebForms: function () {
+    const webForms = document.querySelectorAll('[data-webform]');
 
-    if (webforms.length > 0) webforms.forEach(webform => {
+    webForms.length > 0 && webForms.forEach(form => {
+      const
+        button = form.querySelector('button'),
+        fieldset = form.querySelector('fieldset'),
+        msg = form.querySelector('[data-msg]');
 
-      webform.addEventListener('submit', event => {
-        event.preventDefault();
-  
-        let honeyPot = webform.querySelector('[name="vnda"');
-  
-        if (honeyPot.length > 0) {
-          if (honeyPot.value != '') {
-            console.info('ROBOT DETECTED');
-            return false;
-          }
+      let vnda = form.querySelector('input[name="vnda"]');
+      vnda.addEventListener('input', () => fieldset.setAttribute('disabled', true))
+
+      button && button.addEventListener('click', () => validate())
+      button && button.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') validate();
+      })
+
+      function validate() {
+        let allowed = true;
+
+        if (vnda.value == '') {
+          vnda.setAttribute('required', false);
+          const requiredFields = form.querySelectorAll('[required]:not([required=false])');
+
+          requiredFields.forEach(input => {
+            if (input.value == '') {
+              allowed = false;
+              showMessage(input);
+            }
+
+            if (input.type == 'checkbox' && input.checked == false) {
+              allowed = false;
+              showMessage(input);
+            }
+
+          })
+
+          if (allowed) form.id == 'form-notify' ? FormNotify.submitNotify(form) : Webforms.submitForm(form)
         }
-  
-        _this.submitForm(webform);
-      });
+      }
 
+      function showMessage(input) {
+        msg.classList.add('-visible');
+        msg.innerText = 'Preencha os campos obrigatórios';
+
+        input.classList.add('-emphasis')
+
+        setTimeout(() => {
+          msg.classList.remove('-visible');
+          msg.innerText = '';
+          input.classList.remove('-emphasis')
+        }, 2000)
+      }
     })
+  },
+  init: function () {
+    this.submitWebForms();
   },
 };
 
