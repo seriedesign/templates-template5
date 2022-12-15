@@ -22,13 +22,12 @@ function readMd(dir, file) {
 `;
   }
   
-  let newText = '\r\n' + image + text.replace(/(\r?\n\*\*\*\r?\n)/, '').replace(/(\-.\-.\-\r\n\r\n\r\n)/, '') + '\r\n***\r\n';
+  let newText = image + text.replace(/(\r?\n\*\*\*\r?\n)/, '').replace(/(\-.\-.\-\r\n\r\n\r\n)/, '') + '\r\n***\r\n';
 
   fs.writeFile(dir + file, newText, function (err) {
     if (err) return console.log(err);
   });
 
-  text = '\r\n' + text;
   text = text.toString();
   
   let arrH2 = [];
