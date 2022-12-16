@@ -1,8 +1,7 @@
 import { serializeArray } from '../components/utilities';
-import FormNotify from '../components/formNotify';
 
 const Webforms = {
-  submitForm: async function(form, email) {
+  submitWebForm: async function (form, email) {
     const formData = serializeArray(form);
     const textBtnDefault = form.querySelector('.action').innerHTML;
 
@@ -13,7 +12,7 @@ const Webforms = {
     form.querySelector('[name="reply_to"]').value = email;
 
     if (!form.classList.contains('sending')) {
-      
+
       form.classList.add('sending');
       form.classList.remove('error');
       form.querySelector('.action').innerHTML = 'Enviando';
@@ -24,7 +23,7 @@ const Webforms = {
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           },
-          body: formData
+          data: formData
         })
 
         if (response.ok) {
@@ -76,63 +75,132 @@ const Webforms = {
       form.classList.remove('sending');
     }
   },
-  submitWebForms: function () {
+  submitNotify: async function (form) {
+    const formData = serializeArray(form);
+    const btnTextDefault = form.querySelector('.action').innerHTML;
+
+    if (!form.classList.contains('sending')) {
+
+      form.classList.remove('error');
+      form.classList.add('sending');
+      form.querySelector('.action').innerHTML = 'Enviando';
+
+      try {
+
+        const response = await fetch('/lista_de_espera', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          },
+          body: formData
+        })
+
+        if (response.ok) {
+          // Envia um webform de aviso de cadastro
+          console.log('Lista de espera enviada com sucesso');
+          Webforms.submitWebForm(form);
+
+        } else {
+          const text = await response.text();
+          console.error(`Ocorreu um erro ao enviar o formulário de Lista de Espera. Erro ${response.status}`)
+          console.error(text);
+
+          form.classList.add('error');
+          form.querySelector('.msg-error').classList.add('-visible');
+          form.querySelector('.action').innerHTML = 'Falha ao enviar';
+
+          setTimeout(() => {
+            form.classList.remove('error');
+            form.querySelector('.msg-error').classList.remove('-visible');
+            form.querySelector('.action').innerHTML = btnTextDefault;
+          }, 3500);
+        }
+
+      } catch (error) {
+        console.error('Falha ao enviar lista de espera. Verificar integração.');
+        console.error(error);
+
+        form.classList.add('error');
+        form.querySelector('.msg-error').classList.add('-visible');
+        form.querySelector('.action').innerHTML = 'Falha ao enviar';
+
+        setTimeout(() => {
+          form.classList.remove('error');
+          form.querySelector('.msg-error').classList.remove('-visible');
+          form.querySelector('.action').innerHTML = btnTextDefault;
+        }, 3500);
+      }
+
+      form.classList.remove('sending');
+    }
+  },
+  showMessage: function (input, form) {
+    const alertMessage = form.querySelector('[data-msg]');
+
+    alertMessage.classList.add('-visible');
+    alertMessage.innerText = 'Preencha os campos obrigatórios';
+
+    input.classList.add('-emphasis')
+
+    setTimeout(() => {
+
+      alertMessage.classList.remove('-visible');
+      alertMessage.innerText = '';
+
+      input.classList.remove('-emphasis')
+
+    }, 2000)
+
+  },
+  validateForm: function (vndaInput, form) {
+    let submitAllowed = true;
+
+    // Permite o envio se o input vnda estiver vazio
+    if (vndaInput.value == '') {
+      vndaInput.setAttribute('required', false);
+
+      // Valida se os campos obrigatórios estão preenchidos
+      const requiredFields = form.querySelectorAll('[required]:not([required=false])');
+      requiredFields.forEach(input => {
+
+        if (input.value == '') {
+          submitAllowed = false;
+          Webforms.showMessage(input, form);
+        }
+
+        if (input.type == 'checkbox' && input.checked == false) {
+          submitAllowed = false;
+          Webforms.showMessage(input, form);
+        }
+
+      })
+
+      if (submitAllowed) form.id == 'form-notify' ? Webforms.submitNotify(form) : Webforms.submitWebForm(form)
+    }
+  },
+  setWebForms: function () {
     const webForms = document.querySelectorAll('[data-webform]');
 
     webForms.length > 0 && webForms.forEach(form => {
-      const
-        button = form.querySelector('button'),
-        fieldset = form.querySelector('fieldset'),
-        msg = form.querySelector('[data-msg]');
 
-      let vnda = form.querySelector('input[name="vnda"]');
-      vnda.addEventListener('input', () => fieldset.setAttribute('disabled', true))
+      const button = form.querySelector('button');
+      const fieldset = form.querySelector('fieldset');
 
-      button && button.addEventListener('click', () => validate())
+      // Desabilita os campos do formulário, através do fieldset, quando o input vnda recebe algum valor 
+      let vndaInput = form.querySelector('input[name="vnda"]');
+      vndaInput.addEventListener('input', () => fieldset.setAttribute('disabled', true))
+
+      // Realiza o envio através do clique e da tecla enter sobre o botão do formulário
+      button && button.addEventListener('click', () => Webforms.validateForm(vndaInput, form));
       button && button.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') validate();
+        if (e.key === 'Enter') Webforms.validateForm(vndaInput, form);
       })
 
-      function validate() {
-        let allowed = true;
-
-        if (vnda.value == '') {
-          vnda.setAttribute('required', false);
-          const requiredFields = form.querySelectorAll('[required]:not([required=false])');
-
-          requiredFields.forEach(input => {
-            if (input.value == '') {
-              allowed = false;
-              showMessage(input);
-            }
-
-            if (input.type == 'checkbox' && input.checked == false) {
-              allowed = false;
-              showMessage(input);
-            }
-
-          })
-
-          if (allowed) form.id == 'form-notify' ? FormNotify.submitNotify(form) : Webforms.submitForm(form)
-        }
-      }
-
-      function showMessage(input) {
-        msg.classList.add('-visible');
-        msg.innerText = 'Preencha os campos obrigatórios';
-
-        input.classList.add('-emphasis')
-
-        setTimeout(() => {
-          msg.classList.remove('-visible');
-          msg.innerText = '';
-          input.classList.remove('-emphasis')
-        }, 2000)
-      }
     })
   },
   init: function () {
-    this.submitWebForms();
+    const _this = this;
+    _this.setWebForms();
   },
 };
 
