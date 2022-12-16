@@ -23,7 +23,7 @@ const Webforms = {
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           },
-          data: formData
+          body: formData
         })
 
         if (response.ok) {
@@ -59,7 +59,7 @@ const Webforms = {
 
       } catch (error) {
         console.error('Erro ao enviar o webform');
-        console.log(error);
+        console.error(error);
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
