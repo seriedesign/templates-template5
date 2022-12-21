@@ -26,6 +26,14 @@ const InfinityScroll = {
         return (this.params.nextUrl = this.params.pages[_number].url);
     }
   },
+
+  setScript: function (script) {
+    const newScript = document.createElement('script');
+    newScript.innerText = script.innerText;
+    console.log(newScript);
+    return document.body.appendChild(newScript);
+  },
+
   loadProducts: async function () {
     const nextUrl = this.params.nextUrl;
     const response = await fetch(nextUrl);
@@ -33,6 +41,14 @@ const InfinityScroll = {
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(data, 'text/html');
+
+    // Busca por scripts para compra rápida
+    const scripts = doc.querySelectorAll('[data-variants-script]');
+    if (scripts.length > 0) scripts.forEach(script => {
+      InfinityScroll.setScript(script)
+    })
+
+    // Retorna DOM dos novos product blocks
     return doc.querySelectorAll('.product-block');
   },
   updatePrice: function () {
