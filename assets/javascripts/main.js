@@ -54,19 +54,13 @@ window.addEventListener('DOMContentLoaded', () => {
   switch (page) {
     case 'home':
       import('./pages/home')
-        .then(({ default: Home }) => {
-          Home.init();
-        })
-        .catch((error) => {
-          console.error(error);
-        });
+        .then(({ default: Home }) => { Home.init() })
+        .catch((error) => { console.error(error) });
       break;
 
     case 'product':
       import('./pages/product')
-        .then(({ default: Product }) => {
-          Product.init();
-        })
+        .then(({ default: Product }) => { Product.init() })
         .catch((error) => {
           console.error(error);
         });
@@ -74,32 +68,26 @@ window.addEventListener('DOMContentLoaded', () => {
 
     case 'tag':
       import('./pages/tag')
-        .then(({ default: Tag }) => {
-          Tag.init();
-        })
-        .catch((error) => {
-          console.error(error);
-        });
+        .then(({ default: Tag }) => { Tag.init() })
+        .catch((error) => { console.error(error) });
+      break;
+    
+    case 'search':
+      import('./pages/tag')
+        .then(({ default: Tag }) => { Tag.init() })
+        .catch((error) => { console.error(error) });
       break;
 
     case 'login':
       import('./pages/login')
-        .then(({ default: Login }) => {
-          Login.init();
-        })
-        .catch((error) => {
-          console.error(error);
-        });
+        .then(({ default: Login }) => { Login.init() })
+        .catch((error) => { console.error(error) });
       break;
 
     case 'page':
       import('./pages/pages')
-        .then(({ default: Pages }) => {
-          Pages.init();
-        })
-        .catch((error) => {
-          console.error(error);
-        });
+        .then(({ default: Pages }) => { Pages.init() })
+        .catch((error) => { console.error(error) });
       break;
 
     default:

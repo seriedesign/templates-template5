@@ -30,7 +30,6 @@ const InfinityScroll = {
   setScript: function (script) {
     const newScript = document.createElement('script');
     newScript.innerText = script.innerText;
-    console.log(newScript);
     return document.body.appendChild(newScript);
   },
 
