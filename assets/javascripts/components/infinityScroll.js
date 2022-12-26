@@ -22,8 +22,7 @@ const InfinityScroll = {
 
       if (this.params.currentPage >= totalPages) this.stopLoading();
 
-      if (_number < totalPages)
-        return (this.params.nextUrl = this.params.pages[_number].url);
+      if (_number < totalPages) return (this.params.nextUrl = this.params.pages[_number].url);
     }
   },
   loadProducts: async function () {
@@ -33,6 +32,12 @@ const InfinityScroll = {
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(data, 'text/html');
+    const script = doc.querySelector('[data-product-variants]');
+
+    if (script) {
+      eval(script.innerText);
+    }
+
     return doc.querySelectorAll('.product-block');
   },
   updatePrice: function () {
