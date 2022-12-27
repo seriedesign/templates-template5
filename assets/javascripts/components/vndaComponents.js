@@ -50,6 +50,8 @@ export function setFilters() {
   var componentFilters;
   var properties = [];
 
+  if (!window.aggregations) return;
+
   // Seleciona o elemento
   var root = document.querySelector('#component-products-filter-root');
   var openMobile = document.getElementById('open-filter-mobile');

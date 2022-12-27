@@ -25,6 +25,13 @@ const InfinityScroll = {
       if (_number < totalPages) return (this.params.nextUrl = this.params.pages[_number].url);
     }
   },
+
+  setScript: function (script) {
+    const newScript = document.createElement('script');
+    newScript.innerText = script.innerText;
+    return document.body.appendChild(newScript);
+  },
+
   loadProducts: async function () {
     const nextUrl = this.params.nextUrl;
     const response = await fetch(nextUrl);
