@@ -34,9 +34,12 @@ const InfinityScroll = {
     const doc = parser.parseFromString(data, 'text/html');
     const script = doc.querySelector('[data-product-variants]');
 
-    if (script) {
-      eval(script.innerText);
-    }
+    // Busca por scripts para compra rápida
+    const scripts = doc.querySelectorAll('[data-variants-script]');
+    if (scripts.length > 0)
+      scripts.forEach((script) => {
+        InfinityScroll.setScript(script);
+      });
 
     return doc.querySelectorAll('.product-block');
   },
