@@ -1,9 +1,11 @@
 import { setLogin } from '../components/vndaComponents';
 
-const Login = {
+const LoginPage = {
   init: function () {
     setLogin();
   },
 };
 
-export default Login;
+window.addEventListener('DOMContentLoaded', () => {
+  LoginPage.init();
+})

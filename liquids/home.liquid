@@ -14,6 +14,12 @@
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
+{% body %}
+  <script src="{{ 'home.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
+
 {% if mobile %}
   {% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', resolution: '-mobile', aux: '-principal' %}
 {% else %}

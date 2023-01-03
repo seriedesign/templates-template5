@@ -3,12 +3,18 @@
 {% getparam 'property1_values' as params_property %}
 
 {% head %}
-{% opengraphfor tag %}
+  {% opengraphfor tag %}
 
-<link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
-<link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
-<link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
+  <link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
+
+{% body %}
+  <script src="{{ 'tag.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
 
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: 6 sort: params_sort %}
 

@@ -4,10 +4,16 @@
 {% getparam 'q' as params_search %}
 
 {% head %}
-<link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
-<link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
-<link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
+  <link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
+
+{% body %}
+  <script src="{{ 'tag.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
 
 {% load_products q: params_search per_page: 6 sort: params_sort %}
 

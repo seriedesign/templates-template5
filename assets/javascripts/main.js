@@ -7,10 +7,8 @@ import Webforms from './common/webforms';
 import ProductPurchase from './components/productPurchase';
 import { setNewsletterPopup } from './components/vndaComponents.js';
 
-const page = document.querySelector('body').getAttribute('data-page');
-
-let threshold = 400;
-if (window.innerWidth < 768) threshold = 250
+let threshold = 700;
+if (window.innerWidth < 768) threshold = 400
 
 window.lazyLoadOptions = {
   elements_selector: ".lazy",
@@ -23,13 +21,9 @@ window.lazyLoadOptions = {
   },
 };
 
-window.addEventListener(
-  "LazyLoad::Initialized",
-  function (event) {
-    window.lazyLoadInstance = event.detail.instance;
-  },
-  { passive: true }
-);
+window.addEventListener("LazyLoad::Initialized", event => {
+  window.lazyLoadInstance = event.detail.instance
+}, { passive: true });
 
 // ==========================================
 // Inicialização
@@ -46,51 +40,6 @@ window.addEventListener('DOMContentLoaded', () => {
   Popup.init();
   ProductPurchase.init();
   Webforms.init();
-
-  if (window.innerWidth < 992) MenuMobile.init()
-
   setNewsletterPopup();
-
-  switch (page) {
-    case 'home':
-      import('./pages/home')
-        .then(({ default: Home }) => { Home.init() })
-        .catch((error) => { console.error(error) });
-      break;
-
-    case 'product':
-      import('./pages/product')
-        .then(({ default: Product }) => { Product.init() })
-        .catch((error) => {
-          console.error(error);
-        });
-      break;
-
-    case 'tag':
-      import('./pages/tag')
-        .then(({ default: Tag }) => { Tag.init() })
-        .catch((error) => { console.error(error) });
-      break;
-    
-    case 'search':
-      import('./pages/tag')
-        .then(({ default: Tag }) => { Tag.init() })
-        .catch((error) => { console.error(error) });
-      break;
-
-    case 'login':
-      import('./pages/login')
-        .then(({ default: Login }) => { Login.init() })
-        .catch((error) => { console.error(error) });
-      break;
-
-    case 'page':
-      import('./pages/pages')
-        .then(({ default: Pages }) => { Pages.init() })
-        .catch((error) => { console.error(error) });
-      break;
-
-    default:
-      break;
-  }
+  if (window.innerWidth < 992) MenuMobile.init()
 });
