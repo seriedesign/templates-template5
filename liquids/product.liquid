@@ -1,10 +1,16 @@
 {% gtm product_detail: product %}
 {% head %}
-{% opengraphfor product %}
+  {% opengraphfor product %}
 
-<link href="pages/product_above.css" inline rel="stylesheet" type="text/css">
-<link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+  <link href="pages/product_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
+
+{% body %}
+  <script src="{{ 'product.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
 
 {% assign current_product = product %}
 

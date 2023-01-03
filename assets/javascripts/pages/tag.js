@@ -11,4 +11,6 @@ const Tag = {
   },
 };
 
-export default Tag;
+window.addEventListener('DOMContentLoaded', () => {
+  Tag.init();
+})

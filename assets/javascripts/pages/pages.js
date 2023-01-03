@@ -50,4 +50,6 @@ const Page = {
   },
 };
 
-export default Page;
+window.addEventListener('DOMContentLoaded', () => {
+  Page.init()
+})

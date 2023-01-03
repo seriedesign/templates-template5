@@ -3,6 +3,12 @@
   <link href="pages/page_above.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
+{% body %}
+  <script src="{{ 'pages.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
+
 
 {% if page.slug == "onde-encontrar" %}
   {% render "partials/pages/stores", page: page %}
