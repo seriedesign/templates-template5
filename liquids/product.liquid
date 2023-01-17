@@ -71,6 +71,7 @@
  {% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
 {% body %}
   <script>
+    window.mainProduct = {{ product.id }}
     productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
   </script>
 {% endbody %}
