@@ -195,7 +195,12 @@ const ProductPurchase = {
       // Se achou variante compatível com os atributos selecionados, atualiza
       if (attr1 && attr2 && attr3) {
         available = true;
+        const event = new CustomEvent('vnda:sku-change', { detail: { sku: variant.sku }})
+        const productContainer = currentProduct.closest('[data-product-box]');
+
         currentProduct.querySelector('[name="sku"]').value = variant.sku;
+        currentProduct.dispatchEvent(event);
+        if (productContainer) productContainer.dispatchEvent(event);
 
         // Reinicializa o input de quantidade para 1
         currentProduct.querySelector('[name="quantity"]').value = 1;
@@ -208,10 +213,6 @@ const ProductPurchase = {
 
         // Configura a quantidade máxima do input conforme a variante selecionada
         currentProduct.querySelector('[name="quantity"]').setAttribute('data-available-quantity', variant.quantity);
-
-        // Atualiza as imagens do produto no carrossel de imagens
-        ProductPurchase.slideToImage(variant.sku, currentProduct);
-
         // Configura produto disponível/indisponível
         if (variant.available) {
           ProductPurchase.setAvailable(currentProduct);
@@ -312,60 +313,6 @@ const ProductPurchase = {
     }
   },
 
-  // Se tiver um carrossel de imagens, faz o slide pra imagem da variante
-  slideToImage: function (sku, currentProduct) {
-    let sliders = [];
-    if (window.sliderProduct) sliders = window.sliderProduct;
-
-    if (currentProduct.closest('[data-product-box]') == null) return;
-
-    if (sliders.length > 0) {
-      const allImages = [
-        ...currentProduct.closest('[data-product-box]').querySelectorAll('.item-image'),
-        ...currentProduct.closest('[data-product-box]').querySelectorAll('.image-thumb'),
-      ];
-
-      // add and remove hidden class
-      allImages.forEach((image) => {
-        if (!image.classList.contains('image-without-sku')) {
-          image.classList.add('-inactive');
-          let arrSkus = [];
-          const imageSkus = image.getAttribute('data-skus-image');
-          if (imageSkus != null && imageSkus != '') arrSkus = imageSkus.split(',');
-          let hasChanged = false;
-
-          // Mostra as imagens que contém o sku
-          for (const arrSku of arrSkus) {
-            if (arrSku != '' && arrSku === sku) {
-              image.classList.remove('-inactive');
-              image.classList.add('-active');
-              hasChanged = true;
-              break;
-            }
-          }
-
-          if (!hasChanged) {
-            image.classList.add('-inactive');
-            image.classList.remove('-active');
-          }
-        }
-      });
-
-      // Ajusta a classe selected das thumbs, para efeitos visuais de imagem selecionada
-      const thumbs = [...currentProduct.closest('[data-product-box]').querySelectorAll('.image-thumb')];
-      const firstThumbActive = currentProduct.closest('[data-product-box]').querySelector('.image-thumb.-active');
-      thumbs.forEach((thumb) => thumb.classList.remove('-selected'));
-      if (firstThumbActive) firstThumbActive.classList.add('-selected');
-
-      // atualiza sliders
-      sliders[0].update();
-      sliders[1].update();
-
-      // troca pro primeiro slide visivel
-      sliders[0].slideTo(0);
-    }
-  },
-
   // Marca o primeiro atributo como disponível/indisponível, e seleciona os atributos
   // da primeira variante disponível
   markFirstVariant: function (currentProduct) {
@@ -392,6 +339,7 @@ const ProductPurchase = {
 
       // Prepara para caso o atributo 1 não esteja em uso, scout por outros
       let attrToCheck = { index: false, options: [] };
+
       if (allAttr3.length > 0) attrToCheck = { index: 'property3', options: allAttr3 };
       if (allAttr2.length > 0) attrToCheck = { index: 'property2', options: allAttr2 };
       if (allAttr1.length > 0) attrToCheck = { index: 'property1', options: allAttr1 };
@@ -407,7 +355,6 @@ const ProductPurchase = {
 
           if (availableVariants.length > 0) {
             attribute.classList.add('-available');
-            ProductPurchase.slideToImage(availableVariants[0].sku, currentProduct);
           } else {
             // O produto não tem variantes disponíveis
             attribute.classList.add('-unavailable');
@@ -417,6 +364,7 @@ const ProductPurchase = {
         // Marca os atributos da primeira variante disponível,
         //com base na ordem que os atributos se apresentam na tela
         let hasFirstAvailable = false;
+
         for (const attribute of attrToCheck.options) {
           if (attribute.classList.contains('-available')) {
             attribute.click();

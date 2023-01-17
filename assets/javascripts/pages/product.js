@@ -6,66 +6,117 @@ import GroupShop from '../components/groupShop.js';
 
 import { updatePriceBlock } from '../components/utilities';
 
-import Swiper, { Navigation, Thumbs, Lazy, Pagination } from 'swiper';
-Swiper.use([Navigation, Thumbs, Lazy, Pagination]);
-
-window.sliderProduct = [];
+import Swiper, { Manipulation, Navigation, Thumbs, Lazy, Pagination } from 'swiper';
+Swiper.use([Manipulation, Navigation, Thumbs, Lazy, Pagination]);
 
 const Product = {
-  sectionProduct: document.querySelector('[data-section-product]'),
-  wrapperImages: document.querySelector('[data-product-images]'),
-  sliderProduct: document.querySelector('[data-product-images] [data-main-slider]'),
-  thumbsProduct: document.querySelector('[data-product-images] [data-slider-thumbs]'),
-  /* 
-    Exibe as primeiras imagens do produto
-    ** Importante para quando houver imagem por sku **
-  */
-  showFirstImages: function () {
-    const _this = this;
-    const id = document.querySelector('[data-section-product] [data-product-id]').getAttribute('data-product-id');
-    const variants = window.productVariants[id];
-    const imagesWithoutSkus = _this.sliderProduct.querySelector('.image-without-sku');
-    const thumbsWithoutSkus = _this.thumbsProduct.querySelector('.image-without-sku');
-
-    if (imagesWithoutSkus && imagesWithoutSkus.length > 0) {
-      /* Todas as imagens sem skus são exibidas sempre */
-      imagesWithoutSkus.classList.remove('-inactive');
-      imagesWithoutSkus.classList('-inactive').classList.add('-active');
-
-      thumbsWithoutSkus.classList.remove('-inactive');
-      thumbsWithoutSkus.classList('-inactive').classList.add('-active');
-    } else {
-      /* Percorre todas as variantes */
-      for (var i = 0; i < variants.length; i++) {
-        if (variants[i].main) {
-          //console.info(variants[i]);
-
-          /* Procura a imagem que contém o sku e a exibe */
-          const imagesWithSku = _this.sliderProduct.querySelectorAll(
-            '[data-image][data-skus-image*="' + variants[i].sku + '"]'
-          );
-
-          imagesWithSku.forEach((image) => {
-            image.classList.remove('-inactive');
-            image.classList.add('-active');
-          });
-
-          const thumbsWithoutSku = _this.thumbsProduct.querySelectorAll(
-            '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
-          );
-
-          thumbsWithoutSku.forEach((thumb) => {
-            thumb.classList.remove('-inactive');
-            thumb.classList.add('-active');
-          });
-        }
-      }
-    }
+  mainSlider: {
+    element: document.querySelector('[data-main-slider]'),
+    swiper: false
   },
-  setGallery: function () {
-    const _this = this;
+  thumbsSlider: {
+    element: document.querySelector('[data-slider-thumbs]'),
+    swiper: false
+  },
+  sectionProduct: document.querySelector('[data-section-product]'),
+  imagesWithoutSkus: [],
+  thumbsWithoutSkus: [],
+  imagesWithSkus: {},
+  thumbsWithSkus: {},
 
-    const thumbs = new Swiper('.swiper[data-slider-thumbs]', {
+  setImages: function () {
+    const mainProdId = window.mainProduct;
+    const variants = window.productVariants[mainProdId];
+    let skus = []
+    if (variants) skus = variants.map(variant => variant.sku)
+
+    // Armazena os slides de imagens com e sem SKU
+    Product.setImagesWithSkus(skus);
+    Product.setImagesWithoutSkus();
+
+    // Altera as imagens conforme troca de SKU selecionado
+    Product.sectionProduct.addEventListener('vnda:sku-change', event => {
+      Product.updateImages(event.detail.sku);
+    })
+
+    // Exibe as imagens do SKU da primeira variante
+    const sku = Product.sectionProduct.querySelector('[data-product-purchase] [name="sku"]').value
+    Product.updateImages(sku)
+  },
+
+  setImagesWithoutSkus: function() {
+    const thumbsElement = Product.thumbsSlider.element;
+    const mainElement = Product.mainSlider.element;
+
+    if (thumbsElement)
+      Product.thumbsWithoutSkus = thumbsElement.querySelectorAll('[data-without-sku]')
+    
+    if (mainElement)
+      Product.imagesWithoutSkus = mainElement.querySelectorAll('[data-without-sku]')
+  },
+
+  setImagesWithSkus: function(skus) {
+    const thumbsElement = Product.thumbsSlider.element;
+    const mainElement = Product.mainSlider.element;
+
+    // Busca todas as imagens marcadas com SKU
+    const images = [
+      ...thumbsElement.querySelectorAll('[data-with-sku]'),
+      ...mainElement.querySelectorAll('[data-with-sku]')
+    ]
+
+    // Separa as imagens dentro por SKU, dentro de Thumbs e Main
+    skus.forEach(sku => {
+
+      Product.imagesWithSkus[sku] = [];
+      Product.thumbsWithSkus[sku] = [];
+
+      images.forEach(image => {
+        const imageSkus = image.getAttribute('data-skus');
+        let type = 'main';
+        if (image.getAttribute('data-image-thumb') != null) type = 'thumb';
+
+        if (imageSkus.includes(sku)) {
+          (type == 'main') ?
+            Product.imagesWithSkus[sku].push(image) :
+            Product.thumbsWithSkus[sku].push(image)
+        }
+      })
+    })
+  },
+
+  updateImages: function (sku) {
+    const thumbs = Product.thumbsSlider.swiper;
+    const main = Product.mainSlider.swiper;
+    const skuThumbs = Product.thumbsWithSkus[sku];
+    const skuImages = Product.imagesWithSkus[sku];
+
+    // Adiciona/Remove imagens do swiper thumbs
+    // de acordo com sku selecionado
+    thumbs.removeAllSlides();
+    thumbs.appendSlide(Product.thumbsWithoutSkus);
+    if (skuThumbs) thumbs.appendSlide(skuThumbs);
+
+    // Adiciona/Remove imagens do swiper principal
+    // de acordo com sku selecionado
+    main.removeAllSlides();
+    main.appendSlide(Product.imagesWithoutSkus);
+    if (skuImages) main.appendSlide(skuImages);
+
+    // Atualiza o swiper após a remoção/adicão de slides
+    thumbs.update();
+    main.update();
+    main.thumbs.update();
+    thumbs.lazy.load();
+    main.lazy.load();
+
+    // Muda para o primeiro slide
+    thumbs.slideTo(0);
+    main.slideTo(0);
+  },
+
+  setGallery: function () {
+    const thumbs = new Swiper(Product.thumbsSlider.element, {
       direction: 'vertical',
       slidesPerView: 'auto',
       spaceBetween: 10,
@@ -73,15 +124,16 @@ const Product = {
       autoHeight: true,
       preloadImages: false,
       lazy: true,
+      slideToClickedSlide: true,
       watchSlidesProgress: true,
       watchOverflow: true,
       navigation: {
-        nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
-        prevEl: '.swiper[data-slider-thumbs] .swiper-button-prev',
+        nextEl: '[data-slider-thumbs] .swiper-button-next',
+        prevEl: '[data-slider-thumbs] .swiper-button-prev',
       },
     });
 
-    const gallery = new Swiper('.swiper[data-main-slider]', {
+    const main = new Swiper(Product.mainSlider.element, {
       direction: 'horizontal',
       slidesPerView: 1,
       speed: 1000,
@@ -91,44 +143,20 @@ const Product = {
         swiper: thumbs,
       },
       navigation: {
-        nextEl: '.swiper[data-main-slider] .swiper-button-next',
-        prevEl: '.swiper[data-main-slider] .swiper-button-prev',
+        nextEl: '[data-main-slider] .swiper-button-next',
+        prevEl: '[data-main-slider] .swiper-button-prev',
       },
       pagination: {
         el: '.wrapper-slider .swiper-pagination',
         clickable: true,
-        type: 'bullets',
-      },
-    });
-
-    window.addEventListener('click', (event) => {
-      const element = event.target;
-
-      if (element.getAttribute('data-image-thumb') != null) {
-        let slideIndex = 0;
-        const allVisibleThumbs = document.querySelectorAll(
-          '[data-image-thumb].-active, [data-image-thumb].image-without-sku'
-        );
-
-        for (let index = 0; index < allVisibleThumbs.length; index++) {
-          const thumb = allVisibleThumbs[index];
-          if (thumb === element) {
-            slideIndex = index;
-            break;
-          }
-        }
-
-        const allThumbs = document.querySelectorAll('[data-image-thumb]');
-        allThumbs.forEach(thumb => thumb.classList.remove('-selected'))
-        element.classList.add('-selected');
-        
-        gallery.slideTo(slideIndex);
+        type: 'bullets'
       }
     });
 
-    window.sliderProduct.push(gallery);
-    window.sliderProduct.push(thumbs);
+    Product.thumbsSlider.swiper = thumbs;
+    Product.mainSlider.swiper = main;
   },
+
   setProductTabs: function () {
     const sections = document.querySelectorAll('.secondary-infos');
 
@@ -155,11 +183,12 @@ const Product = {
       });
     });
   },
+
   init: function () {
     const _this = this;
 
-    _this.showFirstImages();
     _this.setGallery();
+    _this.setImages();
     _this.setProductTabs();
 
     Shipping.init();
