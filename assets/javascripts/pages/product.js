@@ -88,23 +88,27 @@ const Product = {
   updateImages: function (sku) {
     const thumbs = Product.thumbsSlider.swiper;
     const main = Product.mainSlider.swiper;
+    const skuThumbs = Product.thumbsWithSkus[sku];
+    const skuImages = Product.imagesWithSkus[sku];
 
     // Adiciona/Remove imagens do swiper thumbs
     // de acordo com sku selecionado
     thumbs.removeAllSlides();
     thumbs.appendSlide(Product.thumbsWithoutSkus);
-    thumbs.appendSlide(Product.thumbsWithSkus[sku]);
+    if (skuThumbs) thumbs.appendSlide(skuThumbs);
 
     // Adiciona/Remove imagens do swiper principal
     // de acordo com sku selecionado
     main.removeAllSlides();
     main.appendSlide(Product.imagesWithoutSkus);
-    main.appendSlide(Product.imagesWithSkus[sku]);
+    if (skuImages) main.appendSlide(skuImages);
 
     // Atualiza o swiper após a remoção/adicão de slides
     thumbs.update();
     main.update();
     main.thumbs.update();
+    thumbs.lazy.load();
+    main.lazy.load();
 
     // Muda para o primeiro slide
     thumbs.slideTo(0);
