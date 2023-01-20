@@ -1,4 +1,4 @@
-{% assign html_instagram_posts = blank %}
+{% assign html_instagram_posts = '' %}
 {% load_posts from: 'instagram' %}
 
 {% comment %} Se colocar resize na imagem, elas quebram em produção {% endcomment %}
@@ -8,15 +8,17 @@
     {% if count_posts < 12 %}
       {% unless post.image contains '.mp4' %}
         {% unless post.permalink == null %}
-          <div class="swiper-slide">
-            <a aria-label="Ir para {{ post.title }}" href="{{ post.permalink }}" rel="external" target="_blank">
-              <div class="image -square">
-                <img class="swiper-lazy" data-src="{{ post.image }}" alt="{{ post.title }}"/>
-                <div class="skeleton"></div>
-              </div>
-            </a>
-          </div>
-          {% assign count_posts = count_posts | plus: 1 %}
+          {% unless post.permalink contains 'reel' %}
+            <div class="swiper-slide">
+              <a aria-label="Ir para {{ post.title }}" href="{{ post.permalink }}" rel="external" target="_blank">
+                <div class="image -square">
+                  <img class="swiper-lazy" data-src="{{ post.image }}" alt="{{ post.title }}"/>
+                  <div class="skeleton"></div>
+                </div>
+              </a>
+            </div>
+            {% assign count_posts = count_posts | plus: 1 %}
+          {% endunless %}
         {% endunless %}
       {% endunless %}
     {% endif %}
@@ -24,7 +26,7 @@
 {% endcapture %}
 
 {% comment %} Placeholder para staging {% endcomment %}
-{% if html_instagram_posts == blank and environment == 'staging' %}
+{% if html_instagram_posts == blank and environment != 'production' %}
   {% capture html_instagram_posts %}
     {% for i in (1..12) %}
       <div class="swiper-slide">
