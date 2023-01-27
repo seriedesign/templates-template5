@@ -1,82 +1,187 @@
-<nav class="mm-menu-mobile" id="mm-menu-mobile" style="display: none;">
-  <ul class="mm-menu-list">
-    <li class="mm-menu-logo">
-      <div class="logo">
-        <a aria-label="Voltar para o início" href="{{ home_url }}">
+{% assign html_menu_mobile = '' %}
+{% assign html_submenu = '' %}
+{% assign html_subsubmenu = '' %}
+{% assign html_subsubsubmenu = '' %}
+
+
+{% load_menus position:"principal" %}
+{% for menu in loaded_menus %}
+  {% capture html_menu_mobile %}
+    {{ html_menu_mobile }}
+    {% assign target = '' %}
+    {% if menu.external %}
+      {% assign target = 'target="_blank"' %}
+    {% endif %}
+    {% if menu.children %}
+      <li class="item hasSub">
+        {% assign submenuID = "#mm-" | append: forloop.index %}
+        <a class="next" href="{{ submenuID }}" data-target="{{ submenuID }}">
+          <svg class="icon">
+            <use xlink:href="#icon-angle-right" />
+          </svg>
+        </a>
+        <a href="{{ menu.url }}" {{ target }} alt="{{ menu.title }}" {% if menu.tooltip %}style="color: {{ menu.tooltip }}"{% endif %}>{{ menu.title }}
+        </a>
+        {% capture html_submenu %}
+          {{ html_submenu }}
+          <div class="submenu panel hidden" id="{{ submenuID | remove: '#' }}">
+            <div class="navbar">
+              <a class="btn prev" href="#mm-0" data-target="#mm-0">
+                <svg class="icon">
+                  <use xlink:href="#icon-angle-left" />
+                </svg>
+              </a>
+              <a class="title"
+                href="#mm-0" data-target="#mm-0">{{ menu.title }}</a>
+              </div>
+            <ul class="menu flex listview">
+              {% for sub_item in menu.children %}
+                {% assign subsubmenuID = submenuID | append: '--' | append: forloop.index %}
+                {% assign target = '' %}
+                {% if sub_item.external %}
+                  {% assign target = 'target="_blank"' %}
+                {% endif %}
+
+                {% if sub_item.children %}
+                  <li>
+                    <a class="next" href="#{{ subsubmenuID }}" data-target="{{ subsubmenuID }}">
+                      <svg class="icon">
+                        <use xlink:href="#icon-angle-right" />
+                      </svg>
+                    </a>
+                    <a href="{{ sub_item.url }}" {{ target }} alt="{{ sub_item.title }}">{{ sub_item.title }}</a>
+                    {% capture html_subsubmenu %}
+                      {{ html_subsubmenu }}
+                      <div class="subsubmenu panel hidden" id="{{ subsubmenuID | remove: '#' }}">
+                        <div class="navbar">
+                          <a class="btn prev" href="{{ submenuID }}" data-target="{{ submenuID }}">
+                            <svg class="icon">
+                              <use xlink:href="#icon-angle-left" />
+                            </svg>
+                          </a>
+                          <a class="title"
+                            href="{{ submenuID }}" data-target="{{ submenuID }}">{{ sub_item.title }}</a>
+                          </div>
+                          <ul class="menu flex listview">
+                            {% for subsub_item in sub_item.children %}
+                              {% assign subsubsubmenuID = subsubmenuID | append: '--' | append: forloop.index %}
+                              {% assign target = '' %}
+                              {% if sub_item.external %}
+                                {% assign target = 'target="_blank"' %}
+                              {% endif %}
+              
+                              {% if subsub_item.children %}
+                                <li>
+                                  <a class="next" href="#{{ subsubsubmenuID }}" data-target="{{ subsubsubmenuID }}">
+                                    <svg class="icon">
+                                      <use xlink:href="#icon-angle-right" />
+                                    </svg>
+                                  </a>
+                                  <a href="{{ subsub_item.url }}" {{ target }} alt="{{ subsub_item.title }}">{{ subsub_item.title }}</a>
+                                  {% capture html_subsubsubmenu %}
+                                    {{ html_subsubsubmenu }}
+                                    <div class="subsubsubmenu panel hidden" id="{{ subsubsubmenuID | remove: '#' }}">
+                                      <div class="navbar">
+                                        <a class="btn prev" href="{{ subsubmenuID }}" data-target="{{ subsubmenuID }}">
+                                          <svg class="icon">
+                                            <use xlink:href="#icon-angle-left" />
+                                          </svg>
+                                        </a>
+                                        <a class="title"
+                                          href="{{ subsubmenuID }}" data-target="{{ subsubmenuID }}">{{ subsub_item.title }}</a>
+                                        </div>
+                                        <ul class="menu flex listview">
+                                          {% for subsubsub_item in subsub_item.children %}
+                                            {% assign target = '' %}
+                                            {% if subsubsub_item.external %}
+                                              {% assign target = 'target="_blank"' %}
+                                            {% endif %}
+                                            <li>
+                                              <a href="{{ subsubsub_item.url }}" {{ target }} alt="{{ subsubsub_item.title }}">{{ subsubsub_item.title }}</a>
+                                            </li>
+                            
+                                          {% endfor %%}
+                                        </ul>
+                                    </div>
+                                  {% endcapture %}
+                                </li>
+                              {% else %}
+                                <li>
+                                  <a href="{{ subsub_item.url }}" {{ target }} alt="{{ subsub_item.title }}">{{ subsub_item.title }}</a>
+                                </li>
+                              {% endif %}
+              
+                            {% endfor %%}
+                          </ul>
+                      </div>
+                    {% endcapture %}
+                  </li>
+                {% else %}
+                  <li>
+                    <a href="{{ sub_item.url }}" {{ target }} alt="{{ sub_item.title }}">{{ sub_item.title }}</a>
+                  </li>
+                {% endif %}
+
+              {% endfor %%}
+            </ul>
+          </div>
+        {% endcapture %}
+      </li>
+    {% else %}
+      <li>
+        <a href="{{ menu.url }}" {{ target }} alt="{{ menu.title }}" {% if menu.tooltip %}style="color: {{ menu.tooltip }}"{% endif %}>{{ menu.title }}</a>
+      </li>
+    {% endif %}
+  {% endcapture %}
+{% endfor %}
+
+
+<nav id="menu-mobile" class="menu-mobile">
+  <div class="panels">
+    <div class="panel opened" id="mm-0">
+      <div class="navbar first-tab">
+        <a aria-label="Início da loja" href="{{ home_url }}">
           <img src="{{ img_logo | resize: '160x' }}" alt="{{ current_shop.name }}"/>
         </a>
-      </div>
-
-      <button aria-label="Fechar menu" class="mm-menu-close" data-action="close-menu-mobile">
-        <svg class="icon">
-          <use xlink:href="#icon-close"/>
-        </svg>
-      </button>
-    </li>
-
-    <li class="mm-menu-search">
-      <form class="search-form" action="{{ search_url }}">
-        <button aria-label="Pesquisar" class="action">
+        <button aria-label="Fechar menu" class="" data-action="close-menu-mobile">
           <svg class="icon">
-            <use xlink:href="#icon-search"></use>
+            <use href="#icon-close"/>
           </svg>
         </button>
-        <div class="field">
-          <input autocomplete="off" name="q" placeholder="Buscar" required type="search"/>
-        </div>
-      </form>
-    </li>
-
-    {% for menu in loaded_menus %}
-      {% if menu.title == blank %}
-        {% continue %}
-      {% endif %}
-
-      <li>
-        <a aria-label="Menu {{ menu.title }}" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} {% if menu.tooltip %} style="color: {{ menu.tooltip }}; font-weight: 700" {% endif %} alt="{{ menu.title }}">
-          {{ menu.title }}
-        </a>
-        {% if menu.children %}
-          <ul>
-            {% for sub_item in menu.children %}
-              <li>
-                <a aria-label="Submenu {{ menu.title }}" href="{{ sub_item.url }}" {% if sub_item.external %} target="_blank" {% endif %} {% if menu.tooltip %} style="color: {{ sub_item.tooltip }}; font-weight: 700" {% endif %} alt="{{ sub_item.title }}">
-                  {{ sub_item.title }}
-                </a>
-                {% if sub_item.children %}
-                  <ul>
-                    {% for subsub_item in sub_item.children %}
-                      <li>
-                        <a aria-label="Submenu {{ menu.title }}" href="{{ subsub_item.url }}" {% if subsub_item.external %} target="_blank" {% endif %} {% if menu.tooltip %} style="color: {{ subsub_item.tooltip }}; font-weight: 700" {% endif %} alt="{{ subsub_item.title }}">
-                          {{ subsub_item.title }}
-                        </a>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                {% endif %}
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-      </li>
-    {% endfor %}
-
-    <li class="mm-menu-action">
-      <button aria-label="Abrir carrinho" class="open-cart -mobile" data-action="open-cart">
-        <svg class="icon">
-          <use xlink:href="#icon-cart"/>
-        </svg>
-        Carrinho
-      </button>
-    </li>
-
-    <li class="mm-menu-action">
-      <a aria-label="Minha Conta" class="account-mobile" href="{{ account_url }}">
-        <svg class="icon">
-          <use xlink:href="#icon-account"/>
-        </svg>
-        Minha Conta
-      </a>
-    </li>
-  </ul>
+        {% comment %} <a class="title">Menu</a> {% endcomment %}
+      </div>
+      <ul class="menu mobile listview">
+        <li class="search">
+          <form action="/busca" class="form-search" role="search" method="GET" id="mobile_searchform">
+            <svg class="icon">
+              <use xlink:href="#icon-search"></use>
+            </svg>
+            <label>
+              <input type="search" name="q" autocomplete="off" placeholder="Buscar" required>
+            </label>
+          </form>
+        </li>
+        {{ html_menu_mobile }}
+        <li>
+          <a href="/conta" class="item link-login -mobile" alt="Entrar" data-action="open-cart">
+            <svg class="icon">
+              <use xlink:href="#icon-cart"/>
+            </svg>
+            Carrinho
+          </a>
+        </li>
+        <li class="">
+          <a href="/conta" class="item link-login" alt="Entrar">
+            <svg class="icon">
+              <use xlink:href="#icon-account"/>
+            </svg>
+            Minha Conta
+          </a>
+        </li>
+      </ul>
+    </div>
+   {{ html_submenu }}
+   {{ html_subsubmenu }}
+   {{ html_subsubsubmenu }}
+  </div>
 </nav>

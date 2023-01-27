@@ -36,7 +36,6 @@
   "license": "MIT",
   "devDependencies": {
     "jquery": "^3.6.0",
-    "mmenu-light": "^3.1.1",
     "prettier": "^2.5.1",
     "run-script-os": "^1.0.7",
     "swiper": "^7.3.1",

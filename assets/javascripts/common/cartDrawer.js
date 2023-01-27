@@ -56,7 +56,15 @@ const CartDrawer = {
 
         //fecha o menu mobile se clicar no botão de carrinho do mmenu
         if (button.classList.contains('-mobile')) {
-          window.mmenu.close();
+          const menuMobile = document.getElementById('menu-mobile');
+          const wrapper = document.getElementById('wrapper');
+          const overlay = document.querySelector('.overlay');
+          menuMobile.classList.remove('opened');
+          wrapper.removeChild(overlay);
+          setTimeout(() => {
+            document.body.classList.remove('menu-opened');
+            document.documentElement.classList.remove('menu-opened');
+          }, 500);
         }
       });
     });
