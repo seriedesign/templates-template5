@@ -317,7 +317,14 @@ const ProductPurchase = {
   // da primeira variante disponível
   markFirstVariant: function (currentProduct) {
     const productId = currentProduct.getAttribute('data-product-id');
-    const variants = [...ProductPurchase.productVariants[`${productId}`]];
+    const product = ProductPurchase.productVariants[`${productId}`]
+
+    const variants = []
+    if(product){
+      Object.keys(product).forEach(key => {
+        variants.push(product[key]);
+      });
+    }
 
     if (variants.length === 1) {
       // possui somente uma variante e não possui atributos,
