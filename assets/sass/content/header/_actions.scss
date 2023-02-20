@@ -10,6 +10,8 @@
 
   > .cart .btn-cart {
     position: relative;
+    transition: opacity 0.1s;
+    &.-loading { opacity: 0.4 }
   }
 
   > .cart .btn-cart .count {

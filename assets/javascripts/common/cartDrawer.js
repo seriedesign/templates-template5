@@ -1,13 +1,20 @@
+import { addAsset } from "../components/utilities";
+
 const CartDrawer = {
-  button: document.querySelectorAll('[data-toggle-cart]'),
+  root: document.querySelector('#component-cart-drawer-root'),
+  buttons: document.querySelectorAll('[data-toggle-cart]'),
   countWrapper: document.querySelector('[data-cart-count]'),
+  settings: window.cartDrawerSettings || false,
+  instance: false,
 
   setCartDrawer: function() {
-    // Seleciona o elemento
-    const root = document.querySelector('#component-cart-drawer-root');
+    const { settings, root } = CartDrawer;
+
+    if (!root || !settings) return;
   
     // Define frete grátis
-    const free_shipping_value = root.getAttribute('data-free');
+    let disableShippingCalculation = true
+    if (settings.freShippingValue > 1) disableShippingCalculation = false
 
     // Inicia o componente
     const componentCartDrawer = new Vnda.Component.CartDrawer({
@@ -15,16 +22,58 @@ const CartDrawer = {
       display: 'list',
       startOpen: false,
       titleCart: 'Carrinho de compras',
-      disableShippingCalculation: true,
-      freeShipping: free_shipping_value,
+      disableShippingCalculation,
+      freeShipping: settings.freeShippingValue || 0
     });
 
     // Renderiza o componente
     componentCartDrawer.render(root);
 
+    // Salva instância em propriedade local
+    CartDrawer.instance = componentCartDrawer;
 
-    // Adiciona o componente ao escopo global
-    window.componentCartDrawer = componentCartDrawer;
+    // dispara evento de carregamento, escutado por CartDrawer.show()
+    root.dispatchEvent(new Event('vnda:cart-drawer-loaded'))
+  },
+
+  loadComponent: function() {
+    const { settings } = CartDrawer;
+    addAsset(settings.script, CartDrawer.setCartDrawer);
+    addAsset(settings.styles);
+  },
+
+  handleCartButton: function(button) {
+    // Evita múltiplos cliques caso o carrinho precisa ser instanciado primeiro
+    if (button.classList.contains('-loading')) {
+      return;
+    }
+
+    // Abre o cart drawer
+    button.classList.add('-loading');
+    CartDrawer.show(() => { button.classList.remove('-loading') })
+  },
+
+  show: function (callback) {
+
+    const { root } = CartDrawer;
+
+    // No mobile, fecha o menu primeiro
+    if (window.mmenu) window.mmenu.close()
+
+    // Instancia o componente, caso ainda não exista
+    if (!CartDrawer.instance) CartDrawer.loadComponent();
+
+    // Observa criação da instância inicial, caso não tenha
+    if (CartDrawer.instance === false) {
+      root.addEventListener('vnda:cart-drawer-loaded', () => {
+        CartDrawer.instance.open()
+        if (typeof callback === 'function') callback()
+      })
+    } else {
+      // Já possui cart drawer instanciado, retorna abertura
+      CartDrawer.instance.open();
+      if (typeof callback === 'function') callback()
+    }
   },
 
   getCartItens: async function () {
@@ -41,37 +90,23 @@ const CartDrawer = {
 
   updateCartCount: async function (_itemsCount = null) {
     let items = _itemsCount;
-    if (_itemsCount == null) items = await this.getCartItens();
+    if (_itemsCount == null) items = await CartDrawer.getCartItens();
 
     this.countWrapper.innerHTML = items;
   },
 
-  handleOpen: function () {
-    const buttons = document.querySelectorAll('[data-action="open-cart"]');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.componentCartDrawer.open();
-
-        //fecha o menu mobile se clicar no botão de carrinho do mmenu
-        if (button.classList.contains('-mobile')) {
-          window.mmenu.close();
-        }
-      });
-    });
-  },
-
-  show: function () {
-    window.componentCartDrawer.open();
-  },
-
   init: function () {
     const _this = this;
+    const { buttons } = _this;
 
+    // Atualiza o contador de itens do carrinho
     _this.updateCartCount();
-    _this.setCartDrawer();
-    _this.handleOpen();
+
+    if (buttons.length > 0) buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        _this.handleCartButton(button)
+      })
+    })
   },
 };
 

@@ -1,4 +1,35 @@
 // ===============================================================
+// ADIÇÃO MANUAL DE ASSET
+// ===============================================================
+// Usado para incluir assets no código de forma manual, conforme a necessidade
+export function addAsset(source, onloadCallback) {
+
+  if (!source || source === '') return console.error(`addAsset: caminho não definido.`)
+
+  if (source.includes('.js')) {
+    const scriptTag = document.createElement('script')
+    scriptTag.setAttribute('src', source);
+
+    if (onloadCallback && typeof onloadCallback === 'function') {
+      scriptTag.onload = onloadCallback
+    }
+
+    return document.body.appendChild(scriptTag)
+
+  } else if (source.includes('.css')) {
+    const linkTag = document.createElement('link')
+    linkTag.setAttribute('rel', 'stylesheet')
+    linkTag.setAttribute('type', 'text/css')
+    linkTag.setAttribute('href', source)
+    return document.head.appendChild(linkTag)
+
+  } else {
+    const error = `addAsset: Erro ao criar o asset. Tipo de script não definido, ou não possui tratamento para este tipo de asset.`
+    return console.error(error, source)
+  }
+}
+
+// ===============================================================
 // BUSCA O CARRINHO ATIVO
 // ===============================================================
 export async function getCart() {

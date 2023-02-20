@@ -17,13 +17,13 @@
 
     <link href="/main.css" inline rel="stylesheet" type="text/css"/>
     <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
-    <link rel="preload" href="{{ 'cart-drawer.v16.css' | component_path }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
     {{ content_for_head }}
 
     <script>
       var filterRange = [];
       window.productVariants = {};
+      window.priceComponent = "{{ 'price.v6.js' | component_path }}"
     </script>
   </head>
 
@@ -58,7 +58,6 @@
     {% render 'partials/common/popup_purchase' %}
 
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
-    <script defer src="{{ 'price.v6.js' | component_path }}"></script>
 
     {{ content_for_body }}
 

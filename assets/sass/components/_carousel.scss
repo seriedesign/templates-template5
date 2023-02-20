@@ -26,11 +26,8 @@
 
   > .content {
     position: relative;
-
     //padding para acomodar o swiper-pagination
     padding-bottom: 6rem;
-
-    @import "../components/product_block";
 
     .product-block {
       height: 100%;
