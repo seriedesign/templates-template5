@@ -14,12 +14,17 @@
 
 <section class="section login container">
   <div class="login-header">
-    <h1 class="title">
-      Conecte-se aqui
-    </h1>
+    <h1 class="title">Conecte-se aqui</h1>
   </div>
 
   <div class="login-body" data-content-login>
-    <div id="component-login-static-root" data-facebook="{{ facebook_connect_url }}"></div>
+    <div id="component-login-static-root" data-facebook="{{ facebook_connect_url }}">
+      <div class="loader">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
   </div>
 </section>

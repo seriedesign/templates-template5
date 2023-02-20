@@ -11,7 +11,7 @@
   {% assign discount_amount = product.discount_rule.amount %}
 {% endif %}
 
-<div class="product-block {{ class_sold_out }}">
+<div class="product-block {{ class_sold_out }}" data-product-box>
   <div class="images">
     <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
       {% if image_urls.size > 0 %}
@@ -71,8 +71,7 @@
       <div class="product-price price {% if discount_amount %} -discount {% endif %}" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}' data-price="{{ product.price }}" data-discount-percent="{{ discount_amount | default: 0 }}"></div>
     </div>
 
-    <p class="quantity">{{ product.variants.size }}
-      opções disponíveis</p>
+    <p class="quantity">{{ product.variants.size }} opções disponíveis</p>
   </div>
 
   {% comment %}
