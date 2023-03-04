@@ -34,7 +34,7 @@
 | **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
 | **Descrição** | :large_blue_circle: | Breve descrição                                             |
 | **Tipo**      | :large_blue_circle: |                                                             |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 2280x660 pixels                           |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920 x 480 pixels                         |
 
 &nbsp;
 

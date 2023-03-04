@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/07-onde-encontrar.png)
 

@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/06-fale-conosco.png)
 
@@ -59,7 +56,7 @@
 
 | Campo         | Funcional?          | Orientação                          |
 | ------------- | ------------------- | ----------------------------------- |
-| **Imagem**    | :no_entry:          | Dimensão sugerida 625x412 pixels    |
+| **Imagem**    | :no_entry:          | Dimensão sugerida 1000 x 660 pixels |
 | **Título**    | :black_circle:      | Alt da imagem                       |
 | **Subtítulo** | :large_blue_circle: | Título do formulário                |
 | **Descrição** | :large_blue_circle: | Texto em markdown. Exemplo a baixo. |

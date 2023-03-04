@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/04-produto.png)
 
@@ -139,7 +136,7 @@ Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produ
 | **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
 | **Descrição** | :large_blue_circle: | Breve descrição                                             |
 | **Tipo**      | :black_circle:      | `banner`                                                    |
-| **Imagem**    | :black_circle:      | Dimensão sugerida 850x500 pixels                            |
+| **Imagem**    | :black_circle:      | Dimensão sugerida 1000x680 pixels                           |
 
 &nbsp;
 
