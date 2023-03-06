@@ -30,7 +30,7 @@
 
 | Campo               | Funcional?          | Orientação                                                    |
 | ------------------- | ------------------- | ------------------------------------------------------------- |
-| **Imagem**          | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                            |
+| **Imagem**          | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels / Mobile: Dimensão sugerida 800x1160 pixels                            |
 | **Título**          | :black_circle:      | Alt da imagem                                                 |
 | **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
 | **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
@@ -145,7 +145,7 @@ Descrição do banner alinhado à esquerda.
 
 | Campo         | Funcional?          | Orientação                                              |
 | ------------- | ------------------- | ------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 650x340 pixels                        |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1000x660 pixels                       |
 | **Título**    | :black_circle:      | Alt da imagem                                           |
 | **Subtítulo** | :large_blue_circle: | Título do botão                                         |
 | **Descrição** | :large_blue_circle: | Upper title, título e descrição curta. Exemplo a baixo! |
@@ -210,14 +210,14 @@ Descrição do banner alinhado à esquerda.
 
 | Campo               | Funcional?          | Orientação                                                    |
 | ------------------- | ------------------- | ------------------------------------------------------------- |
-| **Imagem**          | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                            |
+| **Imagem**          | :large_blue_circle: | Desktop: Dimensão sugerida 1920x690 pixels / Mobile: Dimensão sugerida 800x800 pixels                            |
 | **Título**          | :black_circle:      | Alt da imagem                                                 |
 | **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
 | **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
 | **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba        |
 | **URL**             | :large_blue_circle: | Link de direcionamento                                        |
-| **Posição Desktop** | :black_circle:      | `home-banner-principal`                                       |
-| **Posição Mobile**  | :black_circle:      | `home-banner-principal-mobile`                                |
+| **Posição Desktop** | :black_circle:      | `home-banner-secundario`                                      |
+| **Posição Mobile**  | :black_circle:      | `home-banner-secundario-mobile`                               |
 | **Cor**             | :no_entry:          |                                                               |
 
 &nbsp;
@@ -295,7 +295,7 @@ Descrição do banner alinhado à esquerda.
 
 | Campo         | Funcional?          | Orientação                                                        |
 | ------------- | ------------------- | ----------------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 625x350 pixels                                  |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 800 x 440 pixels                                |
 | **Título**    | :black_circle:      | Alt da imagem                                                     |
 | **Subtítulo** | :large_blue_circle: | Título superio a cima do título e nome do botão. Exemplo a baixo. |
 | **Descrição** | :large_blue_circle: | Título e descrição curta. Exemplo a baixo.                        |
