@@ -13,8 +13,7 @@ const CartDrawer = {
     if (!root || !settings) return;
   
     // Define frete grátis
-    let disableShippingCalculation = true
-    if (settings.freShippingValue > 1) disableShippingCalculation = false
+    const freeShipping = (settings.freeShippingValue > 1) ? settings.freeShippingValue : 0
 
     // Inicia o componente
     const componentCartDrawer = new Vnda.Component.CartDrawer({
@@ -22,8 +21,8 @@ const CartDrawer = {
       display: 'list',
       startOpen: false,
       titleCart: 'Carrinho de compras',
-      disableShippingCalculation,
-      freeShipping: settings.freeShippingValue || 0
+      disableShippingCalculation: true,
+      freeShipping
     });
 
     // Renderiza o componente
