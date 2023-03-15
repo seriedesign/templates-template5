@@ -618,6 +618,8 @@ const ProductPurchase = {
           }
         }
       });
+
+      window.ProductPurchase = ProductPurchase
   },
 };
 
