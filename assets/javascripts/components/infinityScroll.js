@@ -1,5 +1,3 @@
-import ProductPurchase from '../components/productPurchase';
-
 const InfinityScroll = {
   params: window._pagination,
   priceProds: {
@@ -70,7 +68,7 @@ const InfinityScroll = {
 
       this.setCurrentPage(currentPage + 1);
 
-      ProductPurchase.init(true);
+      window.ProductPurchase.init(true);
       lazyLoadInstance.update();
       this.updatePrice();
 
