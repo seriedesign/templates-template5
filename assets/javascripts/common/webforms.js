@@ -96,6 +96,8 @@ const Webforms = {
         })
 
         if (response.ok) {
+          form.classList.remove('sending');
+          
           // Envia um webform de aviso de cadastro
           console.log('Lista de espera enviada com sucesso');
           Webforms.submitWebForm(form);
