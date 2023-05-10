@@ -275,6 +275,11 @@ export const PriceComponent = {
   script: window.priceComponent || false,
   loaded: false,
 
+  loadEvent: function() {
+    const event = new Event('vnda:component-price-loaded')
+    return document.dispatchEvent(event)
+  },
+
   init: function() {
 
     if (!PriceComponent.script) return;
@@ -284,12 +289,15 @@ export const PriceComponent = {
     if (productContainers.length === 0) return;
 
     const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        if (!PriceComponent.loaded) {
-          addAsset(PriceComponent.script)
-          PriceComponent.loaded = true
-        }        
-        observer.disconnect()
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          if (!PriceComponent.loaded) {
+            addAsset(PriceComponent.script, PriceComponent.loadEvent)
+            PriceComponent.loaded = true
+          }
+          observer.disconnect()
+          break
+        }
       }
     }, { threshold: 0.1 });
 

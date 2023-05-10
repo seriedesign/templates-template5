@@ -295,7 +295,23 @@ const ProductPurchase = {
 
     priceEl.setAttribute('data-sku', variant.sku);
     priceEl.setAttribute('data-price', variant.price);
-    priceEl.dispatchEvent(new Event('change'));
+
+    if (Vnda.Component) {
+      if (Vnda.Component.Price) {
+        priceEl.dispatchEvent(new Event('change'));
+      } else {
+        document.addEventListener('vnda:component-price-loaded', () => {
+          console.log('vnda:component-price-loaded')
+          priceEl.dispatchEvent(new Event('change'));
+        })
+      }
+
+    } else {
+      document.addEventListener('vnda:component-price-loaded', () => {
+        console.log('vnda:component-price-loaded')
+        priceEl.dispatchEvent(new Event('change'));
+      })
+    }
 
     const discount = priceEl.dataset.discountPercent;
 
