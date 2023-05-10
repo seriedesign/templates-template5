@@ -186,18 +186,15 @@ const GroupShop = {
           console.log('success');
           const html = await response.text();
           Store.addItemResult('produto-adicionado', html, boxResponse, mainForm);
-          loader.classList.remove('-active');
         } else {
           console.log('error');
           console.error(`Erro ao adicionar os produtos do compre junto. Status ${response.status}`);
           Store.addItemResult('erro-adicionar', null, boxResponse, mainForm);
-          loader.classList.remove('-active');
         }
       } catch (error) {
         console.error('Erro ao enviar os produtos do compre junto.');
         console.error(error);
         Store.addItemResult('erro-adicionar', null, boxResponse, mainForm);
-        loader.classList.remove('-active');
       }
 
       btnComprar.classList.remove('-adding');

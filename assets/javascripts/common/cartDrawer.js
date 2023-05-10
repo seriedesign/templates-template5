@@ -5,7 +5,6 @@ const CartDrawer = {
   buttons: document.querySelectorAll('[data-toggle-cart]'),
   countWrapper: document.querySelector('[data-cart-count]'),
   settings: window.cartDrawerSettings || false,
-  instance: false,
 
   setCartDrawer: function() {
     const { settings, root } = CartDrawer;
@@ -28,8 +27,9 @@ const CartDrawer = {
     // Renderiza o componente
     componentCartDrawer.render(root);
 
-    // Salva instância em propriedade local
-    CartDrawer.instance = componentCartDrawer;
+    // Salva instância para acesso global
+    window.cartDrawerSettings.instance = componentCartDrawer
+    CartDrawer.settings = window.cartDrawerSettings
 
     // dispara evento de carregamento, escutado por CartDrawer.show()
     root.dispatchEvent(new Event('vnda:cart-drawer-loaded'))
@@ -60,17 +60,17 @@ const CartDrawer = {
     if (window.mmenu) window.mmenu.close()
 
     // Instancia o componente, caso ainda não exista
-    if (!CartDrawer.instance) CartDrawer.loadComponent();
+    if (!CartDrawer.settings.instance) CartDrawer.loadComponent();
 
     // Observa criação da instância inicial, caso não tenha
-    if (CartDrawer.instance === false) {
+    if (CartDrawer.settings.instance === false) {
       root.addEventListener('vnda:cart-drawer-loaded', () => {
-        CartDrawer.instance.open()
+        CartDrawer.settings.instance.open()
         if (typeof callback === 'function') callback()
       })
     } else {
       // Já possui cart drawer instanciado, retorna abertura
-      CartDrawer.instance.open();
+      CartDrawer.settings.instance.open();
       if (typeof callback === 'function') callback()
     }
   },
