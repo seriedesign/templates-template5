@@ -67,12 +67,12 @@ const Product = {
 
     // Separa as imagens dentro por SKU, dentro de Thumbs e Main
     skus.forEach(sku => {
-
       Product.imagesWithSkus[sku] = [];
       Product.thumbsWithSkus[sku] = [];
 
       images.forEach(image => {
-        const imageSkus = image.getAttribute('data-skus');
+        const imageSkus = image.getAttribute('data-skus').split(',');
+
         let type = 'main';
         if (image.getAttribute('data-image-thumb') != null) type = 'thumb';
 

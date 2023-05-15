@@ -383,8 +383,8 @@ window.storeFinder = {
       window.mapPlaces.setCenter(initialLatLang);
     } else {
       window.mapPlaces.setCenter({
-        lat: _options.latitude,
-        lng: _options.longitude,
+        lat: Number(parseFloat(_options.latitude)),
+        lng: Number(parseFloat(_options.longitude)),
       });
       window.mapPlaces.setZoom(zoom);
     }
@@ -473,7 +473,7 @@ window.storeFinder = {
       var point = i + 1 < 9 ? [4, 33] : i + 1 < 100 ? [8, 33] : [12, 33];
 
       var marker = new MarkerWithLabel({
-        position: { lat: place.latitude, lng: place.longitude },
+        position: { lat: Number(parseFloat(place.latitude)), lng: Number(parseFloat(place.longitude)) },
         map: window.mapPlaces,
         draggable: false,
         placeId: place.id,
@@ -481,7 +481,10 @@ window.storeFinder = {
         labelAnchor: new google.maps.Point(point[0], point[1]),
         labelClass: 'pin-label',
         labelInBackground: false,
-        icon: '../images/pin.svg',
+        icon: {
+          url: "../images/pin.svg",
+          scaledSize: new google.maps.Size(32, 32),
+        },
       });
 
       // Quando clica no pin do mapa aproxima

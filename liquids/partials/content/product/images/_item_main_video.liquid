@@ -21,6 +21,6 @@
 
 <div class="item-image video-{{ forloop.index0 }} swiper-slide" {{ sku_status }} {{ data_skus }} data-image id="product-{{ forloop.index0 }}-video">
   <div class="video -custom">
-    <iframe aria-label="{{ banner.title }}" alt="{{ product.name }} {{forloop.index}}" class="lazy" data-src="{{ video.embed_url }}{{parameters}}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    <iframe aria-label="{{ product.name }} {{ forloop.index }}" alt="{{ product.name }} {{ forloop.index }}" class="lazy" data-src="{{ video.embed_url }}{{parameters}}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
   </div>
 </div>

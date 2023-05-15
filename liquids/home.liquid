@@ -21,9 +21,9 @@
 {% comment %} ========== {% endcomment %}
 
 {% if mobile %}
-  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', resolution: '-mobile', aux: '-principal' %}
+  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}
 {% else %}
-  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', resolution: '-desktop', aux: '-principal' %}
+  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
 {% endif %}
 
 {% render 'partials/content/home/icons', position: 'home-banner-icones' %}

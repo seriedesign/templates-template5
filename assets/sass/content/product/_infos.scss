@@ -105,15 +105,16 @@
     }
   }
 
-  > .infos-compra .msg-response .msg-error.-visible {
+  > .infos-compra .msg-response .msg-error {
+    display: none;
     margin-top: 2rem;
-    display: block;
     font-size: 1.4rem;
     color: var(--white);
     background-color: var(--red);
     padding: 0.5rem;
     text-align: center;
     border-radius: 6px;
+    &.-visible { display: block }
   }
 
   > .infos-compra .last-units {

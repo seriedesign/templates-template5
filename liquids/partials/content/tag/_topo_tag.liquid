@@ -28,7 +28,7 @@
       {% endcapture %}
       
       <figure class="image -horizontal">
-        <img class="lazy" alt="{{ banner.title }}" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" data-sizes="{{ data_sizes }}"/>
+        <img alt="{{ banner.title }}" srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}"/>
       </figure>
     {% endif %}
 
