@@ -180,6 +180,13 @@
     flex: 1;
   }
 
+  .cart-drawer-outline input:focus-within ~ label,
+  .cart-drawer-outline input:not(:placeholder-shown) ~ label,
+  .cart-drawer-outline textarea:focus-within ~ label,
+  .cart-drawer-outline textarea:not(:placeholder-shown) ~ label {
+    --tw-translate-y: -1.4rem !important;
+  }
+
   .card-drawer-cta {
     background-color: var(--highlight-1);
     border-radius: 3px;

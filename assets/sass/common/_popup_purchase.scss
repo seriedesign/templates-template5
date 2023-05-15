@@ -1,10 +1,10 @@
-@import "../content/product/attributes";
-
 .popup-purchase {
   &.-active {
     opacity: 1;
     pointer-events: all;
   }
+
+  @import "../content/product/attributes";
 
   > .background {
     position: absolute;

@@ -8,7 +8,7 @@
   {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
 {% endif %}
 
-<div class="image-thumb swiper-slide" {{ without_sku }} {{ data_skus }} data-image-thumb>
+<div class="image-thumb swiper-slide" {{ sku_statys }} {{ data_skus }} data-image-thumb>
   <figure class="image -custom">
     <img class="swiper-lazy" data-src="{{ video.thumbnail_url | resize: '150x'}}" alt="{{ product.name }}"/>
     <div class="skeleton"></div>

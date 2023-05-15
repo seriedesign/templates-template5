@@ -37,12 +37,10 @@
 
             <img class="{{ lazy | default: 'lazy' }}" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
           {% endfor %}
-          <div class="skeleton"></div>
         </figure>
       {% else %}
         <figure class="image -square">
           <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" class="lazy" data-src="{{ 'placeholder.png' | image_path }}"/>
-          <div class="skeleton"></div>
         </figure>
       {% endif %}
 

@@ -1,27 +1,22 @@
 {% assign color_name = color | split: '|' | first %}
 {% assign color_hexa = color | split: '|' | last | downcase %}
 
-{% if color_hexa contains ',' %}
-  {% assign colors_hexa = color_hexa | split: ',' %}
-{% endif %}
 
+{% comment %} 
+
+  - Caso a cor seja branca adiciona uma classe para colocar uma borda
+
+{% endcomment %}
 {% assign color_white = '' %}
 {% if color_hexa contains '#fff' %}
-  {% assign color_white = 'is-white' %}
+  {% assign color_white = '-white' %}
 {% endif %}
 
-<div class="outside-color">
-  <span class="tooltip">
-    {{ color_name }}
-  </span>
-
-  {% if colors_hexa %}
-    <span class="color many-colors w-{{ colors_hexa.size }}-colors">
-      {% for color_hexa in colors_hexa %}
-        <span class="part-color " style="background: {{ color_hexa }};"></span>
-      {% endfor %}
-    </span>
-  {% else %}
-    <span class="color {{ color_white }}" style="background: {{ color_hexa }};"></span>
-  {% endif %}
+<div class="colors {{ color_white }}">
+  {% assign colors = color_hexa | split: ',' %}
+  {% for color in colors %}
+    <span class="color" style="background-color: {{ color }}"></span>
+  {% endfor %}
 </div>
+
+<span class="tooltip">{{ color_name }}</span>

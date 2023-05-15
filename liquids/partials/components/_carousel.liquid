@@ -3,7 +3,7 @@
   {% assign tag = loaded_tag %}
 
   {% if tag and tag != blank %}
-    {% load_products tag: tag.name %}
+    {% load_products tag: tag.name per_page: 10 %}
 
     <section class="section products carousel container">
       <div class="header">
@@ -13,8 +13,8 @@
           </h2>
         {% endif %}
 
-        {% if tag.subtitle != blank %}
-          <a aria-label="Ver mais sobre a categoria {{ tag.title }}" class="button-default -outlined" href="/{{tag.name}}">VEJA MAIS +</a>
+        {% if pagination.total_pages > 1 %}
+          <a aria-label="Ver mais sobre a categoria {{ tag.title }}" class="button-default -outlined" href="/{{ tag.name }}">VEJA MAIS +</a>
         {% endif %}
       </div>
 
@@ -41,7 +41,7 @@
 
     {% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
     {% body %}
-    <script>
+      <script>
         {% for product in products %}
           productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
         {% endfor %}
