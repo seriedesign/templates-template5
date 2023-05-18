@@ -14,7 +14,7 @@
 
 <form action="{{ cart_item_url }}" class="add-to-cart" enctype="multipart/form-add" data-product-purchase data-product-id="{{ product.id }}" data-processed="false" data-form-product>
   <div class="attributes" data-product-attributes>
-    {% render 'partials/content/product/variants/variants', product: product, random: random, tag_medidas: tag_medidas %}
+    {% render 'partials/content/product/variants/variants', product: product, tag_medidas: tag_medidas %}
   </div>
 
   <div class="last-units"></div>

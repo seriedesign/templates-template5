@@ -65,8 +65,8 @@
           <input type="radio" name="attribute-{{ attributes_name }}" value="{{ attribute }}" id="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="input"/>
 
           <label for="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="label" data-text="{{ attribute }}" data-attribute-value="{{ attribute }}" data-attribute-index="{{ attributes_index }}">
-            {% if attribute contains '|' and attribute contains '#' %}
-              {% render 'partials/components/check_color', color: attribute %}
+            {% if attribute contains '|' %}
+              {% render 'partials/components/check_color', color: attribute, product: product %}
             {% else %}
               <span class="text">{{ attribute }}</span>
             {% endif %}
