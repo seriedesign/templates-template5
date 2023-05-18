@@ -31,9 +31,7 @@
 <section class="section product-section container" data-product-box data-section-product>
   <div class="product-wrap">
     <div class="left-container">
-      <div class="product-images" data-product-images>
-        {% render 'partials/content/product/images/images', product: product %}
-      </div>
+      {% render 'partials/content/product/images/images', product: product %}
       {% if descricao_parts %}
         <div class="desktop-only">
           <div class="secondary-infos">

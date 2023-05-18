@@ -9,8 +9,7 @@
 {% endif %}
 
 <div class="image-thumb swiper-slide" {{ sku_status }} {{ data_skus }} data-image-thumb>
-  <figure class="image -custom">
-    <img class="swiper-lazy" data-src="{{ image.url | resize: '150x' }}" alt="{{ product.name }}"/>
-    <div class="skeleton"></div>
+  <figure class="image -square">
+    <img class="swiper-lazy" data-src="{{ image.url | resize: '150x150' }}" alt="{{ product.name }}" />
   </figure>
 </div>

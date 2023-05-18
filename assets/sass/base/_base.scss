@@ -142,7 +142,12 @@ img {
 
 /* Lazy Swiper */
 .swiper-lazy {
+  opacity: 0;
+  transition: var(--transition);
+
   &.swiper-lazy-loaded {
+    opacity: 1;
+    
     & + .skeleton {
       opacity: 0;
       visibility: hidden;
