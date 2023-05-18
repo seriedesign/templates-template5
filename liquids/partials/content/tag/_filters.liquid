@@ -10,8 +10,8 @@
 
 <script>
   window.filterSettings = {
-    script: "{{ 'products-filter.v7.js' | component_path }}",
-    styles: "{{ 'products-filter.v7.css' | component_path }}",
+    script: "{{ 'products-filter.v12.js' | component_path }}",
+    styles: "{{ 'products-filter.v12.css' | component_path }}",
     aggregations: {{ aggregations | to_json }},
     prices_range: [
       {% if ranges %}
