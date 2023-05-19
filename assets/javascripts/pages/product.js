@@ -1,13 +1,11 @@
-import Zoom from '../components/zoom.min.js';
-
 import Shipping from '../components/shipping';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
 
 import { updatePriceBlock } from '../components/utilities';
 
-import Swiper, { Manipulation, Navigation, Thumbs, Lazy, Pagination } from 'swiper';
-Swiper.use([Manipulation, Navigation, Thumbs, Lazy, Pagination]);
+import Swiper, { Manipulation, Navigation, Pagination, Lazy, Zoom, Thumbs } from 'swiper';
+Swiper.use([Manipulation, Navigation, Pagination, Lazy, Zoom, Thumbs]);
 
 const Product = {
   mainSlider: {
@@ -121,24 +119,21 @@ const Product = {
       slidesPerView: 'auto',
       spaceBetween: 10,
       speed: 1000,
-      autoHeight: true,
-      preloadImages: false,
-      lazy: true,
-      slideToClickedSlide: true,
       watchSlidesProgress: true,
       watchOverflow: true,
-      navigation: {
-        nextEl: '[data-slider-thumbs] .swiper-button-next',
-        prevEl: '[data-slider-thumbs] .swiper-button-prev',
-      },
+      preloadImages: false,
+      lazy: {
+        checkInView: true,
+        loadOnTransitionStart: true,
+        loadPrevNext: false
+      }
     });
 
     const main = new Swiper(Product.mainSlider.element, {
-      direction: 'horizontal',
       slidesPerView: 1,
       speed: 1000,
-      simulateTouch: false,
       watchOverflow: true,
+      watchSlidesProgress: true,
       thumbs: {
         swiper: thumbs,
       },
@@ -147,14 +142,87 @@ const Product = {
         prevEl: '[data-main-slider] .swiper-button-prev',
       },
       pagination: {
-        el: '.wrapper-slider .swiper-pagination',
+        el: '[data-product-images] .swiper-pagination',
         clickable: true,
         type: 'bullets'
+      },
+      preloadImages: false,
+      lazy: {
+        checkInView: true,
+        loadOnTransitionStart: true
+      },
+      zoom: {
+        maxRatio: 2,
+        zoomedSlideClass: '-zoomed'
       }
     });
 
     Product.thumbsSlider.swiper = thumbs;
     Product.mainSlider.swiper = main;
+  },
+
+  setZoom: function() {
+
+    const gallery = Product.mainSlider.swiper;
+
+    // Adiciona acompanhamento do mouse ao zoom do Swiper, no Desktop
+    if (window.innerWidth > 991) {
+
+      // Zoom sem clique - descomentar caso precise de zoom no hover, e não no clique
+      // Product.sliderProduct.classList.add('-hover-zoom');
+      // Product.sliderProduct.addEventListener('mouseenter', () => { gallery.zoom.in() })
+      // Product.sliderProduct.addEventListener('mouseleave', () => { gallery.zoom.out() })
+
+      // Ao trocar de slide, remove o zoom de qualquer slide que possa ter ele
+      gallery.on('slideChangeTransitionEnd', () => {
+        gallery.zoom.out();
+        gallery.slides.forEach(slide => { slide.classList.remove('-zoomed') })
+      })
+
+      // Ação que acompanha o movimento do mouse por cima do slide
+      gallery.slides.forEach(slide => {
+        slide.addEventListener('mousemove', event => {
+          if (slide.classList.contains('-zoomed')) {
+            const swiperEl = document.querySelector('[data-main-slider]');
+            const zoomContainer = slide.querySelector('.swiper-zoom-container');
+            const zoomedImage = slide.querySelector('.swiper-zoom-target');
+
+            // Utiliza o container pra calcular o percentual de moviento do mouse na superfície do swiper
+            // z=0 y=0 é o centro, o máximo que cada eixo movimenta é até 50%
+            const middleX = zoomContainer.clientWidth / 2;
+            const middleY = zoomContainer.clientHeight / 2;
+            const mouseX = (event.clientX - swiperEl.getBoundingClientRect().left) - middleX;
+            const mouseY = (event.clientY - swiperEl.getBoundingClientRect().top) - middleY;
+            const percentX = (mouseX * 100 / middleX) / 2;
+            const percentY = (mouseY * 100 / middleY) / 2;
+
+            // Com o percentual, calcula qual é o valor dele em pixels, com base na imagem ampliada.
+            // Este valor é usado, inicialmente, para mover a imagem conforme o mouse move
+            const imagePixelsX = zoomedImage.getBoundingClientRect().width * percentX / 100;
+            const imagePixelsY = zoomedImage.getBoundingClientRect().height * percentY / 100;
+            let moveX = imagePixelsX;
+            let moveY = imagePixelsY;
+
+            // Limitador, não deixa a imagem passar da área máxima dela fora do container
+            const limitX = (zoomedImage.getBoundingClientRect().width - zoomContainer.clientWidth) / 2;
+            const limitY = (zoomedImage.getBoundingClientRect().height - zoomContainer.clientHeight) / 2;
+
+            if (moveX > limitX) moveX = limitX;
+            if (moveX < limitX * -1) moveX = limitX * -1;
+
+            if (moveY > limitY) moveY = limitY;
+            if (moveY < limitY * -1) moveY = limitY * -1;
+
+            // Modifica a direção do trajeto, com base na posição do mouse
+            //direção esquerda/topo == negativo || direção direita/baixo = positivo
+            if (mouseX < middleX) moveX = moveX * -1;
+            if (mouseY < middleY) moveY = moveY * -1;
+
+            zoomContainer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0px)`
+          }
+        })
+      })
+    }
   },
 
   setProductTabs: function () {
@@ -189,6 +257,7 @@ const Product = {
 
     _this.setGallery();
     _this.setImages();
+    _this.setZoom();
     _this.setProductTabs();
 
     Shipping.init();
@@ -196,10 +265,7 @@ const Product = {
     setCarousel();
     updatePriceBlock();
 
-    // Inicializa o compre junto apenas após o load
-    window.addEventListener('load', () => {
-      GroupShop.init();
-    });
+    GroupShop.init();
   },
 };
 

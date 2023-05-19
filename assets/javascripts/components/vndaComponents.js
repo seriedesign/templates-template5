@@ -76,6 +76,29 @@ export const FilterComponent = {
   showPriceSlider: false,
   instance: false,
 
+  sortArrayValues: function(array, property) {
+    let sortedArray = array.sort((a, b) => {
+      if (a[property] < b[property]) return -1
+      if (b[property] > b[property]) return 1
+      return 0
+    })
+
+    // Define ordenação dos tamanhos
+    const customOrder = ['pp','p','m','g','gg','xg','xgg']
+    sortedArray.forEach(item => {
+      item.sort = 99
+      customOrder.forEach((order, index) => {
+        if (item[property].toLowerCase() === order) item.sort = index
+      })
+    })
+
+    return sortedArray.sort((a, b) => {
+      if (a.sort < b.sort) return -1
+      if (b.sort > b.sort) return 1
+      return 0
+    })
+  },
+
   setTagTypes: function() {
     const { settings } = FilterComponent;
     const tags = [];
@@ -88,7 +111,7 @@ export const FilterComponent = {
         title: 'Categoria',
         type: 'categoria',
         style: 'list',
-        options: aggregations.types.categoria
+        options: FilterComponent.sortArrayValues(aggregations.types.categoria, 'title')
       })
     }
 
@@ -111,7 +134,8 @@ export const FilterComponent = {
           showTitle: true,
           showColor: true,
         },
-        options: aggregations.properties.property1,
+        options: FilterComponent.sortArrayValues(aggregations.properties.property1, 'value'),
+        patterns: settings.patterns
       })
 
       // Filtros Atributo 2
@@ -119,7 +143,8 @@ export const FilterComponent = {
         title: 'Tamanho',
         property: 'property2',
         style: 'list',
-        options: aggregations.properties.property2,
+        options: FilterComponent.sortArrayValues(aggregations.properties.property2, 'value'),
+        patterns: settings.patterns
       });
 
       // Filtros Atributo 3
@@ -127,7 +152,8 @@ export const FilterComponent = {
         title: 'Fragrância',
         property: 'property3',
         style: 'list',
-        options: aggregations.properties.property3,
+        options: FilterComponent.sortArrayValues(aggregations.properties.property3, 'value'),
+        patterns: settings.patterns
       });
 
     }
