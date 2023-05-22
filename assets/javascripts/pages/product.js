@@ -169,9 +169,9 @@ const Product = {
     if (window.innerWidth > 991) {
 
       // Zoom sem clique - descomentar caso precise de zoom no hover, e não no clique
-      // Product.sliderProduct.classList.add('-hover-zoom');
-      // Product.sliderProduct.addEventListener('mouseenter', () => { gallery.zoom.in() })
-      // Product.sliderProduct.addEventListener('mouseleave', () => { gallery.zoom.out() })
+      // Product.mainSlider.element.classList.add('-hover-zoom');
+      // Product.mainSlider.element.addEventListener('mouseenter', () => { gallery.zoom.in() })
+      // Product.mainSlider.element.addEventListener('mouseleave', () => { gallery.zoom.out() })
 
       // Ao trocar de slide, remove o zoom de qualquer slide que possa ter ele
       gallery.on('slideChangeTransitionEnd', () => {
