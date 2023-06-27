@@ -24,7 +24,7 @@
   }
 
   .search {
-    border: 1px solid var(--highlight-1);
+    border: 1px solid var(--primary-color);
     border-radius: 3px;
     height: 4.2rem;
     order: 0;
@@ -55,7 +55,7 @@
         }
 
         &::placeholder {
-          color: var(--highlight-2);
+          color: var(--secondary-color);
         }
       }
 

@@ -37,7 +37,7 @@
 
     .icon {
       border-radius: 50%;
-      background-color: var(--highlight-1);
+      background-color: var(--primary-color);
       display: block;
       height: 28px;
       position: relative;
@@ -68,7 +68,7 @@
 
   .-group-shop-block .add-to-cart .last-units {
     align-items: center;
-    background-color: var(--highlight-2);
+    background-color: var(--secondary-color);
     border-radius: 33px;
     color: var(--white);
     display: none;
@@ -108,7 +108,7 @@
     &:before,
     &:after {
       content: "";
-      border-left: 3px solid var(--highlight-1);
+      border-left: 3px solid var(--primary-color);
       border-radius: 3px;
       height: 15px;
       left: 13px;
@@ -125,7 +125,7 @@
     &:before,
     &:after {
       content: "";
-      border-left: 3px solid var(--highlight-1);
+      border-left: 3px solid var(--primary-color);
       border-radius: 2px;
       height: 15px;
       left: 13px;

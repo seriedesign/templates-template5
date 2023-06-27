@@ -1,14 +1,22 @@
 .instagram {
-  > .content {
-    align-items: center;
+
+  @include media('md') {
+    margin-bottom: 0;
+  }
+
+  .header {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin-bottom: 4rem;
+    align-items: center;
   }
 
   > .swiper {
     padding-bottom: 6rem;
+
+    @include media('md') {
+      padding-bottom: 0;
+    }
 
     .swiper-pagination {
       bottom: 2rem;

@@ -7,7 +7,7 @@
   transition: var(--transition);
   width: 100%;
 
-  &:hover .images img:nth-child(2) {
+  &:hover .images figure img:nth-child(2) {
     opacity: 1;
   }
 
@@ -22,10 +22,12 @@
     position: relative;
   }
 
-  > .images img {
-    background-color: var(--white);
+  > .images figure {
     transition: var(--transition);
-    &:nth-child(2) { opacity: 0 }
+
+    img:nth-child(2) {
+      opacity: 0;
+    }
   }
 
   > .description .quantity {
@@ -34,6 +36,7 @@
   }
 
   > .description .name {
+    min-height: 5.4rem;
     transition: var(--transition);
   }
 

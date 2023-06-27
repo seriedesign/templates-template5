@@ -1,72 +1,22 @@
 .fullbanner {
   position: relative;
 
-  &.-desktop {
-    display: none;
-
-    @include media("sm") {
-      display: block;
-    }
-
-    &.-secundario {
-      .image::after,
-      .video::after {
-        padding-bottom: 36%;
-      }
-    }
-  }
-
-  &.-mobile {
-    &.-secundario {
-      .image::after,
-      .video::after {
-        padding-bottom: 100%;
-      }
-    }
-
-    @include media("sm") {
-      display: none;
-    }
-  }
-
   // config text
   .text {
-    align-items: center;
-    color: var(--fb-color, #312f4f);
+    position: absolute;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 3rem 1rem;
-    position: absolute;
-    text-align: left;
+    align-items: center;
     width: 80%;
+    max-width: calc(32.5rem + 2rem);
+    padding: 3rem 1rem;
+    color: var(--fb-color, --primary-color);
+    text-align: left;
 
     @include media("sm") {
       padding: 4rem;
-    }
-
-    &.-white {
-      background-color: var(--white);
-      border-radius: 3px;
-    }
-
-    @include media("sm") {
-      width: fit-content;
-      max-width: 50%;
-    }
-
-    .fulbanner-button {
-      background-color: var(--fb-color, #312f4f);
-      border-color: var(--fb-color, #312f4f);
-      color: var(--white);
-      margin-right: auto;
-      margin-top: 2rem;
-      width: fit-content;
-
-      &:hover {
-        background-color: transparent;
-        color: var(--fb-color, #312f4f);
-      }
+      max-width: calc(32.5rem + 8rem);
     }
 
     &.left-center,
@@ -130,21 +80,17 @@
     }
   }
 
+  .text .button-default {
+    margin-top: 2rem;
+  }
+
   // swiper config
   .swiper-button-next {
-    right: 2rem;
-
-    @include media("lg") {
-      right: 4rem;
-    }
+    right: 2%;
   }
 
   .swiper-button-prev {
-    left: 2rem;
-
-    @include media("lg") {
-      left: 4rem;
-    }
+    left: 2%;
   }
 
   .swiper-pagination {

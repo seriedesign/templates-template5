@@ -8,9 +8,11 @@
   .list-content {
     display: flex;
     flex-direction: column;
-
-    @include media("md") {
+    @include media('sm') {
       flex-direction: row;
+      flex-flow: wrap;
+      justify-content: flex-start;
+      align-items: flex-start;
     }
   }
 
@@ -18,13 +20,11 @@
     display: grid;
     gap: 10px;
     grid-template-columns: repeat(2, 1fr);
-    width: 100%;
+    flex: 1;
 
     @include media("md") {
       gap: 20px;
       grid-template-columns: repeat(3, 1fr);
-      padding-left: 5%;
-      width: 80%;
     }
   }
 }

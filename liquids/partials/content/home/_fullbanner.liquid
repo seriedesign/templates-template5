@@ -9,7 +9,6 @@
           {% assign external = '' %}
           {% assign btn_text = banner.subtitle %}
           {% assign position_text = 'center-center' %}
-          {% assign background = '' %}
 
           {% if banner.subtitle contains '|' %}
             {% assign btn_text = banner.subtitle | split: '|' | first %}
@@ -18,10 +17,6 @@
 
           {% if banner.external %}
             {% assign external = "target='_blank'" %}
-          {% endif %}
-
-          {% if banner.description != blank %}
-            {% assign background = '-white' %}
           {% endif %}
 
           {% capture data_srcset %}
@@ -97,17 +92,17 @@
                 {% endif %}
               </figure>
 
-              {% if banner.description != blank or btn_text != blank %}
-                <div class="text {{ position_text }} {{ background }}" {% if banner.color != blank %} style="--fb-color: {{ banner.color }}" {% endif %}>
-                  {% if banner.description != blank %}
-                    {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
-                  {% endif %}
+              <div class="text {{ position_text }}" {% if banner.color != blank %} style="--fb-color: {{ banner.color }}" {% endif %}>
+                {% if banner.description != blank %}
+                  {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+                {% endif %}
 
-                  {% if btn_text != blank %}
-                    <button type="button" class="fullbanner-button button-default -outlined arrow">{{ btn_text }}</button>
-                  {% endif %}
-                </div>
-              {% endif %}
+                {% if banner.url != blank and btn_text != blank %}
+                  <button type="button" class="button-default">
+                    {{ btn_text }}
+                  </button>
+                {% endif %}
+              </div>
 
               {% if banner.url != blank %}
                 </a>

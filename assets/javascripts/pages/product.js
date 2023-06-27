@@ -2,10 +2,11 @@ import Shipping from '../components/shipping';
 import setCarousel from '../components/carousel';
 import GroupShop from '../components/groupShop.js';
 
-import { updatePriceBlock } from '../components/utilities';
+import setGallery from './product/setGallery';
+import setProductTabs from './product/setProductTabs';
+//addImports
 
-import Swiper, { Manipulation, Navigation, Pagination, Lazy, Zoom, Thumbs } from 'swiper';
-Swiper.use([Manipulation, Navigation, Pagination, Lazy, Zoom, Thumbs]);
+import { updatePriceBlock } from '../components/utilities';
 
 const Product = {
   mainSlider: {
@@ -113,54 +114,6 @@ const Product = {
     main.slideTo(0);
   },
 
-  setGallery: function () {
-    const thumbs = new Swiper(Product.thumbsSlider.element, {
-      direction: 'vertical',
-      slidesPerView: 'auto',
-      spaceBetween: 10,
-      speed: 1000,
-      watchSlidesProgress: true,
-      watchOverflow: true,
-      preloadImages: false,
-      lazy: {
-        checkInView: true,
-        loadOnTransitionStart: true,
-        loadPrevNext: false
-      }
-    });
-
-    const main = new Swiper(Product.mainSlider.element, {
-      slidesPerView: 1,
-      speed: 1000,
-      watchOverflow: true,
-      watchSlidesProgress: true,
-      thumbs: {
-        swiper: thumbs,
-      },
-      navigation: {
-        nextEl: '[data-main-slider] .swiper-button-next',
-        prevEl: '[data-main-slider] .swiper-button-prev',
-      },
-      pagination: {
-        el: '[data-product-images] .swiper-pagination',
-        clickable: true,
-        type: 'bullets'
-      },
-      preloadImages: false,
-      lazy: {
-        checkInView: true,
-        loadOnTransitionStart: true
-      },
-      zoom: {
-        maxRatio: 2,
-        zoomedSlideClass: '-zoomed'
-      }
-    });
-
-    Product.thumbsSlider.swiper = thumbs;
-    Product.mainSlider.swiper = main;
-  },
-
   setZoom: function() {
 
     const gallery = Product.mainSlider.swiper;
@@ -225,47 +178,19 @@ const Product = {
     }
   },
 
-  setProductTabs: function () {
-    const sections = document.querySelectorAll('.secondary-infos');
-
-    sections.forEach((section) => {
-      const tabs = section.querySelectorAll('.tabs .titulo');
-      const contentsWrapper = section.querySelector('.contents');
-      const contents = section.querySelectorAll('.content');
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', (event) => {
-          event.preventDefault();
-
-          const id = tab.getAttribute('data-content');
-          const content = contentsWrapper.querySelector(id);
-
-          // remove o active de todas as tabs
-          tabs.forEach((checkTab) => checkTab.classList.remove('-active'));
-          contents.forEach((checkContent) => checkContent.classList.remove('-active'));
-
-          // adiciona active na tab clicada
-          tab.classList.add('-active');
-          content.classList.add('-active');
-        });
-      });
-    });
-  },
-
   init: function () {
     const _this = this;
 
-    _this.setGallery();
+    setGallery(Product)
+setProductTabs()
+//calls
+
     _this.setImages();
     _this.setZoom();
-    _this.setProductTabs();
-
     Shipping.init();
-
-    setCarousel();
     updatePriceBlock();
-
     GroupShop.init();
+    setCarousel()
   },
 };
 

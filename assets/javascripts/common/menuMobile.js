@@ -5,7 +5,7 @@ const MenuMobile = {
     const mmenuWrapper = document.querySelector('#mm-menu-mobile');
     const mmenu = new MmenuLight(mmenuWrapper);
 
-    //precisa do navigaerion e do drawer
+    //precisa do navigation e do drawer
     const navigator = mmenu.navigation({
       title: 'Menu',
     });

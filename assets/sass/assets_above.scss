@@ -4,10 +4,10 @@
 @import "../../node_modules/mmenu-light/src/mmenu-light.scss";
 
 // Swiper
-$themeColor: var(--highlight-1);
+$themeColor: var(--primary-color);
 $colors: (
   "white": var(--white),
-  "black": var(--highlight-1),
+  "black": var(--primary-color),
 );
 
 @import "../../node_modules/swiper/swiper.scss";
@@ -19,7 +19,7 @@ $colors: (
 .swiper-button-next,
 .swiper-button-prev {
   --swiper-navigation-size: 1.5rem;
-  border: 2px solid var(--highlight-1);
+  border: 2px solid var(--primary-color);
   border-radius: 50%;
   height: 3.5rem;
   width: 3.5rem;
@@ -45,13 +45,13 @@ $colors: (
 }
 
 .swiper-pagination-bullet {
-  border: 1px solid var(--highlight-1) !important;
+  border: 1px solid var(--primary-color) !important;
   background: transparent !important;
   opacity: 1 !important;
 }
 
 .swiper-pagination-bullet-active {
-  background: var(--highlight-1) !important;
+  background: var(--primary-color) !important;
   height: 10px !important;
   width: 10px !important;
 }

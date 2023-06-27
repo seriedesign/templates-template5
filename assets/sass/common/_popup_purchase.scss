@@ -1,10 +1,23 @@
+@import "../content/product/attributes";
+
 .popup-purchase {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transition: opacity .2s;
+  width: 100%;
+  z-index: 99;
+  
   &.-active {
     opacity: 1;
     pointer-events: all;
   }
-
-  @import "../content/product/attributes";
 
   > .background {
     position: absolute;
@@ -24,13 +37,15 @@
     padding: 2.5rem;
     position: relative;
     width: 90%;
+    max-width: 100rem;
     z-index: 2;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 
     @include media("sm") {
       border-radius: 10px;
-      max-width: 68rem;
       padding: 3.2rem;
-      width: fit-content;
     }
   }
 
@@ -40,7 +55,7 @@
   }
 
   > .content .close {
-    color: var(--highlight-1);
+    color: var(--primary-color);
     cursor: pointer;
     height: 1.5rem;
     position: absolute;
@@ -61,25 +76,26 @@
   }
 
   > .content .product {
+    min-width: 0;
     display: grid;
-    gap: 4rem;
+    gap: 1rem;
     grid-template-columns: 1fr;
+    overflow-y: scroll;
+    padding: 0 0.5rem;
 
     @include media("sm") {
-      align-items: unset;
-      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      grid-template-columns: repeat(2, 1fr);
+      overflow-y: unset;
     }
   }
 
   > .content .product > div:first-child {
-    display: none;
-
-    @include media("sm") {
-      display: block;
-    }
-
-    .price-wrapper {
-      min-height: initial;
+    width: 50%;
+    margin: 0 auto;
+    @include media('sm') {
+      width: unset;
+      margin: unset;
     }
   }
 
@@ -94,6 +110,10 @@
     width: 100%;
 
     @import "../components/flag";
+
+    .button-default{
+      display: none;
+    }
 
     &:hover {
       .image:nth-child(2) {
@@ -134,12 +154,10 @@
     display: inline-block;
     flex: 1;
     line-height: 1.5;
-    margin: 2rem 0;
+    margin: 0 0 1rem 0;
     width: 100%;
-
     @include media("sm") {
       font-size: 2rem;
-      margin: 0 0 1rem 0;
     }
   }
 
@@ -169,7 +187,7 @@
 
     .last-units {
       align-items: center;
-      background-color: var(--highlight-2);
+      background-color: var(--secondary-color);
       border-radius: 33px;
       color: var(--white);
       display: none;
@@ -187,6 +205,15 @@
       }
     }
 
+    .description {
+      display: none;
+      @include media('sm') {
+        display: block;
+        margin-top: 1.6rem;
+        font-size: var(--font-size-small);
+      }
+    }
+
     .msg-response {
       display: none;
     }
@@ -200,5 +227,16 @@
         margin-top: 4rem;
       }
     }
+  }
+
+  > .content .more-link {
+    margin-top: 0.8rem;
+    display: block;
+    text-align: center;
+    font-size: var(--font-size-small);
+    color: var(--primary-color);
+    font-weight: var(--font-weight-subtitle);
+    text-transform: uppercase;
+    text-decoration: underline;
   }
 }

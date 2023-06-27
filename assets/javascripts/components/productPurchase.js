@@ -422,8 +422,8 @@ const ProductPurchase = {
 
   // Configura a mesagem de ultimas unidades disponíveis
   setLastUnits: function (currentProduct, variant) {
-    var lastUnitsWrapper = currentProduct.querySelector('.last-units');
-    var availableQuantity = variant.quantity;
+    const lastUnitsWrapper = currentProduct.querySelector('.last-units');
+    const availableQuantity = variant.quantity;
 
     if (availableQuantity <= 5) {
       if (!availableQuantity) {
@@ -527,14 +527,21 @@ const ProductPurchase = {
       const contentBox = this.popupEl.querySelector('.product');
       const leftBox = document.createElement('div');
       const rightBox = document.createElement('div');
+
+      const moreLink = document.createElement('a')
+      moreLink.classList.add('more-link')
+      moreLink.innerText = 'Mais detalhes'
+      moreLink.setAttribute('href', productBox.querySelector('a').getAttribute('href'))
+
       let priceWrapper = document.createElement('div');
       priceWrapper.classList.add('price-wrapper');
       priceWrapper.appendChild(clonedPrice);
 
       leftBox.appendChild(clonedImages);
-      leftBox.appendChild(priceWrapper);
       rightBox.appendChild(clonedName);
+      rightBox.appendChild(priceWrapper);
       rightBox.appendChild(purchaseForm);
+      rightBox.appendChild(moreLink)
 
       contentBox.appendChild(leftBox);
       contentBox.appendChild(rightBox);
