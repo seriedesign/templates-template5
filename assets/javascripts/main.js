@@ -12,13 +12,7 @@ if (window.innerWidth < 768) threshold = 400
 
 window.lazyLoadOptions = {
   elements_selector: ".lazy",
-  threshold,
-  callback_loaded: (el) => {
-    const element = el.closest('.MagicZoom');
-    if (element && element.id) {
-      MagicZoom && MagicZoom.refresh(element.id);
-    }
-  },
+  threshold
 };
 
 window.addEventListener("LazyLoad::Initialized", event => {
@@ -37,9 +31,9 @@ window.addEventListener('DOMContentLoaded', () => {
   CartDrawer.init();
   Header.init();
   Footer.init();
-  PriceComponent.init();
   Popup.init();
   ProductPurchase.init();
+  PriceComponent.init();
   Webforms.init();
   NewsletterComponent.init();
   if (window.innerWidth < 992) MenuMobile.init()

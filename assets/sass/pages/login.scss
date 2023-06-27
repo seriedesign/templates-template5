@@ -36,10 +36,10 @@
       width: 64px;
       height: 64px;
       margin: 8px;
-      border: 8px solid var(--highlight-1);
+      border: 8px solid var(--primary-color);
       border-radius: 50%;
       animation: loaderSpin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-      border-color: var(--highlight-1) transparent transparent transparent;
+      border-color: var(--primary-color) transparent transparent transparent;
 
       &:nth-child(1) { animation-delay: -0.45s }
       &:nth-child(2) { animation-delay: -0.3s }
@@ -71,7 +71,7 @@
     }
 
     input {
-      border: 1px solid var(--highlight-2);
+      border: 1px solid var(--secondary-color);
       height: 5rem;
       font-size: 1.3rem;
       padding-top: 2.2rem;
@@ -80,7 +80,7 @@
     input:focus {
       padding-top: 2.5rem;
       font-size: 1.4rem;
-      outline-color: var(--highlight-1);
+      outline-color: var(--primary-color);
     }
 
     button.cmp-login-block {
@@ -107,7 +107,7 @@
     // tamanho e cor do botão de esqueci a senha e voltar
     button[type="button"] {
       font-size: 1.3rem;
-      color: var(--highlight-2);
+      color: var(--secondary-color);
       cursor: pointer;
 
       &:hover {

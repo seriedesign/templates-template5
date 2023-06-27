@@ -1,3 +1,61 @@
+@import "./secondary_infos";
+
+.product-section {
+  width: 100%;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+
+  @include media("md") {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .product-wrap {
+    display: flex;
+    flex-direction: column;
+
+    @include media("md") {
+      flex-direction: row;
+    }
+
+    .mobile-only {
+      display: block;
+      @include media("md") {
+        display: none;
+      }
+    }
+
+    .desktop-only {
+      display: none;
+      @include media("md") {
+        display: block;
+      }
+    }
+
+    .right-container {
+      padding-top: 4rem;
+
+      @include media("md") {
+        padding-top: 0;
+        padding-left: 4rem;
+        width: calc(40% - 4rem);
+      }
+    }
+
+    .left-container {
+      @include media("md") {
+        width: 60%;
+      }
+    }
+  }
+
+  @import "./product_name_price";
+  @import "./attributes";
+  @import "./form_notify";
+  @import "./secondary_infos";
+  @import "./shipping";
+}
+
 .product-infos {
   display: flex;
   flex-direction: column;
@@ -24,7 +82,7 @@
 
     background-color: var(--gray-2);
     border-radius: 32px;
-    color: var(--highlight-2);
+    color: var(--secondary-color);
     font-size: 1rem;
     font-weight: var(--font-size-subtitle);
     padding: 4px 12px;
@@ -54,7 +112,7 @@
 
   > .infos-compra .actions-wrapper .quantity-selector .quantity {
     align-items: center;
-    border: 1px solid var(--highlight-1);
+    border: 1px solid var(--primary-color);
     border-radius: 3px;
     display: flex;
     flex: 1;
@@ -64,7 +122,7 @@
 
     .control {
       align-items: center;
-      color: var(--highlight-2);
+      color: var(--secondary-color);
       display: flex;
       font-size: 32px;
       height: 37px;
@@ -83,7 +141,7 @@
       max-width: 70px;
       font-size: var(--font-size-base);
       font-weight: bold;
-      color: var(--highlight-2);
+      color: var(--secondary-color);
       border: 0;
       -webkit-appearance: none;
 
@@ -105,21 +163,20 @@
     }
   }
 
-  > .infos-compra .msg-response .msg-error {
-    display: none;
+  > .infos-compra .msg-response .msg-error.-visible {
     margin-top: 2rem;
+    display: block;
     font-size: 1.4rem;
     color: var(--white);
     background-color: var(--red);
     padding: 0.5rem;
     text-align: center;
     border-radius: 6px;
-    &.-visible { display: block }
   }
 
   > .infos-compra .last-units {
     align-items: center;
-    background-color: var(--highlight-2);
+    background-color: var(--secondary-color);
     border-radius: 33px;
     color: var(--white);
     display: none;

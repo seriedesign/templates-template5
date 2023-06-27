@@ -33,7 +33,7 @@
           {% endif %}
 
           {% if banner.subtitle != blank %}
-            <a aria-label="Ir para {{ banner.title }}" class="button-default -outlined" {% if banner.color != blank %} style="--hl-color: {{ banner.color }}" {% endif %} {% if banner.external %} target="_blank" {% endif %} href="{{ banner.url }}">
+            <a aria-label="Ir para {{ banner.title }}" class="button-default" {% if banner.color != blank %} style="--hl-color: {{ banner.color }}" {% endif %} {% if banner.external %} target="_blank" {% endif %} href="{{ banner.url }}">
               {{ banner.subtitle }}
             </a>
           {% endif %}

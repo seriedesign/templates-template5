@@ -1,6 +1,6 @@
 .search {
   align-self: center;
-  border: 1px solid var(--highlight-1);
+  border: 1px solid var(--primary-color);
   border-radius: 0.3rem;
 
   flex: 1 0 100%;
@@ -36,7 +36,7 @@
     }
 
     &::placeholder {
-      color: var(--highlight-1);
+      color: var(--primary-color);
     }
   }
 

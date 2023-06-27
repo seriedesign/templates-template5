@@ -17,7 +17,7 @@
 
     &.-active {
       font-weight: bold;
-      border-color: var(--highlight-1);
+      border-color: var(--primary-color);
     }
 
     &:last-child {
@@ -67,8 +67,8 @@
 
     thead th {
       padding: 0;
-      border-top: 2px solid var(--highlight-1);
-      border-bottom: 2px solid var(--highlight-1);
+      border-top: 2px solid var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
       font-size: var(--font-size-small);
 
       strong {

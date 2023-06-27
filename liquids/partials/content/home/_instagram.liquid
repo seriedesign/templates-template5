@@ -5,7 +5,7 @@
 {% capture html_instagram_posts %}
   {% assign count_posts = 0 %}
   {% for post in loaded_posts %}
-    {% if count_posts < 12 %}
+    {% if count_posts < 6 %}
       {% unless post.image contains '.mp4' %}
         {% unless post.permalink == null %}
           {% unless post.permalink contains 'reel' %}
@@ -28,7 +28,7 @@
 {% comment %} Placeholder para staging {% endcomment %}
 {% if html_instagram_posts == blank and environment != 'production' %}
   {% capture html_instagram_posts %}
-    {% for i in (1..12) %}
+    {% for i in (1..6) %}
       <div class="swiper-slide">
         <a aria-label="Post placeholder {{ forloop.index }}" href="#" rel="external" target="_blank">
           <div class="image -square">
@@ -44,10 +44,10 @@
 {% comment %} ========== {% endcomment %}
 
 {% if html_instagram_posts != blank %}
-  <section class="section instagram container">
-    {% load_banners position: 'home-instagram-titulo' limit: 1 %}
+  <section class="section instagram">
+    {% load_banners position: 'home-texto-instagram' limit: 1 %}
     {% for banner in loaded_banners %}
-      <div class="content">
+      <div class="header -background-title">
         {% if banner.url != blank %}
           <a aria-label="Ir para o instagram da loja" href="{{ banner.url }}" target="_blank">
           {% endif %}

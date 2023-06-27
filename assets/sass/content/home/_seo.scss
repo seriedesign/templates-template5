@@ -9,7 +9,7 @@
     }
 
     > .arrow {
-      color: var(--highlight-1);
+      color: var(--primary-color);
       display: block;
       font-size: var(--font-size-big);
       font-weight: 700;
@@ -28,7 +28,7 @@
         transform: rotate(-45deg);
         border-width: 0 2px 2px 0;
         margin: 3px 3px 1px 8px;
-        border-color: var(--highlight-1);
+        border-color: var(--primary-color);
         border-style: solid;
         transition: var(--transition);
       }

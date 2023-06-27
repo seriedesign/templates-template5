@@ -66,7 +66,7 @@
 
           <label for="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="label" data-text="{{ attribute }}" data-attribute-value="{{ attribute }}" data-attribute-index="{{ attributes_index }}">
             {% if attribute contains '|' %}
-              {% render 'partials/components/check_color', color: attribute, product: product %}
+              {% render 'partials/components/check_color', color: attribute %}
             {% else %}
               <span class="text">{{ attribute }}</span>
             {% endif %}

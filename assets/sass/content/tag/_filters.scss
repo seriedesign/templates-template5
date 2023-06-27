@@ -1,9 +1,26 @@
+.section-list-products {
+  .list-content {
+
+    @include media("md") {
+      flex-direction: row !important;
+    }
+  }
+
+  .list-products {
+
+    @include media("md") {
+      padding-left: 5%;
+      width: 80%;
+    }
+  }
+}
+
 .filter-container {
   width: 100%;
 
   // min 992
   @include media("md") {
-    width: 20%;
+    width: 15%;
   }
 
   > .button-default {
@@ -61,7 +78,7 @@
           margin: 0;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           &:hover {
@@ -115,7 +132,7 @@
           width: fit-content;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           .list-value-image {
@@ -143,7 +160,7 @@
 
           > div,
           img {
-            border: 1px solid var(--highlight-1);
+            border: 1px solid var(--primary-color);
             border-radius: 3px;
             box-shadow: none !important;
             height: 1.4rem;
@@ -183,7 +200,7 @@
 
     .filter-drawer-header {
       margin-top: 1.4rem;
-      color: var(--highlight-1);
+      color: var(--primary-color);
 
       p {
         font-size: 1.6rem;
@@ -226,7 +243,7 @@
           margin: 0;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           &:hover {
@@ -280,7 +297,7 @@
           width: fit-content;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           .list-value-image {
@@ -310,7 +327,7 @@
 
           > div,
           img {
-            border: 1px solid var(--highlight-1);
+            border: 1px solid var(--primary-color);
             border-radius: 3px;
             box-shadow: none !important;
             height: 1.4rem;

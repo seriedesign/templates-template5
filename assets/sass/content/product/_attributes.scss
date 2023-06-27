@@ -21,7 +21,7 @@
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-title);
     margin-top: 1.5rem;
-    color: var(--highlight-1);
+    color: var(--primary-color);
     padding: 0;
 
     .arrow {
@@ -32,7 +32,7 @@
         transform: rotate(-45deg);
         border-width: 0 2px 2px 0;
         margin: 3px 3px 1px 8px;
-        border-color: var(--highlight-1);
+        border-color: var(--primary-color);
         border-style: solid;
         transition: var(--transition);
       }
@@ -50,11 +50,11 @@
   > .prod-option input[type="radio"]:checked + .label {
     .text {
       color: var(--white);
-      background-color: var(--highlight-1);
+      background-color: var(--primary-color);
     }
     .colors {
       border-color: var(--white);
-      box-shadow: 0 0 0 2px var(--highlight-1);
+      box-shadow: 0 0 0 2px var(--primary-color);
     }
   }
 
@@ -96,7 +96,7 @@
   }
 
   > .prod-option .label:hover {
-    color: var(--highlight-1);
+    color: var(--primary-color);
     &.-unavailable {
       color: #888;
       background-color: #0000;
@@ -134,7 +134,7 @@
   }
 
   > .prod-option .label .tooltip {
-    background-color: var(--highlight-2);
+    background-color: var(--secondary-color);
     border-radius: 4px;
     bottom: 120%;
     color: var(--white);

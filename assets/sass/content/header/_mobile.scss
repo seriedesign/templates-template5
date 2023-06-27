@@ -5,7 +5,7 @@
 }
 
 .mm-menu-mobile {
-  color: var(--highlight-1) !important;
+  color: var(--primary-color) !important;
 
   @include media("md") {
     display: none;
@@ -19,7 +19,7 @@
 
 // título do mmenu da tela dos submenus
 .mm-spn.mm-spn--navbar:not(.mm-spn--main):after {
-  color: var(--highlight-1);
+  color: var(--primary-color);
   font-weight: bold;
 }
 
@@ -88,7 +88,7 @@
     }
 
     &::placeholder {
-      color: var(--highlight-1);
+      color: var(--primary-color);
     }
   }
 

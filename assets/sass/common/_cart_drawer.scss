@@ -163,7 +163,7 @@
   background-color: #ffffff8c;
 
   .cmp-cart-drawer-free-shipping-progress-complete {
-    background-color: var(--highlight-1);
+    background-color: var(--primary-color);
   }
 
   .cart-drawer-tracking-tight > div:first-child {
@@ -188,7 +188,7 @@
   }
 
   .card-drawer-cta {
-    background-color: var(--highlight-1);
+    background-color: var(--primary-color);
     border-radius: 3px;
     color: var(--white);
     display: flex;
@@ -200,7 +200,7 @@
     width: 100%;
 
     &:hover {
-      background-color: var(--highlight-2);
+      background-color: var(--secondary-color);
     }
   }
 }
