@@ -3,10 +3,12 @@
 {% endhead %}
 
 {% assign position_full = page.slug | append: '-banner-principal' %}
+{% assign position_faq = page.slug | append: '-item' %}
 
 {% render 'partials/pages/components/page_fullbanner', page: page, position: position_full, background: false, type: '-custom' %}
 
-{% load_banners position: 'perguntas-frequentes-item' %}
+
+{% load_banners position: position_faq %}
 
 <section class="section container faq">
   {% for banner in loaded_banners %}
