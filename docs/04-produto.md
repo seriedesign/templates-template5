@@ -17,8 +17,8 @@
 | ---------------------------- | ------------------------------------------------------------------ |
 | **Onde cadastrar**           | Produtos                                                           |
 | **Onde será exibido**        | Página do produto                                                  |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/produtos/editar?id=323)   |
-| **Página para visualização** | [Página](https://template5.vnda.dev/produto/titulo-do-produto-323) |
+| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/)                           |
+| **Página para visualização** | [Página](https://template5.vnda.dev/)                          |
 
 &nbsp;
 
@@ -92,7 +92,7 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 | --------------------- | ------------------------------------------------------------------------------ |
 | **Onde cadastrar**    | Tags                                                                           |
 | **Onde será exibido** | Popup de guia de medidas na página de produto                                  |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=guia-de-medidas-teste) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                                       |
 
 &nbsp;
 
@@ -106,6 +106,9 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 | **Descrição** | :large_blue_circle: | Conteúdo da coluna da direita da popup                      |
 | **Tipo**      | :black_circle:      | `guia-de-medidas`                                           |
 | **Imagem**    | :large_blue_circle: | Imagem da coluna da esquerda da popup                       |
+
+&nbsp;
+
 
 &nbsp;
 
@@ -137,6 +140,7 @@ Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produ
 | **Descrição** | :large_blue_circle: | Breve descrição                                             |
 | **Tipo**      | :black_circle:      | `banner`                                                    |
 | **Imagem**    | :black_circle:      | Dimensão sugerida 1000x680 pixels                           |
+
 
 &nbsp;
 
@@ -171,6 +175,7 @@ Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produ
 | **Tipo**      | :black_circle:      | `compre-junto`                                              |
 | **Imagem**    | :no_entry:          |                                                             |
 
+
 &nbsp;
 
 ## PRODUTOS RELACIONADOS
@@ -199,5 +204,6 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 | **Descrição** | :no_entry:          |                                                 |
 | **Tipo**      | :black_circle:      | `relacionado`                                   |
 | **Imagem**    | :no_entry:          |                                                 |
+
 
 ***

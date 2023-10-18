@@ -155,11 +155,47 @@ const GroupShop = {
       const product = GroupShop.selectedProducts[index].productEl;
       const sku = product.querySelector('input[name="sku"]').value;
       const available = product.getAttribute('data-available');
+      let customizations = []
 
       if (available === 'true') {
+
+        const customsEl = product.querySelectorAll('[data-customization]')
+        if (customsEl.length > 0) {
+          let hasCustoms = false
+          let customs = {}
+
+          customsEl.forEach(custom => {
+            // Desabilita as customs que não devem ser enviadas
+            const type = custom.getAttribute('type')
+      
+            if (type !== 'checkbox' || type !== 'radio') {
+              if (custom.value === '') {
+                custom.setAttribute('disabled', true)
+              }
+            }
+
+            // Prepara para adição as que não estão desabilitadas
+            const disabled = custom.getAttribute('disabled')
+            let checked = true;
+            if (typeof custom.checked != 'undefined') checked = custom.checked
+
+            if (checked && disabled !== 'true') {
+              hasCustoms = true
+              customs[custom.getAttribute('data-customization-name')] = custom.getAttribute('value')
+            }
+          })
+
+          // Monta a array de customizations
+          if (hasCustoms) {
+            customizations.push(customs)
+          }
+        }
+
+        // Salva o produto para adição
         data.items.push({
           sku: sku,
           quantity: 1,
+          customizations
         });
       }
     }

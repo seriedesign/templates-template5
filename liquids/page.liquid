@@ -11,6 +11,8 @@
 
 {% if page.slug == "onde-encontrar" %}
   {% render "partials/pages/onde_encontrar", page: page, current_shop: current_shop %}
+{% elsif page.slug == "pagina-padrao" %}
+  {% render "partials/pages/pagina_padrao", page: page, current_shop: current_shop %}
 {% elsif page.slug == "fale-conosco" %}
   {% render "partials/pages/fale_conosco", page: page, current_shop: current_shop %}
 {% elsif page.slug == "perguntas-frequentes" %}

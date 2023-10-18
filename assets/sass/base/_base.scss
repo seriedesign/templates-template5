@@ -2,10 +2,6 @@ html {
   color: var(--font-color-base);
   font-size: 62.5%; // 1rem = 10px
   line-height: var(--line-height);
-
-  @include media("lg") {
-    font-size: 75%; // 1rem = 12px
-  }
 }
 
 body {
