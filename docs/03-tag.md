@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/03-tag.png)
 
@@ -20,8 +17,8 @@
 | ---------------------------- | ----------------------------------------------------------------- |
 | **Onde cadastrar**           | Tags                                                              |
 | **Onde será exibido**        | Página de listagem do produto                                     |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/tags/editar?id=produtos) |
-| **Página para visualização** | [Página](https://template5.vnda.dev/produtos)                     |
+| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/)                          |
+| **Página para visualização** | [Página](https://template5.vnda.dev/)                         |
 
 &nbsp;
 
@@ -34,7 +31,7 @@
 | **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
 | **Descrição** | :large_blue_circle: | Breve descrição                                             |
 | **Tipo**      | :large_blue_circle: |                                                             |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920 x 480 pixels                         |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 2280x660 pixels                           |
 
 &nbsp;
 
@@ -97,7 +94,7 @@ Menor e maior preço dos produtos da tag.
 | ------------------------------- | ------------------------------------------------------------------- |
 | **Onde cadastrar**              | Tags                                                                |
 | **Onde será exibido**           | Como uma **_flag_** no produto da listagem e na interna             |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/tags/editar?id=flag-teste) |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/)                            |
 
 &nbsp;
 

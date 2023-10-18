@@ -17,7 +17,7 @@
 {% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
 {% assign relacionado =  product.tags | where: 'type', 'relacionado' | first %}
 
-{% render 'partials/content/product/product_section', product: product %}
+{% render 'partials/content/product/product_section', product: product, tag_medidas: tag_medidas %}
 
 {% render 'partials/content/product/size_guide', product: product, tag_medidas: tag_medidas %}
 

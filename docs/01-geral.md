@@ -1,10 +1,8 @@
 
-
-
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/01-geral.png)
+- ![Print](../images/prints/01-geral.png)
 
-# GERAL
+# FOOTER
 
 | Ícone               | Legenda                                            |
 | ------------------- | -------------------------------------------------- |
@@ -14,38 +12,25 @@
 
 &nbsp;
 
-## POPUP DE NEWSLETTER
-
-**_Observações:_**
-
-Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e-avisos/forms) com o assunto `newsletter`. Serve para o popup e a newsletter do rodapé.
-
-&nbsp;
-
 **_Informações:_**
 
-| Dúvida                | Instrução                                              |
-| --------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**    | Banners                                                |
-| **Onde será exibido** | Popup com newsletter que aparece uma vez a cada 7 dias |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/16)    |
+| Dúvida                       | Instrução                                                             |
+| ---------------------------- | --------------------------------------------------------------------- |
+| **Onde cadastrar**           | Páginas                                                               |
+| **Onde será exibido**        | Página de footer da loja                                        |
+| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/paginas/editar?id=footer) |
+| **Página para visualização** | [Página](https://template5.vnda.dev/p/footer)                      |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                                                 |
-| ------------- | ------------------- | ---------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 550x680 pixels                           |
-| **Título**    | :black_circle:      | Controle interno                                           |
-| **Subtítulo** | :no_entry:          |                                                            |
-| **Descrição** | :large_blue_circle: | Texto da popup                                             |
-| **Externo?**  | :no_entry:          |                                                            |
-| **URL**       | :no_entry:          |                                                            |
-| **Posição**   | :black_circle:      | `newsletter-popup`                                         |
-| **Cor**       | :large_blue_circle: | Opcional, se selecionado irá mudar a cor de fundo da popup |
-
-**Obs**: Caso deseje trocar o texto após o envio do formulário, separar os dois textos com `---` o campo descrição. O segundo texto (abaixo da divisão) será exibido somente se o formulário de newsletter for enviado corretamente.
+| Campo         | Funcional?     | Orientação                                          |
+| ------------- | -------------- | --------------------------------------------------- |
+| **Titulo**    | :black_circle: | Titulo da página                                    |
+| **Url**       | :black_circle: | "footer"                                      |
+| **Descrição** | :black_circle: | Descrição da meta tag. Utilizada para melhorar SEO. |
+| **Descrição** | :black_circle: | "."                                                 |
 
 &nbsp;
 
@@ -59,7 +44,7 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banner faixa a cima do header                                 |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=44) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -112,7 +97,7 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banners no submenu do header                                  |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=37) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -129,6 +114,8 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | **Posição**   | :black_circle:      | `banner-menu-` + título do menu         |
 | **Cor**       | :no_entry:          |                                         |
 
+***
+
 &nbsp;
 
 ### RODAPÉ
@@ -141,7 +128,7 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Imagem no topo do rodapé                                      |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=11) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -155,7 +142,7 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | **Descrição** | :no_entry:          |                                                      |
 | **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
 | **URL**       | :large_blue_circle: | Link de direcionamento                               |
-| **Posição**   | :black_circle:      | `rodape-logo-principal`                              |
+| **Posição**   | :black_circle:      | `footer-logo`                                        |
 | **Cor**       | :no_entry:          |                                                      |
 
 &nbsp;
@@ -168,7 +155,7 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Texto do bloco de newsletter do rodapé                        |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=16) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -182,35 +169,8 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | **Descrição** | :large_blue_circle: | Breve descrição      |
 | **Externo?**  | :no_entry:          |                      |
 | **URL**       | :no_entry:          |                      |
-| **Posição**   | :black_circle:      | `newsletter-rodape`  |
+| **Posição**   | :black_circle:      | `rodape-newsletter`  |
 | **Cor**       | :no_entry:          |                      |
-
-&nbsp;
-
-## LOGO SECUNDÁRIO
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Imagem a cima das informações do rodapé                       |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=81) |
-
-&nbsp;
-
-**_Orientações sobre os campos:_**
-
-| Campo         | Funcional?          | Orientação                                           |
-| ------------- | ------------------- | ---------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 190x50                             |
-| **Título**    | :black_circle:      | Não exibido no front                                 |
-| **Subtítulo** | :no_entry:          |                                                      |
-| **Descrição** | :no_entry:          |                                                      |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
-| **URL**       | :large_blue_circle: | Link de direcionamento                               |
-| **Posição**   | :black_circle:      | `rodape-logo-secundario`                             |
-| **Cor**       | :no_entry:          |                                                      |
 
 &nbsp;
 
@@ -267,7 +227,7 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Informações de contato                                        |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=60) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -334,7 +294,7 @@ Av. Cândido Hartmann - Mercês - Curitiba - Paraná - Brasil
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banner abaixo das infos de contato                            |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=54) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -353,7 +313,7 @@ Av. Cândido Hartmann - Mercês - Curitiba - Paraná - Brasil
 
 &nbsp;
 
-## ASSINATURA LOJA
+## CNPJ LOJA
 
 **_Informações:_**
 
@@ -361,7 +321,7 @@ Av. Cândido Hartmann - Mercês - Curitiba - Paraná - Brasil
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Assinatura da loja no fim do rodapé                           |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=13) |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -375,7 +335,7 @@ Av. Cândido Hartmann - Mercês - Curitiba - Paraná - Brasil
 | **Descrição** | :large_blue_circle: |                                               |
 | **Externo?**  | :no_entry:          |                                               |
 | **URL**       | :no_entry:          |                                               |
-| **Posição**   | :black_circle:      | `rodape-infos-loja`                           |
+| **Posição**   | :black_circle:      | `geral-infos-loja`                            |
 | **Cor**       | :no_entry:          |                                               |
 
 **_Observações_**

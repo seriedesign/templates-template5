@@ -5,16 +5,128 @@ const Store = {
   openCartDrawer: true,
   openCartDrawerMobile: true,
 
+  addProduct: function(form, parent, callback) {
+    // Se tiver customizações, ajusta campos de texto que não foram preenchidos
+    const customizations = form.querySelectorAll('[data-customization]')
+    const quantity = Number(form.querySelector('[name="quantity"]').value)
+    if (customizations.length > 0) customizations.forEach(custom => {
+      const type = custom.getAttribute('type')
+
+      if (type !== 'checkbox' || type !== 'radio') {
+        if (custom.value === '') {
+          custom.setAttribute('disabled', true)
+        }
+      }
+    })
+
+    if (customizations.length > 0 && quantity > 1) {
+      // Item com personalização e com quantidade alta
+      Store.addItemsCustom(form, parent, callback)
+    } else {
+      // Item com quantidade 1, com ou sem personalização
+      Store.addItem(form, parent, callback)
+    }
+  },
+
+  addItemsCustom: async function(form, parent, callback) {
+    const _this = this;
+    const btnComprar = parent.querySelector('[data-action="add-cart"]');
+    const boxResponse = parent.querySelector('[data-form-product] .msg-response:not(.resp-validate)');
+    const quantity = Number(form.querySelector('[name="quantity"]').value)
+    let hasCustoms = false
+    let customs = {}
+
+    // Prepara o item e suas personalizações
+    let data = { items: [
+      {
+        sku: form.querySelector('[name="sku"]').value,
+        quantity,
+        customizations: []
+      }
+    ]}
+
+    const customizations = form.querySelectorAll('[data-customization]')
+    if (customizations.length > 0) customizations.forEach(custom => {
+      const disabled = custom.getAttribute('disabled')
+      let checked = true;
+      if (typeof custom.checked != 'undefined') checked = custom.checked
+
+      if (checked && disabled !== 'true') {
+        hasCustoms = true
+        customs[custom.getAttribute('data-customization-name')] = custom.getAttribute('value')
+      }
+    })
+
+    if (hasCustoms) {
+      for (let index = 0; index < quantity; index++) {
+        data.items[0].customizations.push(customs)
+      }
+    }
+
+    const json_data = JSON.stringify(data)
+
+    console.info('addItemsCustom');
+    // console.log(json_data)
+
+    // Envia o produto com suas personalizações
+    if (!btnComprar.classList.contains('-adding')) {
+      btnComprar.classList.add('-adding')
+
+      try {
+        const response = await fetch('/carrinho/adicionar/kit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: json_data,
+        });
+  
+        const html = await response.text();
+
+        if (response.ok) {
+          console.log('addItemsCustom - success');
+          if (typeof callback == 'function') {
+            callback('produto-adicionado', html, boxResponse, form);
+          } else {
+            _this.addItemResult('produto-adicionado', html, boxResponse, form);
+          }
+
+        } else {
+          console.log('addItemsCustom - server não reconheceu adição');
+          if (typeof callback == 'function') {
+            callback('erro-adicionar', error, boxResponse, form);
+          } else {
+            _this.addItemResult('erro-adicionar', error, boxResponse, form);
+          }
+        }
+
+      } catch (error) {
+        console.log('addItemsCustom - error');
+        console.error(error);
+
+        if (typeof callback == 'function') {
+          callback('erro-adicionar', error, boxResponse, form);
+        } else {
+          _this.addItemResult('erro-adicionar', error, boxResponse, form);
+        }
+      }
+
+      customizations.forEach(custom => {
+        custom.removeAttribute('disabled')
+      })
+
+      btnComprar.classList.remove('-adding');
+    }
+  },
+
   addItem: async function (form, parent, callback) {
     const _this = this;
     const btnComprar = parent.querySelector('[data-action="add-cart"]');
     const urlAdd = '/carrinho/adicionar';
     const formData = urlencodeFormData(new FormData(form));
-    const boxResponse = parent.querySelector(
-      '[data-form-product] .msg-response:not(.resp-validate)'
-    );
+    const boxResponse = parent.querySelector('[data-form-product] .msg-response:not(.resp-validate)');
 
-    // console.info('addItem');
+    console.info('addItem');
     // console.info(formData);
 
     if (!btnComprar.classList.contains('-adding')) {
@@ -32,7 +144,7 @@ const Store = {
 
         const html = await response.text();
 
-        console.log('success');
+        console.log('addItem - success');
 
         if (typeof callback == 'function') {
           callback('produto-adicionado', html, boxResponse, form);
@@ -40,7 +152,7 @@ const Store = {
           _this.addItemResult('produto-adicionado', html, boxResponse, form);
         }
       } catch (error) {
-        console.log('error');
+        console.log('addItem - error');
         console.error(error);
 
         if (typeof callback == 'function') {
@@ -53,6 +165,7 @@ const Store = {
       btnComprar.classList.remove('-adding');
     }
   },
+
   deleteItem: async function (itemId, item, removeItemResult) {
     const _this = this;
 
@@ -94,6 +207,7 @@ const Store = {
       item.classList.remove('-removing');
     }
   },
+
   validateFormProduct: function (form) {
     // VALIDA O FORM DE PRODUTO PARA VER SE O PRODUTO PODE SER ADICIONADO
     var btnComprar = form.querySelector('[data-action="add-cart"]');
@@ -119,6 +233,7 @@ const Store = {
 
     return { validated, errors };
   },
+
   setRespValidateProduct: function (resp, form, boxResponse) {
     let htmlErrors = '';
 
@@ -131,6 +246,7 @@ const Store = {
       boxResponse.innerHTML = htmlErrors;
     }
   },
+
   addItemResult: function (typeResult, result, boxResponse, form) {
     const _this = this;
 
@@ -144,7 +260,7 @@ const Store = {
         if (btnComprar) btnComprar.innerHTML = btnComprar.dataset.textAvailable;
       }, 3500);
 
-      CartDrawer.updateCartCount();
+      // CartDrawer.updateCartCount();
 
       if (window.innerWidth > 768) {
         if (_this.openCartDrawer) {

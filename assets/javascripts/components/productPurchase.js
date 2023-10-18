@@ -354,7 +354,11 @@ const ProductPurchase = {
           const attribute = attrToCheck.options[index];
           const value = attribute.getAttribute('data-attribute-value');
           const availableVariants = ProductPurchase.productVariants[`${productId}`].filter((variant) => {
-            if (variant.properties[attrToCheck.index].value == value && variant.available) return variant;
+            if (variant.properties[attrToCheck.index]
+              && variant.properties[attrToCheck.index].value
+              && variant.properties[attrToCheck.index].value == value
+              && variant.available
+           ) return variant;
           });
 
           if (availableVariants.length > 0) {
@@ -499,7 +503,7 @@ const ProductPurchase = {
         const boxResponse = parent.querySelector('.msg-response');
 
         if (respValidated.validated) {
-          Store.addItem(form, parent);
+          Store.addProduct(form, parent);
         } else {
           //console.info('não foi');
           Store.setRespValidateProduct(respValidated, form, boxResponse);

@@ -304,3 +304,25 @@ export function getClearNumber(_val) {
 
   return false;
 }
+
+// ===============================================================
+// BUSCA
+// ===============================================================
+export function setSearch() {
+  const toggleButton = document.querySelectorAll('[data-toggle-search]');
+  const search = document.querySelector('[data-search-container]');
+  const input = document.querySelector('[data-search-input]');
+
+  toggleButton.length > 0 && toggleButton.forEach(button => {
+    button.addEventListener('click', () => {
+
+      if (search.classList.contains('open')) {
+        search.classList.remove('open');
+
+      } else {
+        search.classList.add('open');
+        setTimeout(() => { input.focus() }, 400);
+      }
+    })
+  })
+}

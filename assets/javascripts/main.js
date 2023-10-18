@@ -6,6 +6,7 @@ import Popup from './components/popup';
 import Webforms from './common/webforms';
 import ProductPurchase from './components/productPurchase';
 import { NewsletterComponent, PriceComponent } from './components/vndaComponents.js';
+import { setSearch } from './components/utilities';
 
 let threshold = 700;
 if (window.innerWidth < 768) threshold = 400
@@ -36,5 +37,6 @@ window.addEventListener('DOMContentLoaded', () => {
   PriceComponent.init();
   Webforms.init();
   NewsletterComponent.init();
+  setSearch();
   if (window.innerWidth < 992) MenuMobile.init()
 });
