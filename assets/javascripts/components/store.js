@@ -48,12 +48,17 @@ const Store = {
     const customizations = form.querySelectorAll('[data-customization]')
     if (customizations.length > 0) customizations.forEach(custom => {
       const disabled = custom.getAttribute('disabled')
+      const type = custom.getAttribute('type')
       let checked = true;
-      if (typeof custom.checked != 'undefined') checked = custom.checked
+      if (type !== 'text') checked = custom.checked
 
       if (checked && disabled !== 'true') {
         hasCustoms = true
-        customs[custom.getAttribute('data-customization-name')] = custom.getAttribute('value')
+        if (type === 'text') {
+          customs[custom.getAttribute('data-customization-name')] = custom.value
+        } else {
+          customs[custom.getAttribute('data-customization-name')] = custom.getAttribute('value') 
+        }
       }
     })
 

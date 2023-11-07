@@ -68,44 +68,6 @@ export const NewsletterComponent = {
 }
 
 // ===============================================================
-// LOGIN
-// ===============================================================
-export function setLogin() {
-  // Seleciona o elemento
-  const root = document.querySelector('#component-login-static-root');
-
-  // Define link para o Facebook
-  let facebook_connect_url = root.getAttribute('data-facebook');
-
-  // Inicia o componente
-  window.componentLogin = {};
-  window.componentLogin['static'] = new Vnda.Component.Login({
-    mode: 'static',
-    formProps: {
-      login: {
-        buttons: {
-          facebook: {
-            link: facebook_connect_url,
-          },
-        },
-        hasFacebook: false,
-      },
-      register: {
-        buttons: {
-          facebook: {
-            link: facebook_connect_url,
-          },
-        },
-        hasFacebook: false,
-      },
-    },
-  });
-
-  // Renderiza o componente
-  componentLogin['static'].render(root);
-}
-
-// ===============================================================
 // PREÇO
 // ===============================================================
 // Carrega o componente de preço quando um product-block ou product-infos entra em tela

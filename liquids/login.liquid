@@ -2,12 +2,10 @@
   <title>Entrar - {{ current_shop.name }}</title>
   <meta content="Logar ou cadastrar para acessar a área de pedidos" name="description"/>
   <link href="pages/login.css" inline rel="stylesheet"/>
-  <link rel="stylesheet" href="{{ 'login.v6.css' | component_path }}">
 {% endhead %}
 
 {% body %}
-  <script src="{{ 'login.v6.js' | component_path }}"></script>
-  <script src="{{ 'login_page.js' | javascript_path }}"></script>
+  <script src="{{ 'buyer-login.v2.js' | component_path }}"></script>
 {% endbody %}
 
 {% comment %} ========== {% endcomment %}
@@ -17,14 +15,25 @@
     <h1 class="title">Conecte-se aqui</h1>
   </div>
 
-  <div class="login-body" data-content-login>
-    <div id="component-login-static-root" data-facebook="{{ facebook_connect_url }}">
-      <div class="loader">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
-    </div>
-  </div>
+  <div
+    id="buyer-login-root"
+    style="width: 400px; max-width: 100%; padding: 0 10px; margin: 0 auto; margin-top: 20px"
+  ></div>
 </section>
+
+{% assign img_logo = '' %}
+{% load_shop_images position: "logo" %}
+
+{% if loaded_shop_images.size > 0 %}
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
+{% endif %}
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new window.Vnda.Component.BuyerLogin({
+      onSuccess: () => window.location.assign('/conta'),
+      mode: 'static',
+      storeLogo: '{{ img_logo }}',
+    }).renderPartial(document.getElementById('buyer-login-root'))
+  })
+</script>
