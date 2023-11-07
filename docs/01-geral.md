@@ -114,8 +114,6 @@
 | **Posição**   | :black_circle:      | `banner-menu-` + título do menu         |
 | **Cor**       | :no_entry:          |                                         |
 
-***
-
 &nbsp;
 
 ### RODAPÉ
@@ -142,7 +140,7 @@
 | **Descrição** | :no_entry:          |                                                      |
 | **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
 | **URL**       | :large_blue_circle: | Link de direcionamento                               |
-| **Posição**   | :black_circle:      | `footer-logo`                                        |
+| **Posição**   | :black_circle:      | `rodape-logo`                                        |
 | **Cor**       | :no_entry:          |                                                      |
 
 &nbsp;
@@ -345,5 +343,7 @@ Exemplo de texto:
 ```md
 © Nome da loja – CNPJ 00.000.000/0000-00
 ```
+
+***
 
 ***
