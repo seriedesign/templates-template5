@@ -3,9 +3,7 @@ import { formatMoney, urlencodeFormData } from '../components/utilities';
 const Shipping = {
   handleShipping: async function (form) {
     const sku = document.querySelector('[data-product-box] [name="sku"]').value;
-    const quantity = document.querySelector(
-      '[data-product-box] [name="quantity"]'
-    ).value;
+    const quantity = document.querySelector('[data-product-box] [name="quantity"]').value;
     const zip = form.querySelector('.input').value.replace('-', '');
     const buttonSubmit = form.querySelector('.action');
 
@@ -66,7 +64,7 @@ const Shipping = {
                 <li class="shipping-list-item">
                   <div class="method">
                     <p class="type">${method.name}</p>
-                    <p class="price">${price}</p>
+                    <p class="price ${price === 'Grátis' ? '-free' : ''}">${price}</p>
                   </div>
                   <span class="prazo">${method.description}</span>
                 </li>
@@ -82,8 +80,7 @@ const Shipping = {
           console.error(error);
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('-visible');
-          form.querySelector('.msg-error').innerHTML =
-            'Ocorreu um erro ao calcular o frete, favor verifique seu cep.';
+          form.querySelector('.msg-error').innerHTML = 'Ocorreu um erro ao calcular o frete, favor verifique seu cep.';
           buttonSubmit.classList.remove('-sending');
         }
 
@@ -100,9 +97,7 @@ const Shipping = {
     const inputValue = form.querySelector('.input');
 
     inputValue.addEventListener('input', (event) => {
-      const x = event.target.value
-        .replace(/\D/g, '')
-        .match(/(\d{0,5})(\d{0,3})/);
+      const x = event.target.value.replace(/\D/g, '').match(/(\d{0,5})(\d{0,3})/);
       event.target.value = !x[2] ? x[1] : x[1] + '-' + x[2];
     });
 

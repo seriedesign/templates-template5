@@ -1,4 +1,4 @@
-import { serializeArray } from '../components/utilities';
+import { serializeArray, urlencodeFormData } from '../components/utilities';
 
 const Webforms = {
   submitWebForm: async function (form, email) {
@@ -76,8 +76,20 @@ const Webforms = {
     }
   },
   submitNotify: async function (form) {
-    const formData = serializeArray(form);
+    const formData = new FormData(form);
     const btnTextDefault = form.querySelector('.action').innerHTML;
+
+    // Manipula o campo de telefone
+    const inputPhone = form.querySelector('#phone-notify-when-arrives');
+    if (inputPhone) {
+      const phoneNumber = inputPhone.value;
+      const phoneArea = phoneNumber.substring(1, 3);
+      const phone = phoneNumber.substring(5, 16).replace(/\D/g, '');
+
+      formData.append("phone_area", phoneArea);
+      formData.append("phone", phone);
+      formData.delete("phone_number");
+    }
 
     if (!form.classList.contains('sending')) {
 
@@ -92,7 +104,7 @@ const Webforms = {
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           },
-          body: formData
+          body: urlencodeFormData(formData)
         })
 
         if (response.ok) {

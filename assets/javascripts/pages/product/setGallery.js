@@ -1,11 +1,12 @@
-import Swiper, { Manipulation, Navigation, Pagination, Lazy, Zoom, Thumbs } from 'swiper';
-Swiper.use([Manipulation, Navigation, Pagination, Lazy, Zoom, Thumbs]);
+import Swiper from 'swiper';
+import { Manipulation, Navigation, Pagination, Zoom, Thumbs } from 'swiper/modules'
 
 export default function setGallery(Product) {
   const thumbs = new Swiper(Product.thumbsSlider.element, {
-    direction: 'vertical',
-    slidesPerView: 'auto',
-    spaceBetween: 10,
+    modules: [Manipulation],
+    direction: 'horizontal',
+    slidesPerView: 5,
+    spaceBetween: 20,
     speed: 1000,
     watchSlidesProgress: true,
     watchOverflow: true,
@@ -18,6 +19,7 @@ export default function setGallery(Product) {
   });
 
   const main = new Swiper(Product.mainSlider.element, {
+    modules: [Manipulation, Navigation, Zoom, Thumbs],
     slidesPerView: 1,
     speed: 1000,
     watchOverflow: true,

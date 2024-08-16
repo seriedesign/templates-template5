@@ -1,16 +1,27 @@
 {% load_banners position: position %}
+{% if loaded_banners.size > 0 %}
+  {% assign banners = loaded_banners %}
 
-<section class="section container faq">
-  {% for banner in loaded_banners %}
-    <div class="collapse" id="{{ banner.url }}" data-collapse>
-      <h3 class="handle" open-collapse>
-        {{ banner.subtitle }}
-      </h3>
-      <div class="content-wrapper">
-        <div class="content">
-          {{ banner.description }}
+  <div class="faq section">
+    <div class="faq-wrapper">
+      {% load_banners position: position_title limit: 1 %}
+      {% for banner in loaded_banners %}
+        <h2 class="title">{{ banner.subtitle }}</h2>
+      {% endfor %}
+
+      {% for banner in banners %}
+        <div class="collapse" id="{{ banner.url }}" data-collapse>
+          <button class="handle" open-collapse type="button">
+            {{ banner.subtitle }}
+          </button>
+
+          <div class="content-wrapper">
+            <div class="content">
+              {{banner.description}}
+            </div>
+          </div>
         </div>
-      </div>
+      {% endfor %}
     </div>
-  {% endfor %}
-</section>
+  </div>
+{% endif %}

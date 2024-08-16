@@ -1,7 +1,23 @@
 @import "./base/mixins";
 
-// Mmenu Light
-@import "../../node_modules/mmenu-light/src/mmenu-light.scss";
+.swiper:not(.swiper-initialized) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
+  }
+
+  & + .swiper-button-next,
+  & + .swiper-button-prev,
+  & + .swiper-button-next + .swiper-button-prev,
+  & + .swiper-button-prev + .swiper-button-next {
+    display: none !important;
+  }
+}
+
+@import "../../node_modules/swiper/swiper.scss";
+@import "../../node_modules/swiper/modules/navigation.scss";
+@import "../../node_modules/swiper/modules/pagination.scss";
+@import "../../node_modules/swiper/modules/zoom.scss";
 
 // Swiper
 $themeColor: var(--primary-color);
@@ -10,22 +26,28 @@ $colors: (
   "black": var(--primary-color),
 );
 
-@import "../../node_modules/swiper/swiper.scss";
-@import "../../node_modules/swiper/modules/navigation/navigation.scss";
-@import "../../node_modules/swiper/modules/pagination/pagination.scss";
-@import "../../node_modules/swiper/modules/lazy/lazy.scss";
-@import "../../node_modules/swiper/modules/zoom/zoom.scss";
-
 .swiper-button-next,
 .swiper-button-prev {
-  --swiper-navigation-size: 1.5rem;
-  border: 2px solid var(--primary-color);
-  border-radius: 50%;
-  height: 3.5rem;
-  width: 3.5rem;
+  --swiper-navigation-size: 2rem;
+  border-radius: 0.4rem;
+  height: 4rem;
+  width: 4rem;
+  background-color: var(--white);
+  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
 
-  &:after {
-    font-weight: bold;
+  &.-disabled,
+  &.swiper-button-disabled {
+    opacity: 0.2;
+    pointer-events: all;
+  }
+
+  &::after {
+    font-weight: 400;
+  }
+
+  &:hover:not(.-disabled):not(.swiper-button-disabled) {
+    box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -37,21 +59,32 @@ $colors: (
 }
 
 .swiper-pagination {
-  display: flex;
   justify-content: center;
   align-items: center;
   width: 80% !important;
   left: 10% !important;
+  flex-wrap: wrap;
+
+  &:not(.swiper-pagination-lock) {
+    display: flex;
+  }
 }
 
 .swiper-pagination-bullet {
-  border: 1px solid var(--primary-color) !important;
-  background: transparent !important;
-  opacity: 1 !important;
+  background: var(--gray-4) !important;
+  margin: 0 0.8rem 0.4rem !important;
+  width: 0.6rem !important;
+  height: 0.6rem !important;
+  opacity: 0.4 !important;
 }
 
 .swiper-pagination-bullet-active {
-  background: var(--primary-color) !important;
-  height: 10px !important;
-  width: 10px !important;
+  height: 1rem !important;
+  width: 1rem !important;
+  opacity: 1 !important;
+}
+
+.swiper-pagination-lock,
+.swiper-button-lock {
+  display: none !important;
 }

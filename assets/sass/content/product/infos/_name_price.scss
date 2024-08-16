@@ -1,0 +1,16 @@
+.product-name-price {
+  margin-bottom: 2rem;
+
+  .reference {
+    color: var(--gray-3);
+    font-size: var(--font-size-small);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .name {
+    font-size: var(--font-size-title);
+    color: var(--font-color-title);
+    margin-bottom: 1rem;
+  }
+}

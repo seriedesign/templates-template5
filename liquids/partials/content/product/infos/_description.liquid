@@ -1,0 +1,49 @@
+{% assign short_description = product.description %}
+{% assign description_tabs = '' %}
+{% if product.description contains '<hr/>' %}
+  {% assign short_description = product.description | split: '<hr/>' | first %}
+  {% assign description_tabs = product.description | split: '<hr/>' %}
+{% endif %}
+
+{% for part in description_tabs %}
+  {% unless forloop.first %}
+    {% if forloop.index == 2 %}
+      {% assign class = "-active" %}
+    {% else %}
+      {% assign class = "" %}
+    {% endif %}
+    {% if part contains "</h2>" %}
+      {% assign p = part | split:"</h2>" %}
+      {% capture tabs %}
+        {{ tabs }}
+        <span class="tab-title {{ class }}" data-content="#id-{{ forloop.index }}">
+          {{ p[0] | strip_html }}
+        </span>
+      {% endcapture %}
+      {% capture content %}
+        {{ content }}
+        <div class="content {{ class }}" id="id-{{ forloop.index }}">
+          {{ p[1] | replace: '<table', '<table class="table"' }}
+        </div>
+      {% endcapture %}
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+
+<div class='product-description'>
+  <div class='description-tabs container'>
+    {% if tabs and tabs != "" %}
+      <div class="tabs">
+        {{ tabs }}
+        {{ dimentions_tab }}
+      </div>
+    {% endif %}
+
+    {% if content and content != "" %}
+      <div class="contents">
+        {{ content }}
+        {{ dimensions_content }}
+      </div>
+    {% endif %}
+  </div>
+</div>

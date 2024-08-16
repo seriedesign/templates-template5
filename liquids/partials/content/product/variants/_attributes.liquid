@@ -1,12 +1,31 @@
 {% assign has_attributes = attributes | join: '' %}
+{% assign attributes = attributes | sort %}
 
+{% comment %}
+  Define exibição para dropdown
+{% endcomment %}
+{% unless dropdown %}
+  {% assign dropdown = false %}
+{% endunless %}
+
+{% assign class_dropdown = '' %}
+{% if dropdown %}
+  {% assign class_dropdown = '-dropdown' %}
+{% endif %}
+
+{% comment %}
+  Classe de apoio para quando tem 1 só atributo
+  Use no CSS para exibir/esconder caso necessário
+{% endcomment %}
 {% assign hidden_class = '-hidden' %}
 {% if attributes.size > 1 %}
   {% assign hidden_class = '' %}
 {% endif %}
 
-{% assign attributes = attributes | sort %}
-
+{% comment %}
+  Ordenação customizada dos atributos de tamanho
+  Altere as regras para refletir os tamanhos da marca
+{% endcomment %}
 {% for prop in attributes %}
   {% assign value = prop %}
   {% assign sort = 0 %}
@@ -54,32 +73,43 @@
 {% assign sorted_props = json_props | prepend: '[' | append: ']' | remove_first: ',' | from_json %}
 {% assign attributes = sorted_props | sort: 'sort' | map: 'value' %}
 
-{% if has_attributes and has_attributes != blank %}
-  <div class="prod-option {{ hidden_class }} option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
+{% comment %} ========== {% endcomment %}
 
-    <p class="option-title">{{ attributes_name }}</p>
+{% if has_attributes and has_attributes != blank %}
+  <div class="prod-option {{ hidden_class }} {{ class_dropdown }} option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
+
+    <p class="topic-title">
+      {{ attributes_name }}
+      {% if tag_medidas %}
+        <button aria-label="Abrir guia de medidas" class="btn-medidas" data-action="toggle-popup" data-popup="guia-de-medidas" type="button">
+          <span>Guia de tamanhos</span>
+        </button>
+      {% endif %}
+    </p>
 
     <div class="inner" data-produto="{{ attributes_name }}-attribute">
+
+      {% if dropdown %}
+        <div class="list">
+      {% endif %}
+
       {% for attribute in attributes %}
         {% if attribute != blank %}
           <input type="radio" name="attribute-{{ attributes_name }}" value="{{ attribute }}" id="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="input"/>
 
           <label for="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="label" data-text="{{ attribute }}" data-attribute-value="{{ attribute }}" data-attribute-index="{{ attributes_index }}">
             {% if attribute contains '|' %}
-              {% render 'partials/components/check_color', color: attribute %}
+              {% render 'partials/components/check_color', color: attribute, product: product %}
             {% else %}
               <span class="text">{{ attribute }}</span>
             {% endif %}
           </label>
         {% endif %}
       {% endfor %}
-    </div>
 
-    {% if tag_medidas %}
-      <button aria-label="Abrir guia de medidas" class="btn-medidas" data-action="toggle-popup" data-popup="guia-de-medidas" type="button">
-        <span>Guia de tamanhos</span>
-        <span class="arrow"></span>
-      </button>
-    {% endif %}
+      {% if dropdown %}
+        </div>
+      {% endif %}
+    </div>
   </div>
 {% endif %}

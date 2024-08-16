@@ -1,41 +1,35 @@
-<div class="section breadcrumb container">
+<div class="breadcrumb container">
   <nav>
     <ul class="breadcrumb-list">
       <li class="breadcrumb-list-item">
         <a aria-label="Início" class="breadcrumb-link" href="/">
           Home
-          {% if tag.title  %}
-            <span>
-              <svg class="icon">
-                <use href="#icon-arrow-right"/>
-              </svg>
-            </span>
-          {% endif %}
+          <span>/</span>
         </a>
       </li>
 
       {% if parent_tag.name %}
         <li class="breadcrumb-list-item">
           <a aria-label="{{ parent_tag.title }}" class="breadcrumb-link" href="/{{ parent_tag.name }}">
-
-            {{ parent_tag.title }}
-
-            <span>
-              <svg class="icon">
-                <use href="#icon-arrow-right"/>
-              </svg>
-            </span>
+            {% if parent_tag.title %}
+              {{ parent_tag.title }}
+            {% else %}
+              {{ parent_tag.name }}
+            {% endif %}
+            <span>/</span>
           </a>
         </li>
       {% endif %}
 
-      {% if tag.name %}
-        <li class="breadcrumb-list-item">
-          <a aria-label="{{ tag.title }}" class="breadcrumb-link" href="/{{ tag.name }}">
+      <li class="breadcrumb-list-item">
+        <a aria-label="{{ tag.title }}" class="breadcrumb-link" href="/{{ tag.name }}">
+          {% if tag.title %}
             {{ tag.title }}
-          </a>
-        </li>
-      {% endif %}
+          {% else %}
+            {{ tag.name }}
+          {% endif %}
+        </a>
+      </li>
     </ul>
   </nav>
 </div>

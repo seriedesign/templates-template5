@@ -1,4 +1,4 @@
-import { addAsset } from "./utilities";
+import { addAsset } from './utilities';
 
 // ===============================================================
 // NEWSLETTER POPUP
@@ -8,9 +8,8 @@ export const NewsletterComponent = {
   settings: window.popupNewsletterSettings || false,
   loaded: false,
 
-  setPopupNewsletter: function() {
-
-    const { settings, root } = NewsletterComponent
+  setPopupNewsletter: function () {
+    const { settings, root } = NewsletterComponent;
 
     // Define propriedades do componente
     let maxWidth = settings.maxWidth;
@@ -44,28 +43,32 @@ export const NewsletterComponent = {
 
     // Renderiza o componente e marca como carregado
     componentNewsletterPopup.render(root);
-    NewsletterComponent.loaded = true
+    NewsletterComponent.loaded = true;
   },
 
-  loadPopupNewsletter: function() {
+  loadPopupNewsletter: function () {
     if (!NewsletterComponent.loaded) {
       const { settings } = NewsletterComponent;
-      addAsset(settings.script, NewsletterComponent.setPopupNewsletter)
-      addAsset(settings.styles)
+      addAsset(settings.script, NewsletterComponent.setPopupNewsletter);
+      addAsset(settings.styles);
     }
   },
 
-  init: function() {
+  init: function () {
     const { root, settings } = this;
 
     if (!root || !settings) return;
 
-    const eventType = (window.innerWidth <= 1024) ? 'scroll' : 'mousemove'
-    window.addEventListener(eventType, () => {
-      NewsletterComponent.loadPopupNewsletter()
-    }, { once: true })
-  }
-}
+    const eventType = window.innerWidth <= 1024 ? 'scroll' : 'mousemove';
+    window.addEventListener(
+      eventType,
+      () => {
+        NewsletterComponent.loadPopupNewsletter();
+      },
+      { once: true }
+    );
+  },
+};
 
 // ===============================================================
 // PREÇO
@@ -75,27 +78,31 @@ export const PriceComponent = {
   script: window.priceComponent || false,
   loaded: false,
 
-  init: function() {
-
+  init: function () {
     if (!PriceComponent.script) return;
 
     const productContainers = document.querySelectorAll('[data-product-box]');
 
     if (productContainers.length === 0) return;
 
-    const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        if (!PriceComponent.loaded) {
-          addAsset(PriceComponent.script)
-          PriceComponent.loaded = true
-        }        
-        observer.disconnect()
-      }
-    }, { threshold: 0.1 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (!PriceComponent.loaded) {
+              addAsset(PriceComponent.script);
+              PriceComponent.loaded = true;
+            }
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
 
-    productContainers.forEach(product => {
-      observer.observe(product)
-    })
-  }
-
-}
+    productContainers.forEach((product) => {
+      observer.observe(product);
+    });
+  },
+};

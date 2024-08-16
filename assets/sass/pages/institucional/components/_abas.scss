@@ -1,0 +1,132 @@
+@import "../../base/mixins";
+
+.content-atendimento {
+  margin: 3rem auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  .tabs {
+    width: 20%;
+    background-color: var(--gray-1);
+    border-radius: 0.4rem;
+    padding: 2rem;
+
+    &::-webkit-scrollbar { display: none }
+
+    @include media('xs') {
+      bottom: 0;
+      top: auto;
+      left: 0;
+      height: 7.8rem;
+      position: fixed;
+      opacity: 1;
+      width: 100%;
+      z-index: 5;
+      overflow-x: auto;
+      min-height: auto;
+      padding: 0;
+      display: flex;
+      border-radius: 0;
+    }
+
+    a {
+      width: 90%;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      text-align: center;
+      color: var(--gray-3);
+      letter-spacing: 1px;
+      transition: var(--transition);
+
+      @include media("xs") {
+        width: 100%;
+        min-width: 12rem;
+        margin-bottom: 0;
+        border: solid 1px var(--gray-1);
+      }
+
+      &.-active {
+        color: var(--secondary-color);
+        font-weight: 700;
+
+        @include media("xs") {
+          border-color: var(--secondary-color);
+          background-color: var(--secondary-color);
+          color: var(--white);
+        }
+      }
+    }
+
+    a + a { @include media("xs") { border-left: solid 1px var(--gray-2) }}
+  }
+
+  .contents {
+    width: calc(80% - 4rem);
+
+    @include media("xs") { width: 100% }
+
+    .content {
+      display: none;
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        text-align: left;
+        font-weight: 500;
+        font-size: var(--font-size-medium);
+        margin-bottom: 1.5rem;
+      }
+
+      
+      > h2:first-of-type {
+        font-size: var(--font-size-big);
+        width: 100%;
+        font-weight: 600;
+        margin-bottom: 3rem;
+        letter-spacing: 1px;
+        color: var(--font-color-base);
+      }
+
+      strong { font-weight: 600 }
+      
+      p {
+        line-height: 1.5;
+        color: var(--primary-color);
+        color: var(--font-color-base);
+      }
+    
+      ul {
+        li {
+          list-style: inside;
+          line-height: 1.5;
+          color: var(--font-color-base);
+        }
+      }
+
+      p + p,
+      li + li,
+      ul + p,
+      li + p,
+      p + ul,
+      p + li,
+      ul + table,
+      table + ul,
+      p + table,
+      table + p,
+      table + table { margin-top: 1rem }
+
+      &.-active { display: block }
+    }
+  }
+}
+
+
+footer { @include media("xs") { margin-bottom: 7.8rem } }

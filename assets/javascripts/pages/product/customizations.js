@@ -9,19 +9,29 @@ const Customizations = {
     customs.forEach(custom => {
       const options = custom.querySelectorAll('[data-customization]')
       const displayValue = custom.querySelector('[data-value]')
+      if (!displayValue) return
+
       options.forEach(option => {
         option.addEventListener('change', () => {
-
-          // Exibe o valor conforme seleção
+          const type = option.getAttribute('type')
           const value = Number(option.getAttribute('data-customization-price'))
-          if (displayValue) {
-            if (value > 0) {
+
+          if (value > 0) {
+            
+            // Separa validação por input de seleção e input de texto
+            if (type === 'radio' || type === 'checkbox') {
               option.checked ?
                 displayValue.innerText = `+ ${formatMoney(value)}` :
                 displayValue.innerText = ''
-            } else {
-              displayValue.innerText = ''
+
+            } else if (type === 'text' || type === 'textarea') {
+              option.value != '' ?
+                displayValue.innerText = `+ ${formatMoney(value)}` :
+                displayValue.innerText = ''
             }
+
+          } else {
+            displayValue.innerText = ''
           }
         })
       })
@@ -33,8 +43,9 @@ const Customizations = {
     const customs = document.querySelectorAll('[data-custom-option]')
     customs.forEach(custom => {
       const inputs = custom.querySelectorAll('input[type="radio"], input[type="checkbox"]')
-      if (inputs.length > 1) {
-        custom.querySelector(`[for="${inputs[0].id}"]`).click()
+      if (inputs.length > 0) {
+        const firstAvailable = custom.querySelector('.label.-available')
+        if (firstAvailable) firstAvailable.click()
       }
     })
   },

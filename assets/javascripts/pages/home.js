@@ -1,17 +1,23 @@
-import setFullbanner from './home/fullbanner';
+import setFullbanner from './home/1_fullbanner';
 import setCarousel from '../components/carousel';
-import setInstagram from './home/instagram';
+import setBrandsCarousel from './home/brands_carousel';
 //addImports
+
+import setTopBar from '../components/topBar';
+import handleConditionalLazy from '../components/conditionalLazy';
 
 const Home = {
   init: function () {
+    setTopBar();
+    handleConditionalLazy();
+
     setFullbanner()
-setCarousel();
-setInstagram()
-//calls
+		setCarousel();
+		setBrandsCarousel();
+		//calls
   },
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-  Home.init()
-})
+  Home.init();
+});

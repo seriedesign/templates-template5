@@ -1,51 +1,33 @@
-{% if tag_name and tag_name != blank %}
-  {% load_tag name: tag_name %}
-  {% assign tag = loaded_tag %}
-
-  {% if tag and tag != blank %}
-    {% load_products tag: tag.name per_page: 10 %}
-
-    <section class="section products carousel container">
+{% load_products tag: tag_name per_page: 10 %}
+{% if products.size > 0 %}
+  {% assign tag = products[0] | map: 'tags' | where: 'name', tag_name | first %}
+  <section class="section products carousel container">
+    {% if tag.title != blank and tag.title != tag.name %}
       <div class="header">
-        {% if tag.title != blank %}
-          <h2 class="title">
-            {{ tag.title }}
-          </h2>
-        {% endif %}
-
-        {% if pagination.total_pages > 1 %}
-          <a aria-label="Ver mais sobre a categoria {{ tag.title }}" class="button-default -outlined" href="/{{ tag.name }}">VEJA MAIS +</a>
-        {% endif %}
+        <h2 class="title">
+          {{ tag.title }}
+        </h2>
       </div>
+    {% endif %}
 
-      <div class="content" data-products-carousel>
-        <div class="swiper">
-          <div class="swiper-wrapper">
-            {% for product in products %}
-              {% if current_product and current_product.id == product.id %}
-                {% continue %}
-              {% else %}
-                <div class="item swiper-slide" data-item>
-                  {% render 'partials/components/product_block', product: product, lazy: 'swiper-lazy' %}
-                </div>
-              {% endif %}
-            {% endfor %}
-          </div>
+    <div class="content" data-products-carousel>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          {% for product in products %}
+            {% if current_product.id != product.id %}
+              <div class="item swiper-slide" data-item>
+                {% render 'partials/components/product_block', product: product, mobile: mobile %}
+              </div>
+            {% endif %}
+          {% endfor %}
         </div>
-
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-pagination"></div>
       </div>
-    </section>
 
-    {% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
-    {% body %}
-      <script>
-        {% for product in products %}
-          productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
-        {% endfor %}
-      </script>
-    {% endbody %}
-  {% endif %}
+      {% unless mobile %}
+        <button type="button" class="swiper-button-next" aria-label="Próximo slide"></button>
+        <button type="button" class="swiper-button-prev" aria-label="Slide anterior"></button>
+      {% endunless %}
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
 {% endif %}

@@ -1,11 +1,10 @@
-@import "../base/mixins";
-
 .product-block {
   display: flex;
   flex-direction: column;
   position: relative;
   transition: var(--transition);
   width: 100%;
+  height: 100%;
 
   &:hover .images figure img:nth-child(2) {
     opacity: 1;
@@ -14,12 +13,13 @@
   &.sold-out {
     position: relative;
     z-index: 1;
-    opacity: 0.5;
+    opacity: 0.4;
   }
 
   > .images {
-    margin-bottom: 1rem;
+    margin-bottom: 1.6rem;
     position: relative;
+    overflow: hidden;
   }
 
   > .images figure {
@@ -28,6 +28,19 @@
     img:nth-child(2) {
       opacity: 0;
     }
+
+    &::after {
+      padding-bottom: 150%;
+    }
+  }
+
+  > .description {
+    margin-bottom: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   > .description .quantity {
@@ -36,17 +49,32 @@
   }
 
   > .description .name {
-    min-height: 5.4rem;
-    transition: var(--transition);
+    margin-bottom: auto;
+    line-height: 1.2;
   }
 
   > .description .name a {
-    font-size: var(--font-size-big);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-base);
+    font-family: var(--font-family-base);
   }
 
-  > .button-default {
+  .button-default {
     margin-top: 2rem;
-    width: 100%;
+    width: fit-content;
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translate(-50%, 200%);
+    transition: var(--transition);
+  }
+
+  @include media("sm") {
+    &:hover {
+      .button-default {
+        transform: translate(-50%, 0);
+      }
+    }
   }
 
   > .add-to-cart {
@@ -54,5 +82,6 @@
   }
 
   @import "./flag";
-  @import "./price";
+  @import "./product_block_price";
+  @import "../content/product/infos/attributes";
 }

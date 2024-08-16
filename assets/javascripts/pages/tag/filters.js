@@ -2,7 +2,7 @@ import { addAsset } from "../../components/utilities";
 
 export const FilterComponent = {
     root: document.querySelector('#component-products-filter-root'),
-    mobileButton: document.querySelector('#open-filter-mobile'),
+    button: document.querySelector('#open-filter-mobile'),
     settings: window.filterSettings || false,
     showPriceSlider: false,
     instance: false,
@@ -73,7 +73,7 @@ export const FilterComponent = {
         if (aggregations.properties.property2.length > 0) properties.push({
           title: 'Tamanho',
           property: 'property2',
-          style: 'grid',
+          style: 'list',
           options: FilterComponent.sortArrayValues(aggregations.properties.property2, 'value'),
           patterns: settings.patterns
         });
@@ -128,10 +128,9 @@ export const FilterComponent = {
       const tags = FilterComponent.setTagTypes()
       const properties = FilterComponent.setPropeties()
       const priceSettings = FilterComponent.setPricesRanges()
-      const mode = (window.innerWidth <= 1024) ? 'drawer' : 'vertical'
   
       const componentFilters = new Vnda.Component.ProductsFilter({
-        mode,
+        mode: 'drawer',
         hasSort: true,
         filterOnClick: false,
         resetMode: 'all',
@@ -169,17 +168,14 @@ export const FilterComponent = {
   
     init: function() {
   
-      const { root, mobileButton } = FilterComponent
+      const { root, button } = FilterComponent
   
       if (!root) return
   
-      // mobile: monta ao clicar no botão
-      // desktop: monta ao carregar a página
-      if (window.innerWidth <= 1024) {
-        if (mobileButton) mobileButton.addEventListener('click', () => {
+      if (button) {
+        button.addEventListener('click', () => {
           FilterComponent.show()
         })
-  
       } else {
         FilterComponent.loadFilters()
       }

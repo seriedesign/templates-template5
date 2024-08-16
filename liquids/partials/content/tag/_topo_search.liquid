@@ -1,16 +1,16 @@
-<div class="banner-topo -no-image -search">
-  <div class="text {{ no_image }}">
+<div class="banner-topo -no-image -search section">
+  <div class="text -no-image">
     <div class="content">
       <span class="upper-title">BUSCA POR:</span>
 
       <h1 class="title">{{ params_search | capitalize }}</h1>
 
-      <p class="subtitle">
-        {{ products.size }}
-        {% if products.size == 1 %}
-          produto encontrado.
+      <p class="description">
+        {{ pagination.count }}
+        {% if pagination.count == 1 %}
+          produto encontrado
         {% else %}
-          produtos encontrados.
+          produtos encontrados
         {% endif %}
       </p>
     </div>

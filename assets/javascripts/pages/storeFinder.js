@@ -301,7 +301,7 @@ window.storeFinder = {
     // Cria o elemente selecionar todos
     var selectAll = document.createElement('option');
     selectAll.value = 'all';
-    selectAll.innerHTML = 'Selecionar Estado';
+    selectAll.innerHTML = 'Selecione o estado';
 
     boxStates.append(selectAll);
 
@@ -342,8 +342,8 @@ window.storeFinder = {
 
     var boxQuantity = document.querySelector('[data-results-places-count]');
 
-    console.info('_places', _places);
-    console.info('_places.length', _places.length);
+    // console.info('_places', _places);
+    // console.info('_places.length', _places.length);
 
     if (quantityPlaces > 1) {
       boxQuantity.innerHTML = `${_places.length} Lojas encontradas`;
@@ -364,11 +364,18 @@ window.storeFinder = {
 
     htmlPlace.innerHTML = `
         <div class="address-column">
+          ${_place.images.length > 0
+        ? `<figure class="image -horizontal"><img src="${_place.images[0]}" alt="${_place.name}"></figure>`
+        : ""
+      }
           <p class="address-title">${_place.name}</p>
           <p class="address-line"> ${_place.address_line_1}, ${_place.neighborhood} - ${_place.city} - ${_place.state} </p>
-          <p class="address-phone">${_place.first_phone}</p>
+          ${_place.first_phone != ''
+        ? `<p class="address-phone">${_place.first_phone}</p>`
+        : ""
+      }
           <a class="address-website" href="${_place.home_page}" aria-label="Website ${_place.name}" >Website</p>
-          <a class="address-focus-map button-default" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#arrow-next"/></svg> Mostrar no mapa</a>
+          <a class="address-focus-map button-default" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#icon-pin"/></svg> Mostrar no mapa</a>
         </div>
     `;
 
@@ -482,7 +489,7 @@ window.storeFinder = {
         labelClass: 'pin-label',
         labelInBackground: false,
         icon: {
-          url: "../images/pin.svg",
+          url: "/images/pin.svg",
           scaledSize: new google.maps.Size(32, 32),
         },
       });
@@ -503,8 +510,8 @@ window.storeFinder = {
           url: '/images/cluster.svg',
           height: 50,
           width: 50,
-          textColor: '#da9d00',
-          textSize: 22,
+          textColor: '#FFF',
+          textSize: 28,
         },
       ],
       maxZoom: 15,
@@ -621,17 +628,24 @@ window.storeFinder = {
     // Quando clica no botão mostrar no mapa
     var places = document.querySelectorAll('[data-place]');
 
-    // usando jquery pq os elementos sao criados e excluidos do dom
-    $(document).on('click', '[data-place]', function (event) {
-      event.preventDefault();
+    document.addEventListener('click', function (event) {
+      // Verifica se o elemento clicado possui o atributo data-place
+      if (event.target.matches('[data-place]')) {
+        event.preventDefault();
 
-      // Fecha a lista e abre o mapa no mobile
-      listWrapper.classList.remove('open');
-      mapWrapper.classList.add('open');
+        // Fecha a lista e abre o mapa no mobile
+        listWrapper.classList.remove('open');
+        mapWrapper.classList.add('open');
 
-      var place = _this.getPlaceById($(this).data('place-id'));
+        // Obtém o ID do lugar do atributo data-place-id
+        var placeId = event.target.getAttribute('data-place-id');
 
-      _this.setPlaceMap(place, false, 17);
+        // Obtém o lugar com base no ID
+        var place = _this.getPlaceById(placeId);
+
+        // Define o mapa com base no lugar
+        _this.setPlaceMap(place, false, 17);
+      }
     });
 
     // Quando seleciona o estado
@@ -670,6 +684,9 @@ window.storeFinder = {
     document.querySelector('[data-open-list]').addEventListener('click', (e) => {
       e.preventDefault();
 
+      document.querySelector('[data-open-list]').classList.add('-active');
+      document.querySelector('[data-open-map]').classList.remove('-active');
+
       if (!listWrapper.classList.contains('open')) {
         listWrapper.classList.add('open');
       }
@@ -680,6 +697,9 @@ window.storeFinder = {
 
     document.querySelector('[data-open-map]').addEventListener('click', (e) => {
       e.preventDefault();
+
+      document.querySelector('[data-open-map]').classList.add('-active');
+      document.querySelector('[data-open-list]').classList.remove('-active');
 
       if (!mapWrapper.classList.contains('open')) {
         mapWrapper.classList.add('open');
@@ -696,7 +716,18 @@ const loadShops = (places) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  $.getJSON('/locais', function (data) {
-    loadShops(data);
-  });
+  fetch('/locais')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Fetch response was not ok');
+      }
+      return response.json();
+    })
+    .then(data => {
+      console.log('data', data)
+      loadShops(data);
+    })
+    .catch(error => {
+      console.error('There was a problem with the fetch operation:', error);
+    });
 });

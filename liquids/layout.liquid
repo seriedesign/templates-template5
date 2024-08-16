@@ -18,50 +18,54 @@
     <link href="/main.css" inline rel="stylesheet" type="text/css"/>
     <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 
+    {% if mobile %}
+      <link rel="stylesheet" href="{{ 'menu_mobile.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+    {% endif %}
+
     {{ content_for_head }}
+
+    {% assign component_version = '13' %}
+    {% if current_shop.settings contains 'component_version_price' %}
+      {% assign settings_version = current_shop.settings.component_version_price %}
+      {% if settings_version != blank %}
+        {% assign component_version = settings_version %}
+      {% endif %}
+    {% endif %}
 
     <script>
       var filterRange = [];
       window.productVariants = {};
-      window.priceComponent = "{{ 'price.v11.js' | component_path }}"
+      window.priceComponent = "{{ 'price.v[version].js' | replace: '[version]', component_version | component_path }}";
+      window.purchaseScript = "{{ 'productPurchase.js' | javascript_path }}";
+      window.currentLocal = null;
+      window.client = null;
+      window.mobile = {{ mobile }};
     </script>
   </head>
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}
 
-  {% assign img_logo = 'https://via.placeholder.com/410x210' %}
-
-  {% load_shop_images  position: "logo" %}
-
-  {% if loaded_shop_images.size > 0 %}
-    {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
-  {% endif %}
-
   <body class="{{ template_class }}" data-page="{{ template }}">
     <div class="wrapper" id="wrapper">
-      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, img_logo: img_logo, mobile: mobile %}
+      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, mobile: mobile %}
 
       <main>
         {{ yield }}
       </main>
 
-      {% render 'partials/common/footer', current_shop: current_shop, img_logo: img_logo, home_url: home_url %}
+      {% render 'partials/common/footer', current_shop: current_shop, home_url: home_url %}
       {% render 'partials/common/popup_newsletter', current_shop: current_shop %}
-      {% render 'partials/common/cart_drawer' %}
+      {% render 'partials/common/cart_drawer', current_shop: current_shop %}
       {% render 'partials/common/icons' %}
     </div>
 
-    {% comment %}
-      Renderiza popup de compra rápida
-      Retirar ou comentar caso não for utilizado
-    {% endcomment %}
-    {% render 'partials/common/popup_purchase' %}
+    <script src="{{ 'main.js' | javascript_path }}"></script>
 
-    <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
+    {% if mobile %}
+      <script src="{{ 'menuMobile.js' | javascript_path }}"></script>
+    {% endif %}
 
     {{ content_for_body }}
 
-    <script src="{{ 'main.js' | javascript_path }}"></script>
-    <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
   </body>
 </html>

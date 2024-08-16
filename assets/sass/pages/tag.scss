@@ -2,9 +2,10 @@
 
 @import "../content/tag/pagination";
 
-.pagination {
+.page-tag .pagination {
   @include media("md") {
+    padding-left: 5%; //Alinhamento
     margin-left: auto;
-    width: 80%;
+    width: 76%;
   }
 }

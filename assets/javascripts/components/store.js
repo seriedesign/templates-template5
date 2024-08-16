@@ -50,11 +50,11 @@ const Store = {
       const disabled = custom.getAttribute('disabled')
       const type = custom.getAttribute('type')
       let checked = true;
-      if (type !== 'text') checked = custom.checked
+      if (type !== 'text' && type !== 'textarea') checked = custom.checked
 
       if (checked && disabled !== 'true') {
         hasCustoms = true
-        if (type === 'text') {
+        if (type === 'text' || type === 'textarea') {
           customs[custom.getAttribute('data-customization-name')] = custom.value
         } else {
           customs[custom.getAttribute('data-customization-name')] = custom.getAttribute('value') 
@@ -132,7 +132,6 @@ const Store = {
     const boxResponse = parent.querySelector('[data-form-product] .msg-response:not(.resp-validate)');
 
     console.info('addItem');
-    // console.info(formData);
 
     if (!btnComprar.classList.contains('-adding')) {
       btnComprar.classList.add('-adding');
@@ -174,42 +173,39 @@ const Store = {
   deleteItem: async function (itemId, item, removeItemResult) {
     const _this = this;
 
-    if (!item.classList.contains('-removing')) {
-      item.classList.add('-removing');
+    try {
+      const body = new URLSearchParams({
+        _method: 'DELETE',
+        item_id: itemId
+      });
 
-      try {
-        const response = await fetch('/carrinho', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            _method: 'delete',
-            item_id: itemId,
-          }),
-        });
+      const response = await fetch('/carrinho', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'Accept': 'application/json, text/javascript, */*; q=0.01',
+        },
+        body
+      })
 
-        console.log('success');
-
-        if (window.innerWidth > 768) {
-          if (_this.openCartDrawer) {
-            CartDrawer.updateCartCount();
-          }
-        } else {
-          if (_this.openCartDrawerMobile) {
-            CartDrawer.updateCartCount();
-          }
+      console.log('success');
+      
+      if (window.innerWidth > 768) {
+        if (_this.openCartDrawer) {
+          CartDrawer.updateCartCount();
         }
-
-        if (typeof removeItemResult == 'function') {
-          removeItemResult(item);
+      } else {
+        if (_this.openCartDrawerMobile) {
+          CartDrawer.updateCartCount();
         }
-      } catch (error) {
-        console.log('Erro ao remover item do carrinho');
-        console.log(error);
       }
 
-      item.classList.remove('-removing');
+      if (typeof removeItemResult == 'function') {
+        removeItemResult(item);
+      }
+    } catch (error) {
+      console.log('Erro ao remover item do carrinho');
+      console.log(error);
     }
   },
 
@@ -285,13 +281,24 @@ const Store = {
         }
       }
 
-      // Verifica se há popup de compra rápida ativo. Se tiver, fecha ele, retirar ou comentar se não for utilizado
-      const popupPurchase = document.querySelector('[data-popup-purchase]');
-      if (popupPurchase != null) {
-        if (popupPurchase.classList.contains('-active')) {
-          popupPurchase.querySelector('[data-close-popup-purchase]').click();
+      // Verifica se há popup de compra rápida ativo. Se tiver, fecha ele
+      // Retirar ou comentar se não for utilizado
+      const popupQuickview = document.querySelectorAll('[data-popup-quickview]');
+      popupQuickview.length > 0 && popupQuickview.forEach(popup => {
+        if (popup.classList.contains('-active')) {
+          popup.querySelector('[data-close-popup-quickview]').click();
         }
-      }
+      })
+
+      // Remove disabled das personalizações de texto, se existirem
+      const customizations = form.querySelectorAll('[data-customization]')
+      if (customizations.length > 0) customizations.forEach(custom => {
+        const type = custom.getAttribute('type')
+        if (type !== 'checkbox' || type !== 'radio') {
+          custom.removeAttribute('disabled')
+        }
+      })
+      
     } else if (typeResult == 'erro-adicionar') {
       if (typeof boxResponse != 'undefined' && boxResponse.length > 0) {
         window.scrollTo({

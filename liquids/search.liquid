@@ -18,12 +18,12 @@
 
 {% capture html_products %}
   {% for product in products %}
-    {% render 'partials/components/product_block', product: product, lazy: 'lazy' %}
+    {% render 'partials/components/product_block', product: product, lazy: 'lazy', mobile: mobile %}
   {% endfor %}
 {% endcapture %}
 
 <section class="section section-list-products">
-  {% render 'partials/content/tag/topo_search', params_search: params_search, products: products %}
+  {% render 'partials/content/tag/topo_search', params_search: params_search, pagination: pagination %}
 
   {% if html_products == blank %}
     {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
@@ -34,15 +34,6 @@
   {% endif %}
 
   {% if pagination.total_pages > 1 %}
-    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, btn_txt: 'VEJA MAIS +' %}
+    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, auto_load: false, btn_txt: 'VEJA MAIS +', current_url: current_url, params_search: params_search %}
   {% endif %}
 </section>
-
-{% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
-{% body %}
-  <script data-variants-script>
-    {% for product in products %}
-      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
-    {% endfor %}
-  </script>
-{% endbody %}

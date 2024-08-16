@@ -1,0 +1,50 @@
+.section-instagram {
+  margin-top: 4rem;
+  
+  // Texto centralizado
+  > .text {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 76rem;
+    color: var(--gray-3);
+
+    > .instagram-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    > .instagram-title .title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 0;
+      font-size: var(--font-size-big);
+      color: var(--font-color-title);
+    }
+
+    > .instagram-title .icon,
+    > .instagram-title .image {
+      width: 3.2rem;
+      height: 3.2rem;
+    }
+
+    > .button-default {
+      margin-top: 1.6rem;
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+      min-width: 12rem;
+      font-size: var(--font-size-base);
+    }
+    
+  }
+
+  > .posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    @include media('sm') { grid-template-columns: repeat(6, 1fr) }
+  }
+}

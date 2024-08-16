@@ -1,0 +1,51 @@
+.content-text {
+  max-width: 92rem;
+  color: var(--gray-3);
+  text-align: center;
+
+  > .title {
+    margin-bottom: 2rem;
+    text-align: center;
+    color: var(--font-color-base);
+    font-size: var(--font-size-big);
+  }
+
+  > hr {
+    border-color: var(--font-color-base);
+  }
+
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6 {
+    font-size: var(--font-size-big);
+    margin-bottom: 1rem;
+    color: var(--font-color-base);
+  }
+
+  > ul,
+  > table {
+    margin: 2rem 0;
+  }
+
+  > ul li {
+    list-style: inside;
+
+    &:not(:last-child) {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  p + p,
+  li + li,
+  ul + p,
+  li + p,
+  p + ul,
+  p + li,
+  ul + table,
+  table + ul,
+  p + table,
+  table + p,
+  table + table { margin-top: 1.6rem }
+}

@@ -7,6 +7,17 @@
 <link href="/pages/account.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
+{% body %}
+  <script src="{{ 'login.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% assign component_version = 'v32' %}
+{% if current_shop.settings contains 'component_version_account' %}
+  {% assign settings_version = current_shop.settings.component_version_account %}
+  {% if settings_version != blank %}
+    {% assign component_version = "v" | append: settings_version %}
+  {% endif %}
+{% endif %}
 
 <section class="account container">
   <p class="logout button-default">
@@ -14,18 +25,18 @@
   </p>
   <div class="boxed">
     {% component_account
-        version: "v25"
+        version: component_version
         font_family: "Montserrat, sans-serif" 
         spacing: 0.1 
         border_radius: 6 
-        primary1_color: "#312f4f" 
-        primary2_color: "#312f4f" 
-        primary3_color: "#312f4f" 
-        accent1_color: "#312f4f" 
-        accent2_color: "#312f4f" 
-        accent3_color: "#312f4f" 
-        text_color: "#312f4f" 
-        secondary_text_color: "#312f4f" 
+        primary1_color: "#000000" 
+        primary2_color: "#000000" 
+        primary3_color: "#000000" 
+        accent1_color: "#000000" 
+        accent2_color: "#000000" 
+        accent3_color: "#000000" 
+        text_color: "#000000" 
+        secondary_text_color: "#000000" 
         alternate_text_color: "#fff" 
         canvas_color: "#fff" 
         border_color: "#e6dbe3" 
