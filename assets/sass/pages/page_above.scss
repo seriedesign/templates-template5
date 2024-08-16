@@ -3,79 +3,130 @@
 .page-page .page-fullbanner {
   position: relative;
 
-  .image {
-    &::after {
-      padding-bottom: 66%;
-    }
+  &.-background > .image {
+    min-height: 20rem;
+  }
+
+  > .image.-custom::after {
+    padding-bottom: 48.31%;
 
     @include media("md") {
-      &.-custom::after {
-        padding-bottom: 16%;
-      }
-
-      &.-horizontal::after {
-        padding-bottom: 36%;
-      }
+      padding-bottom: 16.56%;
     }
   }
 
-  .text {
-    align-items: center;
-    color: var(--primary-color);
-    background-color: var(--gray-1);
+  > .text {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: var(--color, var(--white));
+    padding: 2rem 0;
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  > .text .container {
     display: flex;
     flex-direction: column;
-    height: fit-content;
     justify-content: center;
-    padding: 3rem;
-    text-align: center;
+    height: 100%;
 
-    @include media("md") {
-      align-items: flex-start;
-      background-color: transparent;
-      bottom: 0;
-      color: var(--color, #312f4f);
-      left: 5%;
-      margin: auto auto auto 0;
-      max-width: 50%;
-      position: absolute;
-      right: 5%;
-      text-align: left;
-      top: 0;
-      width: fit-content;
+    &.center {
+      text-align: center;
+      align-items: center;
+    }
 
-      &.-white {
-        background-color: var(--white);
-      }
+    &.center .button-default {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    &.right {
+      align-items: flex-end;
+    }
+
+    &.right .button-default {
+      margin-left: auto;
+      margin-right: 0;
     }
   }
+
+  //Define a moldura ao redor do texto, quando o parâmetro "background" do liquid recebe true
+  //Só é exibido quando existir uma imagem no fullbanner
+  &.-background > .text .content {
+    padding: 2.4rem;
+    overflow: hidden;
+    border-radius: 0.8rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(0.4rem);
+    }
+  }
+
+  > .text .content {
+    position: relative;
+    max-width: 35rem;
+  }
+
+  .text .content > * {
+    position: relative;
+  }
+
+  > .text .description {
+    margin-top: 0.8rem;
+    font-size: var(--font-size-base);
+    margin-bottom: 0;
+  }
+
+  > .text .title {
+    color: inherit;
+    margin-bottom: 0;
+  }
+
+  > .text .button-default {
+    margin-top: 0.8rem;
+    color: var(--color, var(--white));
+    border-color: var(--color, var(--white));
+
+    &:hover {
+      border-color: var(--secondary-color);
+    }
+  }
+
+  //Estilos personalizados para quando não existir imagem no fullbanner
 
   &.-imageless {
     background-color: var(--gray-1);
-    height: 24rem;
   }
 
   &.-imageless .text {
-    color: var(--primary-color);
-    height: 100%;
+    position: static;
+    color: var(--font-color-base);
+    padding: 3.2rem 0;
+    background-color: transparent;
   }
-}
 
-.page-breadcrumbs {
-  padding-top: 1.6rem;
-  padding-bottom: 1.6rem;
-  font-size: 1.2rem;
-  color: var(--gray-3);
+  &.-imageless .text .container {
+    height: unset;
+  }
 
-  a {
-    transition: color 0.1s;
-    &:hover {
-      text-decoration: underline;
-      color: var(--black);
+  &.-imageless .text .content {
+    padding: 0;
+
+    &::before {
+      content: unset;
     }
   }
-}
 
-.page-fullbanner + .page-breadcrumbs {
-  margin-bottom: 2.5rem;
+  &.-imageless .title {
+    color: var(--font-color-title);
+  }
 }

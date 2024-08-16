@@ -1,12 +1,27 @@
-<div class="search">
+{% getparam 'q' as params_q %}
+
+{% if show_button %}
+  <button aria-label="Abrir campo de busca" class="search-opener" data-action="show-form-search" >
+    <svg class="icon"><use xlink:href="#icon-search"></use></svg>
+  </button>
+{% endif %}
+
+<div class="header-search">
+
+  {% if show_button %}
+    <button type="button" class="search-closer" data-action="hide-form-search">X</button>
+  {% endif %}
+
   <form class="search-form" action="{{ search_url }}">
-    <button aria-label="Pesquisar" class="action" data-action="show-form-search">
-      <svg class="icon">
-        <use xlink:href="#icon-search"></use>
-      </svg>
+
+    <label class="field">
+      <input type="search" name="q" id="header-search" placeholder="Buscar" class="input" value="{{ params_q }}" data-search-input required />
+    </label>
+
+    <button type="submit" class="search-action" aria-label="Buscar">
+      <svg class="icon"><use xlink:href="#icon-search"/></svg>
     </button>
-    <div class="field">
-      <input name="q" placeholder="Buscar" required type="search"/>
-    </div>
+
   </form>
+
 </div>

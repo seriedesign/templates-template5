@@ -1,53 +1,88 @@
-{% if tag.image_url == blank %}
-  {% assign no_image = '-no-image' %}
+
+{% comment %} Possibilita o cadastro de imagem por banner, prevendo imagem para desktop e para mobile {% endcomment %}
+{% comment %} Sem nenhum banner cadastrado, utiliza a imagem cadastrada na própria tag {% endcomment %}
+{% assign top_banner_position = tag.name | append: '-banner-principal' %}
+{% if mobile %}
+  {% assign top_banner_position = tag.name | append: '-banner-principal-mobile' %}
 {% endif %}
 
-{% assign description = tag.description %}
+{% assign fullbanner_img = tag.image_url %}
 
-{% if tag.title != nil or tag.image_url != blank  %}
+{% load_banners position: top_banner_position limit: 1 %}
+{% for banner in loaded_banners %}
+  {% if banner.file_url != blank %}
+    {% assign fullbanner_img = banner.file_url %}
+  {% endif %}
+{% endfor %}
+
+{% if fullbanner_img == blank %}
+  {% assign no_image = '-no-image' %}
+{% else %}
+  {% capture data_srcset %}
+    {{ fullbanner_img | resize: '360x' }}
+    360w,
+    {{ fullbanner_img | resize: '480x' }}
+    480w,
+    {{ fullbanner_img | resize: '767x' }}
+    767w,
+    {{ fullbanner_img | resize: '991x' }}
+    991w,
+    {{ fullbanner_img | resize: '1280x' }}
+    1280w,
+    {{ fullbanner_img | resize: '1440x' }}
+    1440w,
+    {{ fullbanner_img | resize: '1920x' }}
+    1920w,
+    {{ fullbanner_img }}
+    2000w
+  {% endcapture %}
+
+  {% capture data_sizes %}
+    (max-width: 360px) 360px,
+    (max-width: 480px) 480px,
+    (max-width: 767px) 767px,
+    (max-width: 991px) 991px,
+    (max-width: 1280px) 1280px,
+    (max-width: 1440px) 1440px,
+    (max-width: 1920px) 1920px,
+    2000px
+  {% endcapture %}
+
+  {% head %}
+    <link rel="preload" as="image" href="{{ fullbanner_img }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
+  {% endhead %}
+
+  {% capture tag_fullbanner %}
+    <figure class="image -horizontal">
+      <img srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ banner.title }}"/>
+    </figure>
+  {% endcapture %}
+{% endif %}
+
+{% if tag.title != blank or tag_fullbanner %}
   <div class="banner-topo {{ no_image }} -tag">
-    {% if tag.image_url != blank %}
-      {% capture data_srcset %}
-        {{ tag.image_url | resize: '360x' }} 360w,
-        {{ tag.image_url | resize: '600x' }} 767w,
-        {{ tag.image_url | resize: '800x' }} 991w,
-        {{ tag.image_url | resize: '1280x' }} 1280w,
-        {{ tag.image_url | resize: '1440x' }} 1440w,
-        {{ tag.image_url | resize: '1920x' }} 1920w,
-        {{ tag.image_url }} 2000w
-      {% endcapture %}
-
-      {% capture data_sizes %}
-        (max-width: 360px) 360px,
-        (max-width: 767px) 767px,
-        (max-width: 991px) 991px,
-        (max-width: 1280px) 1280px,
-        (max-width: 1440px) 1440px,
-        (max-width: 1920px) 1920px,
-        (min-width: 1921px) 2000px
-      {% endcapture %}
-      
-      <figure class="image -horizontal">
-        <img alt="{{ banner.title }}" srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}"/>
-      </figure>
+    {% if tag_fullbanner %}
+      {{ tag_fullbanner }}
     {% endif %}
 
-    <div class="text {{ no_image }}">
-      <div class="content">
-        {% if tag.subtitle and tag.subtitle != blank %}
-          <span class="upper-title">{{ tag.subtitle }}</span>
-        {% endif %}
+    {% if tag.subtitle != blank or tag.title != blank or tag.description != blank %}
+      <div class="text {{ no_image }}">
+        <div class="content container">
+          {% if tag.subtitle and tag.subtitle != blank %}
+            <span class="upper-title">{{ tag.subtitle }}</span>
+          {% endif %}
 
-        {% if tag.title != blank %}
-          <h2 class="title">{{ tag.title }}</h2>
-        {% endif %}
+          {% if tag.title != blank %}
+            <h2 class="title">{{ tag.title }}</h2>
+          {% endif %}
 
-        {% if tag.description != blank and tag.type != "flag" %}
-          <p class="description">
-            {{ tag.description | strip_html }}
-          </p>
-        {% endif %}
+          {% if tag.description != blank and tag.type != "flag" %}
+            <p class="description">
+              {{ tag.description | strip_html }}
+            </p>
+          {% endif %}
+        </div>
       </div>
-    </div>
+    {% endif %}
   </div>
 {% endif %}

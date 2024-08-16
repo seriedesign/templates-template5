@@ -15,17 +15,22 @@
 
 {% comment %} ========== {% endcomment %}
 
+{% assign imgs_without_lazy = 4 %}
+{% if mobile %}
+  {% assign imgs_without_lazy = 2 %}
+{% endif %}
+
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
 
 {% capture html_products %}
   {% for product in products %}
-    {% render 'partials/components/product_block', product: product, lazy: 'lazy' %}
+    {% render 'partials/components/product_block', product: product, lazy: 'lazy', mobile: mobile, imgs_without_lazy: imgs_without_lazy, forloop_index: forloop.index %}
   {% endfor %}
 {% endcapture %}
 
 <section class="section section-list-products">
-  {% render 'partials/content/tag/topo_tag', tag: tag %}
-  {% render "partials/content/tag/breadcrumb", parent_tag, tag: tag %}
+  {% render 'partials/content/tag/topo_tag', tag: tag, mobile: mobile %}
+  {% render "partials/content/tag/breadcrumb", parent_tag: parent_tag, tag: tag %}
 
   <div class="list-content container">
     <div class="filter-container">
@@ -35,7 +40,7 @@
         </svg>
         FILTROS
       </button>
-      {% render "partials/content/tag/filters", aggregations: aggregations, template: template %}
+      {% render "partials/content/tag/filters", aggregations: aggregations, template: template, current_shop: current_shop %}
     </div>
 
     {% if html_products == blank %}
@@ -48,15 +53,6 @@
   </div>
 
   {% if pagination.total_pages > 1 %}
-    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, current_url: current_url %}
+    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, auto_load: false, current_url: current_url, tag_name: tag.name %}
   {% endif %}
 </section>
-
-{% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
-{% body %}
-  <script data-variants-script>
-    {% for product in products %}
-      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
-    {% endfor %}
-  </script>
-{% endbody %}

@@ -1,6 +1,6 @@
 const Header = {
   lastScrollTop: -1,
-  scrollTop: window.pageYOffset,
+  scrollTop: window.scrollY,
   header: document.querySelector('#header'),
 
   setScroll: function (scrollTop, lastScrollTop) {
@@ -24,17 +24,51 @@ const Header = {
     }
   },
 
+  searchButton: function () {
+    const searchButton = document.querySelector('[data-action="show-form-search"]');
+    const searchButtonClose = document.querySelector('[data-action="hide-form-search"]');
+    const formSearch = document.querySelector('.header-search');
+    const formSearchInput = document.querySelector('.header-search input');
+
+    if (!formSearch) return;
+
+    searchButton &&
+      searchButton.addEventListener('click', () => {
+        formSearch.classList.toggle('-active', !formSearch.classList.contains('-active'));
+
+        formSearchInput && formSearchInput.focus();
+
+        if (window.innerWidth > 768) {
+          document.addEventListener('scroll', () => {
+            formSearch.classList.remove('-active');
+          });
+        }
+      });
+
+    searchButtonClose &&
+      searchButtonClose.addEventListener('click', () => {
+        formSearch.classList.remove('-active');
+      });
+
+    // Desativa o popup de busca - quando necessário
+    formSearch.addEventListener('click', (e) => {
+      if (e.target.className == 'header-search -active') {
+        formSearch.classList.remove('-active');
+      }
+    });
+  },
+
   init: function () {
     const _this = this;
-    const { lastScrollTop, scrollTop } = _this;
 
-    _this.setScroll(scrollTop, lastScrollTop);
+    _this.setScroll(_this.scrollTop, _this.lastScrollTop);
+    _this.searchButton();
 
-    // cuida quando a página scrolla pra atualizar o header
+    // Atualiza o header quando a page recebe scroll
     window.addEventListener('scroll', function () {
-      const newSt = window.pageYOffset;
+      const newSt = window.scrollY;
 
-      _this.setScroll(newSt, lastScrollTop);
+      _this.setScroll(newSt, _this.lastScrollTop);
       _this.lastScrollTop = newSt;
     });
   },

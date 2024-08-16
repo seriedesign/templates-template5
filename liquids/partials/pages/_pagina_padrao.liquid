@@ -2,5 +2,10 @@
    <link href="/pages/institucional/pagina_padrao.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
-{% render 'partials/pages/components/page_fullbanner', page: page, position: 'pagina_padrao-fullbanner' background: false, type: '-custom' %}
-{% render 'partials/pages/components/content', page: page, position: 'pagina_padrao-text-content' %}
+{% if mobile %}
+  {% render 'partials/pages/components/page_fullbanner', position: 'pagina-padrao-banner-principal-mobile', background: false, type: '-custom', mobile: mobile %}
+{% else %}
+  {% render 'partials/pages/components/page_fullbanner', position: 'pagina-padrao-banner-principal', background: false, type: '-custom', mobile: mobile %}
+{% endif %}
+{% render 'partials/pages/components/text_content', page: page, position: 'pagina-padrao-banner-conteudo' %}
+{% render 'partials/pages/components/side_by_side', page: page, position: 'pagina-padrao-banner-destaque' %}

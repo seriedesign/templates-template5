@@ -24,14 +24,58 @@
 
 **_Informações sobre os campos_**
 
-| Campo         | Funcional?          | Orientação                                                  |
-| ------------- | ------------------- | ----------------------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Não utilizado no front                                      |
-| **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
-| **Descrição** | :large_blue_circle: | Breve descrição                                             |
-| **Tipo**      | :large_blue_circle: |                                                             |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 2280x660 pixels                           |
+| Campo         | Funcional?          | Orientação                                                                                                |
+| ------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem                                               |
+| **Título**    | :large_blue_circle: | Título da tag                                                                                             |
+| **Subtítulo** | :large_blue_circle: | Upper title, acima do título                                                                              |
+| **Descrição** | :large_blue_circle: | Descrição curta, de até duas linhas                                                                       |
+| **Tipo**      | :no_entry:          |                                                                                                           |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 2200x401 pixels. Pode-se utilizar um banner para cadastrar a imagem, orientações abaixo |
+
+&nbsp;
+
+**_Observação_**
+
+- É possível cadastrar a imagem da tag através de banner;
+- Utilizando a opção de banner, pode-se cadastrar uma imagem para a versão desktop e outra para a versão mobile;
+- Caso não haja banner cadastrado, a imagem utilizada será aquela cadastrada na tag.
+
+&nbsp;
+
+## TAG FULLBANNER
+
+&nbsp;
+
+**_Observação_**
+
+O cadastro da imagem por banner é opcional!
+
+&nbsp;
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                        |
+| --------------------- | ---------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                          |
+| **Onde será exibido** | Banner principal abaixo do header, ocupa 100% da largura da tela |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1)      |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo               | Funcional?          | Orientação                                                                       |
+| ------------------- | ------------------- | -------------------------------------------------------------------------------- |
+| **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x401 pixels, Mobile: 1000x483 pixels              |
+| **Título**          | :black_circle:      | Alt da imagem                                                                    |
+| **Subtítulo**       | :no_entry:          |                                                                                  |
+| **Descrição**       | :no_entry:          |                                                                                  |
+| **Externo?**        | :no_entry:          |                                                                                  |
+| **URL**             | :no_entry:          |                                                                                  |
+| **Posição Desktop** | :black_circle:      | Nome da tag + `-banner-principal`. Ex: `produtos-banner-principal`               |
+| **Posição Mobile**  | :black_circle:      | Nome da tag + `-banner-principal-mobile`. Ex: `produtos-banner-principal-mobile` |
+| **Cor**             | :no_entry:          |                                                                                  |
 
 &nbsp;
 

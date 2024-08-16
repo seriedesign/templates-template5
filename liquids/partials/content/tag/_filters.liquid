@@ -58,10 +58,18 @@
 {% comment %} =============================== {% endcomment %}
 <div id="component-products-filter-root"></div>
 
+{% assign component_version = '13' %}
+{% if current_shop.settings contains 'component_version_products_filter' %}
+  {% assign settings_version = current_shop.settings.component_version_products_filter %}
+  {% if settings_version != blank %}
+    {% assign component_version = settings_version %}
+  {% endif %}
+{% endif %}
+
 <script>
   window.filterSettings = {
-    script: "{{ 'products-filter.v12.js' | component_path }}",
-    styles: "{{ 'products-filter.v12.css' | component_path }}",
+    script: "{{ 'products-filter.v[version].js' | replace: '[version]', component_version | component_path }}",
+    styles: "{{ 'products-filter.v[version].css' | replace: '[version]', component_version | component_path }}",
     aggregations: {{ aggregations | to_json }},
     patterns: {{ patterns_list | to_json }},
     prices_range: [

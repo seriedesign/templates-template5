@@ -9,10 +9,18 @@
 
 <div id="component-cart-drawer-root"></div>
 
+{% assign component_version = '22' %}
+{% if current_shop.settings contains 'component_version_cart_drawer' %}
+  {% assign settings_version = current_shop.settings.component_version_cart_drawer %}
+  {% if settings_version != blank %}
+    {% assign component_version = settings_version %}
+  {% endif %}
+{% endif %}
+
 <script>
   window.cartDrawerSettings = {
-    script: "{{ 'cart-drawer.v20.js' | component_path }}",
-    styles: "{{ 'cart-drawer.v20.css' | component_path }}",
+    script: "{{ 'cart-drawer.v[version].js' | replace: '[version]', component_version | component_path }}",
+    styles: "{{ 'cart-drawer.v[version].css' | replace: '[version]', component_version | component_path }}",
     freeShippingValue: {{ free_shipping_value }},
     instance: false
   }

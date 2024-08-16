@@ -7,12 +7,18 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
+{% assign img_limit = 2 %}
+{% if mobile %}
+  {% assign img_limit = 1 %}
+{% endif %}
+
 {% if product.discount_rule != null and product.discount_rule.type == 'percentage' %}
   {% assign discount_amount = product.discount_rule.amount %}
 {% endif %}
 
 <div class="product-block -group-shop-block {{ class_sold_out }}"
-  data-product-box
+  data-product-box="{{ product.id }}"
+  data-quickview-type="group-shop"
   data-prod-group-shop
   data-prod-ref="{{ product.reference }}"
   data-price="{{ product.price }}"
@@ -22,7 +28,9 @@
 >
   {% if showDelete %}  
     <button aria-label="Adicionar ou remover produto do compre junto" class="add-to-group">
-      <span class="icon"></span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10.4773 3.43628L4.82044 9.09313L1.84315 6.11584" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
     </button>
   {% endif %}
 
@@ -30,33 +38,40 @@
     <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
       {% if image_urls.size > 0 %}
         <figure class="image -square">
-          {% for image in image_urls limit: 2 %}
-            {% capture data_srcset %}
-              {{ image | resize: '300x' }} 350w,
-              {{ image | resize: '400x' }} 767w,
-              {{ image | resize: '500x' }} 991w,
-              {{ image | resize: '600x' }} 1440w,
-              {{ image | resize: '800x' }} 1920w,
-              {{ image }} 2000w
-            {% endcapture %}
-      
-            {% capture data_sizes %}
-              (max-width: 350px) 350px,
-              (max-width: 767px) 767px,
-              (max-width: 991px) 991px,
-              (max-width: 1440px) 1440px,
-              (max-width: 1920px) 1920px,
-              (min-width: 1921px) 2000px
-            {% endcapture %}
+          {% for image in image_urls limit: img_limit %}
+           {% capture data_srcset %}
+            {{ image | resize: '290x' }}
+            375w,
+            {{ image | resize: '330x' }}
+            425w,
+            {{ image | resize: '610x' }}
+            767w,
+            {{ image | resize: '540x' }}
+            991w,
+            {{ image | resize: '345x' }}
+            1280w,
+            {{ image | resize: '380x' }}
+            1400w,
+            {{ image | resize: '425x' }}
+            1500w
+          {% endcapture %}
 
-            <img class="{{ lazy | default: 'lazy' }}" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
-            <div class="skeleton"></div>
+          {% capture data_sizes %}
+            (max-width: 375px) 375px,
+            (max-width: 425px) 425px,
+            (max-width: 767px) 767px,
+            (max-width: 991px) 991px,
+            (max-width: 1280px) 1280px,
+            (max-width: 1400px) 1400px,
+            (min-width: 1500px) 1500px,
+          {% endcapture %}
+
+            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
           {% endfor %}
         </figure>
       {% else %}
         <figure class="image -square">
-          <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" class="lazy" data-src="{{ 'placeholder.png' | image_path }}"/>
-          <div class="skeleton"></div>
+          <img class="lazy" loading="lazy" data-src="{{ 'placeholder.png' | image_path }}" alt="{{ product.name }}" title="Foto do produto {{ product.name }}" />
         </figure>
       {% endif %}
       
@@ -92,7 +107,5 @@
       ></div>
     </div>
   </div>
-
-  {% render 'partials/content/product/purchase', product: product, show_button: false %}
 </div>
 

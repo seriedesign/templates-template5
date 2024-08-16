@@ -2,8 +2,19 @@
    <link href="/pages/institucional/sobre_nos.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
-{% render 'partials/pages/components/page_fullbanner', page: page, position: 'sobre_nos-fullbanner-1' background: false, type: '-custom' %}
-{% render 'partials/pages/components/content', page: page, position: 'sobre_nos-text-content' %}
-{% render 'partials/pages/components/side_by_side', page: page, position: 'sobre_nos-side-by-side' %}
-{% render 'partials/pages/components/page_fullbanner', page: page, position: 'sobre_nos-fullbanner-2' background: false, type: '-custom' %}
-{% render 'partials/pages/components/review', page: page, position: 'sobre_nos-depoimentos' %}
+{% if mobile %}
+  {% render 'partials/pages/components/page_fullbanner', position: 'sobre-nos-banner-principal-mobile', background: false, type: '-custom', mobile: mobile %}
+{% else %}
+  {% render 'partials/pages/components/page_fullbanner', position: 'sobre-nos-banner-principal', background: false, type: '-custom', mobile: mobile %}
+{% endif %}
+
+{% render 'partials/pages/components/text_content', page: page, position: 'sobre-nos-banner-conteudo' %}
+{% render 'partials/pages/components/side_by_side', page: page, position: 'sobre-nos-banner-destaque' %}
+
+{% if mobile %}
+  {% render 'partials/pages/components/horizontal_banner', position: 'sobre-nos-banner-horizontal-mobile', background: false, type: '-custom', mobile: mobile %}
+{% else %}
+  {% render 'partials/pages/components/horizontal_banner', position: 'sobre-nos-banner-horizontal', background: false, type: '-custom', mobile: mobile %}
+{% endif %}
+
+{% render 'partials/pages/components/depoimentos', page: page, position: 'sobre-nos-banner-depoimentos' %}

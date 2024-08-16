@@ -1,13 +1,10 @@
 const Footer = {
   handleSubmenu: function () {
-    // toggle menu footer nivel 1
-    const menus = document.querySelectorAll(
-      '[data-action="toggle-menu-footer"]'
-    );
+    const menus = document.querySelectorAll('[data-action="toggle-menu-footer"]');
 
-    menus.forEach((menu) => {
+    menus.length > 0 && menus.forEach((menu) => {
       menu.addEventListener('click', () => {
-        menu.classList.toggle('open');
+        menu.classList.toggle('-open', !menu.classList.contains('-open'));
       });
     });
   },

@@ -1,29 +1,45 @@
 .top-bar {
-  background: var(--bg-top-bar, #312f4f);
-  height: 2.8rem;
-  text-align: center;
-  padding: 0.5rem 5%;
   display: flex;
-  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  position: relative;
+  align-items: center;
 
-  a,
-  p {
-    color: var(--white);
-    font-size: var(--font-size-small);
+  .swiper {
+    width: 100%;
   }
 
-  > .close {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-    color: var(--white);
-    font-size: 1.6rem;
-    right: 5%;
+  .swiper-wrapper {
+    align-items: center;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 400;
+    text-align: center;
+    color: var(--color);
+    background-color: var(--background);
+    padding: 1rem 0 0.8rem;
+
+    a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      width: fit-content;
+      border-bottom: solid 1px transparent;
+      transition: var(--transition);
+      color: var(--color);
+      background-color: var(--background);
+    }
+
+    a:hover {
+      border-color: var(--color)
+    }
+
+    p, strong {
+      font-size: var(--font-size-base);
+      width: 100%;
+    }
   }
 }

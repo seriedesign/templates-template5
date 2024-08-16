@@ -4,8 +4,17 @@
   <link href="pages/login.css" inline rel="stylesheet"/>
 {% endhead %}
 
+{% assign component_version = '6' %}
+{% if current_shop.settings contains 'component_version_buyer_login' %}
+  {% assign settings_version = current_shop.settings.component_version_buyer_login %}
+  {% if settings_version != blank %}
+    {% assign component_version = settings_version %}
+  {% endif %}
+{% endif %}
+
 {% body %}
-  <script src="{{ 'buyer-login.v2.js' | component_path }}"></script>
+  <script src="{{ 'buyer-login.v[version].js' | replace: '[version]', component_version | component_path }}"></script>
+  <script src="{{ 'login.js' | javascript_path }}"></script>
 {% endbody %}
 
 {% comment %} ========== {% endcomment %}

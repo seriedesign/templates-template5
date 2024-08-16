@@ -12,6 +12,10 @@ body {
   overflow-x: hidden;
 }
 
+::-webkit-scrollbar { width: 0.4rem }
+::-webkit-scrollbar-track { background: var(--gray-1) }
+::-webkit-scrollbar-thumb { background: var(--primary-color) }
+
 main {
   min-height: 50vh;
 }
@@ -59,37 +63,7 @@ img {
   @extend %skeleton;
 }
 
-.image {
-  overflow: hidden;
-  position: relative;
-
-  &::after {
-    content: "";
-    display: block;
-  }
-
-  &.-square::after {
-    padding-bottom: 100%;
-  }
-
-  &.-horizontal::after {
-    padding-bottom: 46%;
-  }
-
-  &.-vertical::after {
-    padding-bottom: 146%;
-  }
-
-  > img {
-    height: 100%;
-    left: 0;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
-}
-
+.image,
 .video {
   overflow: hidden;
   position: relative;
@@ -110,15 +84,23 @@ img {
   &.-vertical::after {
     padding-bottom: 146%;
   }
+}
 
-  > iframe {
-    height: 100%;
-    left: 0;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
+.image img {
+  height: 100%;
+  left: 0;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.video iframe {
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
 }
 
 /* Vanilla Lazy Load */
@@ -126,23 +108,10 @@ img {
   opacity: 0;
   transition: var(--transition);
 
-  &.loaded {
+  &.loaded,
+  &[data-lazy-loaded="true"] {
     opacity: 1;
 
-    & + .skeleton {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-}
-
-/* Lazy Swiper */
-.swiper-lazy {
-  opacity: 0;
-  transition: var(--transition);
-  
-  &.swiper-lazy-loaded {
-    opacity: 1;
     & + .skeleton {
       opacity: 0;
       visibility: hidden;
@@ -153,7 +122,7 @@ img {
 /* Text Formatter */
 .upper-title {
   font-size: var(--font-size-small);
-  font-weight: var(--font-weight-subtitle);
+  font-weight: var(--font-weight-base);
   line-height: 1;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
@@ -163,8 +132,9 @@ img {
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-title);
+  color: var(--font-color-title);
   line-height: 1.2;
-  margin-bottom: 1rem;
+  margin-bottom: 1.6rem;
 }
 
 .subtitle {
@@ -187,31 +157,31 @@ img {
   margin: 3rem 0;
 }
 
+.breadcrumb {
+  margin-top: 0.8rem;
+  margin-bottom: 2.4rem;
+}
+
 .breadcrumb .breadcrumb-list {
   display: flex;
   flex-direction: row;
 }
 
 .breadcrumb .breadcrumb-list-item {
-  color: var(--secondary-color);
-  font-size: 1.3rem;
-  margin-right: 2rem;
+  color: var(--gray-2);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-base);
+  margin-right: 0.8rem;
+  line-height: 2.5;
 
   &:last-child {
-    color: var(--primary-color);
+    color: var(--gray-3);
     margin-right: auto;
   }
 }
 
 .breadcrumb .breadcrumb-link > span {
-  margin-left: 2rem;
-
-  .icon {
-    color: var(--primary-color);
-    height: 1rem;
-    stroke: var(--primary-color);
-    width: 1rem;
-  }
+  margin-left: 0.8rem;
 }
 
 .input,
@@ -219,12 +189,13 @@ img {
   @extend %input;
 }
 
-.button-default {
-  @extend %button-default;
+.text-area,
+textarea {
+  resize: vertical;
 }
 
-.button-white {
-  @extend %button-white;
+.button-default {
+  @extend %button-default;
 }
 
 .icon {
@@ -264,7 +235,9 @@ form[data-webform] {
 
     input,
     textarea {
-      &.-emphasis::placeholder { color: var(--red) !important }
+      &.-emphasis::placeholder {
+        color: var(--red) !important;
+      }
     }
   }
 
@@ -275,7 +248,37 @@ form[data-webform] {
       display: none;
       font-size: 1.2rem;
       margin-top: 1rem;
-      &.-visible { display: block }
+      &.-visible {
+        display: block;
+      }
+    }
+  }
+}
+
+// Normalização do referalls
+#vnda-referrals-invite-widget {
+  .Button_btn__xxmf6 {
+    height: 4rem;
+    min-width: 8.8rem;
+  }
+
+  .IconButton_btn__Q45\+c {
+    font-size: var(--font-size-base);
+    width: 4.8rem;
+    height: 4.8rem;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+
+  .vndaReferralsInviteWidgetRow form {
+    .TextField_formGroup__GWkBs {
+      margin-top: 1rem;
+      padding: 1.5rem 0 0;
+    }
+
+    .TextField_formField__hI7LO {
+      font-size: 1.2rem;
+      padding: 0.8rem 0;
     }
   }
 }

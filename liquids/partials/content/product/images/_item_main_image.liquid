@@ -1,13 +1,9 @@
-{% assign sku_status = '' %}
-{% assign data_skus = '' %}
-
-{% if image.skus == blank %}
-  {% assign sku_status = 'data-without-sku' %}
-{% else %}
-  {% assign sku_status = 'data-with-sku' %}
-  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus="' | append: ',"' %}
+{% assign resize_zoom = '1200x' %}
+{% if mobile %}
+  {% assign resize_zoom = '580x' %}
 {% endif %}
 
+{% comment %} Responsividade {% endcomment %}
 {% capture data_srcset %}
   {{ image.url | resize: '360x' }} 360w,
   {{ image.url | resize: '480x' }} 480w,
@@ -25,7 +21,26 @@
   780px
 {% endcapture %}
 
-<div class="item-image image-{{ forloop.index0 }} swiper-slide" id="image-{{ forloop.index0 }}" {{ sku_status }}  {{ data_skus }} data-image>
+{% comment %} Preload config {% endcomment %}
+{% if forloop.first %}
+  {% head %}
+    <link rel="preload" as="image" href="{{ image.url }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
+  {% endhead %}
+{% endif %}
+
+{% comment %} Arrays de SKU {% endcomment %}
+{% assign sku_status = '' %}
+{% assign data_skus = '' %}
+
+{% if image.skus == blank %}
+  {% assign sku_status = 'data-without-sku' %}
+{% else %}
+  {% assign sku_status = 'data-with-sku' %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus="' | append: ',"' %}
+{% endif %}
+
+{% comment %} HTML {% endcomment %}
+<div class="item-image image-{{ forloop.index0 }} swiper-slide" id="image-{{ forloop.index0 }}" {{ sku_status }} {{ data_skus }} data-image>
   <figure class="image swiper-zoom-container">
     {% if forloop.first %}
       <img
@@ -33,13 +48,16 @@
         srcset="{{ data_srcset | strip_newlines | strip }}"
         sizes="{{ data_sizes | strip_newlines | strip }}"
         alt="Foto do produto {{ product.name }}"
+        data-zoom-src="{{ image.url | resize: resize_zoom }}"
       />
     {% else %}
       <img
-        class="swiper-lazy swiper-zoom-target"
+        class="lazy swiper-zoom-target"
+        loading="lazy"
         data-srcset="{{ data_srcset | strip_newlines | strip }}"
         sizes="{{ data_sizes | strip_newlines | strip }}"
         alt="Foto do produto {{ product.name }}"
+        data-zoom-src="{{ image.url | resize: resize_zoom }}"
       />
     {% endif %}
   </figure>

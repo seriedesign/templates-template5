@@ -69,7 +69,7 @@ const InfinityScroll = {
       this.setCurrentPage(currentPage + 1);
 
       window.ProductPurchase.init(true);
-      lazyLoadInstance.update();
+      window.lazyLoad.init();
       this.updatePrice();
 
       wrapper.classList.remove('-searching');
@@ -89,6 +89,20 @@ const InfinityScroll = {
           },
           { passive: true }
         );
+
+        // Carregamento automático dos produtos, no scroll
+        if (this.params.autoLoad) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              // isIntersecting retorna True quando o elemento entra em página
+              if (entries[0].isIntersecting) this.getNextPage();
+            },
+            // Define a porcentagem do elemento alvo que precisa estar na tela para o callback ser disparado
+            { threshold: 0.5 }
+          );
+
+          observer.observe(button);
+        }
       }
     }
   },

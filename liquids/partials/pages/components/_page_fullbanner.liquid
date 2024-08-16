@@ -1,49 +1,86 @@
 {% load_banners position: position limit: 1 %}
 
-{% for banner in loaded_banners %}
-  {% if banner.file_url == blank %}
-    {% assign no_image = '-imageless' %}
-  {% endif %}
-
-  <section class="section page-fullbanner {{ no_image }}">
-    {% if banner.file_url != blank %}
-      {% capture data_srcset %}
-        {{ banner.file_url | resize: '350x' }} 350w,
-        {{ banner.file_url | resize: '600x' }} 767w,
-        {{ banner.file_url | resize: '800x' }} 991w,
-        {{ banner.file_url | resize: '1280x' }} 1280w,
-        {{ banner.file_url | resize: '1440x' }} 1440w,
-        {{ banner.file_url }} 1920w,
-      {% endcapture %}
-
-      {% capture data_sizes %}
-        (max-width: 350px) 350px,
-        (max-width: 767px) 767px,
-        (max-width: 991px) 991px,
-        (max-width: 1280px) 1280px,
-        (max-width: 1440px) 1440px,
-        (max-width: 1920px) 1920px,
-      {% endcapture %}
-
-      <figure class="image {{ type }}">
-        <img alt="{{ banner.title }}" srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}"/>
-      </figure>
+{% if loaded_banners.size > 0 %}
+  {% for banner in loaded_banners %}
+    {% if banner.file_url == blank %}
+      {% assign no_image = '-imageless' %}
     {% endif %}
 
-    <div class="text {{ no_image }} {% if background %} -white {% endif %}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
-      {% if banner.subtitle and banner.subtitle != blank %}
-        <span class="upper-title">{{ banner.subtitle }}</span>
+    {% comment %} Config {% endcomment %}
+    {% assign external = '' %}
+    {% assign button_text = '' %}
+    {% assign text_position = 'center' %}
+
+    {% if banner.subtitle contains '|' %}
+      {% assign button_text = banner.subtitle | split: '|' | first %}
+      {% assign text_position = banner.subtitle | split: '|' | last %}
+    {% endif %}
+
+    {% if banner.external %}
+      {% assign external = "target='_blank'" %}
+    {% endif %}
+
+    <section class="page-fullbanner section {{ no_image }} {% if background %} -background {% endif %}">
+      {% if banner.file_url != blank %}
+
+        {% capture data_srcset %}
+          {{ banner.file_url | resize: '360x' }} 360w,
+          {{ banner.file_url | resize: '412x' }} 412w,
+          {{ banner.file_url | resize: '680x' }} 680w,
+          {{ banner.file_url | resize: '991x' }} 991w,
+          {{ banner.file_url | resize: '1280x' }} 1280w,
+          {{ banner.file_url | resize: '1368x' }} 1368w,
+          {{ banner.file_url | resize: '1920x' }} 1920w,
+          {{ banner.file_url }} 1921w
+        {% endcapture %}
+        
+        {% capture data_sizes %}
+          (max-width: 360px) 360px,
+          (max-width: 412px) 412px,
+          (max-width: 680px) 680px,
+          (max-width: 991px) 991px,
+          (max-width: 1280px) 1280px,
+          (max-width: 1368px) 1368px,
+          (max-width: 1920px) 1920px,
+          (min-width: 1921px) 1921px
+        {% endcapture %}
+        
+        {% head %}
+          <link rel="preload" as="image" href="{{ banner.file_url }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
+        {% endhead %}
+
+        <figure class="image {{ type }}">
+          <img alt="{{ banner.title }}" srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}"/>
+        </figure>
       {% endif %}
 
-      {% if banner.description != blank %}
-        {{ banner.description | replate: '<h1', '<h2 class="title"' | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+      {% if banner.url != blank %}
+        <a href="{{ banner.url }}" {{ external }} class="text {{ no_image }}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
+      {% else %}
+        <div class="text {{ no_image }}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
       {% endif %}
-    </div>
-  </section>
-{% endfor %}
 
-<p class="page-breadcrumbs container">
-  <a href="/" class="link">Home</a>
-  <span class="divisor">/</span>
-  <span class="link -current">{{ page.title }}</span>
-</p>
+        <div class="container {{ text_position }}">
+          <div class="content">
+            {% if banner.description != blank %}
+              {{ banner.description | replate: '<h1', '<h1 class="title"' | replace: '<h2', '<h2 class="title"' | replace: '<h3', '<h3 class="upper-title"' | replace: '<p', '<p class="description"' }}
+            {% endif %}
+
+            {% if banner.url != blank and button_text != blank %}
+              <button type="button" class="button-default -outlined">
+                {{ button_text }}
+              </button>
+            {% endif %}
+
+          </div>
+        </div>
+
+      {% if banner.url != blank %}
+        </a>
+      {% else %}
+        </div>
+      {% endif %}
+
+    </section>
+  {% endfor %}
+{% endif %}

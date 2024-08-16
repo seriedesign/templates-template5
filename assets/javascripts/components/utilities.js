@@ -34,12 +34,18 @@ export function addAsset(source, onloadCallback) {
 // ===============================================================
 export async function getCart() {
   try {
-    const response = await fetch('/carrinho');
-    const cart = await response.json();
-    return cart;
+    const response = await fetch('/carrinho', {
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    return await response.json()
+
   } catch (error) {
     console.error('Erro ao buscar os dados do carrinho');
     console.error(error);
+    return false
   }
 }
 
@@ -63,7 +69,7 @@ export function serializeArray(form) {
     formBody.push(`${encodeKey}=${encodeValue}`)
   }
 
-  return formBody = formBody.join('&')
+  return formBody.join('&')
   
 }
 
@@ -137,27 +143,27 @@ export function updatePriceBlock() {
 }
 
 // ===============================================================
-// PREÇO POR AJAX
+// PREÇO POR FETCH
 // ===============================================================
 export function getPriceProd() {
-  var selectors = document.querySelectorAll('[data-update-price]');
-  var attr = 'update-price';
+  const selectors = document.querySelectorAll('[data-update-price]');
+  const attr = 'data-update-price';
 
-  if (selectors.length() > 0) {
+  if (selectors.length > 0) {
     selectors.forEach((selector) => {
-      var prodId = selector.dataset(attr);
-      var url = '/produto/preco/' + prodId;
+      const prodId = selector.getAttribute(attr)
+      const url = `/produto/preco/${prodId}`;
 
-      if (prodId != '' && prodId != null) {
-        $.ajax({
-          url: url,
-          type: 'GET',
+      if (prodId !== '' && prodId !== null) {
+        fetch(url, {
+          method: 'GET',
         })
-          .done((resp) => {
+          .then((response) => response.text())
+          .then((resp) => {
             selector.innerHTML = resp;
           })
-          .fail((resp) => {
-            console.error(resp);
+          .catch((error) => {
+            console.error(error);
           });
       }
     });
@@ -325,4 +331,83 @@ export function setSearch() {
       }
     })
   })
+}
+
+// ===============================================================
+// BUSCA OS DADOS DO CLIENTE
+// ===============================================================
+export async function getClient() {
+  try {
+    const response = await fetch('/conta/cliente', {
+      headers: {
+        'accept': 'application/json',
+        'Content-Type': 'application/json',
+        'cache': 'no-store'
+      }
+    });
+    const client = await response.json();
+    const access = Object.keys(client).length > 0;
+
+    if (access) {
+      window.client = client;
+
+      return client
+
+    } else {
+      return null
+    }
+
+  } catch (error) { console.error(`getClient error`, error) }
+}
+
+// ===============================================================
+// MÁSCARA PARA INPUTS
+// ===============================================================
+export function formMasks() {
+  const
+    inputPhones = document.querySelectorAll('[data-phone-mask]'),
+    inputCEPs = document.querySelectorAll('[data-cep-mask]'),
+    inputCPFs = document.querySelectorAll('[data-cpf-mask]'),
+    inputCNPJs = document.querySelectorAll('[data-cnpj-mask]'),
+    inputDatesOfBirth = document.querySelectorAll('[data-birth-mask]');
+
+    inputPhones.length > 0 && inputPhones.forEach(input => {
+      input.addEventListener('input', (e) => {
+        //(XX) XXXXX-XXXX
+        var phoneValue = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+        e.target.value = !phoneValue[2] ? phoneValue[1] : '(' + phoneValue[1] + ') ' + phoneValue[2] + (phoneValue[3] ? '-' + phoneValue[3] : '');
+      });
+    })
+
+    inputCEPs.length > 0 && inputCEPs.forEach(input => {
+      input.addEventListener('input', (e) => {
+        //XXXXX-XX
+        var cepValue = e.target.value.replace(/\D/g, '').match(/(\d{0,5})(\d{0,3})/);
+        e.target.value = !cepValue[2] ? cepValue[1] : cepValue[1] + '-' + cepValue[2];
+      })
+    })
+
+    inputCPFs.length > 0 && inputCPFs.forEach(input => {
+      input.addEventListener('input', (e) => {
+        //XXX.XXX.XXX-XX
+        var cpfValue = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,3})(\d{0,2})/);
+        e.target.value = !cpfValue[2] ? cpfValue[1] : cpfValue[1] + '.' + cpfValue[2] + (cpfValue[3] ? '.' + cpfValue[3] : '') + (cpfValue[4] ? '-' + cpfValue[4] : '');
+      })
+    })
+
+    inputCNPJs.length > 0 && inputCNPJs.forEach(input => {
+      input.addEventListener('input', (e) => {
+        //XX.XXX.XXX/XXXX-XX
+        var cnpjValue = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,3})(\d{0,3})(\d{0,4})(\d{0,2})/);
+        e.target.value = !cnpjValue[2] ? cnpjValue[1] : cnpjValue[1] + '.' + cnpjValue[2] + (cnpjValue[3] ? '.' + cnpjValue[3] : '') + (cnpjValue[4] ? '/' + cnpjValue[4] : '') + (cnpjValue[5] ? '-' + cnpjValue[5] : '');
+      })
+    })
+
+    inputDatesOfBirth.length > 0 && inputDatesOfBirth.forEach(input => {
+      input.addEventListener('input', (e) => {
+        // XXXX-XX-XX
+        var dateOfBirthValue = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,2})(\d{0,4})/);
+        e.target.value = !dateOfBirthValue[2] ? dateOfBirthValue[1] : dateOfBirthValue[1] + '/' + dateOfBirthValue[2] + (dateOfBirthValue[3] ? '/' + dateOfBirthValue[3] : '');
+      });
+    })
 }
