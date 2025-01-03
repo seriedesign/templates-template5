@@ -24,6 +24,12 @@
 
 **_Orientações sobre os campos:_**
 
+## IMAGENS
+
+Dimensões sugeridas: 1200x altura a definir
+
+&nbsp;
+
 ## DESCRIÇÃO
 
 Aceita Markdown.
@@ -69,6 +75,42 @@ Exemplo: `Amarelo | #ECE681`
 
 &nbsp;
 
+## TAG MODELO
+
+&nbsp;
+
+- Utilizada para relacionar um grupo de produtos através de seus cores.
+
+&nbsp;
+
+**_Informações:_**
+
+| Dúvida                | Instrução                  |
+| --------------------- | -------------------------- |
+| **Onde cadastrar**    | Tags                       |
+| **Onde será exibido** | Atributo de cor do produto |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?     | Orientação          |
+| ------------- | -------------- | ------------------- |
+| **Nome**      | :black_circle: | Inserir nome da tag |
+| **Título**    | :no_entry:     |                     |
+| **Subtítulo** | :no_entry:     |                     |
+| **Descrição** | :no_entry:     |                     |
+| **Tipo**      | :black_circle: | `modelo`            |
+| **Imagem**    | :no_entry:     |                     |
+
+**Regras para o uso da tag modelo**
+
+- Cada produto deve ter apenas uma cor. As outras cores serão carregadas através dos outros produtos que possuem a tag modelo;
+- A tag modelo deve ser adicionada aos produtos que deseja-se relacionar;
+- Podem ser criadas diversas tags modelos, para relacionar diversos grupos de produtos.
+
+&nbsp;
+
 ### ATRIBUTO 2 - TAMANHO
 
 Tamanho do produto
@@ -101,7 +143,7 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 | Campo         | Funcional?          | Orientação                                                              |
 | ------------- | ------------------- | ----------------------------------------------------------------------- |
 | **Nome**      | :black_circle:      | Inserir nome da tag                                                     |
-| **Título**    | :no_entry:          |                                                                         |
+| **Título**    | :large_blue_circle: | Texto do botão que abre a guia de medidas                               |
 | **Subtítulo** | :no_entry:          |                                                                         |
 | **Descrição** | :large_blue_circle: | Conteúdo da coluna da direita da popup, exemplo abaixo                  |
 | **Tipo**      | :black_circle:      | `guia-de-medidas`                                                       |

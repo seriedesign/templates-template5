@@ -1,3 +1,9 @@
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
 {% head %}
   <title>Entrar - {{ current_shop.name }}</title>
   <meta content="Logar ou cadastrar para acessar a área de pedidos" name="description"/>

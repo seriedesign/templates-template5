@@ -129,8 +129,10 @@
     img {
       object-fit: contain;
       transition: var(--transition);
-      
-      &:nth-child(2) { opacity: 0 }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
     }
   }
 
@@ -163,6 +165,11 @@
 
   > .content .price-wrapper .cmp-price-container > p {
     align-items: flex-start;
+  }
+
+  > .content .quantity {
+    font-size: var(--font-size-small);
+    margin-top: 0.8rem;
   }
 
   > .content .add-to-cart {

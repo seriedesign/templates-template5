@@ -35,7 +35,7 @@
     margin: 0 auto;
     position: relative;
     width: 90vw;
-    max-width: 96rem;
+    max-width: 48rem;
     overflow-y: auto;
 
     @include media("sm") {
@@ -43,7 +43,15 @@
     }
 
     @include media("md") {
+      max-width: 96rem;
       width: 70vw;
+    }
+  }
+
+  > .popup-wrapper.-no-description,
+  > .popup-wrapper.-no-image {
+    @include media("md") {
+      max-width: 48rem;
     }
   }
 
@@ -54,11 +62,10 @@
     height: 3.6rem;
     padding: 0;
     position: absolute;
-    top: 1.6rem;
+    top: 0;
     width: 3.6rem;
-    right: 1.6rem;
+    right: 0;
     border-radius: 50%;
-    background-color: transparent;
     z-index: 1;
 
     &::before {
@@ -115,18 +122,14 @@
     }
   }
 
-  > .popup-wrapper .content.-no-image {
-    .text {
-      width: 100%;
-    }
+  > .popup-wrapper .content.-no-image .text {
+    width: 100%;
   }
 
-  > .popup-wrapper .content.-no-description {
-    .image {
-      width: 100%;
-      margin-bottom: 0;
-      margin-right: 0;
-    }
+  > .popup-wrapper .content.-no-description .image {
+    width: 100%;
+    margin-bottom: 0;
+    margin-right: 0;
   }
 
   > .popup-wrapper .content .text {
@@ -147,12 +150,27 @@
       }
     }
 
-    p {
-      text-align: center;
+    //Estilo do conteúdo textual
+    h2:not(.title),
+    h3,
+    h4 {
+      font-size: var(--font-size-medium);
+      font-family: var(--font-family-title);
+      font-weight: var(--font-weight-title);
+      margin-bottom: 1.4rem;
+      color: var(--font-color-title);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
 
     p,
-    ul {
+    ul,
+    ol {
+      color: var(--gray-3);
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-base);
       margin-bottom: 1.4rem;
 
       &:last-child {
@@ -160,59 +178,53 @@
       }
     }
 
-    ul li {
+    ul li,
+    ol li {
       list-style-position: inside;
       list-style-type: disc;
-    }
-
-    h2,
-    h3 {
-      font-size: 1.8rem;
-      margin-bottom: 1.4rem;
-      font-family: var(--font-family-base);
-      font-weight: var(--font-weight-title);
 
       &:last-child {
         margin-bottom: 0;
       }
+    }
 
-      @include media("md") {
-        font-size: 2.4rem;
+    hr {
+      border-color: var(--gray-2);
+      margin: 1.4rem 0;
+    }
+
+    table {
+      width: 100%;
+      margin-bottom: 1rem;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: transparent;
+      text-align: center;
+      border-collapse: collapse;
+      font-size: var(--font-size-small);
+      color: var(--gray-3);
+      max-width: 60rem;
+
+      &:last-child {
+        margin-bottom: 0;
       }
     }
-  }
 
-  > .popup-wrapper .content table {
-    width: 100%;
-    margin-bottom: 1rem;
-    margin-left: auto;
-    margin-right: auto;
-    background-color: transparent;
-    text-align: center;
-    border-collapse: collapse;
-    font-size: 1.4rem;
-    max-width: 60rem;
-    color: var(--gray-3);
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    td {
+    table td {
       padding: 1rem 0.5rem;
     }
 
-    thead th {
+    table thead th {
       padding: 1rem 0.5rem;
-      font-weight: 500;
-      color: var(--primary-color);
+      font-weight: 700;
+      color: var(--gray-4);
 
       &:first-of-type {
         text-align: left;
       }
     }
 
-    tbody {
+    table tbody {
       border-top: 1px solid var(--gray-2);
 
       tr:not(:first-child) {
@@ -222,8 +234,8 @@
       tr {
         td:first-child {
           text-align: left;
-          font-weight: 500;
-          color: var(--primary-color);
+          font-weight: 700;
+          color: var(--gray-4);
         }
       }
     }

@@ -20,7 +20,7 @@
     background-color: var(--gray-1);
   }
 
-  > .text:not(.-no-image) {
+  > .text:not(.-imageless) {
     position: absolute;
     left: 0;
     top: 0;
@@ -30,23 +30,29 @@
     padding: 0;
   }
 
-  > .text .content {
-    width: 100%;
-    text-align: center;
+  > .text .container {
     display: flex;
     flex-direction: column;
-    align-items: center;
-  }
+    justify-content: center;
+    height: 100%;
 
-  > .text:not(.-no-image) .content {
-    @include media("md") {
-      text-align: left;
-      align-items: flex-start;
+    &.center {
+      text-align: center;
+      align-items: center;
+    }
+
+    &.right {
+      align-items: flex-end;
     }
   }
 
-  > .text .content * {
+  > .text .content {
+    position: relative;
     max-width: 35rem;
+  }
+
+  .text .content > * {
+    position: relative;
   }
 
   > .text .upper-title {
@@ -58,7 +64,7 @@
     margin-bottom: 0;
   }
 
-  > .text:not(.-no-image) .title {
+  > .text:not(.-imageless) .title {
     color: inherit;
   }
 
@@ -66,5 +72,9 @@
   > .text .subtitle {
     margin-top: 0.8rem;
     margin-bottom: 0;
+  }
+
+  > .text .count-products strong {
+    font-weight: 700;
   }
 }

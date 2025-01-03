@@ -19,6 +19,13 @@
               <figure class="image -square">
                 <img class="lazy" loading="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
               </figure>
+              {% unless mobile %}
+                <div class="overlay">
+                  <svg>
+                    <use xlink:href="#icon-instagram"></use>
+                  </svg>
+                </div>
+              {% endunless %}
             </a>
           </div>
         {% endcapture %}
@@ -37,6 +44,13 @@
           <figure class="image -square">
             <img class="lazy" loading="lazy" data-src="https://picsum.photos/400" alt="Placeholder instagram" />
           </figure>
+          {% unless mobile %}
+            <div class="overlay">
+              <svg>
+                <use xlink:href="#icon-instagram"></use>
+              </svg>
+            </div>
+          {% endunless %}
         </a>
       </div>
     {% endfor %}

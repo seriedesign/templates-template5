@@ -1,29 +1,25 @@
 import Swiper from 'swiper';
-import { Manipulation, Navigation, Pagination, Zoom, Thumbs } from 'swiper/modules'
+import { Manipulation, Navigation, Pagination, Zoom, Thumbs } from 'swiper/modules';
 
 export default function setGallery(Product) {
   const thumbs = new Swiper(Product.thumbsSlider.element, {
     modules: [Manipulation],
     direction: 'horizontal',
-    slidesPerView: 5,
-    spaceBetween: 20,
+    slidesPerView: 4,
+    spaceBetween: 16,
     speed: 1000,
     watchSlidesProgress: true,
     watchOverflow: true,
-    preloadImages: false,
-    lazy: {
-      checkInView: true,
-      loadOnTransitionStart: true,
-      loadPrevNext: false
-    }
   });
 
   const main = new Swiper(Product.mainSlider.element, {
-    modules: [Manipulation, Navigation, Zoom, Thumbs],
-    slidesPerView: 1,
+    modules: [Manipulation, Zoom, Thumbs, Pagination, Navigation],
+    slidesPerView: 1.1,
+    spaceBetween: 4,
     speed: 1000,
     watchOverflow: true,
     watchSlidesProgress: true,
+    centeredSlides: true,
     thumbs: {
       swiper: thumbs,
     },
@@ -34,17 +30,18 @@ export default function setGallery(Product) {
     pagination: {
       el: '[data-product-images] .swiper-pagination',
       clickable: true,
-      type: 'bullets'
+      type: 'bullets',
     },
     preloadImages: false,
-    lazy: {
-      checkInView: true,
-      loadOnTransitionStart: true
-    },
     zoom: {
-      maxRatio: 2,
-      zoomedSlideClass: '-zoomed'
-    }
+      maxRatio: 1.5,
+      zoomedSlideClass: '-zoomed',
+    },
+    breakpoints: {
+      992: {
+        slidesPerView: 1,
+      },
+    },
   });
 
   Product.thumbsSlider.swiper = thumbs;

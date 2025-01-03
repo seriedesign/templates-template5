@@ -19,16 +19,10 @@
 @import "../../node_modules/swiper/modules/pagination.scss";
 @import "../../node_modules/swiper/modules/zoom.scss";
 
-// Swiper
-$themeColor: var(--primary-color);
-$colors: (
-  "white": var(--white),
-  "black": var(--primary-color),
-);
-
 .swiper-button-next,
 .swiper-button-prev {
   --swiper-navigation-size: 2rem;
+  --swiper-theme-color: var(--primary-color);
   border-radius: 0.4rem;
   height: 4rem;
   width: 4rem;

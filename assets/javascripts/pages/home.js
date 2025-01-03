@@ -1,4 +1,5 @@
 import setFullbanner from './home/1_fullbanner';
+import setIconsHorizontal from './home/horizontal_icons_slider.js';
 import setCarousel from '../components/carousel';
 import setBrandsCarousel from './home/brands_carousel';
 //addImports
@@ -12,6 +13,7 @@ const Home = {
     handleConditionalLazy();
 
     setFullbanner()
+		setIconsHorizontal();
 		setCarousel();
 		setBrandsCarousel();
 		//calls

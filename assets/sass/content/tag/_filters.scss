@@ -2,13 +2,8 @@
   width: 100%;
   display: flex;
 
-  .count-products{
-    margin-bottom: 2rem;
-    font-weight: 500;
-  }
-
   > .button-default {
-    margin-bottom: 2rem;
+    margin-bottom: 2.4rem;
     margin-left: auto;
 
     .icon {
@@ -20,269 +15,29 @@
     }
   }
 
-  // Quantidade disponível para cada opção
-  .list-value-count {
-    display: none;
-  }
-
-  // estilo filter drawer
-  .vnda-products-filter-drawer {
-    .filter-drawer-content {
-      background-color: var(--gray-1);
-      min-width: 38rem;
-    }
-
-    .filter-drawer-header {
+  > #component-products-filter-root .filter-properties-container .list-value-container,
+  > #component-products-filter-root .filter-item-container .grid-value-container {
+    .list-value-text,
+    .grid-value-text {
+      border-color: var(--gray-4);
       color: var(--gray-4);
-      background-color: var(--white);
-      padding: 2.4rem 1.6rem;
-      margin-bottom: 1.6rem;
-
-      p {
-        font-size: 1.8rem;
-        font-weight: var(--font-weight-title);
-        margin-left: 0;
-      }
-
-      button {
-        padding: 0;
-        font-size: 2.4rem;
-      }
     }
 
-    > #filter-drawer-el
-      > .filter-drawer-content
-      > .component-products-filter-relative
-      > .component-products-filter-flex:not(.filter-drawer-header) {
-      padding: 0 1.6rem;
-    }
-
-    .vnda-products-filter-drawer-tags-container,
-    .vnda-products-filter-drawer-properties-container,
-    .vnda-products-filter-price-filter-container,
-    .vnda-products-filter-drawer-sort-container {
-      padding: 2.4rem;
-      background-color: var(--white);
-      margin-bottom: 1.6rem;
-      border-radius: 0.2rem;
-
-      // "content" divs
-      > .component-products-filter-block {
-        margin: 2.4rem 0 0;
-      }
-
-      > .component-products-filter-block > .component-products-filter-block {
-        margin: 0;
-      }
-    }
-
-    .vnda-products-filter-drawer-tags-header,
-    .vnda-products-filter-drawer-properties-header,
-    .vnda-products-filter-price-filter-header,
-    .vnda-products-filter-drawer-sort-header {
-      &-title {
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .component-products-filter-font-medium {
-        font-weight: 600;
-        font-size: var(--font-size-base);
-        color: var(--font-color-base);
-        margin-left: 0;
-        margin-right: 0;
-        line-height: 1.5;
-      }
-
-      // Price slider arrow
-      &-title > div {
-        margin-right: 0;
-      }
-
-      img {
-        margin-right: 0;
-        margin-left: 0;
-      }
-    }
-
-    // Atributos
-    .vnda-products-filter-drawer-properties-container .component-products-filter-block {
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    // Cores
-    .vnda-products-filter-drawer-properties-container .color-value-container {
-      border: 2px solid transparent;
-      border-radius: 50%;
-      width: fit-content;
-      height: fit-content;
-      position: relative;
-      margin-right: 0.8rem;
-      margin-bottom: 0.8rem;
-      margin-top: 0;
-      padding: 0.2rem;
-      width: 3.2rem;
-      height: 3.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      &.component-products-filter-label-selected {
-        border-color: var(--gray-4);
-      }
-    }
-
-    .vnda-products-filter-drawer-properties-container .color-value-name {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 1px solid var(--gray-2);
-    }
-
-    // Tooltip
-    .vnda-products-filter-drawer-properties-container .color-value-text {
-      display: none;
-    }
-
-    .vnda-products-filter-drawer-properties-container .list-value-container {
-      margin: 0 1.6rem 1.6rem 0;
-    }
-
-    .vnda-products-filter-drawer-properties-container .list-value-image {
-      display: none;
-    }
-
-    .vnda-products-filter-drawer-properties-container .list-value-container {
-      .list-value-text {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 0.4rem;
-        min-width: 4.8rem;
-        height: 3.4rem;
-        padding: 0.4rem 1rem;
-        border: 0.1rem solid var(--gray-4);
-        font-size: var(--font-size-small);
-        font-weight: 500;
-        color: var(--gray-4);
-        transition: var(--transition);
-      }
-
-      &.component-products-filter-label-selected .list-value-text {
-        background-color: var(--gray-4);
-        color: var(--white);
-      }
-    }
-
-    //Categorias, ordenação e range de preço
-    .vnda-products-filter-drawer-tags-container,
-    .vnda-products-filter-price-filter-container,
-    .vnda-products-filter-drawer-sort-container {
-      .list-value-container {
-        display: flex;
-        align-items: center;
-        margin: 0;
-
-        &:not(:last-child) {
-          margin-bottom: 1rem;
-        }
-      }
-
-      .list-value-image {
-        position: relative;
-        width: 1.4rem;
-        height: 1.4rem;
-        border-radius: 0.4rem;
-        border: 1px solid var(--gray-3);
-        margin-right: 0.8rem;
-      }
-
-      // Sort
-      .list-value-image > div {
-        border: 0;
-        width: 100%;
-        height: 100%;
-        box-shadow: none;
-      }
-
-      // Check icon
-      .list-value-image img {
-        width: 100%;
-        box-shadow: none;
-        padding: 0;
-        height: auto;
-      }
-
-      // Texto
-      .list-value-text {
-        font-size: var(--font-size-small);
-        color: var(--gray-3);
-      }
-    }
-
-    // Slider de preço
-    .vnda-products-filter-price-filter-container {
-      .vnda-products-filter-price-filter-content {
-        margin-top: 2.4rem;
-        margin-bottom: 0;
-        padding-right: 0;
-        padding-left: 0;
-      }
-
-      .vnda-products-filter-price-filter-content > div {
-        padding-bottom: 2rem;
-      }
-
-      //Textos do slider de preço
-      .component-products-filter-text-xs {
-        font-size: var(--font-size-small);
-        top: 1rem;
-        color: var(--gray-3);
-      }
-
-      .component-products-filter-h-2 {
-        height: 0.8rem;
-      }
-
-      .component-products-filter-bg-blue-300 {
-        background-color: var(--primary-color);
-      }
+    .list-value-text:hover,
+    .grid-value-text:hover,
+    &.label-selected .list-value-text,
+    &.label-selected .grid-value-text {
+      background-color: var(--gray-4);
+      color: var(--white);
     }
   }
 
-  //Botões filtro drawer
-  .vnda-products-filter-drawer-buttons {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-    gap: 1rem;
-    margin-top: auto;
-    margin-bottom: 0;
-    padding: 3.2rem 0 1.6rem;
+  > #component-products-filter-root .filter-price-container .front-slider {
+    background-color: var(--primary-color);
+  }
 
-    .vnda-products-filter-drawer-button-apply,
-    .vnda-products-filter-drawer-button-clear {
-      flex: 1;
-      padding-left: 1rem;
-      padding-right: 1rem;
-      margin: 0;
-      text-transform: none;
-      @extend %button-default;
-    }
-
-    .vnda-products-filter-drawer-button-clear {
-      background-color: transparent;
-      border: 1px solid var(--primary-color);
-      color: var(--primary-color);
-
-      &:hover {
-        color: var(--white);
-        border-color: var(--secondary-color);
-        background-color: var(--secondary-color);
-      }
-    }
+  > #component-products-filter-root .filter-button-apply,
+  > #component-products-filter-root .filter-button-clear {
+    @extend %button-default;
   }
 }

@@ -3,6 +3,7 @@
 {% endif %}
 
 <div class="product-name-price" data-name-price>
+  {% render 'partials/content/product/infos/breadcrumb', product: product %}
   <div class="name-reference">
     <p class="reference">{{ product.reference }}</p>
     <h1 class="name">{{ product.name }}</h1>
@@ -13,6 +14,7 @@
       "productId": {{ product.id }},
       "showInstallmentsWithoutInterest": true,
       "showInstallmentsWithInterest": false, 
+      "showCashback": true,
       "mode": "medium",
       "htmlTag": "h2"
     }

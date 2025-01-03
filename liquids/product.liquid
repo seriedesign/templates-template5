@@ -1,3 +1,9 @@
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
 {% gtm product_detail: product %}
 
 {% assign current_product = product %}

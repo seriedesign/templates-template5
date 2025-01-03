@@ -1,86 +1,107 @@
-// Nota: o REM nesta loja foi alterado para ser 1rem = 10px, afim de facilitar o uso da unidade de medida.
-// O cart_drawer não considera isso, então estes resets alteram algumas propriedades para que fiquem com a proporção
-// original, que foi montada considerando 1rem = 16px;
+@import "../base/mixins";
 
 #component-popup-newsletter-root {
-  // retira pelicula branca de cima da imagem
-  .image-box > div:after {
-    opacity: 0;
+
+  // Container do texto
+  .text-box {
+    margin-top: auto;
+    margin-bottom: auto;
+
+    @include media("sm") {
+      padding: 3rem 5.6rem;
+    }
   }
 
-  // regulariza tamanhos de acordo com 1rem == 10px
+  // Título
+  .text-box > .title {
+    font-weight: var(--font-weight-title);
+    font-size: var(--font-size-big);
+    color: var(--font-color-title);
 
-  // botã de fechar a newsletter
-  .cmp-newsletter-popup-2de3IYL6pfqD7JbmRpegCC {
-    height: 3rem;
-    width: 3rem;
-    font-size: 2.5rem;
-    line-height: 2.5rem;
-    margin: 1rem;
+    @include media("sm") {
+      font-size: 2.4rem;
+    }
   }
 
-  // wrapper text box
-  .cmp-newsletter-popup-24VucyBC37Z4CYwIpXpV5X {
-    padding: 3rem;
+  // Descrição
+  .text-box > .description {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-base);
+  }
 
-    // título
-    > h2 {
-      font-size: 2.8rem;
-      line-height: 3rem;
-      margin-bottom: 1.5rem;
+  // Formulário
+  .text-box > form.cmp-newsletter-popup-2xAs6q-U517OsmRyLtvFtq {
+    margin-top: 2.4rem;
+
+    @include media("sm") {
+      margin-top: 3.2rem;
     }
 
-    // descrição
-    > p {
-      font-size: 1.4rem;
-      line-height: 1.5;
+    // Fieldset
+    fieldset.cmp-newsletter-popup-3HX15VdvKOso8FyXk1YH8F {
+      margin-bottom: 1.6rem;
     }
 
-    // formulário
-    .cmp-newsletter-popup-2xAs6q-U517OsmRyLtvFtq {
-      margin-top: 2rem;
+    // Label do input
+    label {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-base);
+      color: var(--black);
+      margin-bottom: 1.6rem;
+    }
 
-      // fieldset
-      .cmp-newsletter-popup-3HX15VdvKOso8FyXk1YH8F {
-        font-size: 1.2rem;
-        margin-bottom: 1rem;
+    // Wrapper do input e icone
+    .field {
+      border-color: var(--gray-2);
+      height: 5rem;
+      color: var(--gray-3);
+      border-radius: 0.8rem;
+      padding: 0.8rem 1.6rem;
+    }
+
+    // Ícone
+    svg.cmp-newsletter-popup-37fEcLECTdeJnWHyjLg0ET {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+
+    // input
+    input.cmp-newsletter-popup-2jqxtRR-PdOFNXZNbLC0rQ {
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-base);
+      color: var(--font-color-base);
+
+      &::placeholder {
+        color: var(--gray-3);
+      }
+    }
+
+    // Botão Submit
+    > .button-newsletter {
+      width: 100%;
+      height: 5rem;
+      z-index: 1;
+      background-color: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+
+      &:hover {
+        color: var(--white);
+        border-color: var(--primary-color);
+        background-color: var(--primary-color);
       }
 
-      // label do input
-      label {
-        font-size: 1.3rem;
-        font-weight: bold;
+      &.cmp-newsletter-popup-7uhFyoUtLY5MRJevX7QUE {
+        color: transparent;
+        border-color: var(--primary-color);
+        background-color: var(--primary-color);
       }
+    }
 
-      // input
-      .cmp-newsletter-popup-2jqxtRR-PdOFNXZNbLC0rQ {
-        height: 4.2rem;
-        font-size: 1.3rem;
-        padding: 1rem;
-        margin-top: 0.5rem;
-      }
-
-      // estilo do botão
-      .button-newsletter {
-        @extend %button-default;
-
-        margin-top: 2rem;
-        width: 100%;
-      }
-
-      // botão com classe de enviado {
-      .cmp-newsletter-popup-7uhFyoUtLY5MRJevX7QUE svg {
-        background: var(--primary-color);
-        width: 100%;
-        left: 0;
-      }
-
-      // mensagem de sucesso
-      > p {
-        font-size: 1.3rem;
-        text-align: center;
-        font-weight: bold;
-      }
+    // mensagem de sucesso
+    > .msg-received {
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-base);
     }
   }
 }

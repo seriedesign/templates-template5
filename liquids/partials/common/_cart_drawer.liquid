@@ -7,9 +7,17 @@
   {% endif %}
 {% endfor %}
 
+{% load_tag name: 'sugestoes-carrinho' %}
+{% assign tag = loaded_tag %}
+
+{% assign suggested_name = 'Compre também:' %}
+{% if tag and tag.title != blank and tag.title != tag.name %}
+  {% assign suggested_name = tag.title %}
+{% endif %}
+
 <div id="component-cart-drawer-root"></div>
 
-{% assign component_version = '22' %}
+{% assign component_version = '25' %}
 {% if current_shop.settings contains 'component_version_cart_drawer' %}
   {% assign settings_version = current_shop.settings.component_version_cart_drawer %}
   {% if settings_version != blank %}
@@ -22,6 +30,7 @@
     script: "{{ 'cart-drawer.v[version].js' | replace: '[version]', component_version | component_path }}",
     styles: "{{ 'cart-drawer.v[version].css' | replace: '[version]', component_version | component_path }}",
     freeShippingValue: {{ free_shipping_value }},
+    titleSuggested: '{{ suggested_name }}',
     instance: false
   }
 </script>

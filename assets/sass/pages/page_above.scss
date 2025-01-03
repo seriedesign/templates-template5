@@ -24,6 +24,7 @@
     color: var(--color, var(--white));
     padding: 2rem 0;
     background-color: rgba(0, 0, 0, 0.2);
+    display: block;
   }
 
   > .text .container {
@@ -129,4 +130,8 @@
   &.-imageless .title {
     color: var(--font-color-title);
   }
+}
+
+.page-fullbanner + .breadcrumb {
+  margin-bottom: 6rem;
 }

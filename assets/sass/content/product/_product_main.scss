@@ -1,39 +1,38 @@
 .product-section {
   width: 100%;
-  padding: 2rem 0;
+  padding: 0;
 
   @include media("md") {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 2.4rem;
     padding-left: 5%;
     padding-right: 5%;
   }
 
-  .product-wrap {
+  > .product-wrap {
     display: flex;
     flex-direction: column;
 
     @include media("md") {
       flex-direction: row;
     }
+  }
 
-    .right-container {
-      padding-top: 4rem;
-      padding: 4rem 5% 0;
+  > .product-wrap .right-container {
+    padding: 4rem 5% 0;
 
-      @include media("md") {
-        padding-top: 0;
-        padding-left: 4rem;
-        padding-right: 0;
-        width: calc(40% - 4rem);
-      }
+    @include media("md") {
+      padding-top: 0;
+      padding-left: 2.4rem;
+      padding-right: 0;
+      width: calc(40% - 2.4rem);
     }
+  }
 
-    .left-container {
+  > .product-wrap .left-container {
+    width: 100%;
 
-      @include media("md") {
-        width: 60%;
-      }
+    @include media("md") {
+      width: 60%;
     }
   }
 }

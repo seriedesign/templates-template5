@@ -11,8 +11,8 @@ import { setSearch } from './components/utilities';
 // Inicialização
 // ==========================================
 console.log(
-  '%cVnda - Tecnologia em Ecommerce',
-  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
+  '%cOlist - Soluções de vendas online e Serviços de E-commerce',
+  'color: #0a4ee4; font-size: 14px; font-family: "Verdana", sans-serif; font-weight: bold;'
 );
 
 window.addEventListener('DOMContentLoaded', () => {

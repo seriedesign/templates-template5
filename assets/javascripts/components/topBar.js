@@ -24,5 +24,3 @@ export default function setTopBar() {
   const eventType = window.mobile ? 'scroll' : 'mousemove';
   window.addEventListener(eventType, topBarSwiper.autoplay.start, { once: true });
 }
-
-

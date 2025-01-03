@@ -669,9 +669,22 @@ const ProductPurchase = {
     });
   },
 
+  //Exibe o nome da variante ao lado do nome do atributo
+  showAttributeName: function (purchaseForm, attr) {
+    const target = purchaseForm.querySelector(`[data-attr-name="${attr.dataset.attributeIndex}"]`);
+    let attributeName = attr.dataset.text;
+    if (target && attributeName) {
+      if (attributeName.includes('|')) {
+        attributeName = attributeName.split('|')[0];
+      }
+      target.innerHTML = attributeName;
+      target.classList.add('-visible');
+    }
+  },
+
   // Funções de controle do formulário de compra
   handlePurchase: function (product) {
-    const { checkCombinations, checkSelection, markFirstVariant, submitForm, setQuantitySelector, handleDropdowns } = ProductPurchase;
+    const { checkCombinations, checkSelection, markFirstVariant, submitForm, showAttributeName, setQuantitySelector, handleDropdowns } = ProductPurchase;
 
     const purchaseForm = product.querySelector("[data-product-purchase]");
 
@@ -683,6 +696,7 @@ const ProductPurchase = {
       attrOptions.forEach((attr) => {
         attr.addEventListener('click', () => {
           checkCombinations(purchaseForm, attr);
+          showAttributeName(purchaseForm, attr);
         });
       });
 

@@ -58,7 +58,7 @@
 {% comment %} =============================== {% endcomment %}
 <div id="component-products-filter-root"></div>
 
-{% assign component_version = '13' %}
+{% assign component_version = '15' %}
 {% if current_shop.settings contains 'component_version_products_filter' %}
   {% assign settings_version = current_shop.settings.component_version_products_filter %}
   {% if settings_version != blank %}
@@ -66,12 +66,17 @@
   {% endif %}
 {% endif %}
 
+{% unless has_sort %}
+  {% assign has_sort = false %}
+{% endunless %}
+
 <script>
   window.filterSettings = {
     script: "{{ 'products-filter.v[version].js' | replace: '[version]', component_version | component_path }}",
     styles: "{{ 'products-filter.v[version].css' | replace: '[version]', component_version | component_path }}",
     aggregations: {{ aggregations | to_json }},
     patterns: {{ patterns_list | to_json }},
+    has_sort: {{ has_sort }},
     prices_range: [
       {% if ranges %}
         {% for range in ranges %}

@@ -1,16 +1,22 @@
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
 {% getparam 'sort' as params_sort %}
 {% getparam 'type_tags' as params_type %}
 {% getparam 'property1_values' as params_property %}
 
 {% head %}
-  {% opengraphfor tag %}
+{% opengraphfor tag %}
 
-  <link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
-  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+<link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% body %}
-  <script src="{{ 'tag.js' | javascript_path }}"></script>
+<script src="{{ 'tag.js' | javascript_path }}"></script>
 {% endbody %}
 
 {% comment %} ========== {% endcomment %}
@@ -29,8 +35,11 @@
 {% endcapture %}
 
 <section class="section section-list-products">
-  {% render 'partials/content/tag/topo_tag', tag: tag, mobile: mobile %}
+  {% render 'partials/content/tag/topo_tag', tag: tag, mobile: mobile, pagination: pagination %}
+
   {% render "partials/content/tag/breadcrumb", parent_tag: parent_tag, tag: tag %}
+
+  {% render "partials/content/tag/categories_slider", tag: tag, mobile: mobile %}
 
   <div class="list-content container">
     <div class="filter-container">
@@ -40,7 +49,7 @@
         </svg>
         FILTROS
       </button>
-      {% render "partials/content/tag/filters", aggregations: aggregations, template: template, current_shop: current_shop %}
+      {% render "partials/content/tag/filters", aggregations: aggregations, template: template, current_shop: current_shop, has_sort: true %}
     </div>
 
     {% if html_products == blank %}

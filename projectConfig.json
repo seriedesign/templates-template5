@@ -5,6 +5,9 @@
   "secondaryColor": "#6459b4",
   "fontBase": "Inter",
   "fontTitle": "Inter",
+  "top_bar": [
+    "top_bar_carousel"
+  ],
   "header": [
     "header5"
   ],
@@ -40,7 +43,6 @@
   ],
   "pages": [
     "onde_encontrar",
-    "pagina_padrao",
     "sobre_nos",
     "atendimento",
     "termos"
@@ -49,11 +51,6 @@
     "onde_encontrar": [
       "fullbanner",
       "maps"
-    ],
-    "pagina_padrao": [
-      "fullbanner",
-      "text_content",
-      "side_by_side"
     ],
     "sobre_nos": [
       "fullbanner",

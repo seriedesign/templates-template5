@@ -16,6 +16,7 @@ export const NewsletterComponent = {
     let imageUrl = settings.imageUrl;
     let title = settings.title;
     let description = settings.description;
+    let extraDescription = settings.extraDescription;
     let subdomain = settings.subdomain;
     let successMessage = settings.success;
 
@@ -28,6 +29,7 @@ export const NewsletterComponent = {
       popupPosition: 'center',
       title: title,
       description: description,
+      extraDescription: extraDescription,
       textBtnSubmit: 'Enviar',
       classBtnSubmit: 'button-newsletter',
       formKey: `${subdomain}-newsletter`,
@@ -39,6 +41,12 @@ export const NewsletterComponent = {
       delay: 500,
       frequency: '7',
       language: 'pt-BR',
+      placeholders: {
+        // firstName: 'Nome',
+        // lastName: 'Sobrenome',
+        // phone: 'Telefone',
+        email: 'Digite seu e-mail',
+      },
     });
 
     // Renderiza o componente e marca como carregado

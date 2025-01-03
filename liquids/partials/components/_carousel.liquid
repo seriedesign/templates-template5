@@ -14,7 +14,9 @@
       <div class="swiper">
         <div class="swiper-wrapper">
           {% for product in products %}
-            {% if current_product.id != product.id %}
+            {% if current_product and current_product.id == product.id %}
+              {% continue %}
+            {% else %}
               <div class="item swiper-slide" data-item>
                 {% render 'partials/components/product_block', product: product, mobile: mobile %}
               </div>
@@ -24,8 +26,8 @@
       </div>
 
       {% unless mobile %}
-        <button type="button" class="swiper-button-next" aria-label="Próximo slide"></button>
-        <button type="button" class="swiper-button-prev" aria-label="Slide anterior"></button>
+        <button aria-label="Próximo slide" class="swiper-button-next" type="button"></button>
+        <button aria-label="Slide anterior" class="swiper-button-prev" type="button"></button>
       {% endunless %}
       <div class="swiper-pagination"></div>
     </div>

@@ -22,15 +22,15 @@
     overflow: hidden;
   }
 
-  > .images figure {
+  > .images figure::after {
+    padding-bottom: 150%;
+  }
+
+  > .images img {
     transition: var(--transition);
 
-    img:nth-child(2) {
+    &:nth-child(2) {
       opacity: 0;
-    }
-
-    &::after {
-      padding-bottom: 150%;
     }
   }
 

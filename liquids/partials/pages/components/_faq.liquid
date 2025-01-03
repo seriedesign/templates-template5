@@ -6,21 +6,25 @@
     <div class="faq-wrapper">
       {% load_banners position: position_title limit: 1 %}
       {% for banner in loaded_banners %}
-        <h2 class="title">{{ banner.subtitle }}</h2>
+        {% if banner.subtitle != blank %}
+          <h2 class="title">{{ banner.subtitle }}</h2>
+        {% endif %}
       {% endfor %}
 
       {% for banner in banners %}
-        <div class="collapse" id="{{ banner.url }}" data-collapse>
-          <button class="handle" open-collapse type="button">
-            {{ banner.subtitle }}
-          </button>
+        {% if banner.subtitle != blank and banner.description != blank %}
+          <div class="collapse" id="{{ banner.url }}" data-collapse>
+            <button class="handle" open-collapse type="button">
+              {{ banner.subtitle }}
+            </button>
 
-          <div class="content-wrapper">
-            <div class="content">
-              {{banner.description}}
+            <div class="content-wrapper">
+              <div class="content">
+                {{banner.description}}
+              </div>
             </div>
           </div>
-        </div>
+        {% endif %}
       {% endfor %}
     </div>
   </div>

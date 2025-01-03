@@ -80,7 +80,11 @@
 
   > .content .swiper-pagination {
     position: static !important;
-    width: 100% !important;
-    margin-top: 3.2rem;
+    width: 90% !important;
+    margin: 3.2rem auto 0;
+
+    @include media("sm") {
+      width: 100% !important;
+    }
   }
 }

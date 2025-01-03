@@ -3,13 +3,31 @@
 .product-infos {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2.4rem;
   margin-bottom: 3rem;
+
+  > .product-name-price .breadcrumb {
+    margin-bottom: 0.4rem;
+    margin-top: 0;
+  }
+
+  > .product-name-price .reference {
+    color: var(--gray-2);
+    font-size: var(--font-size-small);
+    margin-bottom: 0.4rem;
+  }
+
+  > .product-name-price .name {
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-title);
+    color: var(--font-color-title);
+    line-height: 1.2;
+  }
 
   .topic-title {
     display: block;
-    margin-bottom: 1rem;
-    font-size: var(--font-size-base);
+    margin-bottom: 0.8rem;
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-base);
     white-space: nowrap;
   }

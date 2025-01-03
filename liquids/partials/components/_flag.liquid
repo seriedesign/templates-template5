@@ -25,7 +25,7 @@
 
     {% assign is_img = '' %}
     {% if tag.image_url and tag.image_url != '' %}
-      {% assign is_img = 'image' %}
+      {% assign is_img = 'image -square' %}
     {% endif %}
 
     <div  class="flag {{ position }} {{ is_img }}" {% unless tag.image_url %} {{ style }} {% endunless %}
