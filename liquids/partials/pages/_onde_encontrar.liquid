@@ -3,10 +3,11 @@
 {% endhead %}
 
 {% if mobile %}
-  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal-mobile', background: false, type: '-custom', mobile: mobile %}
+  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal-mobile', background: false, type: '-custom', page: page, mobile: mobile %}
 {% else %}
-  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal', background: false, type: '-custom', mobile: mobile %}
+  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal', background: false, type: '-custom', page: page, mobile: mobile %}
 {% endif %}
+{% render 'partials/pages/components/breadcrumb', page: page %}
 <section class="section container stores">
   {% render 'partials/pages/components/maps', mobile: mobile %}
 </section>

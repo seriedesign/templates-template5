@@ -42,6 +42,7 @@
     @include media("md") {
       padding-left: 0;
       padding-right: 0;
+      overflow-x: visible;
     }
   }
 
@@ -213,11 +214,37 @@
   }
 
   > .section-wrapper .purchase .discount-wrapper {
+    display: flex;
     margin-right: 0.8rem;
+
+    &.-hidden {
+      display: none;
+    }
+  }
+
+    > .section-wrapper .purchase .discount-wrapper .discount-percent {
+    align-items: center;
+    background-color: var(--red);
+    border-radius: 33px;
+    color: var(--white);
+    display: flex;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-subtitle);
+    justify-content: center;
+    line-height: 1;
+    margin-right: 1rem;
+    max-height: 2.6rem;
+    padding: 0.4rem 1rem;
+    text-align: center;
+    width: fit-content;
   }
 
   > .section-wrapper .purchase .original-price {
+    align-items: center;
     color: var(--gray-3);
+    display: flex;
+    font-size: 1.4rem;
+    justify-content: flex-start;
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-base);
     text-decoration: line-through;

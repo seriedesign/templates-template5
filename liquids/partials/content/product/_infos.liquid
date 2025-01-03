@@ -4,7 +4,7 @@
 {% endif %}
 
 <div class="product-infos">
-  {% render 'partials/content/product/infos/name_price', product: product %}
+  {% render 'partials/content/product/infos/name_price', product: product, current_shop: current_shop %}
 
   {% if short_description and show_short_description %}
     <div class="short-description">

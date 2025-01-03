@@ -31,47 +31,121 @@ Criar formulário no [Admin](https://template5.vnda.dev/admin/config/mensagens-e
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                                                 |
-| ------------- | ------------------- | ---------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 550x680 pixels                           |
-| **Título**    | :black_circle:      | Controle interno                                           |
-| **Subtítulo** | :no_entry:          |                                                            |
-| **Descrição** | :large_blue_circle: | Texto da popup                                             |
-| **Externo?**  | :no_entry:          |                                                            |
-| **URL**       | :no_entry:          |                                                            |
-| **Posição**   | :black_circle:      | `newsletter-popup`                                         |
-| **Cor**       | :large_blue_circle: | Opcional, se selecionado irá mudar a cor de fundo da popup |
+| Campo         | Funcional?          | Orientação                       |
+| ------------- | ------------------- | -------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 500x500 pixels |
+| **Título**    | :black_circle:      | Controle interno                 |
+| **Subtítulo** | :large_blue_circle: | Título da newsletter             |
+| **Descrição** | :large_blue_circle: | Texto da newsletter              |
+| **Externo?**  | :no_entry:          |                                  |
+| **URL**       | :no_entry:          |                                  |
+| **Posição**   | :black_circle:      | `newsletter-popup`               |
+| **Cor**       | :no_entry:          |                                  |
 
-**Obs**: Caso deseje trocar o texto após o envio do formulário, separar os dois textos com `---` o campo descrição. O segundo texto (abaixo da divisão) será exibido somente se o formulário de newsletter for enviado corretamente.
+**Obs.:**
+
+Caso deseje trocar o texto após o envio do formulário, separar os dois textos com `---` no campo descrição. O segundo texto (abaixo da divisão) será exibido somente se o formulário de newsletter for enviado corretamente.
+
+É possível adicionar no máximo 2 parágrafos para o texto descritivo abaixo do título. Conforme modelo abaixo.
 
 &nbsp;
 
-## CARRINHO - FRETE GRÁTIS 
+**_Modelo para Descrição_**
+
+```md
+Se inscreva na nossa newsletter para receber em primeira mão as últimas notícias, promoções exclusivas e dicas incríveis. Não perca nada!
+
+Descrição extra lorem ipsumt sit dolor amet
+
+---
+
+Enviado com sucesso!
+```
+
+&nbsp;
+
+## CARRINHO - FRETE GRÁTIS
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                |
+| --------------------- | ---------------------------------------- |
+| **Onde cadastrar**    | Banners                                  |
+| **Onde será exibido** | Frete grátis                             |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                            |
+| ------------- | ------------------- | ------------------------------------- |
+| **Imagem**    | :no_entry:          |                                       |
+| **Título**    | :black_circle:      | Não exibido no front                  |
+| **Subtítulo** | :large_blue_circle: | Preço para o frete grátis. Ex.: `500` |
+| **Descrição** | :no_entry:          |                                       |
+| **Externo?**  | :no_entry:          |                                       |
+| **URL**       | :no_entry:          |                                       |
+| **Posição**   | :black_circle:      | `frete-gratis`                        |
+| **Cor**       | :no_entry:          |                                       |
+
+&nbsp;
+
+## SUGESTÕES CARRINHO
+
+**_Informações:_**
+
+| Dúvida                          | Instrução                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| **Onde cadastrar**              | Tags                                                                            |
+| **Onde será exibido**           | Sugestões de produtos no carrinho                                               |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/tags/editar?id=sugestoes-carrinho) |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?          | Orientação                                                                             |
+| ------------- | ------------------- | -------------------------------------------------------------------------------------- |
+| **Nome**      | :black_circle:      | `sugestoes-carrinho`                                                                   |
+| **Título**    | :large_blue_circle: | Título da seção no carrinho. Se não for cadastrado título, o padrão é `Compre também:` |
+| **Subtítulo** | :no_entry:          |                                                                                        |
+| **Descrição** | :no_entry:          |                                                                                        |
+| **Tipo**      | :no_entry:          |                                                                                        |
+| **Imagem**    | :no_entry:          |                                                                                        |
+
+&nbsp;
+
+## BANNER FAIXA TOPO
 
 **_Informações:_**
 
 | Dúvida                | Instrução                                                     |
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Frete grátis                                                  |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
+| **Onde será exibido** | Faixa exibida acima do header                                 |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                                             |
-| ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: |                                                        |
-| **Título**    | :black_circle:      | Não exibido no front                                   | 
-| **Subtítulo** | :large_blue_circle: | Preço para o frete grátis. Ex.: `500`                  |
-| **Descrição** | :no_entry:          |                                                        |
-| **Externo?**  | :no_entry:          |                                                        |
-| **URL**       | :no_entry:          |                                                        |
-| **Posição**   | :black_circle:      | `frete-gratis`                                         |
-| **Cor**       | :no_entry:          |                                                        |
+| Campo         | Funcional?          | Orientação            |
+| ------------- | ------------------- | --------------------- |
+| **Imagem**    | :no_entry:          |                       |
+| **Título**    | :black_circle:      | Utilizado para controle interno |
+| **Subtítulo** | :no_entry:          |                       |
+| **Descrição** | :large_blue_circle: | Texto que será exibido na faixa |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba        |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                        |
+| **Posição**   | :black_circle:      | `geral-faixa-topo`    |
+| **Cor**       | :large_blue_circle: | `Cor do fundo \| Cor do texto`. Ex.: `#000000 \| #FFFFFF` |
+
+**Importante**
+
+Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos conforme desejar
 
 &nbsp;
+
 
 &nbsp;
 
@@ -101,37 +175,6 @@ Criar formulário no [Admin](https://template5.vnda.dev/admin/config/mensagens-e
 | **URL**       | :no_entry:          |                       |
 | **Posição**   | :black_circle:      | `header-logo`         |
 | **Cor**       | :no_entry:          |                       |
-
-&nbsp;
-
-## BANNER FAIXA TOPO
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Faixa exibida acima do header                                 |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
-
-&nbsp;
-
-**_Orientações sobre os campos:_**
-
-| Campo         | Funcional?          | Orientação            |
-| ------------- | ------------------- | --------------------- |
-| **Imagem**    | :no_entry:          |                       |
-| **Título**    | :black_circle:      | Utilizado para controle interno |
-| **Subtítulo** | :no_entry:          |                       |
-| **Descrição** | :large_blue_circle: | Texto que será exibido na faixa |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba        |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                        |
-| **Posição**   | :black_circle:      | `geral-faixa-topo`    |
-| **Cor**       | :large_blue_circle: | Cor do fundo \| Cor do texto. Ex.: "#000000 \| #FFFFFF" |
-
-**Importante**
-
-Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos conforme desejar
 
 &nbsp;
 

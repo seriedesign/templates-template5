@@ -31,15 +31,18 @@
     bottom: 0.714rem;
   }
 
-  img {
-    display: block;
+  &.image {
+    padding: 0;
+    width: 3.2rem;
+    height: 3.2rem;
 
-    height: 60px;
-    width: 60px;
-
-    @include media("sm") {
-      height: 80px;
-      width: 80px;
+    @include media("md") {
+      width: 4rem;
+      height: 4rem;
     }
+  }
+
+  &.image > img {
+    object-fit: contain;
   }
 }

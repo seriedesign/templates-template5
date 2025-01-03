@@ -1,6 +1,21 @@
+{% getparam 'blocked' as blocked_param %}
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
 <!doctype html>
 <html lang="{{ language }}">
   <head>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+
+        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" as="style" crossorigin="anonymous">
+    <link rel="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" media="print" onload="this.media='all'" crossorigin="anonymous">
+
+
     <meta charset="UTF-8"/>
     <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
     <meta content="initial-scale=1, width=device-width, maximum-scale=1" name="viewport"/>
@@ -20,6 +35,8 @@
 
     {% if mobile %}
       <link rel="stylesheet" href="{{ 'menu_mobile.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+    {% else %}
+      <link href="/menu_desktop.css" inline rel="stylesheet" type="text/css"/>
     {% endif %}
 
     {{ content_for_head }}
@@ -47,6 +64,7 @@
 
   <body class="{{ template_class }}" data-page="{{ template }}">
     <div class="wrapper" id="wrapper">
+      {% render 'partials/common/icons', template: template %}
       {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, mobile: mobile %}
 
       <main>
@@ -56,7 +74,6 @@
       {% render 'partials/common/footer', current_shop: current_shop, home_url: home_url %}
       {% render 'partials/common/popup_newsletter', current_shop: current_shop %}
       {% render 'partials/common/cart_drawer', current_shop: current_shop %}
-      {% render 'partials/common/icons' %}
     </div>
 
     <script src="{{ 'main.js' | javascript_path }}"></script>
@@ -66,6 +83,10 @@
     {% endif %}
 
     {{ content_for_body }}
+
+    {% if blocked_param %}
+      <script>document.addEventListener("click", function(e) { e.preventDefault() });</script>
+    {% endif %}
 
   </body>
 </html>

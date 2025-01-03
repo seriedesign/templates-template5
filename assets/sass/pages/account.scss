@@ -13,6 +13,7 @@
   input#firstName,
   input#lastName,
   input#email,
+  input#phone,
   input#password,
   input#passwordConfirmation {
     padding-top: 2.2rem;
@@ -211,30 +212,41 @@
 // Estilo página
 
 .account .logout {
+  max-width: 11rem;
   margin-left: auto;
   margin-top: 4rem;
-  min-width: 12rem;
-  width: fit-content;
+  padding: 0;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 #component-account-root {
   margin-bottom: 4rem;
 
+  #cmp-account-container {
+    --primary-color: #00c4af;
+    --font-family: "Inter", sans-serif;
+  }
+
+  .cmp-account-bg-gray-50 {
+    background-color: var(--gray-1);
+  }
+
+  //Fundo dos ícones
   .cmp-account-bg-gray-400 {
     background-color: var(--primary-color);
   }
 
-  .cmp-account-bg-gray-200,
-  .cmp-account-border-red-600 {
-    height: 4.8rem;
-
-    label.cmp-account-text-sm {
-      font-size: 1.3rem;
-    }
-  }
-
   button.cmp-account\:button-color {
-    height: 4.2rem;
-    border-radius: 6px;
+    @extend %button-default;
+    padding: 0.5rem 0.4rem;
+    height: 4rem;
+    font-size: var(--font-size-small);
   }
 }

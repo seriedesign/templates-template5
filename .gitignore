@@ -8,6 +8,9 @@ assets/stylesheets
 **/node_modules
 node_modules/
 
+# Inclui a pasta node_modules dentro de default_structure - utilizado para o preview
+!default_structure/node_modules/
+
 .DS_Store
 **/.DS_Store
 

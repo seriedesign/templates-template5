@@ -25,6 +25,8 @@
   > .topic-title {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-base);
     color: var(--gray-4);
@@ -32,18 +34,59 @@
   }
 
   > .topic-title .value {
-    margin-left: 0.4rem;
-    color: var(--gray-3);
+    color: var(--black);
+    margin-right: auto;
+    display: none;
+
+    &.-visible {
+      display: block;
+    }
+  }
+
+  > .topic-title .value.-visible + .btn-medidas {
+    margin-left: 0;
   }
 
   > .topic-title .btn-medidas {
+    position: relative;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-base);
-    background-color: var(--gray-2);
-    color: var(--gray-3);
-    border-radius: 1.6rem;
-    padding: 0.2rem 1.2rem;
-    margin-left: 0.8rem;
+    color: var(--gray-4);
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    padding-bottom: 0.4rem;
+  }
+
+  > .topic-title .btn-medidas::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--gray-4);
+    transform-origin: 0% 50%;
+    transform: scaleX(1);
+    transition: var(--transition);
+
+    @include media("md") {
+      transform: scaleX(0);
+    }
+  }
+
+  > .topic-title .btn-medidas:hover::after {
+    @include media("md") {
+      transform: scaleX(1);
+    }
+  }
+
+  > .topic-title .btn-medidas svg {
+    min-width: 1.6rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-right: 0.8rem;
+    color: var(--gray-4);
   }
 
   > .inner {
@@ -68,7 +111,7 @@
     }
 
     .colors {
-      border-color: var(--gray-4);
+      box-shadow: 0px 0px 0px 2px var(--gray-4);
     }
 
     &.-unavailable .text {
@@ -96,7 +139,7 @@
   // Atributo indisponível (texto e cor)
   > .inner .label.-unavailable {
     opacity: 0.5;
-    overflow: hidden;
+
     .text {
       color: var(--gray-3);
     }
@@ -156,21 +199,19 @@
   > .inner .colors {
     width: 3.2rem;
     height: 3.2rem;
-    padding: 0.2rem;
     position: relative;
     display: flex;
     border-radius: 50%;
     overflow: hidden;
+    transition: box-shadow 0.2s;
     border: 0.2rem solid transparent;
-    transition: border-color 0.2s;
 
-    &.-white .color {
-      border: 1px solid var(--gray-4);
+    &.-white {
+      box-shadow: 0px 0px 0px 1px var(--gray-2);
     }
 
     > .color {
       flex: 1;
-      border-radius: 50%;
     }
   }
 
@@ -362,8 +403,14 @@
 
   // Atributos em cor
   > .inner .colors {
+    width: 2.4rem;
+    height: 2.4rem;
     margin-left: calc(1.8rem - 0.2rem);
-    border-color: transparent !important;
+    box-shadow: none !important;
+
+    &.-white {
+      box-shadow: 0 0 0 1px var(--gray-2) !important;
+    }
 
     & + .tooltip {
       flex: 1;

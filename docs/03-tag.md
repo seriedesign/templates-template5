@@ -13,12 +13,12 @@
 
 **_Informações:_**
 
-| Dúvida                       | Instrução                                                         |
-| ---------------------------- | ----------------------------------------------------------------- |
-| **Onde cadastrar**           | Tags                                                              |
-| **Onde será exibido**        | Página de listagem do produto                                     |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/)                          |
-| **Página para visualização** | [Página](https://template5.vnda.dev/)                         |
+| Dúvida                       | Instrução                                 |
+| ---------------------------- | ----------------------------------------- |
+| **Onde cadastrar**           | Tags                                      |
+| **Onde será exibido**        | Página de listagem do produto             |
+| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/)  |
+| **Página para visualização** | [Página](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -28,7 +28,7 @@
 | ------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
 | **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem                                               |
 | **Título**    | :large_blue_circle: | Título da tag                                                                                             |
-| **Subtítulo** | :large_blue_circle: | Upper title, acima do título                                                                              |
+| **Subtítulo** | :large_blue_circle: | `Upper title \| Posição do texto`. Opções abaixo                                                          |
 | **Descrição** | :large_blue_circle: | Descrição curta, de até duas linhas                                                                       |
 | **Tipo**      | :no_entry:          |                                                                                                           |
 | **Imagem**    | :large_blue_circle: | Dimensão sugerida 2200x401 pixels. Pode-se utilizar um banner para cadastrar a imagem, orientações abaixo |
@@ -40,6 +40,22 @@
 - É possível cadastrar a imagem da tag através de banner;
 - Utilizando a opção de banner, pode-se cadastrar uma imagem para a versão desktop e outra para a versão mobile;
 - Caso não haja banner cadastrado, a imagem utilizada será aquela cadastrada na tag.
+
+&nbsp;
+
+**_Posições disponíveis:_**
+
+- left
+- center
+- right
+
+left: alinhado à esquerda
+center: centralizado
+right: alinhado à direita
+
+**_Importante_**
+
+Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir `\| posição desejada`. Ex.: `\| left`
 
 &nbsp;
 
@@ -59,7 +75,7 @@ O cadastro da imagem por banner é opcional!
 | --------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                          |
 | **Onde será exibido** | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1)      |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1) |
 
 &nbsp;
 
@@ -76,6 +92,42 @@ O cadastro da imagem por banner é opcional!
 | **Posição Desktop** | :black_circle:      | Nome da tag + `-banner-principal`. Ex: `produtos-banner-principal`               |
 | **Posição Mobile**  | :black_circle:      | Nome da tag + `-banner-principal-mobile`. Ex: `produtos-banner-principal-mobile` |
 | **Cor**             | :no_entry:          |                                                                                  |
+
+&nbsp;
+
+## SLIDER DE CATEGORIAS
+
+&nbsp;
+
+**_Observação_**
+
+- Existem duas posições possíveis no cadastro dos banners. A posição específica exibe banners somente para listagens específicas, a posição geral exibe os banners em todas as listagens
+- Caso a posição específica seja usada, os banners gerais não serão exibidos para a listagem em questão
+
+&nbsp;
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                        |
+| --------------------- | ---------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                          |
+| **Onde será exibido** | Slider de categorias, abaixo do fullbanner                       |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                                                                                                                                                                |
+| ------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 30x30 pixels                                                                                                                                                            |
+| **Título**    | :black_circle:      | Controle interno                                                                                                                                                                          |
+| **Subtítulo** | :black_circle:      | Deve ser o mesmo nome da tag para a qual deseja-se direcionar                                                                                                                             |
+| **Descrição** | :large_blue_circle: | Texto exibido abaixo da imagem                                                                                                                                                            |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba                                                                                                                                    |
+| **URL**       | :black_circle:      | Link de direcionamento                                                                                                                                                                    |
+| **Posição**   | :black_circle:      | `tag-banners-categoria` para exibir em todas as listagens ou `tag-banners-categoria-` + `nome-da-tag` para exibir somente em uma listagem específica. Ex.: `tag-banners-categoria-blusas` |
+| **Cor**       | :no_entry:          |                                                                                                                                                                                           |
 
 &nbsp;
 
@@ -134,11 +186,11 @@ Menor e maior preço dos produtos da tag.
 
 **_Informações:_**
 
-| Dúvida                          | Instrução                                                           |
-| ------------------------------- | ------------------------------------------------------------------- |
-| **Onde cadastrar**              | Tags                                                                |
-| **Onde será exibido**           | Como uma **_flag_** no produto da listagem e na interna             |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/)                            |
+| Dúvida                          | Instrução                                               |
+| ------------------------------- | ------------------------------------------------------- |
+| **Onde cadastrar**              | Tags                                                    |
+| **Onde será exibido**           | Como uma **_flag_** no produto da listagem e na interna |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/)                |
 
 &nbsp;
 
@@ -147,11 +199,11 @@ Menor e maior preço dos produtos da tag.
 | Campo         | Funcional?          | Orientação                             |
 | ------------- | ------------------- | -------------------------------------- |
 | **Nome**      | :black_circle:      | Inserir nome da tag                    |
-| **Título**    | :no_entry:          | Texto da flag                          |
-| **Subtítulo** | :no_entry:          | Cor do texto, fundo, e posição da flag |
-| **Descrição** | :no_entry:          |                                        |
+| **Título**    | :large_blue_circle: | Texto da flag                          |
+| **Subtítulo** | :no_entry:          |                                        |
+| **Descrição** | :large_blue_circle: | Cor do texto, fundo, e posição da flag |
 | **Tipo**      | :large_blue_circle: | `flag`                                 |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida: 150x50 pixels       |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida: 50x50 pixels        |
 
 &nbsp;
 

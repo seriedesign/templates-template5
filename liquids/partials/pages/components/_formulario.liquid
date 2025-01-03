@@ -25,7 +25,7 @@
         {% for banner in loaded_banners %}
           <div class="info">
             {% if banner.file_url != blank %}
-              <img class="lazy" data-src="{{ banner.file_url | resize: '24x' }}" alt="{{ banner.title }}">
+              <img loading="lazy" class="lazy" data-src="{{ banner.file_url | resize: '32x' }}" alt="{{ banner.title }}">
             {% endif %}
             {% if banner.description != blank %}
               <p>{{ banner.description | strip_html }}</p>

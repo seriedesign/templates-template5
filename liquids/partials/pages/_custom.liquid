@@ -1,17 +1,3 @@
 {% head %}
   <link href="/pages/institucional/custom.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
-
-{% assign fullbanner_position = page.slug | append: '-banner-principal' %}
-{% assign fullbanner_position_mobile = page.slug | append: '-banner-principal-mobile' %}
-{% assign text_content_position = page.slug | append: '-banner-conteudo' %}
-{% assign mirrored_banners_position = page.slug | append: '-banner-destaque' %}
-
-{% if mobile %}
-  {% render 'partials/pages/components/page_fullbanner', position: fullbanner_position_mobile, background: false, type: '-custom', mobile: mobile %}
-{% else %}
-  {% render 'partials/pages/components/page_fullbanner', position: fullbanner_position, background: false, type: '-custom', mobile: mobile %}
-{% endif %}
-
-{% render 'partials/pages/components/text_content', page: page, position: text_content_position %}
-{% render 'partials/pages/components/side_by_side', page: page, position: mirrored_banners_position %}

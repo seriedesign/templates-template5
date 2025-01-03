@@ -1,4 +1,3 @@
-
 {% comment %} Possibilita o cadastro de imagem por banner, prevendo imagem para desktop e para mobile {% endcomment %}
 {% comment %} Sem nenhum banner cadastrado, utiliza a imagem cadastrada na própria tag {% endcomment %}
 {% assign top_banner_position = tag.name | append: '-banner-principal' %}
@@ -15,8 +14,16 @@
   {% endif %}
 {% endfor %}
 
+{% assign upper_title = tag.subtitle %}
+{% assign text_position = 'center' %}
+
+{% if tag.subtitle contains '|' %}
+  {% assign upper_title = tag.subtitle | split: '|' | first | strip %}
+  {% assign text_position = tag.subtitle | split: '|' | last | strip %}
+{% endif %}
+
 {% if fullbanner_img == blank %}
-  {% assign no_image = '-no-image' %}
+  {% assign no_image = '-imageless' %}
 {% else %}
   {% capture data_srcset %}
     {{ fullbanner_img | resize: '360x' }}
@@ -49,7 +56,7 @@
   {% endcapture %}
 
   {% head %}
-    <link rel="preload" as="image" href="{{ fullbanner_img }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
+  <link rel="preload" as="image" href="{{ fullbanner_img }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
   {% endhead %}
 
   {% capture tag_fullbanner %}
@@ -59,30 +66,37 @@
   {% endcapture %}
 {% endif %}
 
-{% if tag.title != blank or tag_fullbanner %}
-  <div class="banner-topo {{ no_image }} -tag">
-    {% if tag_fullbanner %}
-      {{ tag_fullbanner }}
-    {% endif %}
+<div class="banner-topo {{ no_image }} -tag">
+  {% if tag_fullbanner %}
+    {{ tag_fullbanner }}
+  {% endif %}
 
-    {% if tag.subtitle != blank or tag.title != blank or tag.description != blank %}
-      <div class="text {{ no_image }}">
-        <div class="content container">
-          {% if tag.subtitle and tag.subtitle != blank %}
-            <span class="upper-title">{{ tag.subtitle }}</span>
-          {% endif %}
+  <div class="text {{ no_image }}">
+    <div class="container {{ text_position }}">
+      <div class="content">
+        {% if upper_title != blank %}
+          <span class="upper-title">{{ upper_title }}</span>
+        {% endif %}
 
-          {% if tag.title != blank %}
-            <h2 class="title">{{ tag.title }}</h2>
-          {% endif %}
+        {% if tag.title != blank %}
+          <h1 class="title">{{ tag.title }}</h1>
+        {% endif %}
 
-          {% if tag.description != blank and tag.type != "flag" %}
-            <p class="description">
-              {{ tag.description | strip_html }}
-            </p>
+        {% if tag.description != blank and tag.type != "flag" %}
+          <p class="description">
+            {{ tag.description | strip_html }}
+          </p>
+        {% endif %}
+
+        <p class="count-products description">
+          <strong>{{ pagination.count }}</strong>
+          {% if pagination.count == 1 %}
+            produto encontrado
+          {% else %}
+            produtos encontrados
           {% endif %}
-        </div>
+        </p>
       </div>
-    {% endif %}
+    </div>
   </div>
-{% endif %}
+</div>

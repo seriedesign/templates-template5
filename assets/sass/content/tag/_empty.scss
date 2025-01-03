@@ -30,20 +30,29 @@
     order: 0;
     padding: 1rem;
     width: 100%;
+    display: flex;
 
     @include media("sm") {
       max-width: 32rem;
     }
 
+    @include media("md") {
+      transition: var(--transition);
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.08);
+      }
+    }
+
     form {
       display: flex;
       align-items: center;
+      width: 100%;
 
       input {
         padding: 0;
         border: 0 solid transparent;
-        width: 85%;
-        letter-spacing: 0.5px;
+        width: 100%;
         font-size: var(--font-size-small);
         box-shadow: 0 2px 0 transparent;
         transition: var(--transition);

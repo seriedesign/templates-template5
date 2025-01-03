@@ -17,27 +17,22 @@
       {% if no_image == '' %}
         <div class="image">
           {% capture data_srcset %}
-            {{ banner.file_url | resize: '350x' }}
-            375w,
-            {{ banner.file_url | resize: '400x' }}
-            425w,
-            {{ banner.file_url | resize: '700x' }}
-            767w,
-            {{ banner.file_url | resize: '800x' }}
-            991w,
-            {{ banner.file_url | resize: '460x' }}
-            1280w,
-            {{ banner.file_url | resize: '500x' }}
-            1400w
+            {{ tag_medidas.image_url | resize: '340x' }}
+            340w,
+            {{ tag_medidas.image_url | resize: '390x' }}
+            390w,
+            {{ tag_medidas.image_url | resize: '460x' }}
+            460w,
+            {{ tag_medidas.image_url | resize: '500x' }}
+            500w
           {% endcapture %}
 
           {% capture data_sizes %}
-            (max-width: 375px) 375px,
-            (max-width: 425px) 425px,
-            (max-width: 767px) 767px,
-            (max-width: 991px) 991px,
-            (max-width: 1280px) 1280px,
-            (min-width: 1400px) 1400px,
+            (max-width: 375px) 340px,
+            (max-width: 425px) 390px,
+            (max-width: 991px) 500px,
+            (max-width: 1280px) 460px,
+            (min-width: 1400px) 500px,
           {% endcapture %}
 
           <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="Guia de medidas"/>

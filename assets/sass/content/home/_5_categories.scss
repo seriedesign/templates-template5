@@ -1,60 +1,83 @@
 .categories {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
 
-  @include media("sm") {
+  @include media("md") {
     flex-direction: row;
   }
 
-  .category-item {
-    flex: 1;
+  > .category-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
 
-    &:first-child {
-      margin-bottom: 2rem;
+    &:not(:last-child) {
+      margin-bottom: 1.6rem;
+    }
 
-      @include media("sm") {
+    @include media("md") {
+      width: calc(50% - 0.8rem);
+
+      &:not(:last-child) {
         margin-bottom: 0;
-        margin-right: 2rem;
+        margin-right: 1.6rem;
       }
     }
   }
 
-  .category-item .image::after {
-    padding-bottom: 66%;
-  }
-
-  .category-item .text {
-    margin-top: 2rem;
-    text-align: center;
-
-    @include media("sm") {
-      text-align: left;
-    }
-  }
-
-  .category-item .text .arrow {
-    color: var(--primary-color);
+  > .category-item .image {
     display: block;
-    font-size: var(--font-size-big);
-    font-weight: 700;
-    margin-top: 2rem;
+  }
+
+  > .category-item .image::after {
+    padding-bottom: 66.7%;
+  }
+
+  > .category-item .image:hover img {
+    @include media("md") {
+      transform: scale(1.1);
+    }
+  }
+
+  > .category-item img {
     transition: var(--transition);
+  }
 
-    &:hover {
-      transform: translateX(1.5rem);
-    }
+  > .category-item .text {
+    margin-top: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 
-    &:after {
-      content: "";
-      display: inline-block;
-      border-color: var(--primary-color);
-      border-style: solid;
-      border-width: 0 2px 2px 0;
-      margin: 3px 3px 1px 8px;
-      padding: 3px;
-      transform: rotate(-45deg);
-      transition: var(--transition);
+    @include media("md") {
+      flex: 1;
     }
+  }
+
+  > .category-item .text > * {
+    margin-bottom: 1.6rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  > .category-item .title {
+    font-size: var(--font-size-big);
+  }
+
+  > .category-item .description {
+    color: var(--gray-3);
+
+    @include media("md") {
+      &:last-of-type {
+        margin-bottom: auto;
+      }
+    }
+  }
+
+  > .category-item .button-default:not(:first-child) {
+    margin-top: 2.4rem;
   }
 }

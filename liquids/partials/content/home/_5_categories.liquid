@@ -3,47 +3,64 @@
 {% if loaded_banners.size > 0 %}
   <section class="section categories container">
     {% for banner in loaded_banners %}
-      {% assign external = '' %}
+      {% assign show_cta = false %}
+      {% if banner.subtitle != blank and banner.url != blank %}
+        {% assign show_cta = true %}
+      {% endif %}
 
-      <div class="category-item">
-        {% if banner.file_url != blank %}
+      {% if banner.file_url != blank %}
+        <div class="category-item">
           {% capture data_srcset %}
-            {{ banner.file_url | resize: '360x' }} 360w,
-            {{ banner.file_url | resize: '480x' }} 480w,
-            {{ banner.file_url | resize: '780x' }} 780w,
-            {{ banner.file_url }} 1920w,
+            {{ banner.file_url | resize: '350x' }}
+            350w,
+            {{ banner.file_url | resize: '390x' }}
+            390w,
+            {{ banner.file_url | resize: '700x' }}
+            700w,
+            {{ banner.file_url | resize: '760x' }}
+            760w,
+            {{ banner.file_url | resize: '900x' }}
+            900w
           {% endcapture %}
 
           {% capture data_sizes %}
-            (max-width: 360px) 360px,
-            (max-width: 767px) 480px,
-            (min-width: 768px) 780px,
-            (min-width: 1920px) 1920px,
+            (max-width: 375px) 350px,
+            (max-width: 425px) 390px,
+            (max-width: 767px) 700px,
+            (max-width: 991px) 900px,
+            (max-width: 1280px) 650px,
+            (min-width: 1440px) 760px
           {% endcapture %}
 
-          <figure class="image -horizontal">
-            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ banner.title }}"/>
-          </figure>
-        {% endif %}
-
-        <div class="text" {% if disable_background %} style="background: none;" {% endif %}>
-          {% if banner.description != blank %}
-            {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+          {% if banner.url != blank %}
+            <a aria-label="{{ banner.title }}" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %} class="image -horizontal">
+          {% else %}
+            <figure class="image -horizontal">
           {% endif %}
 
+            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ banner.title }}"/>
+          
           {% if banner.url != blank %}
-            {% if banner.external %}
-              {% assign external = "target='_blank'" %}
-            {% endif %}
+            </a>
+          {% else %}
+            </figure>
+          {% endif %}
 
-            {% if banner.subtitle != blank %}
-              <a aria-label="Ir para {{ banner.title }}" class="arrow" href="{{ banner.url }}" {{ external }}>
-                {{ banner.subtitle }}
-              </a>
-            {% endif %}
+          {% if show_cta or banner.description != blank %}
+            <div class="text">
+              {% if banner.description != blank %}
+                {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+              {% endif %}
+
+              {% if show_cta %}
+                <a aria-label="Ir para {{ banner.title }}" class="button-default -outlined" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
+                  {{ banner.subtitle }}
+                </a>
+              {% endif %}
+            </div>
           {% endif %}
         </div>
-      </div>
+      {% endif %}
     {% endfor %}
   </section>
 {% endif %}

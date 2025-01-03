@@ -76,14 +76,14 @@ Descrição do banner alinhado à esquerda.
 
 &nbsp;
 
-## ÍCONES (até 4)
+## SLIDER DE ICONES HORIZONTAL
 
 **_Informações:_**
 
 | Dúvida                | Instrução                                                     |
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Seção com 4 ícones a baixo do fullbanner                      |
+| **Onde será exibido** | Seção de slider de ícones                                     |
 | **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=49) |
 
 &nbsp;
@@ -92,13 +92,13 @@ Descrição do banner alinhado à esquerda.
 
 | Campo         | Funcional?          | Orientação                                             |
 | ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :black_circle:      | Dimensão sugerida 100x100 pixels                       |
+| **Imagem**    | :black_circle:      | Dimensão sugerida 60x60 pixels                         |
 | **Título**    | :black_circle:      | Alt da imagem                                          |
-| **Subtítulo** | :large_blue_circle: | Texto curto que fica ao lado do ícone                  |
-| **Descrição** | :no_entry:          |                                                        |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                 |
-| **Posição**   | :black_circle:      | `home-banner-icones`                                   |
+| **Subtítulo** | :large_blue_circle: | Título do ícone                                        |
+| **Descrição** | :large_blue_circle: | Descrição do ícone                                     |
+| **Externo?**  | :no_entry:          |                                                        |
+| **URL**       | :no_entry:          |                                                        |
+| **Posição**   | :black_circle:      | `home-icones-horizonal-slider`                  |
 | **Cor**       | :no_entry:          |                                                        |
 
 
@@ -137,7 +137,7 @@ Descrição do banner alinhado à esquerda.
 | Dúvida                | Instrução                                                          |
 | --------------------- | ------------------------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                                            |
-| **Onde será exibido** | Seção com dois banners lado a lado entre os carrosseis de produtos |
+| **Onde será exibido** | Seção com dois banners lado a lado |
 | **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=67)      |
 
 &nbsp;
@@ -146,15 +146,28 @@ Descrição do banner alinhado à esquerda.
 
 | Campo         | Funcional?          | Orientação                                              |
 | ------------- | ------------------- | ------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1000x660 pixels                       |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1000x667 pixels                       |
 | **Título**    | :black_circle:      | Alt da imagem                                           |
-| **Subtítulo** | :large_blue_circle: | Título do botão                                         |
+| **Subtítulo** | :large_blue_circle: | Texto do botão. Só será exibido se o banner possuir link |
 | **Descrição** | :large_blue_circle: | Upper title, título e descrição curta. Exemplo a baixo! |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba  |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em nova aba  |
 | **URL**       | :large_blue_circle: | Link de direcionamento                                  |
 | **Posição**   | :black_circle:      | `home-banner-categorias`                                |
 | **Cor**       | :no_entry:          |                                                         |
 
+&nbsp;
+
+**_Exemplo de descrição:_**
+
+```md
+\#\#\# UPPER TITLE
+
+\#\# Título do banner
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+```
+
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
 ## MARCAS - CARROSSEL
 
 **_Informações:_**
@@ -181,96 +194,6 @@ Descrição do banner alinhado à esquerda.
 
 
 &nbsp;
-&nbsp;
-
-## FULLBANNER PRINCIPAL
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                        |
-| --------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**    | Banners                                                          |
-| **Onde será exibido** | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1) |
-
-&nbsp;
-
-**_Orientações sobre os campos:_**
-
-| Campo               | Funcional?          | Orientação                                                            |
-| ------------------- | ------------------- | --------------------------------------------------------------------- |
-| **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x1012 pixels, Mobile: 1000x1460 pixels |
-| **Título**          | :black_circle:      | Alt da imagem                                                         |
-| **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo!         |
-| **Descrição**       | :large_blue_circle: | Título e descrição do banner                                          |
-| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba                |
-| **URL**             | :large_blue_circle: | Link de direcionamento                                                |
-| **Posição Desktop** | :black_circle:      | `home-banner-principal-2`                                        |
-| **Posição Mobile**  | :black_circle:      | `home-banner-principal-mobile-2`                                 |
-| **Cor**             | :large_blue_circle: |  Cor dos textos                                                       |
-
-&nbsp;
-
-**_Exemplo de subtítulo:_**
-
-```md
-CALL TO ACTION | left-center
-```
-
-**_Exemplo de descrição:_**
-
-```md
-\#\#\# UPPER TITLE
-\#\# Título do Banner
-
-Descrição do banner alinhado à esquerda.
-```
-
-**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
-
-&nbsp;
-
-**_Posições do botão possíveis para colocar no campo subtítulo:_**
-
-- left-top
-- left-center
-- left-bottom
-
-- center-top
-- center-center
-- center-bottom
-
-- right-top
-- right-center
-- right-bottom
-
-
-&nbsp;
-
-## CARROSSEL DE PRODUTOS SUPERIOR
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                                       |
-| --------------------- | ------------------------------------------------------------------------------- |
-| **Onde cadastrar**    | Tags                                                                            |
-| **Onde será exibido** | Carrossel de produtos, abaixo das tabs de categoria                             |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=home-produtos) |
-
-&nbsp;
-
-**_Informações sobre os campos_**
-
-| Campo         | Funcional?          | Orientação                                   |
-| ------------- | ------------------- | -------------------------------------------- |
-| **Nome**      | :black_circle:      | `home-produtos-2`                       |
-| **Título**    | :large_blue_circle: | Título do carrossel                          |
-| **Subtítulo** | :no_entry:          |                                              |
-| **Descrição** | :no_entry:          |                                              |
-| **Tipo**      | :no_entry:          |                                              |
-| **Imagem**    | :no_entry:          |                                              |
-
-
 &nbsp;
 
 ## BANNERS ESPELHADOS (até 6)

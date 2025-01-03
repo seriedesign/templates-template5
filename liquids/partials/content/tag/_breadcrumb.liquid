@@ -22,13 +22,21 @@
       {% endif %}
 
       <li class="breadcrumb-list-item">
-        <a aria-label="{{ tag.title }}" class="breadcrumb-link" href="/{{ tag.name }}">
-          {% if tag.title %}
-            {{ tag.title }}
-          {% else %}
-            {{ tag.name }}
-          {% endif %}
-        </a>
+        {% if tag %}
+          <a aria-label="{{ tag.title }}" class="breadcrumb-link" href="/{{ tag.name }}">
+            {% if tag.title %}
+              {{ tag.title }}
+            {% else %}
+              {{ tag.name }}
+            {% endif %}
+          </a>
+        {% elsif params_search %}
+          {% assign search_string = params_search | prepend: '"' | append: '"' %}
+
+          <p class="breadcrumb-link">
+            {{ search_string }}
+          </p>
+        {% endif %}
       </li>
     </ul>
   </nav>

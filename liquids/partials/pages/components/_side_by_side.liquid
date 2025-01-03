@@ -12,26 +12,26 @@
         {% if banner.file_url != blank %}
           {% capture data_srcset %}
             {{ banner.file_url | resize: '345x' }}
-            375w,
+            345w,
             {{ banner.file_url | resize: '390x' }}
-            425w,
-            {{ banner.file_url | resize: '700x' }}
-            767w,
-            {{ banner.file_url | resize: '900x' }}
-            991w,
+            390w,
             {{ banner.file_url | resize: '640x' }}
-            1280w,
+            640w,
+            {{ banner.file_url | resize: '700x' }}
+            700w,
             {{ banner.file_url | resize: '770x' }}
-            1440w
+            770w,
+            {{ banner.file_url | resize: '900x' }}
+            900w
           {% endcapture %}
 
           {% capture data_sizes %}
-            (max-width: 375px) 375px,
-            (max-width: 425px) 425px,
-            (max-width: 767px) 767px,
-            (max-width: 991px) 991px,
-            (max-width: 1280px) 1280px,
-            (min-width: 1440px) 1440px,
+            (max-width: 375px) 345px,
+            (max-width: 425px) 390px,
+            (max-width: 767px) 700px,
+            (max-width: 991px) 900px,
+            (max-width: 1280px) 630px,
+            (min-width: 1440px) 750px,
           {% endcapture %}
 
           {% if banner.url != blank %}

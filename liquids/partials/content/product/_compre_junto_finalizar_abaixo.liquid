@@ -62,14 +62,5 @@
         </div>
       </div>
     </section>
-
-    {% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
-    {% body %}
-      <script>
-        {% for product in products %}
-          productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
-        {% endfor %}
-      </script>
-    {% endbody %}
   {% endif %}
 {% endif %}

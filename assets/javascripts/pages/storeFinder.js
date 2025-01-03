@@ -201,6 +201,7 @@ window.storeFinder = {
   origPlacesSortedByState: [],
   quantityPlaces: 0,
   states: {},
+
   distance: function (lat1, lon1, lat2, lon2, unit) {
     if (lat1 == lat2 && lon1 == lon2) {
       return 0;
@@ -242,8 +243,8 @@ window.storeFinder = {
 
     return place;
   },
+  // Ordena os locais por estado
   sortPlacesByState: function () {
-    // Ordena os places por estado
     var _this = this;
 
     _this.origPlacesSortedByState.sort((a, b) => {
@@ -260,6 +261,7 @@ window.storeFinder = {
       return 0;
     });
   },
+  //Exibe os locais do estado selecionado
   renderPlacesByState: function (filter) {
     var _this = this;
 
@@ -293,6 +295,7 @@ window.storeFinder = {
       }
     }
   },
+  //Chamado no load do mapa. Monta o select de estados
   listAllStates: function () {
     var _this = this;
     var states = _this.states;
@@ -306,7 +309,7 @@ window.storeFinder = {
     boxStates.append(selectAll);
 
     // Percorre o json dos locais
-    _this.origPlacesSortedByState.forEach((place, index) => {
+    _this.origPlacesSortedByState.forEach((place) => {
       // Pega o estado atual
       var state = place.state;
 
@@ -325,6 +328,7 @@ window.storeFinder = {
       }
     });
   },
+  //Exibe todos os locais ao selecionar a opção padrão
   resetStateSelection: function () {
     var boxStates = document.querySelector('[data-select-states]');
     var options = boxStates.querySelectorAll('option');
@@ -336,8 +340,8 @@ window.storeFinder = {
       }
     });
   },
+  // Atualiza a quantidade de itens encontrados no cabeçalho da lista
   setQuantityPlaces: function (_places) {
-    // Seta a quntidade de itens encontrados ho cabeçalho da lista
     var quantityPlaces = _places.length;
 
     var boxQuantity = document.querySelector('[data-results-places-count]');
@@ -353,37 +357,40 @@ window.storeFinder = {
       boxQuantity.innerHTML = 'Nenhuma loja encontrada';
     }
   },
+  // Remove do html todos os locais exibidos
   emptyPlaces: function () {
     const boxPlaces = document.querySelector('[data-results-places-list]');
     boxPlaces.innerHTML = '';
   },
+  // Monta o html dos locais que serão exibidos
   renderPlace: function (_place, _index) {
-    var _this = this;
     const boxPlaces = document.querySelector('[data-results-places-list]');
     var htmlPlace = document.createElement('li');
 
     htmlPlace.innerHTML = `
-        <div class="address-column">
-          ${_place.images.length > 0
-        ? `<figure class="image -horizontal"><img src="${_place.images[0]}" alt="${_place.name}"></figure>`
-        : ""
-      }
+          ${
+            _place.images.length > 0
+              ? `<figure class="image -custom"><img src="${_place.images[0]}" alt="${_place.name}"></figure>`
+              : ''
+          }
           <p class="address-title">${_place.name}</p>
-          <p class="address-line"> ${_place.address_line_1}, ${_place.neighborhood} - ${_place.city} - ${_place.state} </p>
-          ${_place.first_phone != ''
-        ? `<p class="address-phone">${_place.first_phone}</p>`
-        : ""
-      }
-          <a class="address-website" href="${_place.home_page}" aria-label="Website ${_place.name}" >Website</p>
-          <a class="address-focus-map button-default" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#icon-pin"/></svg> Mostrar no mapa</a>
-        </div>
-    `;
+          <p class="address-line"> ${_place.address_line_1}, ${_place.neighborhood} - ${_place.city} - ${
+      _place.state
+    } </p>
+          ${_place.first_phone != '' ? `<p class="address-phone">${_place.first_phone}</p>` : ''}
+          ${_place.email != '' ? `<p class="address-email">${_place.email}</p>` : ''}
+          <button class="address-focus-map button-default" aria-label="Ver localização ${
+            _place.name
+          }" type="button" data-place data-place-id="${
+      _place.id
+    }"><svg class="icon"><use xlink:href="#icon-pin"/></svg> Mostrar no mapa</button>`;
 
     htmlPlace.classList.add('store-list-item');
 
     boxPlaces.append(htmlPlace);
     boxPlaces.scroll({ top: 0, left: 0, behavior: 'smooth' });
   },
+  // Atualiza o mapa para mostrar o local selecionado
   setPlaceMap: function (_options, initial, zoom) {
     if (initial) {
       window.mapPlaces.setZoom(zoom);
@@ -396,6 +403,7 @@ window.storeFinder = {
       window.mapPlaces.setZoom(zoom);
     }
   },
+  // Inicialização do mapa
   initMap: function () {
     var _this = this;
 
@@ -461,7 +469,7 @@ window.storeFinder = {
       window.mapPlaces.fitBounds(bounds);
     });
 
-    // reseta o mapa se o input fica vazio
+    // Reseta o mapa se o input fica vazio
     input.addEventListener('change', function () {
       if (this.value == '') {
         _this.renderPlacesByState('all');
@@ -472,6 +480,7 @@ window.storeFinder = {
 
     _this.setMarkersAndClusters(_this.origPlaces);
   },
+  // Adiciona, no mapa, os marcadores e clusters para os locais cadastrados
   setMarkersAndClusters: function (_places) {
     var _this = this;
 
@@ -489,7 +498,7 @@ window.storeFinder = {
         labelClass: 'pin-label',
         labelInBackground: false,
         icon: {
-          url: "/images/pin.svg",
+          url: '/images/pin.svg',
           scaledSize: new google.maps.Size(32, 32),
         },
       });
@@ -610,104 +619,166 @@ window.storeFinder = {
 
     return closest;
   },
-  init: function (_places) {
-    var _this = this;
+  // Lida com o clique no botão de mostrar no mapa
+  handleShowInMapButton: function () {
+    let _this = this;
+    const openMap = document.querySelector('[data-open-map]');
 
-    const mapWrapper = document.querySelector('[data-results-map]');
-    const listWrapper = document.querySelector('[data-results-places]');
-
-    _this.origPlaces = JSON.parse(JSON.stringify(_places));
-    _this.origPlacesSortedByState = JSON.parse(JSON.stringify(_this.origPlaces));
-    _this.quantityPlaces = _this.origPlaces;
-
-    _this.sortPlacesByState();
-    _this.initMap();
-    _this.listAllStates();
-    _this.renderPlacesByState('all');
-
-    // Quando clica no botão mostrar no mapa
-    var places = document.querySelectorAll('[data-place]');
-
-    document.addEventListener('click', function (event) {
-      // Verifica se o elemento clicado possui o atributo data-place
+    //Click no document. Evita que o evento se perca quando o local é removido dos resultados
+    document.addEventListener('click', (event) => {
       if (event.target.matches('[data-place]')) {
         event.preventDefault();
 
-        // Fecha a lista e abre o mapa no mobile
-        listWrapper.classList.remove('open');
-        mapWrapper.classList.add('open');
+        // Realiza o click no botão para exibir o mapa
+        openMap && openMap.click();
 
         // Obtém o ID do lugar do atributo data-place-id
-        var placeId = event.target.getAttribute('data-place-id');
+        let placeId = event.target.getAttribute('data-place-id');
 
         // Obtém o lugar com base no ID
-        var place = _this.getPlaceById(placeId);
+        let place = _this.getPlaceById(placeId);
 
         // Define o mapa com base no lugar
         _this.setPlaceMap(place, false, 17);
       }
     });
+  },
+  // Lida com a abertura e fechamento da lista e do mapa no mobile
+  handleMapTabs: function () {
+    const openList = document.querySelector('[data-open-list]');
+    const openMap = document.querySelector('[data-open-map]');
+    const mapWrapper = document.querySelector('[data-results-map]');
+    const listWrapper = document.querySelector('[data-results-places]');
 
-    // Quando seleciona o estado
-    document.querySelector('[data-select-states]').addEventListener('change', (e) => {
-      e.preventDefault();
+    if (openList && openMap) {
+      openList.addEventListener('click', (e) => {
+        e.preventDefault();
 
-      const state = e.target.value;
+        openList.classList.add('-active');
+        openMap.classList.remove('-active');
 
-      if (state == 'all') {
-        _this.renderPlacesByState('all');
-      } else {
-        _this.renderPlacesByState({ state: state });
-      }
-    });
-
-    // Quando usa geolocalização
-    document.querySelector('[data-geolocation]').addEventListener('click', (e) => {
-      e.preventDefault();
-
-      const getLocation = () => {
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(getPosition);
-        } else {
-          x.innerHTML = 'Geolocation is not supported by this browser.';
+        if (listWrapper && !listWrapper.classList.contains('-open')) {
+          listWrapper.classList.add('-open');
         }
-      };
+        if (mapWrapper && mapWrapper.classList.contains('-open')) {
+          mapWrapper.classList.remove('-open');
+        }
+      });
 
-      const getPosition = (position) => {
-        _this.findPlaceLocation(position);
-      };
+      openMap.addEventListener('click', (e) => {
+        e.preventDefault();
 
-      getLocation();
-    });
+        openMap.classList.add('-active');
+        openList.classList.remove('-active');
 
-    // Lida com a abertura e fechamento da lista e do mapa no mobile
-    document.querySelector('[data-open-list]').addEventListener('click', (e) => {
-      e.preventDefault();
+        if (mapWrapper && !mapWrapper.classList.contains('-open')) {
+          mapWrapper.classList.add('-open');
+        }
+        if (listWrapper && listWrapper.classList.contains('-open')) {
+          listWrapper.classList.remove('-open');
+        }
+      });
+    }
+  },
+  // Lida com o dropdown de seleção de estados
+  handleSelectStates: function () {
+    let _this = this;
+    const selectStates = document.querySelector('[data-select-states]');
 
-      document.querySelector('[data-open-list]').classList.add('-active');
-      document.querySelector('[data-open-map]').classList.remove('-active');
+    selectStates &&
+      selectStates.addEventListener('change', (e) => {
+        e.preventDefault();
 
-      if (!listWrapper.classList.contains('open')) {
-        listWrapper.classList.add('open');
-      }
-      if (mapWrapper.classList.contains('open')) {
-        mapWrapper.classList.remove('open');
-      }
-    });
+        const state = e.target.value;
 
-    document.querySelector('[data-open-map]').addEventListener('click', (e) => {
-      e.preventDefault();
+        if (state == 'all') {
+          _this.renderPlacesByState('all');
+        } else {
+          _this.renderPlacesByState({ state: state });
+        }
+      });
+  },
+  // Lida com o uso de geolocalização para encontrar lojas próximas
+  handleGeoLocalization: function () {
+    let _this = this;
+    const geoLocalizationButton = document.querySelector('[data-geolocation]');
 
-      document.querySelector('[data-open-map]').classList.add('-active');
-      document.querySelector('[data-open-list]').classList.remove('-active');
+    geoLocalizationButton &&
+      geoLocalizationButton.addEventListener('click', (e) => {
+        e.preventDefault();
 
-      if (!mapWrapper.classList.contains('open')) {
-        mapWrapper.classList.add('open');
-      }
-      if (listWrapper.classList.contains('open')) {
-        listWrapper.classList.remove('open');
-      }
-    });
+        const getLocation = () => {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(getPosition);
+          } else {
+            let currentButtonText = geoLocalizationButton.innerHTML;
+
+            geoLocalizationButton.innerHTML = 'Geolocalização não suportada';
+            geoLocalizationButton.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+              geoLocalizationButton.innerHTML = currentButtonText;
+              geoLocalizationButton.style.pointerEvents = 'all';
+            }, 3000);
+          }
+        };
+
+        const getPosition = (position) => {
+          _this.findPlaceLocation(position);
+        };
+
+        getLocation();
+      });
+  },
+  // Chama todas as funções necessárias para o primeiro carregamento do mapa. Chamado apenas no init
+  loadMap: function (timerToLoad) {
+    var _this = this;
+    const mapCanvas = document.querySelector('#map-canvas');
+    const storeList = document.querySelector('[data-results-places-list]');
+
+    //Limpa todos os eventos e timers de carregamento do mapa
+    if (timerToLoad) {
+      clearTimeout(timerToLoad);
+    }
+    window.removeEventListener('mousemove', this.mouseMoveHandler);
+    window.removeEventListener('scroll', this.scrollHandler);
+
+    _this.sortPlacesByState();
+    _this.initMap();
+    _this.listAllStates();
+    _this.renderPlacesByState('all');
+    _this.handleShowInMapButton();
+    _this.handleMapTabs();
+    _this.handleSelectStates();
+    _this.handleGeoLocalization();
+
+    mapCanvas && mapCanvas.classList.remove('-loading');
+    storeList && storeList.classList.remove('-loading');
+  },
+  init: function (_places) {
+    let _this = this;
+
+    _this.origPlaces = JSON.parse(JSON.stringify(_places));
+    _this.origPlacesSortedByState = JSON.parse(JSON.stringify(_this.origPlaces));
+    _this.quantityPlaces = _this.origPlaces;
+
+    //Mapa é carregado ao mover o mouse, no scroll ou depois de 4s
+    let timerToLoad = setTimeout(() => {
+      _this.loadMap(timerToLoad);
+    }, 4000);
+
+    // Função para o evento de mousemove
+    this.mouseMoveHandler = function () {
+      _this.loadMap(timerToLoad);
+    };
+
+    // Função para o evento de scroll
+    this.scrollHandler = function () {
+      _this.loadMap(timerToLoad);
+    };
+
+    window.addEventListener('mousemove', this.mouseMoveHandler, { once: true });
+    window.addEventListener('scroll', this.scrollHandler, { once: true });
   },
 };
 
@@ -717,17 +788,17 @@ const loadShops = (places) => {
 
 document.addEventListener('DOMContentLoaded', () => {
   fetch('/locais')
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error('Fetch response was not ok');
       }
       return response.json();
     })
-    .then(data => {
-      console.log('data', data)
+    .then((data) => {
+      console.log('data', data);
       loadShops(data);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('There was a problem with the fetch operation:', error);
     });
 });

@@ -79,10 +79,17 @@
   <div class="prod-option {{ hidden_class }} {{ class_dropdown }} option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
 
     <p class="topic-title">
-      {{ attributes_name }}
+      {{ attributes_name }}:
+      <span class="value" data-attr-name="{{ attributes_index }}"></span>
       {% if tag_medidas %}
         <button aria-label="Abrir guia de medidas" class="btn-medidas" data-action="toggle-popup" data-popup="guia-de-medidas" type="button">
-          <span>Guia de tamanhos</span>
+          {% if tag_medidas.title and tag_medidas.title != tag_medidas.name %}
+            <svg><use xlink:href="#icon-tape"></use></svg>
+            <span>{{ tag_medidas.title }}</span>
+          {% else %}
+            <svg><use xlink:href="#icon-tape"></use></svg>
+            <span>Guia de medidas</span>
+          {% endif %}
         </button>
       {% endif %}
     </p>
@@ -92,6 +99,9 @@
       {% if dropdown %}
         <div class="list">
       {% endif %}
+
+      {% comment %} Produtos realcionados pela tag modelo {% endcomment %}
+      {% render 'partials/content/product/variants/related_models', product: product, attributes_name: attributes_name %}
 
       {% for attribute in attributes %}
         {% if attribute != blank %}

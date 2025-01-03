@@ -1,6 +1,6 @@
 
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/09-termos.png)
+  - ![Print](../images/prints/08-termos.png)
 
 # TERMOS
 

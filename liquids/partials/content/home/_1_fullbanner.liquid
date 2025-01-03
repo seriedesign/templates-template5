@@ -20,12 +20,19 @@
           {% endif %}
 
           <div class="swiper-slide">
-            {% if banner.url contains "youtube" or banner.url contains "vimeo" %}
+            {% if banner.url contains "youtube" or banner.url contains "youtu.be" or banner.url contains "vimeo" %}
 
               {% comment %} BANNER COM VIDEO {% endcomment %}
-              {% if banner.url contains "youtube" %}
-                {% assign video_address = banner.url | split: "?v=" | last %}
+              {% if banner.url contains "youtube" or banner.url contains "youtu.be" %}
+                {% assign video_temp_url = banner.url %}
+                {% if banner.url contains "youtu.be" %}
+                  {% assign video_temp_url = banner.url | replace: 'youtu.be/', 'www.youtube.com/watch?v=' | split: '?si=' | first %}
+                {% elsif banner.url contains "shorts" %}
+                  {% assign video_temp_url = banner.url | replace: 'shorts/', 'watch?v=' %}
+                {% endif %}
+                {% assign video_address = video_temp_url | split: "?v=" | last %}
                 {% assign video_code = video_address | split: '&' | first | strip %}
+
                 {% assign video_url = video_code | prepend: "https://www.youtube.com/embed/" | append: "?autoplay=1&rel=0&mute=1&muted=1" %}
               {% elsif banner.url contains "vimeo" %}
                 {% assign video_code = banner.url | split: "/" | last | strip %}

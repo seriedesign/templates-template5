@@ -1,3 +1,9 @@
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
 {% head %}
   {% opengraphfor page %}
   <link href="pages/page_above.css" inline rel="stylesheet" type="text/css">
@@ -18,5 +24,5 @@
 {% elsif page.slug == "termos" %}
   {% render "partials/pages/termos", page: page, current_shop: current_shop, mobile: mobile %}
 {% else %}
-  {% render "partials/pages/custom", page: page, current_shop: current_shop, mobile: mobile %}
+    {% render "partials/pages/custom", page: page, current_shop: current_shop, mobile: mobile %}
 {% endif %}

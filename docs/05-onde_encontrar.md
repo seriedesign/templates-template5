@@ -50,7 +50,7 @@
 | ------------------- | ------------------- | ------------------------------------------------------------------- |
 | **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x364 pixels, Mobile: 1000x483 pixels |
 | **Título**          | :black_circle:      | Alt da imagem                                                       |
-| **Subtítulo**       | :large_blue_circle: | Texto do botão \| Posição do texto. Opções abaixo                   |
+| **Subtítulo**       | :large_blue_circle: | `Texto do botão \| Posição do texto`. Opções abaixo                   |
 | **Descrição**       | :large_blue_circle: | Texto do banner em markdown. Exemplo abaixo                         |
 | **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba              |
 | **URL**             | :large_blue_circle: | Link de direcionamento                                              |
@@ -72,7 +72,7 @@ right: alinhado à direita
 
 **_Importante_**
 
-Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir "\| posição desejada". Ex.: "\| left"
+Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir `\| posição desejada`. Ex.: `\| left`
 
 **_Exemplo Descrição do Banner:_**
 
