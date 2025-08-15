@@ -63,8 +63,9 @@
     justify-content: center;
     align-items: center;
     gap: 1rem;
+    order: -1;
 
-    @include media("xs") { order: -1 }
+    @include media("sm") { order: initial; }
 
     a { display: flex }
 
@@ -379,13 +380,12 @@
 #footer .stamps {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
-
-  @include media('xs') {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
+  justify-content: space-between;
+  gap: 1rem;
+  
+  @include media('sm') {
+    justify-content: center;
+    gap: 2rem;
   }
 
   .image { width: 12rem }

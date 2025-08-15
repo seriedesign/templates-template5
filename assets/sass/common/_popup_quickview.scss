@@ -163,8 +163,14 @@
     margin-top: 0;
   }
 
-  > .content .price-wrapper .cmp-price-container > p {
-    align-items: flex-start;
+  > .content .price-wrapper .price {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  > .content .price-wrapper .price del {
+    margin-right: 0;
+    margin-left: .6rem;
   }
 
   > .content .quantity {

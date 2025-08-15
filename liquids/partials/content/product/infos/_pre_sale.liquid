@@ -1,0 +1,17 @@
+{% assign presale_text = 'Preço de pré-venda' %}
+{% assign presale_description = 'Data prevista para lançamento' %}
+
+{% if tag_pre_venda %}
+  {% if tag_pre_venda.description != blank %}
+    {% assign presale_text = tag_pre_venda.description %}
+  {% endif %}
+
+  {% if tag_pre_venda.title != blank %}
+    {% assign presale_description = tag_pre_venda.title %}
+  {% endif %}
+{% endif %}
+
+<div class="pre-sale -hidden" data-pre-sale="{{ product.id }}" data-pre-sale-text="{{ presale_text }}">
+  <span class="desc">{{ presale_description }}:</span> 
+  <span class="date"></span>
+</div>

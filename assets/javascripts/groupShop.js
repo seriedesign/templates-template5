@@ -139,6 +139,8 @@ const GroupShop = {
         } else {
           warning.innerText = '';
         }
+      } else if (unavailableProducts === selectedProducts.length) {
+        document.querySelector('.group-shop .purchase').classList.add('-hidden');
       }
     }
   },

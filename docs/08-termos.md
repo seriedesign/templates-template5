@@ -18,7 +18,6 @@
 | ---------------------------- | --------------------------------------------------------------------- |
 | **Onde cadastrar**           | Páginas                                                               |
 | **Onde será exibido**        | Página de termos da loja                                        |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/paginas/editar?id=termos) |
 | **Página para visualização** | [Página](https://template5.vnda.dev/p/termos)                      |
 
 &nbsp;
@@ -42,7 +41,6 @@
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Seção de abas laterais                                        |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
 
 &nbsp;
 

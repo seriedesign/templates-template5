@@ -61,4 +61,11 @@
       />
     {% endif %}
   </figure>
+  {% unless mobile %}   
+    <div class="zoom-icon" data-zoom-image>
+      <svg class="icon">
+        <use xlink:href="#icon-zoom"/>
+      </svg>
+    </div>
+  {% endunless %}
 </div>

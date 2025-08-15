@@ -195,3 +195,31 @@
   display: flex;
   @include media('md') { display: none }
 }
+
+// Retirar ou comentar caso não seja utilizado
+#header .mic-button {
+  padding: 1rem;
+  margin: .6rem;
+  color: var(--primary-color);
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+  outline: none;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+
+  &.-visible{
+    opacity: 1;
+    visibility: visible;
+  }
+
+  svg{
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}

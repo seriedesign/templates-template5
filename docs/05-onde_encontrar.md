@@ -18,7 +18,6 @@
 | ---------------------------- | --------------------------------------------------------------------- |
 | **Onde cadastrar**           | Páginas                                                               |
 | **Onde será exibido**        | Página de onde-encontrar da loja                                        |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/paginas/editar?id=onde-encontrar) |
 | **Página para visualização** | [Página](https://template5.vnda.dev/p/onde-encontrar)                      |
 
 &nbsp;
@@ -42,7 +41,6 @@
 | --------------------- | ------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                          |
 | **Onde será exibido** | Topo do layout padrão das páginas institucionais |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)         |
 
 **_Orientações sobre os campos:_**
 

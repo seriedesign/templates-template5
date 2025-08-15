@@ -42,4 +42,23 @@
       width: 100%;
     }
   }
+
+  .close {
+    color: var(--color);
+    position: absolute;
+    font-size: 1.6rem;
+    right: 5%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 2rem;
+    background-color: var(--background);
+    box-shadow: -4px 0 20px 12px var(--background);
+  }
+
+  .close > .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
 }

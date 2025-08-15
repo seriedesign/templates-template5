@@ -7,10 +7,6 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
-{% if product.discount_rule != null and product.discount_rule.type == 'percentage' %}
-  {% assign discount_amount = product.discount_rule.amount %}
-{% endif %}
-
 {% assign show_qtd_selector = false %}
 {% if mobile %}
   {% assign show_qtd_selector = true %}
@@ -30,6 +26,7 @@
 {% endunless %}
 
 {% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
+{% assign tag_pre_venda = product.tags | where: 'type', 'pre-venda' | first %}
 
 {% comment %} Definição do modelo de compra rápida {% endcomment %}
 {% comment %} Valores: hover/popup {% endcomment %}
@@ -101,18 +98,10 @@
       </a>
     </h3>
 
-    {% capture price_settings %}
-      {
-        "productId": {{ product.id }},
-        "showInstallmentsWithoutInterest": true,
-        "showInstallmentsWithInterest": false, 
-        "mode": "short",
-        "htmlTag": "p"
-      }
-    {% endcapture %}
+    {% render 'partials/components/pre_sale_block', product: product, tag_pre_venda: tag_pre_venda %}
 
     <div class="price-wrapper">
-      <div class="product-price price {% if discount_amount %} -discount {% endif %}" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}' data-price="{{ product.price }}" data-discount-percent="{{ discount_amount | default: 0 }}"></div>
+      <div class="product-price" data-update-price="{{ product.id }}"></div>
     </div>
   </div>
 

@@ -31,8 +31,12 @@
           </svg>
         </button>
         <div class="field">
-          <input autocomplete="off" name="q" placeholder="Buscar" required type="search"/>
+          <input autocomplete="off" name="q" placeholder="Buscar" required type="search" class="header-search-input"/>
         </div>
+
+        <button id="micButton" class="mic-button" type="button" aria-label="Usar pesquisa por voz">
+          <svg class="icon"><use xlink:href="#icon-mic"/></svg>
+        </button>
       </form>
     </li>
 
@@ -51,7 +55,7 @@
           <ul>
             {% for submenu in menu.children %}
               <li>
-                <a aria-label="Submenu {{ menu.title }}" href="{{ submenu.url }}" {% if submenu.external %} target="_blank" {% endif %} {% if menu.tooltip %} style="color: {{ submenu.tooltip }}; font-weight: 700" {% endif %} alt="{{ submenu.title }}">
+                <a aria-label="Submenu {{ submenu.title }}" href="{{ submenu.url }}" {% if submenu.external %} target="_blank" {% endif %} {% if submenu.tooltip %} style="color: {{ submenu.tooltip }}; font-weight: 700" {% endif %} alt="{{ submenu.title }}">
                   {{ submenu.title }}
                 </a>
 

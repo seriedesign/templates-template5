@@ -1,9 +1,10 @@
-{% assign free_shipping_value = 00001 %}
+{% assign cashback_value = 00001 %}
+{% assign position = 'barra-cashback' %}
   
-{% load_banners position: 'frete-gratis' %}
+{% load_banners position: position %}
 {% for banner in loaded_banners %}
-  {% if banner.title != blank %}
-    {% assign free_shipping_value = banner.subtitle | plus: 0 %}
+  {% if banner.subtitle != blank and banner.subtitle != banner.title %}
+    {% assign cashback_value = banner.subtitle | plus: 0 %}
   {% endif %}
 {% endfor %}
 
@@ -17,7 +18,7 @@
 
 <div id="component-cart-drawer-root"></div>
 
-{% assign component_version = '25' %}
+{% assign component_version = '30' %}
 {% if current_shop.settings contains 'component_version_cart_drawer' %}
   {% assign settings_version = current_shop.settings.component_version_cart_drawer %}
   {% if settings_version != blank %}
@@ -29,7 +30,7 @@
   window.cartDrawerSettings = {
     script: "{{ 'cart-drawer.v[version].js' | replace: '[version]', component_version | component_path }}",
     styles: "{{ 'cart-drawer.v[version].css' | replace: '[version]', component_version | component_path }}",
-    freeShippingValue: {{ free_shipping_value }},
+    cashbackValue: {{ cashback_value }},
     titleSuggested: '{{ suggested_name }}',
     instance: false
   }

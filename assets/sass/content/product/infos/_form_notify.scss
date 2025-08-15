@@ -1,9 +1,10 @@
 .form-notify {
   width: 100%;
 
-  > .notify-when-arrives:not(.-active) {
-    overflow: hidden;
+  &:not(.-active) {
     height: 0;
+    display: none;
+    overflow: hidden;
   }
 
   > .notify-when-arrives .topic-title {

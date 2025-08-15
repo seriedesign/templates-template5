@@ -1,0 +1,16 @@
+{% assign name = '' %}
+{% for variant in product.variants %}
+  {% if variant.attribute1 and variant.attribute1 == attribute %}
+    {% assign name = variant.name %}
+  {% elsif variant.attribute2 and variant.attribute2 == attribute %}
+    {% assign name = variant.name %}
+  {% elsif variant.attribute3 and variant.attribute3 == attribute %}
+    {% assign name = variant.name %}
+  {% endif %}
+{% endfor %}
+
+{% if name contains '|' %}
+  {% render 'partials/components/check_color', color: name, product: product %}
+{% else %}
+  <span class="text">{{ name }}</span>
+{% endif %}

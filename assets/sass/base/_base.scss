@@ -251,6 +251,32 @@ form[data-webform] {
     }
   }
 
+  .action.-sending {
+    color: transparent;
+  }
+  
+
+  .action.-sending:after {
+    animation: spin 2s linear infinite;
+    content: "";
+    border: 0.3rem solid var(--gray-2) !important;
+    border-top: 0.3rem solid var(--gray-3) !important;
+    border-radius: 50% !important;
+    display: block;
+    position: absolute;
+    height: 2rem;
+    width: 2rem;
+
+    @keyframes spin {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+  }
+
   [data-msg-retorno] {
     width: 100%;
 

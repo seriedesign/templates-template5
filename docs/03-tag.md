@@ -17,7 +17,6 @@
 | ---------------------------- | ----------------------------------------- |
 | **Onde cadastrar**           | Tags                                      |
 | **Onde será exibido**        | Página de listagem do produto             |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/)  |
 | **Página para visualização** | [Página](https://template5.vnda.dev/) |
 
 &nbsp;
@@ -75,7 +74,6 @@ O cadastro da imagem por banner é opcional!
 | --------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                          |
 | **Onde será exibido** | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1) |
 
 &nbsp;
 
@@ -112,7 +110,6 @@ O cadastro da imagem por banner é opcional!
 | --------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                          |
 | **Onde será exibido** | Slider de categorias, abaixo do fullbanner                       |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1) |
 
 &nbsp;
 
@@ -190,7 +187,6 @@ Menor e maior preço dos produtos da tag.
 | ------------------------------- | ------------------------------------------------------- |
 | **Onde cadastrar**              | Tags                                                    |
 | **Onde será exibido**           | Como uma **_flag_** no produto da listagem e na interna |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/)                |
 
 &nbsp;
 
@@ -229,5 +225,3 @@ posição: topo direita
 - base direita
 - base centro
 - base esquerda
-
-***

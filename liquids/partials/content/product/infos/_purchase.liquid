@@ -20,16 +20,22 @@
 
 {% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
 
+{% assign subscription = '' %}
+{% assign subscription_tag = product.tags | where: 'name', 'assinatura' %}
+{% if subscription_tag != blank %}
+  {% assign subscription = 'data-product-subscription' %}
+{% endif %}
+
 {% comment %} ========== {% endcomment %}
 
-<form action="{{ cart_item_url }}" class="add-to-cart" enctype="multipart/form-add" data-product-purchase data-product-id="{{ product.id }}" data-processed="false" data-form-product>
+<form action="{{ cart_item_url }}" class="add-to-cart" enctype="multipart/form-add" data-product-purchase {{ subscription }} data-product-id="{{ product.id }}" data-processed="false" data-form-product>
 
   {% if show_short_desc and product.description != blank %}
     <div class="description">{{ product.description | split: '<hr/>' | first }}</div>
   {% endif %}
 
   <div class="attributes" data-product-attributes>
-    {% render 'partials/content/product/variants/variants', product: product, random: random, dropdown: dropdown, tag_medidas: tag_medidas %}
+    {% render 'partials/content/product/variants/variants', subscription: subscription, product: product, random: random, dropdown: dropdown, tag_medidas: tag_medidas %}
     {% if customs_tag %}
       {% render 'partials/content/product/customizations/customizations', product: product %}
     {% endif %}
@@ -51,9 +57,16 @@
     {% endif %}
 
     {% if show_button %}
-      <button aria-label="Adicionar no carrinho" type="submit" class="add-to-cart-button button-default {{ extra_class }}" data-text-available='{{ text_string }}' data-text-unavailable="<span>Indisponível</span>" data-text-added='<span>Adicionado</span><svg class="icon"><use xlink:href="#icon-check"/></svg>' data-action="add-cart" data-event="addToCart" data-event-json='{% gtm item: product %}'>
-        {{ text_string }}
-      </button>
+      {% if product.active %}
+        <button aria-label="Adicionar no carrinho" type="submit" class="add-to-cart-button button-default {{ extra_class }}" data-text-available='{{ text_string }}' data-text-pre-sale="<span>Comprar agora na pré-venda</span>" data-text-unavailable="<span>Indisponível</span>" data-text-added='<span>Adicionado</span><svg class="icon"><use xlink:href="#icon-check"/></svg>' data-action="add-cart" data-event="addToCart" data-event-json='{% gtm item: product %}' {% if product.active == false %} disabled {% endif %}>
+          {{ text_string }}
+        </button>
+      {% else %}
+        <button class="add-to-cart-button button-default {{ extra_class }}" disabled>
+          Indisponível para compra no momento
+        </button>
+      {% endif %}
+
     {% endif %}
   </div>
 

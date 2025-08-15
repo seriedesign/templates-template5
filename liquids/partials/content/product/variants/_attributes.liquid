@@ -30,36 +30,45 @@
   {% assign value = prop %}
   {% assign sort = 0 %}
 
-  {% case value %}
-    {% when 'PP' %}
-      {% assign sort = 1 %}
-    {% when 'P' %}
-      {% assign sort = 2 %}
-    {% when 'M' %}
-      {% assign sort = 3 %}
-    {% when 'G' %}
-      {% assign sort = 4 %}
-    {% when 'GG' %}
-      {% assign sort = 5 %}
-    {% when 'XG' %}
-      {% assign sort = 6 %}
-    {% when 'XGG' %}
-      {% assign sort = 7 %}
-    {% when '1XG' %}
-      {% assign sort = 8 %}
-    {% when '2XG' %}
-      {% assign sort = 9 %}
-    {% when '3XG' %}
-      {% assign sort = 10 %}
-    {% when '4XG' %}
-      {% assign sort = 11 %}
-    {% when '5XG' %}
-      {% assign sort = 12 %}
-    {% when 'U' %}
-      {% assign sort = 13 %}
-    {% when 'UNICO' %}
-      {% assign sort = 14 %}
-  {% endcase %}
+  {% comment %} Verifica se o atributo é número {% endcomment %}
+  {% assign check_number = prop | times: 1 %}
+
+  {% comment %} Caso seja número será ordenado em ordem crescente {% endcomment %}
+  {% if check_number > 0 %}
+    {% assign sort = check_number %}
+  {% else %}
+    {% case value %}
+      {% when 'PP' %}
+        {% assign sort = 1 %}
+      {% when 'P' %}
+        {% assign sort = 2 %}
+      {% when 'M' %}
+        {% assign sort = 3 %}
+      {% when 'G' %}
+        {% assign sort = 4 %}
+      {% when 'GG' %}
+        {% assign sort = 5 %}
+      {% when 'XG' %}
+        {% assign sort = 6 %}
+      {% when 'XGG' %}
+        {% assign sort = 7 %}
+      {% when '1XG' %}
+        {% assign sort = 8 %}
+      {% when '2XG' %}
+        {% assign sort = 9 %}
+      {% when '3XG' %}
+        {% assign sort = 10 %}
+      {% when '4XG' %}
+        {% assign sort = 11 %}
+      {% when '5XG' %}
+        {% assign sort = 12 %}
+      {% when 'U' %}
+        {% assign sort = 13 %}
+      {% when 'UNICO' %}
+        {% assign sort = 14 %}
+    {% endcase %}
+  {% endif %}
+
 
   {% capture json_props %}
     {{ json_props }},
@@ -94,7 +103,7 @@
       {% endif %}
     </p>
 
-    <div class="inner" data-produto="{{ attributes_name }}-attribute">
+    <div class="inner {% if product.active == false %} -inactive {% endif %}" data-produto="{{ attributes_name }}-attribute">
 
       {% if dropdown %}
         <div class="list">
@@ -107,11 +116,15 @@
         {% if attribute != blank %}
           <input type="radio" name="attribute-{{ attributes_name }}" value="{{ attribute }}" id="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="input"/>
 
-          <label for="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" class="label" data-text="{{ attribute }}" data-attribute-value="{{ attribute }}" data-attribute-index="{{ attributes_index }}">
-            {% if attribute contains '|' %}
-              {% render 'partials/components/check_color', color: attribute, product: product %}
+          <label class="label" {% if product.active %} for="{{ product.id }}-{{ attributes_name }}-attribute-{{ forloop.index }}-{{ random }}" {% endif %} data-text="{{ attribute }}" data-attribute-value="{{ attribute }}" data-attribute-index="{{ attributes_index }}">
+            {% if subscription and subscription != '' %}
+              {% render 'partials/content/product/variants/subscription', attribute: attribute, product: product %}
             {% else %}
-              <span class="text">{{ attribute }}</span>
+              {% if attribute contains '|' %}
+                {% render 'partials/components/check_color', color: attribute, product: product %}
+              {% else %}
+                <span class="text">{{ attribute }}</span>
+              {% endif %}
             {% endif %}
           </label>
         {% endif %}

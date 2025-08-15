@@ -3,7 +3,6 @@ import { serializeArray, urlencodeFormData } from '../components/utilities';
 const Webforms = {
   submitWebForm: async function (form, email) {
     const formData = serializeArray(form);
-    const textBtnDefault = form.querySelector('.action').innerHTML;
 
     if (typeof email == 'undefined' || email == '') {
       email = form.querySelector('[name="email"]').value;
@@ -15,7 +14,7 @@ const Webforms = {
 
       form.classList.add('sending');
       form.classList.remove('error');
-      form.querySelector('.action').innerHTML = 'Enviando';
+      form.querySelector('.action').classList.add('-sending');
 
       try {
         const response = await fetch('/webform', {
@@ -30,13 +29,12 @@ const Webforms = {
           console.info('Formulário enviado com sucesso');
           form.classList.add('sent');
           form.querySelector('.msg-success').classList.add('-visible');
-          form.querySelector('.action').innerHTML = 'Enviado';
           form.reset();
+          form.querySelector('.action').classList.remove('-sending');
 
           setTimeout(function () {
             form.classList.remove('sent');
             form.querySelector('.msg-success').classList.remove('-visible');
-            form.querySelector('.action').innerHTML = textBtnDefault;
           }, 3500);
         } else {
 
@@ -47,12 +45,12 @@ const Webforms = {
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('-visible');
-          form.querySelector('.action').innerHTML = 'Falha ao enviar';
+          form.querySelector('.action').classList.remove('-sending');
+
 
           setTimeout(function () {
             form.classList.remove('error');
             form.querySelector('.msg-error').classList.remove('-visible');
-            form.querySelector('.action').innerHTML = textBtnDefault;
           }, 3500);
 
         }
@@ -63,12 +61,11 @@ const Webforms = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Falha ao enviar';
+        form.querySelector('.action').classList.remove('-sending');
 
         setTimeout(function () {
           form.classList.remove('error');
           form.querySelector('.msg-error').classList.remove('-visible');
-          form.querySelector('.action').innerHTML = textBtnDefault;
         }, 3500);
       }
 
@@ -77,7 +74,6 @@ const Webforms = {
   },
   submitNotify: async function (form) {
     const formData = new FormData(form);
-    const btnTextDefault = form.querySelector('.action').innerHTML;
 
     // Manipula o campo de telefone
     const inputPhone = form.querySelector('#phone-notify-when-arrives');
@@ -95,7 +91,7 @@ const Webforms = {
 
       form.classList.remove('error');
       form.classList.add('sending');
-      form.querySelector('.action').innerHTML = 'Enviando';
+      form.querySelector('.action').classList.add('-sending');
 
       try {
 
@@ -109,6 +105,7 @@ const Webforms = {
 
         if (response.ok) {
           form.classList.remove('sending');
+          form.querySelector('.action').classList.remove('-sending');
           
           // Envia um webform de aviso de cadastro
           console.log('Lista de espera enviada com sucesso');
@@ -121,12 +118,11 @@ const Webforms = {
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('-visible');
-          form.querySelector('.action').innerHTML = 'Falha ao enviar';
+          form.querySelector('.action').classList.remove('-sending');
 
           setTimeout(() => {
             form.classList.remove('error');
             form.querySelector('.msg-error').classList.remove('-visible');
-            form.querySelector('.action').innerHTML = btnTextDefault;
           }, 3500);
         }
 
@@ -136,12 +132,11 @@ const Webforms = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Falha ao enviar';
+        form.querySelector('.action').classList.remove('-sending');
 
         setTimeout(() => {
           form.classList.remove('error');
           form.querySelector('.msg-error').classList.remove('-visible');
-          form.querySelector('.action').innerHTML = btnTextDefault;
         }, 3500);
       }
 
