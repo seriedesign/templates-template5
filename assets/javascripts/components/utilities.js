@@ -1,4 +1,78 @@
 // ===============================================================
+// BUSCA COMPRA RÁPIDA DE UM PRODUTO
+// ===============================================================
+export async function getQuickviewForm(id, type) {
+
+  if (!id) {
+    console.error('getQuickviewForm: ID de produto não encontrado:', id)
+    return false
+  }
+
+  try {
+    const baseUrl = window.location.origin;
+    const url = new URL(`/produto/quickview/${id}`, baseUrl);
+
+    if (type === 'popup') url.searchParams.set('popup_quickview', true);
+    if (type === 'group-shop') url.searchParams.set('group_shop', true);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      console.error('QuickviewHover.fetch: erro ao buscar o elemento de compra rápida')
+      console.error(response)
+      return false
+    }
+
+    const data = await response.text();
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data, 'text/html');
+
+    // Retorna o formulário de compra
+    const element = doc.querySelector('body').firstElementChild;
+    return element;
+
+  } catch (error) {
+    console.error('QuickviewHover.fetch: erro ao executar chamada para o formulário de compra.')
+    console.error(error)
+    return false
+  }
+}
+
+// ===============================================================
+// BUSCA DADOS DE COMPRA UM PRODUTO
+// ===============================================================
+export async function getProductData(id) {
+
+  if (window.productVariants[id]) {
+    return {success: true, data: window.productVariants[id] }
+  }
+
+  try {
+    const response = await fetch(`/produto/preco/${id}`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+
+    if (!response.ok) {
+      console.error(`Erro ao buscar dados do produto de ID ${id}:\n${response.statusText}`)
+      return { success: false, data: null }
+    }
+
+    const data = await response.json()
+
+    window.productVariants[id] = data
+    return { success: true, data }
+
+  } catch (error) {
+    console.error(`Erro na execução da busca dos dados do produto de ID ${id}:\n`, error)
+    return { success: false, data: null }
+  }
+}
+
+// ===============================================================
 // ADIÇÃO MANUAL DE ASSET
 // ===============================================================
 // Usado para incluir assets no código de forma manual, conforme a necessidade
@@ -61,7 +135,7 @@ export function serializeArray(form) {
     data[name] = value
   }
 
-  const formBody = [];
+  let formBody = [];
 
   for (const key in data) {
     const encodeKey = encodeURIComponent(key)
@@ -120,54 +194,6 @@ export function slideDown(contentWrapper, content, duration = 500) {
 
   contentWrapper.style.height = `${innerHeight}px`;
   contentWrapper.style.transition = `height ${duration} ease`;
-}
-
-// ===============================================================
-// UPDATE DISCOUNT IN PRODUCT BLOCK
-// ===============================================================
-export function updatePriceBlock() {
-  const priceEls = document.querySelectorAll('[data-init-price]');
-
-  if (priceEls == null) return;
-
-  priceEls.forEach((priceEl) => {
-    const discount = priceEl.dataset.discountPercent;
-
-    priceEl.dispatchEvent(new Event('change'));
-
-    // discount
-    if (discount != '0') {
-      priceEl.style.setProperty('--discount', `'-${discount}%'`);
-    }
-  });
-}
-
-// ===============================================================
-// PREÇO POR FETCH
-// ===============================================================
-export function getPriceProd() {
-  const selectors = document.querySelectorAll('[data-update-price]');
-  const attr = 'data-update-price';
-
-  if (selectors.length > 0) {
-    selectors.forEach((selector) => {
-      const prodId = selector.getAttribute(attr)
-      const url = `/produto/preco/${prodId}`;
-
-      if (prodId !== '' && prodId !== null) {
-        fetch(url, {
-          method: 'GET',
-        })
-          .then((response) => response.text())
-          .then((resp) => {
-            selector.innerHTML = resp;
-          })
-          .catch((error) => {
-            console.error(error);
-          });
-      }
-    });
-  }
 }
 
 // ===============================================================
@@ -411,3 +437,49 @@ export function formMasks() {
       });
     })
 }
+
+
+// ===============================================================
+// FORMAT DATE
+// ===============================================================
+
+export const formatDate = function (date) {
+  if (!(date instanceof Date) || isNaN(date)) {
+    console.warn('formatDate: valor inválido recebido', date);
+    return '';
+  }
+
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
+};
+
+// ===============================================================
+// PRESALE DATA
+// ===============================================================
+
+export const preSale = async function(id) {
+  if (id !== '' && id !== null && id != undefined) {
+    const url = `/produto/preco/${id}`;
+
+    try {
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      const resp = await res.json();
+
+      return resp.presale_end_at ? resp : null;
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
+  }
+
+  return null;
+};

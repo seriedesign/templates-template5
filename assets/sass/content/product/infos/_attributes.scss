@@ -137,8 +137,10 @@
   }
 
   // Atributo indisponível (texto e cor)
+  > .inner.-inactive .label,
   > .inner .label.-unavailable {
     opacity: 0.5;
+    cursor: not-allowed;
 
     .text {
       color: var(--gray-3);

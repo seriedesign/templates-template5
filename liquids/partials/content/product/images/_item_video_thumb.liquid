@@ -1,11 +1,18 @@
+{% assign video_variants_ids = video.variant_ids %}
 {% assign sku_status = '' %}
-{% assign data_skus = '' %}
+{% assign video_skus = '' %}
 
-{% if image.skus == blank %}
+{% for variant in product.variants %}
+  {% if video_variants_ids contains variant.id %}
+    {% assign video_skus = video_skus | append: variant.sku | append: ',' %}
+  {% endif %}
+{% endfor %}
+
+{% if video_skus == blank %}
   {% assign sku_status = 'data-without-sku' %}
 {% else %}
   {% assign sku_status = 'data-with-sku' %}
-  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+  {% assign data_skus = video_skus | join: ',' | prepend: 'data-skus="' | append: ',"' %}
 {% endif %}
 
 <div class="image-thumb swiper-slide" {{ sku_status }} {{ data_skus }} data-image-thumb data-image-index="product-{{ forloop.index0 }}-video">

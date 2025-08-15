@@ -25,7 +25,6 @@ Criar formulário no [Admin](https://template5.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                                |
 | **Onde será exibido** | Popup com newsletter que aparece uma vez a cada 7 dias |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)               |
 
 &nbsp;
 
@@ -64,30 +63,29 @@ Enviado com sucesso!
 
 &nbsp;
 
-## CARRINHO - FRETE GRÁTIS
+## CARRINHO - BARRA DE CASHBACK
 
 **_Informações:_**
 
-| Dúvida                | Instrução                                |
-| --------------------- | ---------------------------------------- |
-| **Onde cadastrar**    | Banners                                  |
-| **Onde será exibido** | Frete grátis                             |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
+| Dúvida                | Instrução                    |
+| --------------------- | ---------------------------- |
+| **Onde cadastrar**    | Banners                      |
+| **Onde será exibido** | Barra de casback no carrinho |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                            |
-| ------------- | ------------------- | ------------------------------------- |
-| **Imagem**    | :no_entry:          |                                       |
-| **Título**    | :black_circle:      | Não exibido no front                  |
-| **Subtítulo** | :large_blue_circle: | Preço para o frete grátis. Ex.: `500` |
-| **Descrição** | :no_entry:          |                                       |
-| **Externo?**  | :no_entry:          |                                       |
-| **URL**       | :no_entry:          |                                       |
-| **Posição**   | :black_circle:      | `frete-gratis`                        |
-| **Cor**       | :no_entry:          |                                       |
+| Campo                     | Funcional?          | Orientação                                      |
+| ------------------------- | ------------------- | ----------------------------------------------- |
+| **Imagem**                | :no_entry:          |                                                 |
+| **Título**                | :black_circle:      | Não exibido no front                            |
+| **Subtítulo**             | :large_blue_circle: | Preço para o pedido gerar cashback. Ex.: `500`  |
+| **Descrição**             | :no_entry:          |                                                 |
+| **Externo?**              | :no_entry:          |                                                 |
+| **URL**                   | :no_entry:          |                                                 |
+| **Posição**               | :black_circle:      | `barra-cashback`                                |
+| **Cor**                   | :no_entry:          |                                                 |
 
 &nbsp;
 
@@ -99,7 +97,6 @@ Enviado com sucesso!
 | ------------------------------- | ------------------------------------------------------------------------------- |
 | **Onde cadastrar**              | Tags                                                                            |
 | **Onde será exibido**           | Sugestões de produtos no carrinho                                               |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/tags/editar?id=sugestoes-carrinho) |
 
 &nbsp;
 
@@ -159,7 +156,6 @@ Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos co
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Logo principal no header                                      |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -187,7 +183,6 @@ Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos co
 | **Onde cadastrar**    | Menu                                                |
 | **Onde será exibido** | Menus principal do site                             |
 | **Níveis**            | 3 níveis                                            |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/navegacao) |
 
 &nbsp;
 
@@ -212,7 +207,6 @@ Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos co
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banners no submenu do header                                  |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/) |
 
 &nbsp;
 
@@ -241,7 +235,6 @@ Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos co
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Logo do rodapé.                                               |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
 
 &nbsp;
 
@@ -269,7 +262,6 @@ Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos co
 | **Onde cadastrar**    | Menu                                                |
 | **Onde será exibido** | Links de redes sociais do rodapé                    |
 | **Níveis**            | 1 nível                                             |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/navegacao) |
 
 &nbsp;
 
@@ -309,7 +301,6 @@ Para adicionar mais faixas, basta duplicar os banners e alterar os conteúdos co
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Coluna de atendimento do rodapé.                              |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
 
 &nbsp;
 
@@ -357,7 +348,6 @@ Para utilizar o aplicativo de envios de e-mail do usuário, inserir no campo `ur
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | texto breve exibido acima das informações de atendimento.                              |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
 
 &nbsp;
 
@@ -384,7 +374,6 @@ Para utilizar o aplicativo de envios de e-mail do usuário, inserir no campo `ur
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Selos no rodapé - próximo à seção contendo formas de pagamento |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
 
 &nbsp;
 
@@ -412,7 +401,6 @@ Para utilizar o aplicativo de envios de e-mail do usuário, inserir no campo `ur
 | **Onde cadastrar**    | Menu                                                |
 | **Onde será exibido** | Menu do rodapé                                      |
 | **Níveis**            | 2 níveis                                            |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/navegacao) |
 
 &nbsp;
 
@@ -437,7 +425,6 @@ Para utilizar o aplicativo de envios de e-mail do usuário, inserir no campo `ur
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Cnpj da loja no fim do rodapé                                 |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)                      |
 
 &nbsp;
 

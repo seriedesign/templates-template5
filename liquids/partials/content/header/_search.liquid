@@ -13,9 +13,12 @@
   {% endif %}
 
   <form class="search-form" action="{{ search_url }}">
+    <button id="micButton" class="mic-button" type="button" aria-label="Usar pesquisa por voz">
+      <svg class="icon"><use xlink:href="#icon-mic"/></svg>
+    </button>
 
     <label class="field">
-      <input type="search" name="q" id="header-search" placeholder="Buscar" class="input" value="{{ params_q }}" data-search-input required />
+      <input type="search" name="q" id="header-search" placeholder="Buscar" class="input header-search-input" value="{{ params_q }}" data-search-input required />
     </label>
 
     <button type="submit" class="search-action" aria-label="Buscar">

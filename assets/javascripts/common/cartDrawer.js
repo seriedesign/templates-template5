@@ -11,8 +11,7 @@ const CartDrawer = {
 
     if (!root || !settings) return;
 
-    // Define frete grátis
-    const freeShipping = settings.freeShippingValue > 1 ? settings.freeShippingValue : 0;
+    const cashbackValue = settings.cashbackValue > 1 ? settings.cashbackValue : 0;
 
     // Inicia o componente
     const componentCartDrawer = new Vnda.Component.CartDrawer({
@@ -22,9 +21,8 @@ const CartDrawer = {
       titleCart: 'Carrinho de compras',
       titleSuggested: window.cartDrawerSettings.titleSuggested,
       suggestedProductsTag: 'sugestoes-carrinho',
-      widthItemSuggested: 25,
       disableShippingCalculation: true,
-      freeShipping,
+      cashbackValue
     });
 
     // Renderiza o componente

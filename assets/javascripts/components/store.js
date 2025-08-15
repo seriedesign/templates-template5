@@ -1,9 +1,12 @@
+import globals from '../common/globals';
 import CartDrawer from '../common/cartDrawer';
 import { urlencodeFormData } from './utilities';
 
 const Store = {
   openCartDrawer: true,
   openCartDrawerMobile: true,
+  useSubscription: globals.useSubscription || false,
+  attrSubscription: globals.attrSubscription || 3,
 
   addProduct: function(form, parent, callback) {
     // Se tiver customizações, ajusta campos de texto que não foram preenchidos
@@ -19,12 +22,63 @@ const Store = {
       }
     })
 
-    if (customizations.length > 0 && quantity > 1) {
-      // Item com personalização e com quantidade alta
-      Store.addItemsCustom(form, parent, callback)
+    // Item com assinatura
+    if (Store.useSubscription && form.hasAttribute('data-product-subscription')) {
+      Store.addSubscription(form, parent)
     } else {
-      // Item com quantidade 1, com ou sem personalização
-      Store.addItem(form, parent, callback)
+      if (customizations.length > 0 && quantity > 1) {
+        // Item com personalização e com quantidade alta
+        Store.addItemsCustom(form, parent, callback)
+      } else {
+        // Item com quantidade 1, com ou sem personalização
+        Store.addItem(form, parent, callback)
+      }
+    }
+  },
+
+  addSubscription: async function (form, parent) {
+    const planInput = form.querySelector(`[data-attribute="${Store.attrSubscription}"] input:checked`);
+    if (!planInput) return;
+
+    const btnComprar = parent.querySelector('[data-action="add-cart"]');
+    const urlAdd = '/assinaturas/carrinho/itens';
+
+    let data = {};
+    data.subscription_item = {
+      quantity: form.querySelector('[name="quantity"]').value,
+      sku: form.querySelector('[name="sku"]').value,
+      extra: {
+        vindi_plan_id: planInput.value
+      }
+    };
+
+    const json_data = JSON.stringify(data);
+
+    if (!btnComprar.classList.contains('-adding')) {
+      btnComprar.classList.add('-adding');
+
+      try {
+        const response = await fetch(urlAdd, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json, text/javascript, */*; q=0.0',
+            'Content-Type': 'application/json',
+          },
+          body: json_data,
+        });
+      
+        if (response.ok) {
+          window.location.href = '/assinaturas/carrinho';
+        } else {
+          console.error('addSubscription - Erro na requisição de adição de assinatura.');
+          console.error(response);
+        }
+      } catch (error) {
+        console.log('addSubscription - error');
+        console.error(error);
+      }
+
+      btnComprar.classList.remove('-adding');
     }
   },
 
@@ -137,29 +191,47 @@ const Store = {
       btnComprar.classList.add('-adding');
 
       try {
-        const response = await fetch(urlAdd, {
-          method: 'POST',
-          headers: {
-            'Accept': 'application/json, text/javascript, */*; q=0.0',
-            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          },
-          body: formData,
-        });
+        while (true) {
+          const response = await fetch(urlAdd, {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json, text/javascript, */*; q=0.0',
+              'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            },
+            body: formData,
+          });
+  
+          if (response.status === 202) {
+            const retryAfter = response.headers.get('Retry-After');
+            const delay = retryAfter ? parseInt(retryAfter, 10) : 3000; // Default 3s se não houver Retry-After
+            console.info(`Tentando novamente em ${delay} ms...`);
+            await new Promise((resolve) => setTimeout(resolve, delay));
+          } else {
 
-        const html = await response.text();
+            if (!response.ok) {
+              const text = await response.text()
+              console.error('addItem - Erro na requisição de adição de produto.')
+              console.error(response)
+              console.error(text)
+              return
+            }
 
-        console.log('addItem - success');
-
-        if (typeof callback == 'function') {
-          callback('produto-adicionado', html, boxResponse, form);
-        } else {
-          _this.addItemResult('produto-adicionado', html, boxResponse, form);
+            const data = await response.json();
+            console.log('addItem - success', data);
+  
+            if (typeof callback === 'function') {
+              callback('produto-adicionado', data, boxResponse, form);
+            } else {
+              _this.addItemResult('produto-adicionado', data, boxResponse, form);
+            }
+            break;
+          }
         }
       } catch (error) {
         console.log('addItem - error');
         console.error(error);
-
-        if (typeof callback == 'function') {
+  
+        if (typeof callback === 'function') {
           callback('erro-adicionar', error, boxResponse, form);
         } else {
           _this.addItemResult('erro-adicionar', error, boxResponse, form);

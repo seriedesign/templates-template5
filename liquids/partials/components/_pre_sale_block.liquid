@@ -1,0 +1,17 @@
+{% assign presale_text = 'Pré-venda' %}
+{% assign presale_description = 'Preço de pré-venda' %}
+
+{% if tag_pre_venda %}
+  {% if tag_pre_venda.subtitle != blank %}
+    {% assign presale_text = tag_pre_venda.subtitle %}
+  {% endif %}
+
+  {% if tag_pre_venda.description != blank %}
+    {% assign presale_description = tag_pre_venda.description %}
+  {% endif %}
+{% endif %}
+
+<div class="pre-sale -hidden" data-pre-sale="{{ product.id }}" data-pre-sale-flag-text="{{ presale_text }}">
+  <svg class="icon"><use xlink:href="#icon-timer"/></svg>
+  {{ presale_description }}
+</div>

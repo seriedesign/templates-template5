@@ -6,6 +6,8 @@
 <div class="product-infos">
   {% render 'partials/content/product/infos/name_price', product: product, current_shop: current_shop %}
 
+  {% render 'partials/content/product/infos/pre_sale', product: product, tag_pre_venda: tag_pre_venda %}
+
   {% if short_description and show_short_description %}
     <div class="short-description">
       {{ short_description }}
@@ -16,9 +18,11 @@
     {% render 'partials/content/product/infos/purchase', product: product, show_qtd_selector: true, show_button: true,  text_string: 'Comprar', tag_medidas: tag_medidas, dropdown: false %}
   </div>
 
-  <div class="form-notify">
-    {% render 'partials/content/product/infos/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
-  </div>
+  {% if product.active %}
+    <div class="form-notify" data-form-notify>
+      {% render 'partials/content/product/infos/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
+    </div>
+  {% endif %}
 
   {% render 'partials/content/product/infos/shipping' %}
 </div>

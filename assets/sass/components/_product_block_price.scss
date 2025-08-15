@@ -1,111 +1,93 @@
 .price-wrapper {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   margin-top: 1.6rem;
-  min-height: 6.8rem;
 
-  > .product-price .cmp-price-container > p {
+  > .product-price .price {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: var(--font-size-base);
-    font-weight: 600;
+    font-size: 1.8rem;
+    font-weight: 700;
     color: var(--gray-4);
   }
 
   // Texto esgotado
-  > .product-price .cmp-price-sold-out {
-    font-size: var(--font-size-base);
+  > .product-price .sold-out {
+    font-size: 1.8rem;
+    font-weight: 700;
     color: var(--gray-4);
-    font-weight: 600;
   }
 
   // Estilos comuns para o preço e preço promocional
-  > .product-price .cmp-price-sale-price,
-  > .product-price .cmp-price-price {
-    font-size: inherit;
-    font-weight: inherit;
-    width: fit-content;
-    color: inherit;
+  > .product-price .price span,
+  > .product-price .price ins {
+    font-size: 1.8rem;
+    text-decoration: none;
   }
 
-  // Preço promocional
-  > .product-price .cmp-price-sale-price {
+  // Preço original
+  > .product-price .price del {
+    margin-right: .6rem;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-base);
+    color: var(--gray-3);
+  }
+
+  // Parcelas
+  > .product-price .installments {
     display: flex;
-
-    ins {
-      text-decoration: none;
-    }
-  }
-
-  > .product-price .prefix {
-    display: none;
-  }
-
-  // Oculta o preço de produtos esgotados
-  > .product-price .cmp-price-container .cmp-price-sold-out + * {
-    display: none;
-  }
-
-  // Sufixo do preço e preço promocional
-  > .product-price .cmp-price-sale-price .price::after,
-  > .product-price .cmp-price-price::after {
-    content: " à vista";
-    color: var(--gray-3);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-base);
-  }
-
-  // % de desconto ao lado do preço promocional
-  > .product-price p .cmp-price-sale-price::after {
-    content: var(--discount);
-    align-items: center;
-    border-radius: 1.6rem;
-    color: var(--secondary-color);
-    border: 1px solid var(--secondary-color);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-base);
-    justify-content: center;
-    line-height: 1;
-    margin-left: 0.4rem;
-    height: 2rem;
-    padding: 0 1.6rem;
-    text-align: center;
-    display: none;
-
-    @include media("sm") {
-      display: flex;
-    }
-  }
-
-  // Preço original geral
-  > .product-price .cmp-price-original-price {
-    align-items: center;
-    display: flex;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-base);
-    color: var(--gray-3);
-    position: relative;
-    margin-bottom: 0.2rem;
-  }
-
-  // Parcelas geral
-  > .product-price .cmp-price-installments {
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-base);
-    color: var(--gray-3);
+    flex-direction: column;
     width: 100%;
-    margin-top: 0.2rem;
+    margin-top: .4rem;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-base);
+    color: var(--gray-3);
   }
 
-  > .product-price .cmp-price-installments .value {
+  > .product-price .cashback {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    white-space: nowrap;
+    margin-top: 0.8rem;
+    border-radius: 0.4rem;
+    padding: 0.6rem 1.6rem;
+    font-weight: 700;
     color: var(--gray-4);
-    font-weight: 600;
+    border: 1px solid var(--gray-2);
+    background-color: var(--gray-1);
   }
 
-  > .product-price .cmp-price-installments span:not(.value) {
-    text-transform: lowercase;
+  > .product-price .pix {
+    margin-top: .4rem;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-base);
+    color: var(--gray-3);
+  }
+
+  > .product-price .percentage {
+    margin-bottom: .4rem;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-base);
+    color: var(--gray-3);
+  }
+
+  > .product-price:not(.-loaded)::after {
+    content: '';
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: block;
+    pointer-events: none;
+    border: 0.3rem solid var(--gray-2);
+    border-top: 0.3rem solid var(--gray-3);
+    animation: spin 2s linear infinite;
+
+    @keyframes spin {
+      0% { transform: rotate(0deg) }
+      100% { transform: rotate(360deg) }
+    }
   }
 }

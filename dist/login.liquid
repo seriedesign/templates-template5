@@ -1,0 +1,54 @@
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
+{% head %}
+  <title>Entrar - {{ current_shop.name }}</title>
+  <meta content="Logar ou cadastrar para acessar a área de pedidos" name="description"/>
+  <style>@keyframes shimmer{to{transform:translateX(100%)}}@keyframes spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}@keyframes loaderSpin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}input.cmp-buyer-login-input{background-color:transparent;border:1px solid var(--gray-2);border-radius:.4rem;font-size:var(--font-size-small);font-weight:var(--font-weight-base);padding:1rem 1.6rem}input.cmp-buyer-login-input::-moz-placeholder{color:var(--gray-2)}input.cmp-buyer-login-input::placeholder{color:var(--gray-2)}@media (min-width:992px){input.cmp-buyer-login-input{transition:var(--transition)}input.cmp-buyer-login-input:hover{background-color:rgba(0,0,0,.08)}}button.cmp-buyer-login-button{align-items:center;background-color:var(--primary-color);border-radius:.8rem;color:var(--white);cursor:pointer;display:flex;font-size:var(--font-size-button);font-weight:var(--font-weight-button);height:4.2rem;justify-content:center;line-height:1.5;padding:.5rem 2.4rem;position:relative;text-decoration:none;transition:var(--transition);text-transform:none;width:100%}button.cmp-buyer-login-button:hover{background-color:var(--secondary-color)}button.-outlined.cmp-buyer-login-button{background-color:transparent;border:1px solid var(--primary-color);color:var(--primary-color)}button.-outlined.cmp-buyer-login-button:hover{background-color:var(--secondary-color);border-color:var(--secondary-color);color:var(--white)}button.-adding.cmp-buyer-login-button,button.-searching.cmp-buyer-login-button,button.-sending.cmp-buyer-login-button{background-color:var(--primary-color);color:transparent!important;pointer-events:none}button.-adding.cmp-buyer-login-button:after,button.-searching.cmp-buyer-login-button:after,button.-sending.cmp-buyer-login-button:after{animation:spin 2s linear infinite;border:.3rem solid var(--gray-1);border-radius:50%;border-top-color:var(--gray-3);content:"";display:block;height:2rem;position:absolute;width:2rem}button.-unavailable.cmp-buyer-login-button{background-color:var(--gray-3);border-color:var(--gray-3);color:var(--white);pointer-events:none}.page-login .login-header{padding-top:6rem;text-align:center}.page-login .login-body{padding-bottom:6rem}.cmp-buyer-login-title{color:var(--font-color-base)!important;font-size:var(--font-size-base)!important;font-weight:600!important}input.cmp-buyer-login-input{height:5rem;padding-top:2.4rem}.cmp-buyer-login-label{color:var(--gray-3)!important;left:1.6rem!important}.cmp-buyer-login-feedback-message{color:var(--gray-3)!important;font-size:var(--font-size-small)!important;font-weight:var(--font-weight-base)!important}a.cmp-buyer-login-change-email,a.cmp-buyer-login-login-with-password-button{color:var(--primary-color);font-size:var(--font-size-small)!important;margin:1.6rem 0;transition:var(--transition)}.cmp-buyer-login-login-with-code-button:hover,a.cmp-buyer-login-change-email:hover,a.cmp-buyer-login-login-with-password-button:hover,a.cmp-buyer-login-recover-password:hover{color:var(--secondary-color)!important}.cmp-buyer-login-login-with-code-button,a.cmp-buyer-login-recover-password{color:var(--primary-color)!important;font-size:var(--font-size-small)!important;font-weight:var(--font-weight-base)!important;transition:var(--transition)}</style>
+{% endhead %}
+
+{% assign component_version = '6' %}
+{% if current_shop.settings contains 'component_version_buyer_login' %}
+  {% assign settings_version = current_shop.settings.component_version_buyer_login %}
+  {% if settings_version != blank %}
+    {% assign component_version = settings_version %}
+  {% endif %}
+{% endif %}
+
+{% body %}
+  <script src="{{ 'buyer-login.v[version].js' | replace: '[version]', component_version | component_path }}"></script>
+  <script src="{{ 'login.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
+
+<section class="section login container">
+  <div class="login-header">
+    <h1 class="title">Conecte-se aqui</h1>
+  </div>
+
+  <div
+    id="buyer-login-root"
+    style="width: 400px; max-width: 100%; padding: 0 10px; margin: 0 auto; margin-top: 20px"
+  ></div>
+</section>
+
+{% assign img_logo = '' %}
+{% load_shop_images position: "logo" %}
+
+{% if loaded_shop_images.size > 0 %}
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
+{% endif %}
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new window.Vnda.Component.BuyerLogin({
+      onSuccess: () => window.location.assign('/conta'),
+      mode: 'static',
+      storeLogo: '{{ img_logo }}',
+    }).renderPartial(document.getElementById('buyer-login-root'))
+  })
+</script>

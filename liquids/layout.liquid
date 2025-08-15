@@ -12,9 +12,7 @@
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" as="style" crossorigin="anonymous">
-    <link rel="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" media="print" onload="this.media='all'" crossorigin="anonymous">
-
+        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" as="style" crossorigin="anonymous">    <link rel="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" media="print" onload="this.media='all'" crossorigin="anonymous">
 
     <meta charset="UTF-8"/>
     <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
@@ -36,27 +34,23 @@
     {% if mobile %}
       <link rel="stylesheet" href="{{ 'menu_mobile.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
     {% else %}
-      <link href="/menu_desktop.css" inline rel="stylesheet" type="text/css"/>
+      <link href="/menu_desktop_above.css" inline rel="stylesheet" type="text/css"/>
     {% endif %}
 
     {{ content_for_head }}
 
-    {% assign component_version = '13' %}
-    {% if current_shop.settings contains 'component_version_price' %}
-      {% assign settings_version = current_shop.settings.component_version_price %}
-      {% if settings_version != blank %}
-        {% assign component_version = settings_version %}
-      {% endif %}
-    {% endif %}
-
     <script>
       var filterRange = [];
       window.productVariants = {};
-      window.priceComponent = "{{ 'price.v[version].js' | replace: '[version]', component_version | component_path }}";
       window.purchaseScript = "{{ 'productPurchase.js' | javascript_path }}";
+      window.speechSearchScript = "{{ 'speechSearch.js' | javascript_path }}"
+      window.speechSearchStyle = "{{ 'speechSearch.css' | stylesheet_path }}"
       window.currentLocal = null;
       window.client = null;
       window.mobile = {{ mobile }};
+      window.useLocals = false // Definir como true caso seja usado estoque por locals
+      window.language = {{ language | to_json }}
+      window.pixDiscount = {{ current_shop.settings.pix_discount | default: 0 }};
     </script>
   </head>
 

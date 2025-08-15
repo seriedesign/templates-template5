@@ -7,15 +7,14 @@
     {% if infinity == blank %}
       {% comment %} CONFIG {% endcomment %}
       {% if params_search and params_search != blank %}
-        {% assign template_pagination = 'busca?q=' | append: params_search | append: '&'  %}
+        {% assign template_pagination = 'busca?q=' | append: params_search | append: '&' %}
       {% elsif params_page and params_page != blank %}
-        {% assign template_pagination = 'p/' | append: params_page.slug | append: '?'  %}
+        {% assign template_pagination = 'p/' | append: params_page.slug | append: '?' %}
       {% else %}
         {% assign template_pagination = tag_name | append: '?' %}
       {% endif %}
 
       {% if pagination.total_pages > 1 %}
-
         {% comment %} ASSIGN PREV PAGES {% endcomment %}
         {% assign page_number_prev = pagination.current_page | minus: 1 %}
         {% assign page_url_prev = pagination.prev_url | replace: '+', '%20' | replace: '%5D', ']' | replace: '%5B', '['%}
@@ -42,16 +41,14 @@
         {% comment %} PREV ARROW {% endcomment %}
         {% if pagination.prev_url and pagination.current_page != 1 %}
           <a class="anchor -prev" href="{{ pagination.prev_url | replace: '+', '%20' | replace: '%5D', ']' | replace: '%5B', '[' }}">
-            
             <svg class="icon" fill="none" viewbox="0 0 8 14">
               <path d="M7 12.8242L1 6.82422L7 0.824219" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
             </svg>
-
           </a>
         {% endif %}
 
         {% comment %} FIRST {% endcomment %}
-        {% if pagination.current_page >= 4 %}
+        {% if pagination.current_page >= 4 and pagination.total_pages > 4 %}
           {% assign current_page_string = 'page=' | append: pagination.current_page %}
           {% assign first_page_string = current_url | replace: current_page_string, 'page=1' %}
           <a class="anchor -page" href="{{ first_page_string }}">
@@ -60,20 +57,20 @@
         {% endif %}
 
         {% comment %} PREV DOTS {% endcomment %}
-        {% if page_number_prevprev >= 3 %}
+        {% if page_number_prevprev >= 3 and pagination.total_pages > 4 %}
           <span class="span -index">
             ...
           </span>
         {% endif %}
 
-        {% unless pagination.current_page == 5 %}
-          {% comment %} PREV PAGES {% endcomment %}
-          {% if page_number_prevprev >= 1 %}
+        {% comment %} PREV PAGES {% endcomment %}
+        {% if page_number_prevprev >= 1 %}
+          {% if pagination.total_pages > 4 or pagination.current_page <= 3 %}
             <a class="anchor -page" href="{{ page_url_prevprev }}">
               {{ page_number_prevprev }}
             </a>
           {% endif %}
-        {% endunless %}
+        {% endif %}
 
         {% if page_number_prev >= 1 %}
           <a class="anchor -page" href="{{ page_url_prev }}">
@@ -91,27 +88,33 @@
           </a>
         {% endif %}
 
-        {% comment %} NEXT DOTS {% endcomment %}
-        {% assign total_left_pages = page_last | minus: pagination.current_page %}
-        {% if page_number_nextnext <= page_last and total_left_pages != 4 %}
-          <a class="anchor -page" href="{{ page_url_nextnext }}">
-            {{ page_number_nextnext }}
-          </a>
-        {% endif %}
-        
-        {% comment %} NEXT DOTS {% endcomment %}
-        {% unless page_number_nextnext >= page_last %}
-          {% assign remaining_pages = page_last | minus: page_number_nextnext %}
-          {% if pagination.total_pages > 5 and remaining_pages > 1 %}
-            <span class="span -index">
-              ...
-            </span>
+        {% comment %} NEXT NEXT PAGE {% endcomment %}
+        {% if page_number_nextnext <= page_last %}
+          {% assign min_page_to_show_all = pagination.total_pages | minus: 2 %}
+          {% if pagination.total_pages <= 4 or pagination.current_page >= min_page_to_show_all %}
+            <a class="anchor -page" href="{{ page_url_nextnext }}">
+              {{ page_number_nextnext }}
+            </a>
           {% endif %}
-        {% endunless %}
+        {% endif %}
+
+        {% comment %} NEXT DOTS {% endcomment %}
+        {% assign show_next_dots = false %}
+        {% if pagination.total_pages > 5 and page_number_nextnext < page_last %}
+          {% assign show_next_dots = true %}
+        {% elsif pagination.total_pages == 5 and pagination.current_page < 3 %}
+          {% assign show_next_dots = true %}
+        {% endif %}
+
+        {% if show_next_dots %}
+          <span class="span -index">
+            ...
+          </span>
+        {% endif %}
 
         {% comment %} LAST {% endcomment %}
-        {% assign verification = pagination.total_pages | minus: 3 %}
-        {% if pagination.current_page <= verification %}
+        {% assign min_page_to_hide_last = pagination.total_pages | minus: 3 %}
+        {% if pagination.total_pages > 4 and pagination.current_page <= min_page_to_hide_last %}
           {% assign current_page_string = 'page=' | append: pagination.current_page %}
           {% if current_url contains 'page=' %}
             {% assign last_page_number = 'page=' | append: pagination.total_pages %}

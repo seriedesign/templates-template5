@@ -1,7 +1,7 @@
 {% load_banners position: position %}
 
 {% if loaded_banners.size > 0 %}
-  <section class="section fullbanner {{ resolution }} {{ aux }}" data-fullbanner>
+  <section class="section fullbanner {{ aux }}" data-fullbanner>
     <div class="swiper">
       <div class="swiper-wrapper">
         {% for banner in loaded_banners %}
@@ -39,8 +39,8 @@
                 {% assign video_url = video_code | prepend: "https://player.vimeo.com/video/" | append: "?autoplay=1&title=0&byline=0&portrait=0&loop=1&background=1&muted=1" %}
               {% endif %}
 
-              {% if video_url %}
-                <div class="video {% if resolution contains 'mobile' %}-vertical {% else %} -horizontal {% endif %}">
+              {% if video_url %} 
+                <div class="video {% if mobile %}-vertical {% else %} -horizontal {% endif %}">
                   <iframe
                     {% if forloop.first %}
                       src="{{ video_url }}"
@@ -138,4 +138,4 @@
       <div class="swiper-pagination"></div>
     </div>
   </section>
-{% endif %}
+{% endif %} 

@@ -1,17 +1,15 @@
 const InfinityScroll = {
   params: window._pagination,
-  priceProds: {
-    selector: '[data-update-price]',
-    attr: 'update-price',
-  },
   productsWrapper: document.querySelectorAll('.section-list-products')[0],
   productWrapper: document.querySelectorAll('.list-products')[0],
   button: document.querySelector('[data-load-more]'),
+  
   stopLoading: function () {
     const button = this.button;
 
     if (button != null) button.parentElement.removeChild(button);
   },
+
   setCurrentPage: function (_number) {
     const totalPages = this.params.totalPages;
 
@@ -24,12 +22,6 @@ const InfinityScroll = {
     }
   },
 
-  setScript: function (script) {
-    const newScript = document.createElement('script');
-    newScript.innerText = script.innerText;
-    return document.body.appendChild(newScript);
-  },
-
   loadProducts: async function () {
     const nextUrl = this.params.nextUrl;
     const response = await fetch(nextUrl);
@@ -37,20 +29,10 @@ const InfinityScroll = {
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(data, 'text/html');
-    const script = doc.querySelector('[data-product-variants]');
-
-    // Busca por scripts para compra rápida
-    const scripts = doc.querySelectorAll('[data-variants-script]');
-    if (scripts.length > 0)
-      scripts.forEach((script) => {
-        InfinityScroll.setScript(script);
-      });
 
     return doc.querySelectorAll('.product-block');
   },
-  updatePrice: function () {
-    window.Vnda.Component.Price.update();
-  },
+
   getNextPage: async function () {
     const currentPage = this.params.currentPage;
     const wrapper = this.productsWrapper;
@@ -68,9 +50,9 @@ const InfinityScroll = {
 
       this.setCurrentPage(currentPage + 1);
 
-      window.ProductPurchase.init(true);
+      window.Price.init()
+      window.ProductPurchase.init();
       window.lazyLoad.init();
-      this.updatePrice();
 
       wrapper.classList.remove('-searching');
       this.button.classList.remove('-searching');

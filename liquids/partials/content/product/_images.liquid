@@ -1,6 +1,10 @@
 {% assign product_images = product.images | group_images_by_url %}
 {% assign qnt_images = product_images.size %}
 
+{% if images_grid %}
+  {% assign data_images_grid = 'data-images-grid' %}
+{% endif %}
+
 {% for image in product_images %}
 
   {% capture html_product_images %}
@@ -42,7 +46,7 @@
     </div>
   </div>
 
-  <div class="main-slider swiper" data-main-slider>
+  <div class="main-slider swiper" data-main-slider {% if images_grid %} {{ data_images_grid }} {% endif %}>
     <div class="swiper-wrapper">
       {{ html_product_images }}
       {{ html_product_videos }}

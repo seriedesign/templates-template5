@@ -14,7 +14,8 @@
   "scripts": {
     "dev": "node scripts/dev",
     "sync": "node scripts/sync",
-    "deploy": "node scripts/deploy"
+    "deploy": "node scripts/deploy",
+    "doc": "node scripts/doc"
   },
   "author": "Vnda - Tecnologia em Ecommerce",
   "license": "MIT",

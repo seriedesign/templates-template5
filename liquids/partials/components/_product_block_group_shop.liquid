@@ -86,25 +86,8 @@
       </a>
     </h3>
 
-    {% capture price_settings %}
-      {
-        "productId": {{ product.id }},
-        "showInstallmentsWithoutInterest": true,
-        "showInstallmentsWithInterest": false, 
-        "mode": "medium",
-        "htmlTag": "p"
-      }
-    {% endcapture %}
-
     <div class="price-wrapper">
-      <div 
-        class="product-price price {% if discount_amount %} -discount {% endif %}" 
-        data-was-processed="false" 
-        data-sku="" 
-        data-init-price='{{ price_settings }}'
-        data-price="{{ product.price }}"
-        data-discount-percent="{{ discount_amount | default: 0 }}"  
-      ></div>
+      <div class="product-price" data-update-price="{{ product.id }}"></div>
     </div>
   </div>
 </div>

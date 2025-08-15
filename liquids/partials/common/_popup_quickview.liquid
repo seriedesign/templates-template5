@@ -5,21 +5,6 @@
   {% assign img_limit = 1 %}
 {% endif %}
 
-{% comment %} Preço {% endcomment %}
- {% if product.discount_rule != null and product.discount_rule.type == 'percentage' %}
-  {% assign discount_amount = product.discount_rule.amount %}
-{% endif %}
-
-{% capture price_settings %}
-  {
-    "productId": {{ product.id }},
-    "showInstallmentsWithoutInterest": true,
-    "showInstallmentsWithInterest": false, 
-    "mode": "medium",
-    "htmlTag": "p"
-  }
-{% endcapture %}
-
 <div class="popup-quickview" data-popup-quickview>
   <span class="background" data-close-popup-quickview data-processed="false"></span>
   
@@ -29,7 +14,7 @@
       <svg class="icon"><use xlink:href="#icon-close"/></svg>
     </button>
 
-    <div class="product" data-product-box data-product-unique-id >
+    <div class="product" data-product-box="{{ product.id }}" data-product-unique-id >
 
       {% if image_urls.size > 0 %}
         <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="images">
@@ -64,15 +49,9 @@
               {{ product.name }}
             </a>
           </h3>
-
+          
           <div class="price-wrapper">
-            <div class="product-price"
-              data-was-processed="false" 
-              data-sku="" 
-              data-init-price='{{ price_settings }}'
-              data-price="{{ product.price }}"
-              data-discount-percent="{{ discount_amount | default: 0 }}"  
-            ></div>
+            <div class="product-price" data-update-price="{{ product.id }}"></div>
           </div>
 
           <p class="quantity">{{ product.variants.size }} opções disponíveis</p>

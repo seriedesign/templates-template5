@@ -1,10 +1,12 @@
 import LazyLoading from './common/lazyLoading';
 import LoadPurchase from './common/loadPurchase.js';
+import LoadSpeechSearch from './components/loadSpeechSearch.js';
 import CartDrawer from './common/cartDrawer';
 import Footer from './common/footer';
 import Header from './common/header';
 import Webforms from './common/webforms';
-import { NewsletterComponent, PriceComponent } from './components/vndaComponents.js';
+import Price from './components/price/price.js';
+import { NewsletterComponent } from './components/vndaComponents.js';
 import { setSearch } from './components/utilities';
 
 // ==========================================
@@ -17,9 +19,10 @@ console.log(
 
 window.addEventListener('DOMContentLoaded', () => {
   Header.init();
+  Price.init();
   LazyLoading.init();
   LoadPurchase.init();
-  PriceComponent.init();
+  LoadSpeechSearch.init()
   CartDrawer.init();
   Footer.init();
   Webforms.init();

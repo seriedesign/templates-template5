@@ -18,7 +18,6 @@
 | ---------------------------- | --------------------------------------------------------------------- |
 | **Onde cadastrar**           | Páginas                                                               |
 | **Onde será exibido**        | Página de atendimento da loja                                        |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/paginas/editar?id=atendimento) |
 | **Página para visualização** | [Página](https://template5.vnda.dev/p/atendimento)                      |
 
 &nbsp;
@@ -42,7 +41,6 @@
 | --------------------- | ------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                          |
 | **Onde será exibido** | Topo do layout padrão das páginas institucionais |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/)         |
 
 **_Orientações sobre os campos:_**
 
@@ -105,7 +103,6 @@ Breve descrição do banner.
 | ------------------------------- | -------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                  |
 | **Onde será exibido**           | Acima do formulário de contato                           |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/) |
 
 **_Orientações sobre os campos:_**
 
@@ -130,7 +127,6 @@ Breve descrição do banner.
 | ------------------------------- | -------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                  |
 | **Onde será exibido**           | Abaixo do texto do formulário                            |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/) |
 
 **_Orientações sobre os campos:_**
 
@@ -155,7 +151,6 @@ Breve descrição do banner.
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | **Onde cadastrar**              | Banners                                                                                                                  |
 | **Onde será exibido**           | Abas de perguntas frequentes                             |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/)                                                                                     |
 
 ***Orientações sobre os campos:***
 
@@ -180,7 +175,6 @@ Breve descrição do banner.
 | ------------------------------- | -------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                  |
 | **Onde será exibido**           | Título das abas de perguntas frequentes                  |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/) |
 
 **_Orientações sobre os campos:_**
 

@@ -2,6 +2,10 @@ import Swiper from 'swiper';
 import { Manipulation, Navigation, Pagination, Zoom, Thumbs } from 'swiper/modules';
 
 export default function setGallery(Product) {
+  // Define o breakpoint que desabilita o zoom utilizando a tag mobile
+  const correctedBreakpoint = window.innerWidth + 1;
+  let zoomBreakpoint = window.mobile ? correctedBreakpoint : 992;
+
   const thumbs = new Swiper(Product.thumbsSlider.element, {
     modules: [Manipulation],
     direction: 'horizontal',
@@ -38,8 +42,9 @@ export default function setGallery(Product) {
       zoomedSlideClass: '-zoomed',
     },
     breakpoints: {
-      992: {
+      [zoomBreakpoint]: {
         slidesPerView: 1,
+        zoom: false,
       },
     },
   });

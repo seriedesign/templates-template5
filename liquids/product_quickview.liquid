@@ -1,10 +1,6 @@
 {% getparam 'popup_quickview' as params_popup_quickview %}
 {% getparam 'group_shop' as params_group_shop %}
 
-<script data-product-variants>
-  {{ product.variants | to_json }}
-</script>
-
 {% if params_popup_quickview %}
   {% render 'partials/common/popup_quickview', product: product %}
 {% elsif params_group_shop %}

@@ -214,12 +214,15 @@
   //----//
 
   //BARRA DE FRETE GRÁTIS
+  .vnda-cashback-container,
   .vnda-shipping-container {
     background-color: var(--white);
-    margin-bottom: 1.6rem;
+    margin-bottom: 0rem;
+    margin-top: 1.6rem;
     padding: 1.4rem !important;
   }
 
+  .vnda-cashback-container .vnda-cashback-text,
   .vnda-shipping-container .vnda-shipping-text {
     text-align: center;
     font-size: var(--font-size-base);
@@ -227,25 +230,49 @@
     text-transform: uppercase;
   }
 
+  .vnda-cashback-progress,
   .vnda-shipping-progress {
     border-radius: 0.8rem;
     background-color: var(--gray-2);
   }
 
+  .cmp-cart-drawer-cashback-progress,
   .cmp-cart-drawer-free-shipping-progress {
     border-radius: 0.8rem;
     background-color: var(--primary-color);
   }
 
+  .cmp-cart-drawer-cashback-progress-complete,
   .cmp-cart-drawer-free-shipping-progress-complete {
     background-color: var(--primary-color);
   }
   //----//
 
+  //Bundles
+  .bundle:not(:first-child) {
+    margin-top: 1.4rem;
+  }
+
+  .bundle:not(:last-child) {
+    margin-bottom: 1.4rem;
+  }
+
+  .bundle .cart-item.cart-list-item {
+    margin-bottom: 1rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
   //Bloco do produto
   .cart-item.cart-list-item {
     background-color: var(--white);
     margin-bottom: 1.4rem;
+  }
+
+  .cmp-cart-drawer-items {
+    margin-top: 1.6rem;
   }
 
   .cmp-cart-drawer-items .cart-list-item {
@@ -344,6 +371,8 @@
 
   .cart-drawer-tracking-tight > div:last-child {
     flex: 1;
+    margin-right: 0;
+    padding-left: 1.4rem;
   }
 
   // Botão de ativação do formulário de cupom
@@ -401,9 +430,9 @@
   }
 
   .card-drawer-cta {
+    position: relative;
     color: var(--white);
     background-color: var(--primary-color);
-    position: relative;
     font-size: var(--font-size-button) !important;
     font-weight: var(--font-weight-button);
     font-family: var(--font-family-base);
@@ -448,7 +477,7 @@
     font-size: var(--font-size-base) !important;
     font-weight: 600;
     margin-top: 0;
-    margin-bottom: 0.4rem;
+    margin-bottom: 1.2rem;
   }
 
   .vnda-suggested-container .cart-drawer-overflow-x-auto {

@@ -84,7 +84,6 @@ Descrição do banner alinhado à esquerda.
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Seção de slider de ícones                                     |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=49) |
 
 &nbsp;
 
@@ -112,7 +111,6 @@ Descrição do banner alinhado à esquerda.
 | --------------------- | ------------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                            |
 | **Onde será exibido** | Carrossel de produtos, abaixo das tabs de categoria                             |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=home-produtos) |
 
 &nbsp;
 
@@ -138,7 +136,6 @@ Descrição do banner alinhado à esquerda.
 | --------------------- | ------------------------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                                            |
 | **Onde será exibido** | Seção com dois banners lado a lado |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=67)      |
 
 &nbsp;
 
@@ -175,7 +172,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | Dúvida                | Instrução                                                     |
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev) |
 
 &nbsp;
 
@@ -204,7 +200,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | ------------------------------- | ----------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                           |
 | **Onde será exibido**           | Banners espelhados, abaixo dos banners de linha                   |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/)                          |
 
 ***Orientações sobre os campos:***
 
@@ -239,7 +234,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | ------------------------------- | --------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                             |
 | **Onde será exibido**           | Texto da seção do instagem                          |
-| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev)             |
 
 &nbsp;
 
@@ -263,7 +257,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
 Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
 
-
 ***
+
 
 ***

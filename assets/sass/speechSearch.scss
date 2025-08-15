@@ -1,0 +1,19 @@
+/* Estilo do botão enquanto está capturando áudio (com animação) */
+.mic-button.active {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  animation: radar 1.5s infinite ease-out;
+}
+
+/* Animação de radar */
+@keyframes radar {
+  0% {
+    box-shadow: 0 0 0 0 var(--primary-color);
+  }
+  70% {
+    box-shadow: 0 0 0 1rem var(--gray-1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--gray-1);
+  }
+}

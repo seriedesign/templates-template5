@@ -1,12 +1,12 @@
 .fullbanner {
   position: relative;
 
-  > .swiper iframe {
+  >.swiper iframe {
     pointer-events: none;
   }
 
   // config text
-  > .swiper .text {
+  >.swiper .text {
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -112,13 +112,13 @@
     }
   }
 
-  > .swiper .upper-title,
-  > .swiper .description,
-  > .swiper .title {
+  >.swiper .upper-title,
+  >.swiper .description,
+  >.swiper .title {
     position: relative;
   }
 
-  > .swiper .title {
+  >.swiper .title {
     font-size: 1.8rem;
     color: inherit;
 
@@ -131,8 +131,8 @@
     }
   }
 
-  > .swiper h3,
-  > .swiper h4 {
+  >.swiper h3,
+  >.swiper h4 {
     font-size: 1.6rem;
 
     @include media("md") {
@@ -144,7 +144,7 @@
     }
   }
 
-  > .swiper .description {
+  >.swiper .description {
     margin-bottom: 0;
 
     &:not(:last-of-type) {
@@ -152,7 +152,7 @@
     }
   }
 
-  > .swiper .button-default {
+  >.swiper .button-default {
     position: relative;
     margin-top: 1.6rem;
 
@@ -162,19 +162,19 @@
   }
 
   // Swiper - botões
-  > .swiper .swiper-button-next {
+  >.swiper .swiper-button-next {
     right: 0;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  > .swiper .swiper-button-prev {
+  >.swiper .swiper-button-prev {
     left: 0;
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
 
-  > .swiper button[class^="swiper-button-"]:not(.swiper-button-lock) {
+  >.swiper button[class^="swiper-button-"]:not(.swiper-button-lock) {
     display: none;
 
     @include media("md") {
@@ -182,7 +182,7 @@
     }
   }
 
-  > .swiper .swiper-pagination {
+  >.swiper .swiper-pagination {
     position: absolute !important;
     bottom: 1.4rem !important;
     left: 50% !important;
@@ -191,12 +191,12 @@
     width: fit-content !important;
   }
 
-  > .swiper .swiper-pagination-bullet {
+  >.swiper .swiper-pagination-bullet {
     background-color: var(--white) !important;
     opacity: 0.6 !important;
   }
 
-  > .swiper .swiper-pagination-bullet-active {
+  >.swiper .swiper-pagination-bullet-active {
     background-color: var(--white) !important;
     opacity: 1 !important;
   }

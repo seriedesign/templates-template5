@@ -9,6 +9,7 @@
 {% assign current_product = product %}
 
 {% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
+{% assign tag_pre_venda = product.tags | where: 'type', 'pre-venda' | first %}
 {% assign group_shop = product.tags | where: 'type', 'compre-junto' | first %}
 
 {% assign relacionado =  product.tags | where: 'type', 'relacionado' | first %}
@@ -37,7 +38,7 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% render 'partials/content/product/product_main', product: product, tag_medidas: tag_medidas, current_shop: current_shop, mobile: mobile %}
+{% render 'partials/content/product/product_main', product: product, tag_medidas: tag_medidas, tag_pre_venda: tag_pre_venda, current_shop: current_shop, mobile: mobile %}
 
 {% if tag_medidas != blank %}
   {% render 'partials/content/product/infos/size_guide', product: product, tag_medidas: tag_medidas %}
@@ -47,12 +48,7 @@
 {% body %}
   <script>
     window.mainProduct = {{ product.id }}
-    productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
   </script>
 {% endbody %}
-{% if group_shop %}
-  {% render 'partials/content/product/compre_junto_finalizar_abaixo', current_product: product, group_shop: group_shop, mobile: mobile %}
-{% endif %}
-{% if relacionado %}
-  {% render 'partials/components/carousel', tag_name: relacionado.name, current_product: product, mobile: mobile %}
-{% endif %}
+{% if group_shop %}  {% render 'partials/content/product/compre_junto_finalizar_abaixo', current_product: product, group_shop: group_shop, mobile: mobile %}{% endif %}
+{% if relacionado %}  {% render 'partials/components/carousel', tag_name: relacionado.name, current_product: product, mobile: mobile %}{% endif %}

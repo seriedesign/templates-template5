@@ -1,8 +1,8 @@
 {
   "projectName": "template5",
   "baseTemplate": "template5",
-  "primaryColor": "#00c4af",
-  "secondaryColor": "#6459b4",
+  "primaryColor": "#0a4ee4",
+  "secondaryColor": "#2267fd",
   "fontBase": "Inter",
   "fontTitle": "Inter",
   "top_bar": [

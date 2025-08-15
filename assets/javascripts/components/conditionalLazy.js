@@ -2,7 +2,7 @@
 // CONDITIONAL LAZY
 // ===============================================================
 export default function handleConditionalLazy() {
-  const eventType = window.innerWidth <= 1024 ? 'scroll' : 'mousemove';
+  const eventType = window.mobile ? 'scroll' : 'mousemove';
   window.addEventListener(
     eventType,
     () => {
