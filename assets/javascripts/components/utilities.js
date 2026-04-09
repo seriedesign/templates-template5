@@ -1,8 +1,7 @@
 // ===============================================================
 // BUSCA COMPRA RÁPIDA DE UM PRODUTO
 // ===============================================================
-export async function getQuickviewForm(id, type) {
-
+export async function getQuickviewForm(id, type, dropdown, showButton, style, isBundle) {
   if (!id) {
     console.error('getQuickviewForm: ID de produto não encontrado:', id)
     return false
@@ -14,6 +13,26 @@ export async function getQuickviewForm(id, type) {
 
     if (type === 'popup') url.searchParams.set('popup_quickview', true);
     if (type === 'group-shop') url.searchParams.set('group_shop', true);
+
+    if (type === 'floating-buy') url.searchParams.set('floating_buy', true);
+
+    const bundleCheck = isBundle || false;
+    const dropdownSettings = dropdown || false;
+    const showButtonSettings = showButton || false;
+    const styleSettings = style || '-default';
+
+    if (bundleCheck) {
+      url.searchParams.set('isBundle', bundleCheck);
+      url.searchParams.set('style', styleSettings);
+
+      if (!showButtonSettings) {
+        url.searchParams.set('showButton', false);
+      }
+    }
+
+    if (dropdownSettings) {
+      url.searchParams.set('dropdown', dropdownSettings);
+    }
 
     const response = await fetch(url);
 
@@ -359,6 +378,7 @@ export function setSearch() {
   })
 }
 
+
 // ===============================================================
 // BUSCA OS DADOS DO CLIENTE
 // ===============================================================
@@ -483,3 +503,22 @@ export const preSale = async function(id) {
 
   return null;
 };
+
+// ===============================================================
+// BUSCA PRODUTOS/MENUS ATRAVÉS DA QUERRY DE BUSCA
+// ===============================================================
+export async function fetchSearchElements(searchedTerm, urlParameter = '') {
+  if (urlParameter != '') {
+    urlParameter = `&${urlParameter}=true`;
+  }
+
+  const response = await fetch(`/busca?q=${searchedTerm}&v=${Math.random()}${urlParameter}`, {
+    headers: {
+      'Content-type': 'application/json',
+      accept: 'application/json',
+      cache: 'no-store',
+    },
+  });
+
+  return await response.json();
+}

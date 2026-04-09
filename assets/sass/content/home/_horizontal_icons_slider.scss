@@ -1,6 +1,6 @@
 .section-icons-horizontal {
-  background-color: var(--gray-1);
-  padding: 3.2rem 0;
+  background-color: var(--bg-color, var(--gray-1));
+  padding: var(--spacing-vertical, 3.2rem) 0;
 
   > .container {
     padding-left: 0;
@@ -73,12 +73,13 @@
 
   > .container span {
     display: block;
-    color: var(--gray-4);
+    color: var(--label-color, var(--gray-4));
+    font-size: var(--font-size-label, var(--font-size-text-medium));
   }
 
   > .container .text p {
-    font-size: var(--font-size-small);
-    color: var(--gray-3);
+    font-size: var(--font-size-text, var(--font-size-small));
+    color: var(--text-color, var(--gray-3));
   }
 
   > .container .text > *:not(:last-child) {

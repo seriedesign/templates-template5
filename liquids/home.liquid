@@ -24,14 +24,36 @@
   <script src="{{ 'home.js' | javascript_path }}"></script>
 {% endbody %}
 
+{% load_template_configs %}
+{% if loaded_template_configs and loaded_template_configs != blank %}
+  {% assign home_configs = loaded_template_configs.componentSettings.home.sections %}
+
+  {% for section in home_configs %}
+    {% case section.component %}
+      {% when '1_fullbanner' %}
+        {% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile, component_configs: section.component_config %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile, component_configs: section.component_config %}{% endif %}
+      {% when '5_icons' %}
+        {% render 'partials/content/home/horizontal_icons_slider', position: 'home-icones-horizonal-slider', mobile: mobile, component_configs: section.component_config %}
+      {% when 'banner_grid_alternado' %}
+        {% render 'partials/content/home/banner_grid_alternado', position: 'home-grid-alternado', component_configs: section.component_config %}
+      {% when '1_products_carousel' %}
+        {% render 'partials/components/carousel', tag_name: 'home-produtos', mobile: mobile, component_configs: section.component_config %}
+      {% when '5_categories' %}
+        {% render 'partials/content/home/5_categories', position: 'home-descricao-categoria', limit: 2, component_configs: section.component_config %}
+      {% when 'brands_carousel' %}
+        {% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile, component_configs: section.component_config %}
+      {% when '2_banner_horizontal' %}
+        {% render 'partials/content/home/2_banner_horizontal', position: 'home-banner-horizontal', component_configs: section.component_config %}
+      {% when '4_banners_alternados' %}
+        {% render 'partials/content/home/4_banners_alternados', position: 'home-banner-alternado', background: false, limit: 6, component_configs: section.component_config %}
+      {% when 'depoimentos_grande' %}
+        {% render 'partials/content/home/depoimentos_grande', position: 'home-depoimentos', limit: 8, component_configs: section.component_config %}
+      {% when '1_instagram' %}
+        {% render 'partials/content/home/1_instagram', environment: environment, mobile: mobile, component_configs: section.component_config %}
+    {% endcase %}
+  {% endfor %}
+
+{% endif %}
+
 {% comment %} ========== {% endcomment %}
 
-{% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile-1', aux: '-principal', mobile: mobile %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-1', aux: '-principal', mobile: mobile %}{% endif %}
-{% render 'partials/content/home/horizontal_icons_slider', position: 'home-icones-horizonal-slider', mobile: mobile %}
-{% render 'partials/components/carousel', tag_name: 'home-produtos-1', mobile: mobile %}
-{% render 'partials/content/home/5_categories', position: 'home-banner-categorias', limit: 2 %}
-{% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile %}
-{% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile-2', aux: '-principal', mobile: mobile %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-2', aux: '-principal', mobile: mobile %}{% endif %}
-{% render 'partials/components/carousel', tag_name: 'home-produtos-2', mobile: mobile %}
-{% render 'partials/content/home/4_banners_alternados', position: 'home-banner-espelhado', background: false, limit: 6 %}
-{% render 'partials/content/home/1_instagram', environment: environment, mobile: mobile %}

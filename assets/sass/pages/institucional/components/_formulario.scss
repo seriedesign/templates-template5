@@ -1,8 +1,8 @@
 .form-wrapper {
   width: 90%;
   max-width: 100rem;
-  padding: 2.4rem;
-  background-color: var(--gray-1);
+  padding: var(--form-padding, var(--spacing-medium));
+  background-color: var(--form-bg-color, var(--gray-1));
 
   @include media("md") {
     padding: 4rem;
@@ -15,7 +15,8 @@
   > .form-text .title {
     font-family: var(--font-family-title);
     font-weight: var(--font-weight-title);
-    font-size: var(--font-size-big);
+    color: var(--form-title-color, var(--font-color-base));
+    font-size: var(--font-size-title, var(--font-size-title-medium));
     text-align: center;
     margin-bottom: 0;
 
@@ -29,11 +30,11 @@
     h2:not(.title),
     h3,
     h4 {
-      font-size: var(--font-size-medium);
+      font-size: var(--font-size-text, var(--font-size-text-medium));
       font-family: var(--font-family-title);
       font-weight: var(--font-weight-title);
       margin-bottom: 1.4rem;
-      color: var(--font-color-title);
+      color: var(--form-text-color, var(--font-color-base));
 
       &:last-child {
         margin-bottom: 0;
@@ -43,14 +44,20 @@
     p,
     ul,
     ol {
-      color: var(--gray-3);
-      font-size: var(--font-size-small);
+      color: var(--form-text-color, var(--gray-3));
+      font-size: var(--font-size-text, var(--font-size-text-small));
       font-weight: var(--font-weight-base);
       margin-bottom: 1.4rem;
 
       &:last-child {
         margin-bottom: 0;
       }
+    }
+
+    h2 + p {
+      max-width: 58rem;
+      margin: 3.2rem auto 0;
+      text-align: center;
     }
 
     ul li,
@@ -73,7 +80,7 @@
   > .section-infos {
     margin-bottom: 4rem;
     padding: 3.2rem 2.1rem;
-    background-color: var(--white);
+    background-color: var(--icons-bg-color, var(--white));
     border: 1px solid var(--gray-2);
     border-radius: 0.8rem;
 
@@ -129,8 +136,8 @@
   }
 
   > .section-infos p {
-    font-size: var(--font-size-small);
-    color: var(--gray-3);
+    font-size: var(--font-size-icon, var(--font-size-text-small));
+    color: var(--text-color, var(--gray-3));
     text-align: center;
 
     @include media("md") {
@@ -162,7 +169,7 @@
   > .contact-form .label span {
     display: block;
     margin-bottom: 0.8rem;
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-text-small);
     font-weight: var(--font-weight-base);
     color: var(--font-color-base);
   }
@@ -188,7 +195,7 @@
   }
 
   > .contact-form .messages .msg-received {
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-text-small);
     color: var(--gray-3);
     text-align: center;
 
@@ -200,6 +207,7 @@
   > .contact-form .button-default {
     margin-top: 3.2rem;
     width: 100%;
+    font-size: var(--font-size-button, var(--font-size-button-medium));
 
     @include media("md") {
       width: auto;

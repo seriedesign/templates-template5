@@ -13,12 +13,16 @@ export const NewsletterComponent = {
 
     // Define propriedades do componente
     let maxWidth = settings.maxWidth;
+    let subdomain = settings.subdomain;
     let imageUrl = settings.imageUrl;
+    let upperTitle = settings.upperTitle;
     let title = settings.title;
     let description = settings.description;
-    let extraDescription = settings.extraDescription;
-    let subdomain = settings.subdomain;
-    let successMessage = settings.success;
+    let secondaryDescription = settings.secondaryDescription;
+    let successTitle = settings.successTitle;
+    let successSubtitle = settings.successSubtitle;
+    let successDescription = settings.successDescription;
+    let coupon = settings.coupon;
 
     // Inicia o componente
     const componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
@@ -27,9 +31,14 @@ export const NewsletterComponent = {
       imageUrl: imageUrl,
       imagePosition: 'left',
       popupPosition: 'center',
+      upperTitle: upperTitle,
       title: title,
       description: description,
-      extraDescription: extraDescription,
+      secondaryDescription: secondaryDescription,
+      successTitle: successTitle,
+      successSubtitle: successSubtitle,
+      successDescription: successDescription,
+      coupon: coupon,
       textBtnSubmit: 'Enviar',
       classBtnSubmit: 'button-newsletter',
       formKey: `${subdomain}-newsletter`,
@@ -37,7 +46,6 @@ export const NewsletterComponent = {
       hasLastNameField: false,
       hasDateOfBirthField: false,
       hasPhoneField: false,
-      successMessage: successMessage,
       delay: 500,
       frequency: '7',
       language: 'pt-BR',
@@ -67,13 +75,18 @@ export const NewsletterComponent = {
 
     if (!root || !settings) return;
 
-    const eventType = window.innerWidth <= 1024 ? 'scroll' : 'mousemove';
-    window.addEventListener(
-      eventType,
-      () => {
-        NewsletterComponent.loadPopupNewsletter();
-      },
-      { once: true }
-    );
+    const isIframe = window.self !== window.top;
+    if (isIframe) {
+      NewsletterComponent.loadPopupNewsletter();
+    } else {
+      const eventType = window.innerWidth <= 1024 ? 'scroll' : 'mousemove';
+      window.addEventListener(
+        eventType,
+        () => {
+          NewsletterComponent.loadPopupNewsletter();
+        },
+        { once: true }
+      );
+    }
   },
 };

@@ -51,6 +51,8 @@
     }
   }
 
+  @import "./bundle/bundle";
+  
   @import "./infos/price";
   @import "./infos/attributes";
   @import "./infos/quantity_selector";

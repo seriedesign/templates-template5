@@ -31,4 +31,15 @@ export default {
   // Necessário cadastrar uma tag "assinatura" e vincular aos produtos
   useSubscription: true,
   attrSubscription: 2,
+
+  // Configuração do bundle nativo.
+  // A variável dropdown irá determinar a forma que a seleção de variantes irá aparecer.
+  // O estilo padrão o bloco de produto do kit é o -default. Além dele temos o -compact
+  bundle: {
+    showButton: false, 
+    dropdown: false,
+    style: '-default',
+  },
+  // Define se os atributos da faixa de compra fixa no produto irá ser sincronizada com o bloco de atributos principal
+  syncFloatingBuyAttributes: true
 }

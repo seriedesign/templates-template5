@@ -13,7 +13,7 @@
     flex-direction: column;
 
     &:not(:last-child) {
-      margin-bottom: 1.6rem;
+      margin-bottom: var(--spacing-vertical, 1.6rem);
     }
 
     @include media("md") {
@@ -64,11 +64,18 @@
   }
 
   > .category-item .title {
-    font-size: var(--font-size-big);
+    font-size: var(--font-size-title, var(--font-size-title-small));
+    color: var(--title-color, var(--font-color-title));
+  }
+
+  > .category-item .upper-title {
+    font-size: var(--font-size-text, var(--font-size-text-medium));
+    color: var(--text-color, var(--gray-3));
   }
 
   > .category-item .description {
-    color: var(--gray-3);
+    font-size: var(--font-size-text, var(--font-size-text-medium));
+    color: var(--text-color, var(--gray-3));
 
     @include media("md") {
       &:last-of-type {
@@ -77,7 +84,11 @@
     }
   }
 
-  > .category-item .button-default:not(:first-child) {
-    margin-top: 2.4rem;
+  > .category-item .button-default {
+    font-size: var(--font-size-button, var(--font-size-button-medium));
+
+    &:not(:first-child) {
+      margin-top: 2.4rem;
+    }
   }
 }

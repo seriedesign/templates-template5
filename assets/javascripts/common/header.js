@@ -1,3 +1,5 @@
+import LoadReactiveSearch from '../components/loadReactiveSearch';
+
 const Header = {
   lastScrollTop: -1,
   scrollTop: window.scrollY,
@@ -29,6 +31,7 @@ const Header = {
     const searchButtonClose = document.querySelector('[data-action="hide-form-search"]');
     const formSearch = document.querySelector('.header-search');
     const formSearchInput = document.querySelector('.header-search input');
+    const ANIMATION_TIMER = formSearch.getAttribute('data-animation-timer') || 350;
 
     if (!formSearch) return;
 
@@ -36,7 +39,15 @@ const Header = {
       searchButton.addEventListener('click', () => {
         formSearch.classList.toggle('-active', !formSearch.classList.contains('-active'));
 
-        formSearchInput && formSearchInput.focus();
+        if (formSearch.classList.contains('-active')) {
+          // focus() depende de elemento visível na tela
+          // elemento só é considerado visível após qualquer efeito de animação
+          setTimeout(() => {
+            formSearchInput && formSearchInput.dispatchEvent(new Event('input'))
+            formSearchInput && formSearchInput.focus()
+          }, ANIMATION_TIMER)
+        }
+
 
         if (window.innerWidth > 768) {
           document.addEventListener('scroll', () => {
@@ -63,6 +74,7 @@ const Header = {
 
     _this.setScroll(_this.scrollTop, _this.lastScrollTop);
     _this.searchButton();
+    LoadReactiveSearch.init();
 
     // Atualiza o header quando a page recebe scroll
     window.addEventListener('scroll', function () {

@@ -1,47 +1,43 @@
-{% comment %} Texto exibido acima dos itens de contato {% endcomment %}
-{% assign footer_text = "" %}
-{% if show_text %}
-  {% load_banners position: "rodape-texto" %}
-  {% if loaded_banners.size > 0 %}
-    {% for banner in loaded_banners %}
-      {% if banner.description != blank %}
-        {% assign footer_text = banner.description %}
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-{% endif %}
+
+{% assign preferences = content.contact_infos.preferences %}
+{% assign items = content.contact_infos.preferences.items %}
 
 {% comment %} Informações de Atendimento {% endcomment %}
-{% load_banners position: 'rodape-atendimento' %}
-
-{% if loaded_banners.size > 0 %}
+{% if items.size > 0 %}
   <ul class="menu -contact">
-
-    {% if footer_text != blank %}
+    {% if preferences.section_description != blank %}
       <div class="text">
-        {{ footer_text }}
+        {{ preferences.section_description }}
       </div>
     {% endif %}
 
-    {% for banner in loaded_banners %}
-      {% if banner.subtitle != blank %}
+    {% if preferences.section_title != blank %}
+      {% if preferences.link_url and preferences.link_url != blank %}
+        <a class="menu-title" href="{{ preferences.link_url }}" {% if preferences.link_external %} target="_blank" {% endif %}>{{ preferences.section_title }}</a>
+      {% else %}
+        <h3 class="menu-title">{{ preferences.section_title }}</h3>
+      {% endif %}
+    {% endif %}
+
+    {% for item in items %}
+      {% if item.title != blank %}
         <li class="contact-item">
 
-          {% if banner.file_url != blank %}
+          {% if item.link_url != blank %}
             <figure class="image -square">
-              <img class="lazy" loading="lazy" data-src="{{ banner.file_url | resize: '48x' }}" alt="{{ banner.title }}">  
+              <img class="lazy" loading="lazy" data-src="{{ item.image_url | resize: '48x' }}" alt="{{ item.alt_text }}">  
             </figure>
           {% endif %}
 
-          {% if banner.url != blank %}
-            <a aria-label="{{ banner.title }}" class="contact-title" href="{{ banner.url }}" {% if banner.external %} rel="external" target="_blank" {% endif %} >
+          {% if item.link_url != blank %}
+            <a aria-label="{{ item.title }}" class="contact-title" href="{{ item.link_url }}" {% if item.link_external %} rel="external" target="_blank" {% endif %} >
           {% else %}
             <p class="contact-title">
           {% endif %}
 
-          {{ banner.subtitle }}
+            {{ item.title }}
 
-          {% if banner.url != blank %}
+          {% if item.link_url != blank %}
             </a>
           {% else %}
             </p>
@@ -52,4 +48,4 @@
     {% endfor %}
 
   </ul>
-{% endif %}
+  {% endif %}

@@ -2,6 +2,11 @@
 
 @import "../content/tag/banner_topo";
 @import "../content/tag/filters";
+
+// Arquivo de estilização para o filtro de ordenação customizado
+// Descomentar caso seja utilizado
+// @import "../content/tag/sort";
+
 @import "../content/tag/empty";
 @import "../content/tag/categories_slider";
 
@@ -26,7 +31,7 @@
 
     @include media("md") {
       gap: 2.4rem;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }

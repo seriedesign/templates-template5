@@ -1,50 +1,66 @@
-{% load_banners position: position limit: 3 %}
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
 
-{% if loaded_banners.size > 0 %}
-<section class="section container reviews">
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign font_size_text = settings.font_size_text | downcase %}
+{% assign background_color = settings.background_color %}
+{% assign content_padding = settings.content_padding | downcase %}
 
-  {% for banner in loaded_banners %}
-    {% if banner.file_url != blank or banner.subtitle != blank or banner.description != blank %}
-      <div class="review">
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-text-{{ font_size_title }});
+  --font-size-text: var(--font-size-text-{{ font_size_text }});
+  --bg-color: {{ background_color }};
+  --content-padding: var(--spacing-{{ content_padding }});
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %} 
 
-        {% if banner.file_url != blank %}
-          <figure class="image -square">
-            <img class="lazy" loading="lazy" data-src="{{ banner.file_url | resize: '240x' }}" alt="{{ banner.title }}">
-          </figure>
-        {% endif %}
+{% if content.items.size > 0 %}
+  <section class="section container reviews" style="{{ css_custom_properties }}"> 
+    {% for item in content.items %}
 
-        {% if banner.subtitle != blank or banner.description != blank %}
+      {% assign title_color = item.title_color %}
+      {% assign text_color = item.text_color %}
+
+      {% capture css_custom_item_properties %}
+        --title-color: {{ title_color }};
+        --text-color: {{ text_color }};
+      {% endcapture %}
+
+      {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+
+      {% if item.name != blank or item.description != blank %}
+        <div class="review" style="{{ css_custom_item_properties }}">
+
+          {% if item.image_url != blank %}
+            <figure class="image -square">
+              <img class="lazy" loading="lazy" data-src="{{ item.image_url | resize: '240x' }}" alt="{{ item.alt_text }}">
+            </figure>
+          {% endif %}
+
           <div class="text">
-
-            {% if banner.subtitle != blank and banner.subtitle contains '|' %}
-              {% assign persons_name = banner.subtitle | split: '|' | first %}
-              {% assign job_position = banner.subtitle | split: '|' | last %}
-            {% endif %}
-
-            {% if persons_name %}
+            {% if item.name != blank %}
               <h3 class="name">
-                {{ persons_name | default: banner.subtitle }}
+                {{ item.name }}
               </h3>
             {% endif %}
 
-            {% if job_position %}
+            {% if item.role != blank %}
               <span class="job-position">
-                {{ job_position }}
+                {{ item.role }}
               </span>
             {% endif %}
 
-            {% if banner.description != blank %}
+            {% if item.description != blank %}
               <div class="description">
-                {{ banner.description }}
+                {{ item.description }}
               </div>
             {% endif %}
-
           </div>
-        {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
 
-      </div>
-    {% endif %}
-  {% endfor %}
-
-</section>
+  </section>
 {% endif %}

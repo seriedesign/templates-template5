@@ -1,0 +1,107 @@
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
+
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign font_size_text = settings.font_size_text | downcase %}
+{% assign font_size_button = settings.font_size_button | downcase %}
+{% assign button_style = settings.button_style %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-title-{{ font_size_title }});
+  --font-size-text: var(--font-size-text-{{ font_size_text }});
+  --font-size-button: var(--font-size-button-{{ font_size_button }});
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+{% if content.items.size > 0 %}
+  {% capture html_categories %}
+    {% for item in content.items %}
+
+      {% assign title_color = item.title_color %}
+      {% assign text_color = item.text_color %}
+
+      {% capture css_custom_item_properties %}
+        --title-color: {{ title_color }};
+        --text-color: {{ text_color }};
+      {% endcapture %}
+
+      {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+
+
+      {% assign external = '' %}
+      {% assign imageless = '-imageless' %}
+      {% if item.image_url != blank %}
+        {% assign imageless = '' %}
+      {% endif %}
+  
+      <div class="category-item {{ imageless }}" style="{{ css_custom_item_properties }}">
+        {% if item.image_url != blank %}
+          {% if forloop.first or forloop.last %}
+            {% capture data_srcset %}
+              {{ item.image_url | resize: '360x' }} 360w,
+              {{ item.image_url | resize: '412x' }} 412w,
+              {{ item.image_url | resize: '680x' }} 680w,
+              {{ item.image_url | resize: '991x' }} 991w,
+              {{ item.image_url | resize: '800x' }} 1280w,
+              {{ item.image_url | resize: '880x' }} 1368w,
+              {{ item.image_url | resize: '940x' }} 1920w,
+              {{ item.image_url }} 1921w
+            {% endcapture %}
+          {% else %}
+            {% capture data_srcset %}
+              {{ item.image_url | resize: '360x' }} 360w,
+              {{ item.image_url | resize: '412x' }} 412w,
+              {{ item.image_url | resize: '680x' }} 680w,
+              {{ item.image_url | resize: '991x' }} 991w,
+              {{ item.image_url | resize: '410x' }} 1280w,
+              {{ item.image_url | resize: '445x' }} 1368w,
+              {{ item.image_url | resize: '490x' }} 1920w,
+              {{ item.image_url }} 1921w
+            {% endcapture %}
+          {% endif %}
+  
+          {% capture data_sizes %}
+            (max-width: 360px) 360px,
+            (max-width: 412px) 412px,
+            (max-width: 680px) 680px,
+            (max-width: 991px) 991px,
+            (max-width: 1280px) 1280px,
+            (max-width: 1368px) 1368px,
+            (max-width: 1920px) 1920px,
+            (min-width: 1921px) 1921px
+          {% endcapture %}
+  
+          <figure class="image -square">
+            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ item.alt_text }}"/>
+          </figure>
+        {% endif %}
+  
+      <div class="text">
+          {% if item.description != blank %}
+            {{ item.description | replace: '<h1', '<h2' | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+          {% endif %}
+  
+          {% if item.link_url != blank %}
+            {% if item.link_external %}
+              {% assign external = "target='_blank'" %}
+            {% endif %}
+  
+            {% if item.button_text != blank %}
+              <a aria-label="Ir para {{ item.alt_text }}" class="button-default {{ button_style }}" href="{{ item.link_url }}" {{ external }}>
+                {{ item.button_text }}
+              </a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endcapture %}
+{% endif %}
+
+{% if html_categories and html_categories != blank %}
+  <section class="section banners-grid-alternados container" style="{{ css_custom_properties }}">
+    {{ html_categories }}
+  </section>
+{% endif %}

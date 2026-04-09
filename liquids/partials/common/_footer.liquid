@@ -1,15 +1,36 @@
-<footer class="footer" id="footer">
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
+
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign title_size = settings.font_size_title | downcase %}
+{% assign text_size = settings.font_size_text | downcase %}
+{% assign title_color = settings.title_color %}
+{% assign text_color = settings.text_color %}
+{% assign background_color = settings.background_color %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-text-{{ title_size }});
+  --font-size-text: var(--font-size-text-{{ text_size }});
+  --title-color: {{ title_color }};
+  --text-color: {{ text_color }};
+  --background-color: {{ background_color }};
+{% endcapture %}
+
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+<footer class="footer" id="footer" style="{{ css_custom_properties }}">
   <div class="content-top container">
     <div class="footer-logo-social">
-      {% render "partials/content/footer/logo", current_shop: current_shop %}
-      {% render "partials/content/footer/social" %}
-    </div>
+      {% render "partials/content/footer/logo", current_shop: current_shop, settings: settings %}
+      {% render "partials/content/footer/social", content: content %}
+    </div> 
 
-    {% render "partials/content/footer/form_newsletter", current_shop: current_shop, show_text: false %}
+    {% render "partials/content/footer/form_newsletter", current_shop: current_shop, content: content, settings: settings %}
   </div>
 
   <div class="content-center container">
-    {% render "partials/content/footer/contact_infos", show_text: true %}
+    {% render "partials/content/footer/contact_infos", content: content  %}
 
     <nav class="footer-menu">
       {% render "partials/content/footer/menu", toggle_submenus: true %}
@@ -18,22 +39,24 @@
 
   <div class="content-bottom container">
     <div class="stamps-payment">
-      {% render "partials/content/footer/stamps" %}
+      {% render "partials/content/footer/stamps", content: content %}
       {% render "partials/content/footer/payment" %}
     </div>
 
     <div class="footer-copyright">
-      {% load_banners position: "geral-infos-loja" limit: 1 %}
-      {% if loaded_banners.size > 0 and loaded_banners[0].subtitle != blank %}
-        {% for banner in loaded_banners %}
-          <p class="copyright">{{ banner.subtitle }}</p>
-        {% endfor %}
-      {% endif %}
+     {% assign signature_items = content.signature.preferences.items %}
+     
+     {% for item in signature_items %}
+        {% if item.description != blank %}
+          <p class="copyright">{{ item.description }}</p>
+        {% endif %}
+      {% endfor %}
 
-      <a class="olist-link" aria-label="Ir para o site da Olist" href="//www.vnda.com.br" rel="noopener" target="_blank">
+     <a class="olist-link" aria-label="Ir para o site da Olist" href="//www.vnda.com.br" rel="noopener" target="_blank">
         Technology:
+        
         <svg class="olist-icon">
-          <use href="#icon-olist-azul" />
+          <use href="#icon-olist-{{settings.olist_logo}}" />
         </svg>
       </a>
     </div>

@@ -2,4 +2,15 @@
    <link href="/pages/institucional/termos_above.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
-{% render 'partials/pages/components/breadcrumb', page: page %}{% render 'partials/pages/components/abas', page: page, position: 'termos-abas' %}
+
+{% if loaded_template_configs and loaded_template_configs != blank %}
+  {% assign termos_configs = loaded_template_configs.componentSettings.pages.termos.sections %}
+
+  {% for section in termos_configs %}
+    {% case section.component %}
+      {% when 'abas_superiores' %}
+        {% render 'partials/pages/components/breadcrumb', page: page, component_configs: section.component_config %}{% render 'partials/pages/components/abas_superiores', page: page, position: 'termos-abas', component_configs: section.component_config %}
+    {% endcase %}
+  {% endfor %}
+
+{% endif %}

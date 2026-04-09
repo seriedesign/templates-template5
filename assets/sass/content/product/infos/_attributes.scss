@@ -240,6 +240,8 @@
 
 // Personalizações
 .prod-option.-customization {
+  order: 10;
+
   // Personalização sem estoque (opções)
   > .inner .label.-unavailable {
     pointer-events: none !important;
@@ -428,6 +430,11 @@
       color: var(--gray-3);
       font-size: var(--font-size-small);
     }
+  }
+
+  // Destaca opção escolhida quando o dropdown estiver aberto
+  > .inner.-choosing .input:checked + .label {
+    backdrop-filter: brightness(0.9);
   }
 
   // Garante opção escolhida sempre visível quando fechado

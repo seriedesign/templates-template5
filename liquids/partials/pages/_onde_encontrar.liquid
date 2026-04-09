@@ -2,5 +2,17 @@
    <link href="/pages/institucional/onde_encontrar_above.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
-{% if mobile %}  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal-mobile', background: false, type: '-custom', page: page, mobile: mobile %}{% else %}  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal', background: false, type: '-custom', page: page, mobile: mobile %}{% endif %}{% render 'partials/pages/components/breadcrumb', page: page %}
-<section class="section container stores">  {% render 'partials/pages/components/maps', mobile: mobile %}</section>
+
+{% if loaded_template_configs and loaded_template_configs != blank %}
+  {% assign onde-encontrar_configs = loaded_template_configs.componentSettings.pages.onde-encontrar.sections %}
+
+  {% for section in onde-encontrar_configs %}
+    {% case section.component %}
+      {% when 'fullbanner' %}
+        {% if mobile %}  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal-mobile', background: false, type: '-custom', page: page, mobile: mobile, component_configs: section.component_config %}{% else %}  {% render 'partials/pages/components/page_fullbanner', position: 'onde-encontrar-banner-principal', background: false, type: '-custom', page: page, mobile: mobile, component_configs: section.component_config %}{% endif %}{% render 'partials/pages/components/breadcrumb', page: page, component_configs: section.component_config %}
+      {% when 'maps' %}
+        <section class="section container stores">  {% render 'partials/pages/components/maps', mobile: mobile, component_configs: section.component_config %}</section>
+    {% endcase %}
+  {% endfor %}
+
+{% endif %}

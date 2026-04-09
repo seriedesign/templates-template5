@@ -5,6 +5,12 @@ export default function setIconsHorizontal() {
   const sections = document.querySelectorAll('[data-icons-horizontal]');
 
   sections.forEach((section) => {
+    const config = {
+      autoplayActive: section.getAttribute('data-autoplay-active') === 'true',
+      autoplayDelay: parseInt(section.getAttribute('data-autoplay-delay'), 10) * 1000,
+      transitionSpeed: parseInt(section.getAttribute('data-transition-speed'), 10) * 1000,
+    };
+
     const carousel = section.querySelector('.swiper');
     const pagination = section.querySelector('.swiper-pagination');
 
@@ -15,12 +21,12 @@ export default function setIconsHorizontal() {
       watchOverflow: true,
       preloadImages: false,
       centerInsufficientSlides: true,
-      speed: 1000,
-      autoplay: {
-        delay: 3000,
+      speed: config.transitionSpeed,
+      autoplay: config.autoplayActive ? {
+        delay: config.autoplayDelay,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
-      },
+      } : false,
       pagination: {
         el: pagination,
         type: 'bullets',
@@ -34,9 +40,12 @@ export default function setIconsHorizontal() {
       },
     });
 
-    iconsSwiper.autoplay.stop();
+    if (config.autoplayActive) {
+      iconsSwiper.autoplay.stop();
 
-    const eventType = window.mobile ? 'scroll' : 'mousemove';
-    window.addEventListener(eventType, iconsSwiper.autoplay.start, { once: true });
+      const eventType = window.mobile ? 'scroll' : 'mousemove';
+      window.addEventListener(eventType, iconsSwiper.autoplay.start, { once: true });
+    }
+    
   });
 }

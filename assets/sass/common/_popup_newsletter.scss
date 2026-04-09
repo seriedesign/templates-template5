@@ -30,12 +30,8 @@
   }
 
   // Formulário
-  .text-box > form.cmp-newsletter-popup-2xAs6q-U517OsmRyLtvFtq {
-    margin-top: 2.4rem;
-
-    @include media("sm") {
-      margin-top: 3.2rem;
-    }
+  .text-box > div >  form.cmp-newsletter-popup-2xAs6q-U517OsmRyLtvFtq {
+    margin-top: 1.6rem;
 
     // Fieldset
     fieldset.cmp-newsletter-popup-3HX15VdvKOso8FyXk1YH8F {
@@ -97,11 +93,35 @@
         background-color: var(--primary-color);
       }
     }
-
-    // mensagem de sucesso
-    > .msg-received {
-      font-size: var(--font-size-small);
-      font-weight: var(--font-weight-base);
-    }
   }
+
+  // .success-container {
+  //   .success-title {
+  //     color: red;
+  //   }
+
+  //   .success-subtitle {
+  //     color: yellow;
+  //   }
+
+  //   .success-description {
+  //     color: blue;
+  //   }
+
+  //   .coupon-container {
+  //     border-color: green;
+  //   }
+
+  //   .coupon-text {
+  //     color: pink;
+  //   }
+
+  //   .coupon-button {
+  //     color: purple;
+  //   }
+
+  //   .coupon-text-copied {
+  //     color: brown;
+  //   }
+  // }
 }

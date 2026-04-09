@@ -6,7 +6,8 @@
     text-align: center;
     margin-bottom: 4rem;
     max-width: 76rem;
-    color: var(--gray-3);
+    color: var(--text-color, var(--gray-3));
+    font-size: var(--font-size-text, var(--font-size-text-medium));
 
     > .instagram-title {
       display: flex;
@@ -21,14 +22,19 @@
       align-items: flex-end;
       justify-content: center;
       margin-bottom: 0;
-      font-size: var(--font-size-big);
-      color: var(--font-color-title);
+      font-size: var(--font-size-title, var(--font-size-title-small));
+      color: var(--title-color, var(--font-color-title));
+    }
+
+    > *:not(div) {
+      font-size: inherit;
     }
 
     > .instagram-title .icon,
     > .instagram-title .image {
       width: 3.2rem;
       height: 3.2rem;
+      color: var(--title-color, var(--font-color-title));
     }
 
     > .button-default {
@@ -37,7 +43,7 @@
       margin-right: auto;
       width: fit-content;
       min-width: 12rem;
-      font-size: var(--font-size-base);
+      font-size: var(--font-size-button, var(--font-size-button-medium));
     }
     
   }

@@ -1,0 +1,50 @@
+{% if product.bundle_children.size > 0 %}
+  <div class="bundle" data-bundle-section>
+    <input type="hidden" value="{{ product.variants[0].sku }}" data-main-bundle-product-id>
+
+    {% comment %} Agrupa os ids dos produtos do kit para carrega-los {% endcomment %}
+    {% assign bundle_product_ids = '' %}
+    {% for item in product.bundle_children %}
+      {% if forloop.first %}
+        {% assign bundle_product_ids = item.product_id %}
+      {% else %}
+        {% assign bundle_product_ids = bundle_product_ids | append: ',' | append: item.product_id %}
+      {% endif %}
+    {% endfor %}
+    {% assign bundle_product_ids = bundle_product_ids | split: ',' | uniq | join: ',' %}
+    {% load_products ids: bundle_product_ids %}
+    {% assign has_customization = false %}
+
+    {% comment %} Verifica se tem personalizacao {% endcomment %}
+    {% for bundle_product in products %}
+      {% assign customs_tag = bundle_product.tags | where: 'type', 'personalizacao' | first %}
+      {% if customs_tag and customs_tag != blank %}
+        {% assign has_customization = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    {% comment %} Renderiza os produtos do kit {% endcomment %}
+    {% for item in product.bundle_children %}
+      {% assign item_id = item.product_id %}
+      {% assign item_quantity = item.quantity %}
+      {% assign bundle_product = products | where: "id", item_id | first %}
+      {% if item_quantity > 0 %}
+        {% for i in (1..item_quantity) %}
+          {% render 'partials/content/product/bundle/product_block_bundle', product: bundle_product, index: i, show_short_description: false, has_customization: has_customization %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+
+    {% if has_customization %}
+      <p class="custom-message">Este kit contém produtos com personalização. Adicione-os individualmente ao carrinho.</p>
+      <button type="button" class="button-default -unavailable" data-bundle-add>
+        Indisponível
+      </button>
+    {% else %}
+      <button type="button" class="button-default" data-bundle-add>
+        Adicionar kit no carrinho
+      </button>
+    {% endif %}
+  </div> 
+{% endif %}

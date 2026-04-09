@@ -28,6 +28,13 @@
 {% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
 {% assign tag_pre_venda = product.tags | where: 'type', 'pre-venda' | first %}
 
+{% assign isBundle = false %}
+{% if product contains 'product_type' %}
+  {% if product.product_type == 'bundle' %}
+    {% assign isBundle = true %}
+  {% endif %}
+{% endif %}
+
 {% comment %} Definição do modelo de compra rápida {% endcomment %}
 {% comment %} Valores: hover/popup {% endcomment %}
 {% comment %} Remover o data-attribute "data-quickview-type" por completo caso não utilize a compra rápida {% endcomment %}
@@ -37,7 +44,6 @@
 
 <div class="product-block {{ class_sold_out }}" data-product-box="{{ product.id }}" data-quickview-type="{{ quickview_type }}">
   <div class="images">
-
     <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
       {% if image_urls.size > 0 %}
         <figure class="image -square">
@@ -70,25 +76,7 @@
       {% endif %}
 
       {% render 'partials/components/flag', product: product %}
-
     </a>
-
-    {% unless mobile %}
-      {% if product.available and customs_tag == nil and quickview_type == 'popup' %}
-        <button aria-label="Adicionar produto ao carrinho" class="button-default -outlined" data-open-popup-quickview type="button">
-          <span class="text">COMPRAR</span>
-        </button>
-      {% elsif product.available and customs_tag %}
-        <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default -outlined">
-          <span class="text">Personalize</span>
-        </a>
-      {% elsif quickview_type == 'popup' %}
-        <button aria-label="Produto indisponível" class="button-default -outlined -unavailable" data-open-popup-quickview type="button">
-          <span class="text">PRODUTO INDISPONÍVEL</span>
-        </button>
-      {% endif %}
-   {% endunless %}
-
   </div>
 
   <div class="description">
@@ -103,22 +91,30 @@
     <div class="price-wrapper">
       <div class="product-price" data-update-price="{{ product.id }}"></div>
     </div>
+
+    <p class="quantity">{{ product.variants.size }} opções disponíveis</p>
   </div>
 
-  {% if mobile %}
-    {% if product.available and customs_tag == nil and quickview_type == 'popup' %}
-      <button aria-label="Adicionar produto ao carrinho" class="button-default -outlined" data-open-popup-quickview type="button">
-        <span class="text">COMPRAR</span>
-      </button>
-    {% elsif product.available and customs_tag %}
-      <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default -outlined">
-        <span class="text">Personalize</span>
-      </a>
-    {% elsif quickview_type == 'popup' %}
-      <button aria-label="Produto indisponível" class="button-default -outlined -unavailable" data-open-popup-quickview type="button">
-        <span class="text">PRODUTO INDISPONÍVEL</span>
-      </button>
-    {% endif %}
-  {% endif %}
+  {% comment %}
+    Renderiza attributos do popup de compra rápida
+    Retirar ou comentar caso não for utilizado
+  {% endcomment %}
 
+  {% if product.available and customs_tag == nil and isBundle == false and quickview_type == 'popup' %}
+    <button aria-label="Adicionar produto ao carrinho" class="button-default -outlined" data-open-popup-quickview type="button">
+      <span class="text">COMPRAR</span>
+    </button>
+  {% elsif product.available and customs_tag %}
+    <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default -outlined">
+      <span class="text">Personalize</span>
+    </a>
+  {% elsif product.available and isBundle != false %}
+    <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default">
+      <span class="text">COMPRAR</span>
+    </a>
+  {% elsif quickview_type == 'popup' %}
+    <button aria-label="Produto indisponível" class="button-default -outlined -unavailable" data-open-popup-quickview type="button">
+      <span class="text">PRODUTO INDISPONÍVEL</span>
+    </button>
+  {% endif %}
 </div>

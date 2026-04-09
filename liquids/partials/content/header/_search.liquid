@@ -1,30 +1,53 @@
 {% getparam 'q' as params_q %}
 
+{% unless reactive_search_mobile_view %}
+  {% assign reactive_search_mobile_view = false %}
+{% endunless %}
+
 {% if show_button %}
-  <button aria-label="Abrir campo de busca" class="search-opener" data-action="show-form-search" >
-    <svg class="icon"><use xlink:href="#icon-search"></use></svg>
+  <button aria-label="Abrir campo de busca" class="search-opener" data-action="show-form-reactive-search">
+    <svg class="icon">
+      <use xlink:href="#icon-search"></use>
+    </svg>
+    {% if show_button_text %}
+      <span>Buscar</span>
+    {% endif %}
   </button>
 {% endif %}
 
-<div class="header-search">
+{% comment %}
+  Scripts no JS precisam estar alinhados com o tempo de animação definido aqui
+{% endcomment %}
+{% assign animation_timer = 300 %}
+<div class="header-search" data-animation-timer="{{ animation_timer }}" style="--animation-timer: {{ animation_timer }}ms;">
 
-  {% if show_button %}
-    <button type="button" class="search-closer" data-action="hide-form-search">X</button>
-  {% endif %}
+  {% unless mobile %}
+    <div class="background" data-action="hide-form-reactive-search" data-search-background></div>
+  {% endunless %}
 
-  <form class="search-form" action="{{ search_url }}">
-    <button id="micButton" class="mic-button" type="button" aria-label="Usar pesquisa por voz">
-      <svg class="icon"><use xlink:href="#icon-mic"/></svg>
-    </button>
+  <form class="search-form search-form-reactive-search" action="{{ search_url }}">
+    <div class="container">
+      <div class="search-heading">
 
-    <label class="field">
-      <input type="search" name="q" id="header-search" placeholder="Buscar" class="input header-search-input" value="{{ params_q }}" data-search-input required />
-    </label>
+        <label class="field">
+          <button class="mic-button" id="micButton" type="button">
+            <svg class="icon"><use xlink:href="#icon-mic"/></svg>
+          </button>
 
-    <button type="submit" class="search-action" aria-label="Buscar">
-      <svg class="icon"><use xlink:href="#icon-search"/></svg>
-    </button>
+          <input type="search" name="q" id="header-search" placeholder="Buscar" class="input header-search-input reactive-search-input" value="{{ params_q }}" data-search-input required/>
+
+          <button aria-label="Buscar" class="search-action" type="submit">
+            <svg class="icon"><use xlink:href="#icon-search"/></svg>
+          </button>
+        </label>
+
+        <button aria-lable="Fechar a busca" class="search-closer" data-action="hide-form-reactive-search" type="button"></button>
+      </div>
+
+      {% render 'partials/content/header/reactive_search', params_q: params_q, mobile: mobile, reactive_search_mobile_view: reactive_search_mobile_view, language: language %}
+    </div>
 
   </form>
 
 </div>
+

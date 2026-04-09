@@ -1,3 +1,21 @@
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
+
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign font_size_text = settings.font_size_text | downcase %}
+{% assign font_size_button = settings.font_size_button | downcase %}
+{% assign button_style = settings.button_style %}
+
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-title-{{ font_size_title }});
+  --font-size-text: var(--font-size-text-{{ font_size_text }});
+  --font-size-button: var(--font-size-button-{{ font_size_button }});
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
 {% assign html_instagram_posts = '' %}
 {% assign count = 0 %}
 
@@ -58,55 +76,45 @@
 {% endif %}
 
 {% if html_instagram_posts != blank %}
-  <section class="section-instagram">
-
-    {% load_banners position: 'home-instagram-texto' limit: 1 %}
-    {% for banner in loaded_banners %}
+  <section class="section-instagram" style="{{ css_custom_properties }}">
+    {% if content.title != blank or content.button_text != blank or content.image_url != blank %}
       
-      {% comment %} Texto centralizado {% endcomment %}
-      {% if banner.description != blank or banner.subtitle != blank %}
-        <div class="text container">
-          
-          {% if banner.subtitle != blank %}
-            {% assign section_title = banner.subtitle %}
-            {% assign button_text = 'Seguir +' %}
+      {% capture css_custom_item_properties %}
+        --title-color: {{ content.title_color }};
+        --text-color: {{ content.text_color }};
+      {% endcapture %}
 
-            {% if banner.subtitle contains '|' %}
-              {% assign section_title = banner.subtitle | split: '|' | first %}
-              {% assign button_text = banner.subtitle | split: '|' | last %}
+      {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+
+      <div class="text container" style="{{ css_custom_item_properties }}">
+        
+        {% if content.title != blank %}
+          <div class="instagram-title">
+            {% if content.image_url != blank %}
+              <figure class="image -square">
+                <img class="lazy" loading="lazy" data-src="{{ content.image_url | resize: '64x' }}" alt="{{ content.alt_text }}">
+              </figure>
+            {% else %}
+              <svg class="icon"><use xlink:href="#icon-instagram"/></svg>
             {% endif %}
+            <h2 class="title">
+              {{ content.title }}
+            </h2>
+          </div>
+        {% endif %}
 
-            <div class="instagram-title">
+        {% if content.description != blank %}
+          {{ content.description }}
+        {% endif %}
 
-              {% if banner.file_url != blank %}
-                <figure class="image -square">
-                  <img class="lazy" loading="lazy" data-src="{{ banner.file_url | resize: '64x' }}" alt="{{ banner.title }}">
-                </figure>
-              {% else %}
-                <svg class="icon"><use xlink:href="#icon-instagram"/></svg>
-              {% endif %}
+        {% if content.link_url != blank and content.button_text != blank %}
+          <a class="button-default {{ button_style }}" aria-label="Visitar o perfil da loja no instagram" target="_blank" href="{{ content.link_url }}">
+            {{ content.button_text }}
+          </a>
+        {% endif %}
 
-              <h2 class="title">
-                {{ section_title }}
-              </h2>
-            </div>
-
-          {% endif %}
-
-          {% if banner.description != blank %}
-            {{ banner.description }}
-          {% endif %}
-
-          {% if banner.url != blank %}
-            <a class="button-default" aria-label="Visitar o perfil da loja no instagram" target="_blank" href="{{ banner.url }}">
-              {{ button_text }}
-            </a>
-          {% endif %}
-
-        </div>
-      {% endif %}
-      
-    {% endfor %}
+      </div>
+    {% endif %}
 
     <div class="posts">
       {{ html_instagram_posts }}

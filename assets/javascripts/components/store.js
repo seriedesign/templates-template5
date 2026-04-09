@@ -9,6 +9,13 @@ const Store = {
   attrSubscription: globals.attrSubscription || 3,
 
   addProduct: function(form, parent, callback) {
+
+    // Tratativa para bundle nativo
+    if (form.hasAttribute('data-bundle-section')) {
+      Store.addBundle(form, parent)
+      return
+    }
+
     // Se tiver customizações, ajusta campos de texto que não foram preenchidos
     const customizations = form.querySelectorAll('[data-customization]')
     const quantity = Number(form.querySelector('[name="quantity"]').value)
@@ -32,6 +39,106 @@ const Store = {
       } else {
         // Item com quantidade 1, com ou sem personalização
         Store.addItem(form, parent, callback)
+      }
+    }
+  },
+
+  addBundle: async function (form, parent) {
+    let bundle_skus = []
+    
+    const bundleProducts = form.querySelectorAll('[data-product-box]');
+    bundleProducts.forEach(product => {
+      bundle_skus.push(product.querySelector('[name="sku"]').value)
+    })
+
+    const bundleObj = {
+      sku: document.querySelector('[data-main-bundle-product-id]').value,
+      quantity: 1,
+      bundle_skus
+    }
+
+    let formBody = [];
+    for (const key in bundleObj) {
+      if (bundleObj.hasOwnProperty(key)) {
+        const value = bundleObj[key];
+
+        // Lida com a array de bundle_skus
+        if (key === 'bundle_skus' && Array.isArray(value)) {
+          value.forEach(item => {
+            formBody.push(`${encodeURIComponent(key)}[]=${encodeURIComponent(item)}`);
+          });
+        } else {
+          // Lida com as demais propriedades que não são array
+          const encodedValue = Array.isArray(value) ? value.map(item => encodeURIComponent(item)).join(',') : encodeURIComponent(value);
+          formBody.push(`${encodeURIComponent(key)}=${encodedValue}`);
+        }
+      }
+    }
+
+    formBody = formBody.join('&');
+
+    try {
+      while (true) {
+        const response = await fetch('/carrinho/adicionar', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            'Accept': 'application/json, text/javascript, */*; q=0.01',
+          },
+          body: formBody,
+        });
+
+        if (response.status === 202) {
+          const retryAfter = response.headers.get('Retry-After');
+          const delay = retryAfter ? parseInt(retryAfter, 10) : 3000; // Default 3s se não houver Retry-After
+          console.info(`Tentando novamente em ${delay} ms...`);
+          await new Promise((resolve) => setTimeout(resolve, delay));
+        } else {
+
+          if (!response.ok) {
+            const text = await response.text()
+            console.error('addBundle - Erro na requisição de adição de produto.')
+            console.error(response)
+            console.error(text)
+
+            const button = form.querySelector('[data-bundle-add]');
+            if (button) {
+              button.classList.add('-unavailable')
+
+              const innerHTML = button.innerHTML
+              button.innerHTML = 'Erro ao adicionar no carrinho'
+
+              setTimeout(() => {
+                button.classList.remove('-unavailable')
+                button.innerHTML = innerHTML
+              }, 2000)
+            }
+
+            return
+          }
+
+          const data = await response.json();
+          console.log('addBundle - success', data);
+
+          CartDrawer.show()
+          break;
+        }
+      }
+    } catch (error) {
+      console.log('addBundle - error');
+      console.log(error)
+
+      const button = form.querySelector('[data-bundle-add]');
+      if (button) {
+        button.classList.add('-unavailable')
+
+        const innerHTML = button.innerHTML
+        button.innerHTML = 'Erro ao adicionar no carrinho'
+
+        setTimeout(() => {
+          button.classList.remove('-unavailable')
+          button.innerHTML = innerHTML
+        }, 2000)
       }
     }
   },

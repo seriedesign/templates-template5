@@ -18,6 +18,10 @@
   {% assign dropdown = false %}
 {% endunless %}
 
+{% unless hide_model_attributes %}
+  {% assign hide_model_attributes = false %}
+{% endunless %}
+
 {% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
 
 {% assign subscription = '' %}
@@ -28,14 +32,14 @@
 
 {% comment %} ========== {% endcomment %}
 
-<form action="{{ cart_item_url }}" class="add-to-cart" enctype="multipart/form-add" data-product-purchase {{ subscription }} data-product-id="{{ product.id }}" data-processed="false" data-form-product>
+<form action="{{ cart_item_url }}" class="add-to-cart {{ bundle_class }}" enctype="multipart/form-add" data-product-purchase {{ subscription }} data-product-id="{{ product.id }}" data-processed="false" data-form-product>
 
   {% if show_short_desc and product.description != blank %}
     <div class="description">{{ product.description | split: '<hr/>' | first }}</div>
   {% endif %}
 
   <div class="attributes" data-product-attributes>
-    {% render 'partials/content/product/variants/variants', subscription: subscription, product: product, random: random, dropdown: dropdown, tag_medidas: tag_medidas %}
+    {% render 'partials/content/product/variants/variants', subscription: subscription, product: product, random: random, dropdown: dropdown, tag_medidas: tag_medidas, hide_model_attributes: hide_model_attributes %}
     {% if customs_tag %}
       {% render 'partials/content/product/customizations/customizations', product: product %}
     {% endif %}

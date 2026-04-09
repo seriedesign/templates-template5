@@ -1,25 +1,30 @@
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
+
 {% comment %} Logo - Configuração {% endcomment %}
-{% assign logo_url = 'https://via.placeholder.com/410x210' %}
-{% load_banners position: 'header-logo' limit: 1 %}
-{% if loaded_banners.size > 0 %}
-  {% for banner in loaded_banners %}
-    {% if banner.file_url %}
-      {% assign logo_url = banner.file_url | resize: '200x' %}
-    {% endif %}
-  {% endfor %}
+{% assign logo_url = 'https://cdn.vnda.dev/template1/2025/09/15/11_08_53_393_olist-logo-13093110.png' %}
+
+{% load_shop_images position: "logo" %}
+{% if loaded_shop_images.size > 0 %}
+  {% assign logo_url  = loaded_shop_images | first | map: 'url' | first %}
 {% endif %}
 
 {% comment %} Search - Configurações {% endcomment %}
 {% assign show_search_button = false %}
-{% if  mobile %}
-  {% assign show_search_button = true %}
+{% assign show_search_actions_button = false %}
+{% assign show_button_text = false %}
+{% if mobile %}
+  {% assign show_search_button = false %}
+  {% assign show_search_actions_button = true %}
 {% endif %}
+
+{% assign menu_limit = 10 %}
 
 {% assign page = "page-" | append: template %}
 
 <header class="header {{ page }}" id="header">
 
-  {% render 'partials/content/header/top_bar' %}
+  {% render 'partials/content/header/top_bar', component_configs: top_bar_configs %}
 
   <div class="container">
 
@@ -33,19 +38,38 @@
 
     {% render 'partials/content/header/logo', current_shop: current_shop, logo_url: logo_url, template: template, home_url: home_url %}
 
-    {% render 'partials/content/header/search', search_url: search_url, show_button: show_search_button, mobile: mobile %}
+    {% render 'partials/content/header/search', search_url: search_url, show_button: show_search_button, reactive_search_mobile_view: true, mobile: mobile %}
 
-    {% render 'partials/content/header/actions', account_url: account_url, show_icon: true, show_text: false %}
+    {% render 'partials/content/header/actions', account_url: account_url, show_icon: true, show_text: false, show_button: show_search_actions_button %}
 
   </div>
 
-  {% load_menus position: 'principal' %}
+  {% load_menus position: 'principal' limit: menu_limit %}
 
   {% if mobile %}
-    {% render "partials/content/header/menu_mobile", search_url: search_url, account_url: account_url, loaded_menus: loaded_menus, logo_url: logo_url, template: template, home_url: home_url %}
+    {% render "partials/content/header/menu_mobile", search_url: search_url, account_url: account_url, loaded_menus: loaded_menus, logo_url: logo_url, template: template, home_url: home_url, current_shop: current_shop, settings: settings %}
   
   {% else %}
-    <nav class="menu">
+
+    {% assign menu_size = settings.font_size_menu %}
+    {% assign submenu_size = settings.font_size_submenu %}
+    {% assign sub_submenu_size = settings.font_size_sub_submenu %}
+    {% assign menu_color = settings.menu_color %}
+    {% assign submenu_color = settings.submenu_color %}
+    {% assign sub_submenu_color = settings.sub_submenu_color %}
+
+    {% capture css_custom_properties %}
+      --font-size-menu:  var(--font-size-text-{{ menu_size }});
+      --font-size-submenu: var(--font-size-text-{{ submenu_size }});
+      --font-size-sub-submenu: var(--font-size-text-{{ sub_submenu_size }});
+      --first-level-color: {{ menu_color }};
+      --second-level-color: {{ submenu_color }};
+      --third-level-color: {{ sub_submenu_color }};
+    {% endcapture %}
+
+    {% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+    <nav class="menu" style="{{ css_custom_properties }}">
       <ul class="menu-list">
         {% for menu in loaded_menus %}
           {% if menu.title == blank %}

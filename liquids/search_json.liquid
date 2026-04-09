@@ -1,0 +1,24 @@
+{% comment  %}
+  Adicionar esse arquivo na raiz da pasta Liquid
+{% endcomment %}
+
+{% getparam 'category_menus' as params_categories %}
+{% getparam 'default_products' as params_default_products %}
+{% getparam 'q' as params_q %}
+
+{% if params_q == blank %}
+  {% assign params_q = " "  %}
+{% endif %}
+
+{% if params_categories %}
+  {% load_menus position: 'categorias-busca' %}
+  {{ loaded_menus | to_json }}
+{% elsif params_default_products %}
+  {% load_products page: 1 per_page: 12 q: ' ' tag: 'sugeridos-busca' type_tags: '' property1_values: '' property2_values: '' property3_values: '' %}
+  {{ products | to_json }}
+{% else %}
+  {% load_products page: 1 per_page: 12 q: params_q type_tags: '' property1_values: '' property2_values: '' property3_values: '' %}
+  {{ products | to_json }} 
+{% endif %}
+
+

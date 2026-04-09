@@ -17,9 +17,14 @@ const LoadSpeechSearch = {
 
     LoadSpeechSearch.instance = true
   },
-  init: function(){
-    window.addEventListener('mousemove', this.addSpeechScript, { once: true });
-    window.addEventListener('scroll', this.addSpeechScript, { once: true });
+  init:function(){
+    const isIframe = window.self !== window.top;
+    if (isIframe) {
+      this.addSpeechScript();
+    } else {
+      window.addEventListener('mousemove', this.addSpeechScript, { once: true });
+      window.addEventListener('scroll', this.addSpeechScript, { once: true });
+    }
   }
 }
 

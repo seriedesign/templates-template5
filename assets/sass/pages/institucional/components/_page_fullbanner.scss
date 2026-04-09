@@ -1,0 +1,137 @@
+.page-fullbanner {
+  position: relative;
+
+  &.-background > .image {
+    min-height: 20rem;
+  }
+
+  > .image.-custom::after {
+    padding-bottom: 48.31%;
+
+    @include media("md") {
+      padding-bottom: 16.56%;
+    }
+  }
+
+  > .text {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: var(--text-color, var(--white));
+    padding: 2rem 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: block;
+  }
+
+  > .text .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+
+    &.center {
+      text-align: center;
+      align-items: center;
+    }
+
+    &.center .button-default {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    &.right {
+      align-items: flex-end;
+    }
+
+    &.right .button-default {
+      margin-left: auto;
+      margin-right: 0;
+    }
+  }
+
+  //Define a moldura ao redor do texto, quando o parâmetro "background" do liquid recebe true
+  //Só é exibido quando existir uma imagem no fullbanner
+  &.-background > .text .content {
+    padding: var(--text-box-padding, var(--spacing-medium));
+    overflow: hidden;
+    border-radius: 0.8rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(0.4rem);
+    }
+  }
+
+  > .text .content {
+    position: relative;
+    max-width: 35rem;
+  }
+
+  .text .content > * {
+    position: relative;
+  }
+
+  > .text .description {
+    margin-top: 0.8rem;
+    font-size: var(--font-size-text, var(--font-size-text-medium));
+    margin-bottom: 0;
+  }
+
+  > .text .title {
+    color: var(--title-color, var(--font-title-color));
+    font-size: var(--font-size-title, var(--font-size-title-medium));
+    margin-bottom: 0;
+  }
+
+  > .text .button-default {
+    margin-top: 0.8rem;
+    font-size: var(--font-size-button, var(--font-size-button-medium));
+    color: var(--text-color, var(--white));
+    border-color: var(--text-color, var(--white));
+
+    &:hover {
+      border-color: var(--secondary-color);
+    }
+  }
+
+  //Estilos personalizados para quando não existir imagem no fullbanner
+
+  &.-imageless {
+    background-color: var(--gray-1);
+  }
+
+  &.-imageless .text {
+    position: static;
+    color: var(--text-color, var(--font-color-base));
+    padding: 3.2rem 0;
+    background-color: transparent;
+  }
+
+  &.-imageless .text .container {
+    height: unset;
+  }
+
+  &.-imageless .text .content {
+    padding: 0;
+
+    &::before {
+      content: unset;
+    }
+  }
+
+  &.-imageless .title {
+    color: var(--title-color, var(--font-color-title));
+  }
+}
+
+.page-fullbanner + .breadcrumb {
+  margin-bottom: 6rem;
+}

@@ -4,7 +4,7 @@ export const FilterComponent = {
     root: document.querySelector('#component-products-filter-root'),
     button: document.querySelector('#open-filter-mobile'),
     settings: window.filterSettings || false,
-    showPriceSlider: false,
+    showPriceSlider: true,
     instance: false,
 
     sortArrayValues: function(array, property) {
@@ -49,7 +49,7 @@ export const FilterComponent = {
       return tags
     },
   
-    setPropeties: function() {
+    setProperties: function() {
       const { settings } = FilterComponent;
       const properties = [];
   
@@ -91,6 +91,40 @@ export const FilterComponent = {
   
       return properties
     },
+
+    setCustomProperties: function () {
+    const { settings } = FilterComponent;
+    const customProperties = [];
+
+    if (settings.aggregations) {
+      const aggregations = settings.aggregations
+
+      // Filtros Atributos customizados
+      if (aggregations.variant_attributes) {
+        for (const [key, value] of Object.entries(aggregations.variant_attributes)) {
+          const options = FilterComponent.sortArrayValues(value, 'value')
+          const hasAnyColor = options.some(option => option.value.includes('|'));
+          const style = hasAnyColor ? 'colors' : 'list';
+
+          customProperties.push({
+            title: key,
+            style,
+            ...(hasAnyColor && {
+              colorsProps: {
+                showTitle: true,
+                showColor: true,
+              }
+            }),
+            property: key,
+            options,
+            patterns: settings.patterns
+          });
+        };
+      }
+    }
+
+    return customProperties
+    },
   
     setPricesRanges: function() {
       const { settings, showPriceSlider } = FilterComponent
@@ -126,7 +160,8 @@ export const FilterComponent = {
     setFilters: function() {
       const { root, settings } = FilterComponent;
       const tags = FilterComponent.setTagTypes();
-      const properties = FilterComponent.setPropeties();
+      const properties = FilterComponent.setProperties();
+      const customProperties = FilterComponent.setCustomProperties();
       const priceSettings = FilterComponent.setPricesRanges();
       const hasSort = settings.has_sort || false;
   
@@ -139,6 +174,7 @@ export const FilterComponent = {
         resetMode: 'all',
         tags,
         properties,
+        customProperties,
         price: priceSettings.price,
         priceProps: priceSettings.priceProps
       });
@@ -168,12 +204,109 @@ export const FilterComponent = {
         FilterComponent.instance.toggle()
       }
     },
+
+  // Função que trata o filtro de ordenação customizado
+  // Descomentar caso seja utilizado
+  // handleSortFilter: function () {
+  //   const filterSort = document.querySelector('[data-filter-sort]');
+  //   if (!filterSort) return;
+
+  //   const filterSortList = filterSort.querySelector('.list');
+  //   if (!filterSortList) return;
+
+  //   const filterSortOptions = filterSortList.querySelectorAll('.item .input');
+  //   const filterSortButton = filterSort.querySelector('.button-default');
+
+  //   if (!filterSortButton || !filterSortOptions.length > 0) return;
+
+  //   const filterSortSelected = filterSortButton.querySelector('.text');
+
+  //   const urlParams = new URLSearchParams(window.location.search);
+  //   const sortCurrentValue = urlParams.get('sort');
+
+  //   // Verifica se o parâmetro de ordenação existe na URL
+  //   const selectedSortOption = [...filterSortOptions].find((option) => {
+  //     const optionValue = option.getAttribute('value');
+  //     return optionValue === sortCurrentValue;
+  //   })
+
+  //   // Se o parâmetro de ordenação existir, marca a opção correspondente
+  //   if (selectedSortOption) {
+  //     selectedSortOption.checked = true;
+  //     filterSortSelected.innerHTML = selectedSortOption.parentElement.querySelector('.text').innerHTML;
+  //   }
+
+
+  //   // Altera a url sem subsscrever ou limpar os parâmetros
+  //   filterSort.addEventListener('submit', (event) => {
+  //     event.preventDefault();
+  //     const formData = new FormData(filterSort);
+  //     const sortValue = formData.get('sort');
+  //     const url = new URL(window.location.href);
+
+  //     sortValue
+  //       ? url.searchParams.set('sort', sortValue)
+  //       : url.searchParams.delete('sort');
+
+  //     // URL substituí espaços em branco por '+', e isso causa confilto com o componente
+  //     // Componente utiliza colchetes na URL. Quando URL params é utilizado, ele retorna o caractere encodado.
+  //     // É necessário substituir o caractere encodado para que funcione com o componente
+  //     const formattedUrl = url.toString().replaceAll('+', '%20').replaceAll('%5D', ']').replaceAll('%5B', '[');
+  //     window.location.href = formattedUrl;
+  //   })
+
+  //   // Envia o formulário na mudança do filtro
+  //   filterSortOptions.forEach((option) => {
+  //     option.addEventListener('click', (event) => {
+  //       event.preventDefault();
+  //       const optionText = option.parentElement.querySelector('.text');
+
+  //       // Altera o estado de seleção do input radio
+  //       setTimeout(() => {
+  //         option.checked ? option.checked = false : option.checked = true;
+  //         if (filterSortSelected && optionText) filterSortSelected.innerHTML = optionText.innerHTML;
+  //         filterSort.requestSubmit();
+  //       }, 5)
+  //     })
+  //   });
+
+  //   // Armazena o intervalo na interação de mouseenter e mouseleave
+  //   let interactionTimeout = null;
+
+  //   // Eventos de exibição do filtro
+  //   filterSortButton.addEventListener('mouseenter', () => {
+  //     // Limpa o intervalo entre interações
+  //     if (interactionTimeout) {
+  //       clearTimeout(interactionTimeout);
+  //       interactionTimeout = null
+  //     }
+
+  //     !filterSortButton.classList.contains('-opened')
+  //       && filterSortButton.classList.add('-opened');
+
+  //     !filterSortList.classList.contains('-opened')
+  //       && filterSortList.classList.add('-opened');
+  //   });
+
+  //   filterSort.addEventListener('mouseleave', () => {
+  //     // Considera um intervalo entre interações para não ter conflitos no hover
+  //     interactionTimeout = setTimeout(() => {
+  //       filterSortButton.classList.remove('-opened');
+  //       filterSortList.classList.remove('-opened');
+  //     }, 300);
+  //   });
+
+  // },
   
     init: function() {
   
       const { root, button } = FilterComponent
   
       if (!root) return
+
+      // Função que trata o filtro de ordenação customizado
+      // Descomentar caso seja utilizado
+      // FilterComponent.handleSortFilter();
   
       if (button) {
         button.addEventListener('click', () => {

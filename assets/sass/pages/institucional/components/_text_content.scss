@@ -1,24 +1,24 @@
 .content-text {
   max-width: 92rem;
-  color: var(--gray-3);
+  color: var(--text-color, var(--gray-3));
   text-align: center;
 
   > .title {
     margin-bottom: 2rem;
     text-align: center;
-    color: var(--font-color-base);
-    font-size: var(--font-size-big);
+    color: var(--title-color, var(--font-color-base));
+    font-size: var(--font-size-title, var(--font-title-small));
   }
 
     //Estilo do conteúdo textual
     h2:not(.title),
     h3,
     h4 {
-      font-size: var(--font-size-medium);
+      font-size: var(--font-size-text, var(--font-size-text-medium));
       font-family: var(--font-family-title);
       font-weight: var(--font-weight-title);
       margin-bottom: 1.4rem;
-      color: var(--font-color-title);
+      color: var(--text-color, var(--gray-3));
 
       &:last-child {
         margin-bottom: 0;
@@ -28,8 +28,8 @@
     p,
     ul,
     ol {
-      color: var(--gray-3);
-      font-size: var(--font-size-small);
+      color: var(--text-color, var(--gray-3));
+      font-size: var(--font-size-text, var(--font-size-text-small));
       font-weight: var(--font-weight-base);
       margin-bottom: 1.4rem;
 
@@ -61,8 +61,8 @@
       background-color: transparent;
       text-align: center;
       border-collapse: collapse;
-      font-size: var(--font-size-small);
-      color: var(--gray-3);
+      font-size: var(--font-size-text, var(--font-size-text-small));
+      color: var(--text-color, var(--gray-3));
 
       &:last-child {
         margin-bottom: 0;
@@ -76,7 +76,7 @@
     table thead th {
       padding: 1rem 0.5rem;
       font-weight: 700;
-      color: var(--gray-4);
+      color: var(--text-color, var(--gray-4));
 
       &:first-of-type {
         text-align: left;
@@ -94,7 +94,7 @@
         td:first-child {
           text-align: left;
           font-weight: 700;
-          color: var(--gray-4);
+          color: var(--text-color, var(--gray-4));
         }
       }
     }

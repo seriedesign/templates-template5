@@ -1,16 +1,39 @@
-{% load_banners position: position limit: 1 %}
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
 
-{% if loaded_banners.size > 0 %}
-  {% for banner in loaded_banners %}
-    {% if banner.subtitle != blank or banner.description != blank %}
-      <section class="section container content-text">
-        {% if banner.subtitle %}
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign font_size_text = settings.font_size_text | downcase %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-text-{{ font_size_title }});
+  --font-size-text: var(--font-size-text-{{ font_size_text }});
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+{% if content.items.size > 0 %}
+  {% for item in content.items %}
+
+    {% assign title_color = item.title_color %}
+    {% assign text_color = item.text_color %}
+
+    {% capture css_custom_item_properties %}
+      --title-color: {{ title_color }};
+      --text-color: {{ text_color }};
+    {% endcapture %}
+
+    {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+
+    {% if item.title != blank or item.description != blank %}
+      <section class="section container content-text" style="{{ css_custom_properties }}{{ css_custom_item_properties }}">
+        {% if item.title %}
           <h2 class="title">
-            {{ banner.subtitle }}
+            {{ item.title }}
           </h2>
         {% endif %}
 
-        {{ banner.description | replace: '<h1', '<h2 ' }}
+        {{ item.description | replace: '<h1', '<h2 ' }}
       </section>
     {% endif %}
   {% endfor %}

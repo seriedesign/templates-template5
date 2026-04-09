@@ -1,7 +1,7 @@
 @import "./base/mixins";
 
 // Mmenu Light
-@import "../../node_modules/mmenu-light/src/mmenu-light.scss";
+@import "mmenu-light/src/mmenu-light.scss";
 
 .mm-ocd--open {
   .mm-menu-mobile {
@@ -42,6 +42,10 @@
   &:after {
     display: none !important;
   }
+
+  .logo {
+    max-width: 14rem;
+  }
 }
 
 // close button
@@ -74,7 +78,7 @@
     display: flex;
     gap: 1rem;
     border: 1px solid;
-    border-radius: 0.3rem;
+    border-radius: 2rem;
     height: 4.2rem;
     width: 100%;
     padding: 0.5rem 1rem;
@@ -108,6 +112,11 @@
   > .search-form > .action > .icon {
     height: 1.6rem;
     width: 1.6rem;
+  }
+
+  > .search-form .mic-button {
+    display: block;
+    margin-left: auto;
   }
 }
 

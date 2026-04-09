@@ -1,31 +1,53 @@
 //// CSS VARIABLES ////
 
 :root {
-  //// TYPOGRAPHY ////
+  
+  // Tipografia - Título
+  --font-size-title-small: 2.4rem;
+  --font-size-title-medium: 3.2rem;
+  --font-size-title-large: 4.8rem;
+  --font-size-title-xlarge: 5.6rem;
+  --font-size-title-hero: 7.2rem;
 
-  --font-color-base: #363636;
+  // Tipografia - Textos
+  --font-size-text-small: 1.2rem;
+  --font-size-text-medium: 1.4rem;
+  --font-size-text-large: 1.6rem;
+  --font-size-text-xlarge: 1.8rem;
+
+  // Tipografia - Botões
+  --font-size-button-small: 1.2rem;
+  --font-size-button-medium: 1.4rem;
+  --font-size-button-large: 1.6rem;
+  --font-size-button-xlarge: 1.8rem;
+
+  // Espaçamentos
+  --spacing-small: 1.6rem;
+  --spacing-medium: 3.2rem;
+  --spacing-large: 4.8rem;
+  --spacing-xlarge: 6.4rem;
+
+  // Base Tipografia (mantido para compatibilidade)
+  --font-color-base: #03060B;
   --font-weight-base: 400;
-
-  --font-color-title: #363636;
-  --font-size-title: 3rem;
+  --font-color-title: #03060B;
   --font-weight-title: 700;
-
-  --font-size-subtitle: 2rem;
   --font-weight-subtitle: 600;
-
-  --font-size-button: 1.4rem;
   --font-weight-button: 600;
-
   --line-height: 1.5;
 
+  // Tamanhos "antigos" de fontes (compatibilidade - remover depois)
+  --font-size-title: 3rem;
+  --font-size-subtitle: 2rem;
+  --font-size-button: 1.4rem;
   --font-size-small: 1.2rem;
   --font-size-base: 1.4rem;
   --font-size-medium: 1.6rem;
   --font-size-big: 1.8rem;
 
-  //// COLORS ////
+  //// CORES ////
   --white: #fff;
-  --black: #16161d;
+  --black: #03060B;
   --red: #ff0000;
 
   --gray-1: #f9f9f9;
@@ -40,8 +62,6 @@
 
   --product-image-height: 100%;
 
-  //////////////////////////////////////////////////////////////////
-  //// TRANSITIONS
-  //////////////////////////////////////////////////////////////////
+  //// TRANSIÇÕES ////
   --transition: all 0.4s ease;
 }

@@ -10,8 +10,8 @@
 
   .review {
     width: 100%;
-    padding: 3.2rem;
-    background-color: var(--gray-1);
+    padding: var(--content-padding, 3.2rem) 3.2rem;
+    background-color: var(--bg-color, var(--gray-1));
 
     @include media("sm") {
       flex: 1 0 30rem;
@@ -36,20 +36,20 @@
   }
 
   .review .name {
-    color: var(--font-color-base);
-    font-size: var(--font-size-big);
+    color: var(--title-color, var(--gray-3));
+    font-size: var(--font-size-title, var(--font-size-text-medium));
     font-weight: var(--font-weight-subtitle);
   }
 
   .review .job-position {
-    color: var(--gray-3);
-    font-size: var(--font-size-small);
+    color: var(--text-color, var(--gray-3));
+    font-size: var(--font-size-text, var(--font-size-text-small));
   }
 
   .review .description {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-text, var(--font-size-text-small));
     margin-top: 2rem;
-    color: var(--gray-3);
+    color: var(--text-color, var(--gray-3));
 
     p + p,
     li + li,
@@ -61,6 +61,8 @@
     table + ul,
     p + table,
     table + p,
-    table + table { margin-top: 1.6rem }
+    table + table {
+      margin-top: 1.6rem;
+    }
   }
 }

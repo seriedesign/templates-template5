@@ -13,16 +13,20 @@
   <script src="{{ 'pages.js' | javascript_path }}"></script>
 {% endbody %}
 
+{% load_template_configs %}
+
 {% comment %} ========== {% endcomment %}
 
 {% if page.slug == "onde-encontrar" %}
-  {% render "partials/pages/onde_encontrar", page: page, current_shop: current_shop, mobile: mobile %}
+  {% render "partials/pages/onde_encontrar", page: page, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %}
 {% elsif page.slug == "sobre-nos" %}
-  {% render "partials/pages/sobre_nos", page: page, current_shop: current_shop, mobile: mobile %}
+  {% render "partials/pages/sobre_nos", page: page, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %}
 {% elsif page.slug == "atendimento" %}
-  {% render "partials/pages/atendimento", page: page, current_shop: current_shop, mobile: mobile %}
+  {% render "partials/pages/atendimento", page: page, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %}
 {% elsif page.slug == "termos" %}
-  {% render "partials/pages/termos", page: page, current_shop: current_shop, mobile: mobile %}
+  {% render "partials/pages/termos", page: page, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %}
+{% elsif page.slug == "rastreio" %}
+  {% render "partials/pages/rastreio", page: page, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %} 
 {% else %}
-    {% render "partials/pages/custom", page: page, current_shop: current_shop, mobile: mobile %}
+  {% render "partials/pages/custom", page: page, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %} 
 {% endif %}

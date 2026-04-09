@@ -1,11 +1,15 @@
 @import "../content/header/top_bar";
+@import "../content/header/reactiveSearch";
+
+
 
 #header {
+  --header-bg: var(--white);
   position: sticky;
   z-index: 20;
   top: 0;
   width: 100%;
-  background-color: var(--white);
+  background-color: var(--header-bg);
   transition: var(--transition);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
 
@@ -19,99 +23,9 @@
     position: relative;
 
     @include media('md') {
-      padding-top: 1rem;
-      padding-bottom: 1rem;
+      padding-top: 1.5rem;
+      padding-bottom: 3rem;
       min-height: 6rem;
-    }
-  }
-}
-
-#header .search-opener {
-  display: flex;
-  align-items: center;
-  margin-right: 2rem;
-}
-
-#header .header-search {
-  max-width: 80rem;
-
-  @include media("md") {
-    width: 40%;
-    flex: 1;
-  }
-
-  &.-active .search-form {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: all;
-    transform: translateY(0);
-  }
-
-  > .search-closer { display: none }
-
-  > .search-form {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    border: 1px solid var(--gray-2);
-    background-color: var(--white);
-    padding: 0.4rem 1rem;
-    width: 100%;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    transform: translateY(-1rem);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: var(--transition);
-
-    @include media('md') {
-      display: flex;
-      border-radius: 0.4rem;
-      position: static;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: all;
-      transform: none;
-
-      &:hover {
-        filter: brightness(0.95);
-      }
-      
-      &:active,
-      &:focus-within,
-      &:focus {
-        filter: initial;
-        opacity: 1;
-        border-color: var(--primary-color);
-      }
-    }
-
-  }
-
-  > .search-form .field { width: 100% }
-
-  > .search-form .input {
-    background-color: transparent;
-    border: 0;
-    height: 3.6rem;
-    width: 100%;
-    padding: 0;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-base);
-    -webkit-appearance: none;
-
-    &:focus { outline: none }
-  }
-
-  > .search-form .search-action {
-    display: flex;
-    padding-right: 2rem;
-
-    .icon {
-      height: 1.6rem;
-      width: 1.6rem;
     }
   }
 }
@@ -131,10 +45,8 @@
   }
 
   img {
-    width: 15rem;
+    width: 8rem;
     object-fit: contain;
-
-    @include media('md') { width: 20rem }
   }
 
 }
@@ -199,7 +111,6 @@
 // Retirar ou comentar caso não seja utilizado
 #header .mic-button {
   padding: 1rem;
-  margin: .6rem;
   color: var(--primary-color);
   align-items: center;
   justify-content: center;

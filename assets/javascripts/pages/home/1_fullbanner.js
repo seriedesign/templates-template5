@@ -1,5 +1,3 @@
-// teste pipeline
-
 import Swiper from 'swiper';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 
@@ -7,6 +5,13 @@ export default function setFullbanner() {
   const fullbanners = document.querySelectorAll('[data-fullbanner]');
 
   fullbanners.forEach((section) => {
+
+    const config = {
+      autoplayActive: section.getAttribute('data-autoplay-active') === 'true',
+      autoplayDelay: parseInt(section.getAttribute('data-autoplay-delay'), 10) * 1000,
+      transitionSpeed: parseInt(section.getAttribute('data-transition-speed'), 10) * 1000
+    };
+
     const carousel = section.querySelector('.swiper');
     const pagination = section.querySelector('.swiper-pagination');
     const next = section.querySelector('.swiper-button-next');
@@ -16,17 +21,17 @@ export default function setFullbanner() {
       modules: [Navigation, Pagination, Autoplay],
       slidesPerView: 1,
       watchOverflow: true,
-      speed: 1000,
+      speed: config.transitionSpeed,
       pagination: {
         el: pagination,
         type: 'bullets',
         clickable: true,
       },
-      autoplay: {
-        delay: 3000,
+      autoplay: config.autoplayActive ? {
+        delay: config.autoplayDelay,
         disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
+        pauseOnMouseEnter: true
+      } : false,
       breakpoints: {
         992: {
           navigation: {
@@ -38,10 +43,15 @@ export default function setFullbanner() {
       },
     });
 
-    //Autoplay condicional
-    newFullbanner.autoplay.stop();
-
-    const eventType = window.mobile ? 'scroll' : 'mousemove';
-    window.addEventListener(eventType, newFullbanner.autoplay.start, { once: true });
+    if (config.autoplayActive) {
+      // Autoplay condicional - inicia após interação do usuário
+      newFullbanner.autoplay.stop();
+  
+      const eventType = window.mobile ? 'scroll' : 'mousemove';
+      window.addEventListener(eventType, () => {
+        newFullbanner.autoplay.start();
+      }, { once: true });
+    }
+    
   });
 }

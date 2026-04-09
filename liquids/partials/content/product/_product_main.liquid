@@ -8,11 +8,11 @@
       </div>
 
       <div class="right-container">
-        {% render 'partials/content/product/infos', product: product, tag_medidas: tag_medidas, tag_pre_venda: tag_pre_venda current_shop: current_shop, home_url: home_url, show_short_description: true %}
+        {% render 'partials/content/product/infos', product: product, tag_medidas: tag_medidas, tag_pre_venda: tag_pre_venda current_shop: current_shop, home_url: home_url, show_short_description: true, isBundle: isBundle %}
       </div>
   </div>
 </section>
 
 {% if mobile %}
-  {% render 'partials/content/product/infos/description', product: product %}
+  {% render 'partials/content/product/infos/description', product: product, html_content: html_content %}
 {% endif %}

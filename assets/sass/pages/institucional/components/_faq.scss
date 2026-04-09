@@ -6,8 +6,8 @@
   margin-right: auto;
 
   > .faq-wrapper {
-    padding: 2.4rem;
-    background-color: var(--gray-1);
+    padding: var(--section-padding, var(--spacing-medium));
+    background-color: var(--bg-color, var(--gray-1));
 
     @include media("md") {
       padding: 4rem;
@@ -18,7 +18,8 @@
     margin-bottom: 4rem;
     font-family: var(--font-family-title);
     font-weight: var(--font-weight-title);
-    font-size: var(--font-size-big);
+    font-size: var(--font-size-title, var(--font-size-title-small));
+    color: var(--section-title-color, var(--font-color-base));
     text-align: center;
   }
 
@@ -47,7 +48,7 @@
       transform: translateY(-50%);
       width: 1rem;
       height: 1px;
-      background-color: var(--gray-4);
+      background-color: var(--label-color, var(--gray-4));
       transition: transform 0.25s;
     }
 
@@ -69,11 +70,11 @@
     h2:not(.title),
     h3,
     h4 {
-      font-size: var(--font-size-medium);
+      font-size: var(--font-size-text-title, --font-size-text-xlarge);
       font-family: var(--font-family-title);
       font-weight: var(--font-weight-title);
       margin-bottom: 1.4rem;
-      color: var(--font-color-title);
+      color: var(--title-color, var(--font-color-base));
 
       &:last-child {
         margin-bottom: 0;
@@ -83,8 +84,8 @@
     p,
     ul,
     ol {
-      color: var(--gray-3);
-      font-size: var(--font-size-small);
+      color: var(--text-color, var(--gray-3));
+      font-size: var(--font-size-text, var(--font-size-text-small));
       font-weight: var(--font-weight-base);
       margin-bottom: 1.4rem;
 
@@ -116,8 +117,8 @@
       background-color: transparent;
       text-align: center;
       border-collapse: collapse;
-      font-size: var(--font-size-small);
-      color: var(--gray-3);
+      font-size: var(--font-size-text, var(--font-size-text-small));
+      color: var(--text-color, var(--gray-3));
 
       &:last-child {
         margin-bottom: 0;
@@ -131,7 +132,8 @@
     table thead th {
       padding: 1rem 0.5rem;
       font-weight: 700;
-      color: var(--gray-4);
+      color: var(--text-color, var(--gray-4));
+
 
       &:first-of-type {
         text-align: left;
@@ -149,7 +151,8 @@
         td:first-child {
           text-align: left;
           font-weight: 700;
-          color: var(--gray-4);
+          color: var(--text-color, var(--gray-4));
+
         }
       }
     }

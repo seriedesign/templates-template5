@@ -2,6 +2,7 @@ import setFullbanner from './home/1_fullbanner';
 import setIconsHorizontal from './home/horizontal_icons_slider.js';
 import setCarousel from '../components/carousel';
 import setBrandsCarousel from './home/brands_carousel';
+import setDepoimentos from './home/depoimentos_grande';
 //addImports
 
 import setTopBar from '../components/topBar';
@@ -13,9 +14,10 @@ const Home = {
     handleConditionalLazy();
 
     setFullbanner()
-		setIconsHorizontal();
-		setCarousel();
-		setBrandsCarousel();
+setIconsHorizontal();
+setCarousel();
+setBrandsCarousel();
+setDepoimentos();
 		//calls
   },
 };

@@ -11,7 +11,11 @@ const CartDrawer = {
 
     if (!root || !settings) return;
 
-    const cashbackValue = settings.cashbackValue > 1 ? settings.cashbackValue : 0;
+    let suggestedTags = [];
+    
+    if (settings.suggestedTags) {
+      suggestedTags = settings.suggestedTags.split(",").map(tag => tag.trim())
+    }
 
     // Inicia o componente
     const componentCartDrawer = new Vnda.Component.CartDrawer({
@@ -20,9 +24,12 @@ const CartDrawer = {
       startOpen: false,
       titleCart: 'Carrinho de compras',
       titleSuggested: window.cartDrawerSettings.titleSuggested,
-      suggestedProductsTag: 'sugestoes-carrinho',
+      suggestedProductsTags: suggestedTags,
       disableShippingCalculation: true,
-      cashbackValue
+      showFreeShippingBar: settings.showFreeShippingBar,
+      showCashBackBar: settings.showCashBackBar,
+      showBundleItemsDetails: settings.showBundleItemsDetails,
+      showBundleItemsShortName: settings.showBundleItemsShortName
     });
 
     // Renderiza o componente

@@ -1,0 +1,67 @@
+{% gtm product_impression: product %}
+
+{% assign image_urls = product.images | map: 'url' | uniq %}
+{% assign class_sold_out = '' %}
+
+{% unless product.available %}
+  {% assign class_sold_out = 'sold-out' %}
+{% endunless %}
+
+{% assign img_limit = 1 %}
+
+<div class="floating-buy">
+  <div class="container">
+    <div
+      class="product-item {{ class_sold_out }}"
+      data-product-box="{{ product.id }}"
+      data-quickview-type="floating-buy"
+      data-floating-buy="true">
+      <div class="wrapper-image-text">
+        <div class="images">
+          {% if image_urls.size > 0 %}
+            <figure class="image -square">
+              {% for image in image_urls limit: img_limit %}
+                <img
+                  class="lazy"
+                  loading="lazy"
+                  data-src="{{ image | resize: '200x' }}"
+                  alt="Foto do produto {{ product.name }}" />
+              {% endfor %}
+            </figure>
+          {% else %}
+            <figure class="image -square">
+              <img
+                class="lazy"
+                loading="lazy"
+                data-src="{{ 'placeholder.png' | image_path }}"
+                alt="{{ product.name }}"
+                title="Foto do produto {{ product.name }}" />
+            </figure>
+          {% endif %}
+        </div>
+  
+        <div class="description">
+          <h3 class="name">
+            {{ product.name }}
+          </h3>
+
+          <div class="product-shop">
+            <div class="price-wrapper">
+              <div class="product-price" data-update-price="{{ product.id }}"></div>
+            </div>
+    
+            {% unless mobile %}
+              <div data-form-floating-buy></div>
+            {% endunless %}
+          </div>
+        </div>
+      </div>
+  
+      {% if mobile %}
+        <div class="toggle-mobile" data-toggle-floating-buy-view-mobile>
+          <svg class="icon"><use xlink:href="#icon-arrow-up"/></svg>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

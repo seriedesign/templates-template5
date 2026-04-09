@@ -29,7 +29,7 @@ const PriceDisplay = {
     const newElement = document.createElement('p');
     newElement.classList.add('percentage');
     newElement.innerHTML =
-      `${`${100 - ((variant.sale_price / variant.price) * 100)}`.split('.')[0]}% OFF`
+      `${Math.round(100 - ((variant.sale_price / variant.price) * 100))}% OFF`;
 
     element.appendChild(newElement);
   },
@@ -53,7 +53,7 @@ const PriceDisplay = {
     if (!variant.installments.length) return;
 
     // Verifica o tipo de parcelamento
-    const withInterest = variant.installments;
+    const withInterest = variant.installments.some(ins => ins.interest) ? variant.installments : [];
     const withoutInterest = variant.installments.filter(ins => !ins.interest);
 
     if (!withoutInterest.length && !withInterest.length) return;
@@ -115,7 +115,9 @@ const PriceDisplay = {
 
     if(element.hasAttribute('data-pre-sale-text')) text = element.getAttribute('data-pre-sale-text');
 
-    if(type == 'main') {
+    const hasPreSale = product.classList.contains('-pre-sale');
+
+    if(type == 'main' && hasPreSale) {
       const flag = document.createElement('div');
       flag.classList.add('flag-pre-sale');
       flag.innerHTML = `<svg class="icon"><use xlink:href="#icon-timer"/></svg> ${text}`;
@@ -123,13 +125,12 @@ const PriceDisplay = {
       priceEl.append(flag);
 
       const button = product.querySelector('.add-to-cart-button');
-      const buttonText = button.getAttribute('data-text-pre-sale');
+      const buttonText = button ? button.getAttribute('data-text-pre-sale') : false;
 
-      if (button && product.classList.contains('-pre-sale')) {
-        button.innerHTML = buttonText; // Botão comprar com texto pré venda
-      }
+      if (button) button.innerHTML = buttonText; // Botão comprar com texto pré venda
+      
     } else {
-      element.classList.remove('-hidden');
+      type != 'main' && element.classList.remove('-hidden');
     }
   },
 
@@ -153,11 +154,12 @@ const PriceDisplay = {
   },
 
   productBlock: function(element, variant) {
-    const showWithInterest = true;
+    const showWithInterest = false;
     const showWithoutInterest = true;
 
     element.innerHTML = '';
 
+    PriceDisplay.addPercentage(element, variant);
     PriceDisplay.addPrice(element, variant, 'p');
     PriceDisplay.addInstallments(element, variant, showWithInterest, showWithoutInterest);
     PriceDisplay.addPIX(element, variant, 'block');

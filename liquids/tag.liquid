@@ -26,7 +26,7 @@
   {% assign imgs_without_lazy = 2 %}
 {% endif %}
 
-{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort %}
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 24 sort: params_sort type_tags_operator: "and" %}
 
 {% capture html_products %}
   {% for product in products %}
@@ -43,11 +43,18 @@
 
   <div class="list-content container">
     <div class="filter-container">
+      {% comment %} Elemento de busca customizado, remover se não for utilizado {% endcomment %}
+      {% comment %}
+      {% unless mobile %}
+        {% render "partials/content/tag/sort", sort_options: sort_options, params_sort: params_sort %}
+      {% endunless %}
+      {% endcomment %}
+
       <button aria-label="Abrir filtro" class="button-default -outlined" id="open-filter-mobile">
         <svg class="icon">
           <use xlink:href="#icon-filter"/>
         </svg>
-        FILTROS
+        Filtrar {% if mobile %} e ordenar {% endif %}
       </button>
       {% render "partials/content/tag/filters", aggregations: aggregations, template: template, current_shop: current_shop, has_sort: true %}
     </div>

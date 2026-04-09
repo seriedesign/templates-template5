@@ -1,5 +1,21 @@
-<nav class="mm-menu-mobile" id="mm-menu-mobile" style="display: none;">
-  <ul class="mm-menu-list">
+{% assign menu_size = settings.font_size_menu %}
+{% assign submenu_size = settings.font_size_submenu %}
+{% assign sub_submenu_size = settings.font_size_sub_submenu %}
+{% assign menu_color = settings.menu_color %}
+{% assign submenu_color = settings.submenu_color %}
+{% assign sub_submenu_color = settings.sub_submenu_color %}
+
+{% capture css_custom_properties %}
+  --font-size-menu:  var(--font-size-text-{{ menu_size }});
+  --font-size-submenu: var(--font-size-text-{{ submenu_size }});
+  --font-size-sub-submenu: var(--font-size-text-{{ sub_submenu_size }});
+  --first-level-color: {{ menu_color }};
+  --second-level-color: {{ submenu_color }};
+  --third-level-color: {{ sub_submenu_color }};
+{% endcapture %}
+
+<nav class="mm-menu-mobile" id="mm-menu-mobile" style="display: none; {{ css_custom_properties }}">
+  <ul class="mm-menu-list first-level">
 
     {% comment %} Logo {% endcomment %}
     <li class="mm-menu-logo">
@@ -10,7 +26,7 @@
             class="lazy"
             loading="lazy"
             data-src="{{ logo_url }}"
-            alt="{{ banner.title }}"
+            alt="{{ current_shop.name }}"
           />
         </a>
       </div>
@@ -52,7 +68,7 @@
 
         {% comment %} Segundo nível {% endcomment %}
         {% if menu.children %}
-          <ul>
+          <ul class="second-level">
             {% for submenu in menu.children %}
               <li>
                 <a aria-label="Submenu {{ submenu.title }}" href="{{ submenu.url }}" {% if submenu.external %} target="_blank" {% endif %} {% if submenu.tooltip %} style="color: {{ submenu.tooltip }}; font-weight: 700" {% endif %} alt="{{ submenu.title }}">
@@ -61,7 +77,7 @@
 
                 {% comment %} Terceiro nível {% endcomment %}
                 {% if submenu.children %}
-                  <ul>
+                  <ul class="third-level">
                     {% for sub_submenu in submenu.children %}
                       <li>
                         <a aria-label="Submenu {{ sub_submenu.title }}" href="{{ sub_submenu.url }}" {% if sub_submenu.external %} target="_blank" {% endif %} {% if sub_submenu.tooltip %} style="color: {{ sub_submenu.tooltip }}; font-weight: 700" {% endif %} alt="{{ sub_submenu.title }}">

@@ -2,49 +2,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  font-weight: 400;
+  text-align: center;
+  color: var(--text-color, var(--white));
+  background-color: var(--background-color, var(--black));
+  padding: 1rem 0 0.8rem;
 
-  .swiper {
-    width: 100%;
-  }
-
-  .swiper-wrapper {
-    align-items: center;
-  }
-
-  .swiper-slide {
+  > a {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-weight: 400;
     text-align: center;
-    color: var(--color);
-    background-color: var(--background);
-    padding: 1rem 0 0.8rem;
+    width: fit-content;
+    border-bottom: solid 1px transparent;
+    transition: var(--transition);
+    color: var(--text-color, var(--white));
+    background-color: var(--background-color, var(--black));
 
-    a {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      width: fit-content;
-      border-bottom: solid 1px transparent;
-      transition: var(--transition);
-      color: var(--color);
-      background-color: var(--background);
-    }
-
-    a:hover {
-      border-color: var(--color)
-    }
-
-    p, strong {
-      font-size: var(--font-size-base);
-      width: 100%;
+    &:hover {
+      border-color: var(--text-color, var(--white));
     }
   }
 
-  .close {
-    color: var(--color);
+  > p,
+  > strong {
+    font-size: var(--font-size-text, var(--font-size-text-medium));
+    width: 100%;
+  }
+
+  > .close {
+    color: var(--text-color, var(--white));
     position: absolute;
     font-size: 1.6rem;
     right: 5%;
@@ -53,12 +40,17 @@
     align-items: center;
     justify-content: center;
     padding-left: 2rem;
-    background-color: var(--background);
-    box-shadow: -4px 0 20px 12px var(--background);
-  }
+    background-color: var(--background-color, var(--black));
+    box-shadow: -4px 0 20px 5px var(--background-color, var(--black));
+    transition: var(--transition);
 
-  .close > .icon {
-    width: 1.4rem;
-    height: 1.4rem;
+    &:hover {
+      opacity: 0.85;
+    }
+
+    .icon {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
   }
 }

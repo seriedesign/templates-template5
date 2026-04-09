@@ -1,0 +1,51 @@
+{% comment %} LIQUID CUSTOM PROPERTIES {% endcomment %}
+{% assign pagination_visible = settings.pagination_visible %}
+
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign title_color = settings.title_color %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-title-{{ font_size_title }});
+  --title-color: {{ title_color }};
+{% endcapture %}
+
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+{% if content.tag_name != blank %}
+  {% load_products tag: content.tag_name per_page: 10 %}
+  {% if products.size > 0 %}
+    <section class="section products carousel container">
+      {% if content.title != blank %}
+        <h2 class="title">
+          {{ content.title }}
+        </h2>
+      {% endif %}
+
+      <div class="content" data-products-carousel>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            {% for product in products %}
+              {% if current_product and current_product.id == product.id %}
+                {% continue %}
+              {% else %}
+                <div class="item swiper-slide" data-item>
+                  {% render 'partials/components/product_block', product: product, mobile: mobile %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% unless mobile %}
+          <button aria-label="Próximo slide" class="swiper-button-next" type="button"></button>
+          <button aria-label="Slide anterior" class="swiper-button-prev" type="button"></button>
+        {% endunless %}
+        {% if pagination_visible %}
+          <div class="swiper-pagination"></div>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endif %}

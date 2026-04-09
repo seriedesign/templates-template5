@@ -1,0 +1,105 @@
+.banners-grid-alternados {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  @include media("md") {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .category-item {
+    flex: 1;
+    position: relative;
+    
+    @include media("md") {
+      margin-bottom: 0;
+      grid-column: span 1;
+
+      &:first-child, &:last-child {
+        grid-column: span 2;
+
+        .image {
+          &::after {
+            padding-bottom: 43.8%;
+          }
+        }
+      }
+    }
+
+    &:hover {
+      img {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .category-item.-imageless {
+    background-color: var(--gray-1);
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+    padding: 1.6rem;
+
+    &::after {
+      content: "";
+      position: relative;
+      display: block;
+      padding-bottom: 43.8%;
+    }
+
+    > .text { color: var(--text-color, var(--gray-4)); }
+  }
+
+  .category-item .image {
+    img { filter: brightness(0.6); }
+
+    &::after {
+      padding-bottom: 48.3%;
+      @include media('lg') { padding-bottom: 85%; }
+      @include media('md') { padding-bottom: 88.5%; }
+    }
+  }
+
+  .category-item .text {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5% 5%;
+    transition: var(--transition);
+    color: var(--text-color, var(--white));
+    text-align: center;
+
+    .title {
+      font-size: var(--font-size-title, var(--font-size-title-large));
+      color: var(--title-color, var(--white));
+    }
+
+    .upper-title {
+      font-size: var(--font-size-text, var(--font-size-text-medium));
+      margin-bottom: 1.2rem;
+    }
+
+    p.description {
+      font-size: var(--font-size-text, var(--font-size-text-medium));
+      max-width: 90%;
+      margin-bottom: 1.6rem;
+      display: none;
+      @include media('sm') { display: flex; }
+    }
+
+    .button-default {
+      font-size: var(--font-size-button, var(--font-size-button-medium));
+    }
+
+    .button-default.-outlined:not(:hover) {
+      color: var(--text-color, var(--white));
+      border-color: var(--text-color, var(--white));
+    }
+  }
+}

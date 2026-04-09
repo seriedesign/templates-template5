@@ -1,38 +1,59 @@
 {% load_banners position: 'newsletter-popup' limit: 1 %}
 
 {% for banner in loaded_banners %}
-  {% assign success_message = 'Obrigado!' %}
-  {% assign popup_description = banner.description %}
-  {% assign popup_extra_description = '' %}
-
-  {% if banner.description contains '<hr/>' %}
-    {% assign popup_description = banner.description | split: '<hr/>' | first %}
-    {% assign success_message = banner.description | split: '<hr/>' | last | strip_html | strip %}
-  {% endif %}
-
-  {% assign description_content = popup_description | split: '</p>' %}
-  {% assign popup_description = description_content[0] | strip_html | strip %}
-
-  {% comment %} Descrição extra {% endcomment %}
-  {% if description_content[1] and description_content[1] != blank %}
-    {% assign popup_extra_description = description_content[1] | strip_html | strip %}
-  {% endif %}
-
   {% assign image_url = '' %}
+  {% assign upper_title = '' %}
+  {% assign title = 'Cadastre-se em nossa newsletter' %}
+  {% assign description = '' %}
+  {% assign secondary_description = '' %}
+  {% assign success_title = 'Obrigado!' %}
+  {% assign success_subtitle = '' %}
+  {% assign success_description = '' %}
+  {% assign coupon = '' %}
+
+  {% if banner.description contains '</p>' %}
+    {% assign configs = banner.description | split: '</p>' %}
+    
+    {% for config in configs %}
+      {% assign value = config | strip_html | split: ':' %}
+      {% if config contains 'titulo_superior' and value[1] %}
+        {% assign upper_title = value[1] | strip %}
+      {% elsif config contains 'form_titulo' and value[1] %}
+        {% assign title = value[1] | strip %}
+      {% elsif config contains 'form_descricao' and value[1] %}
+        {% assign description = value[1] | strip %}
+      {% elsif config contains 'form_secundaria_descricao' and value[1] %}
+        {% assign secondary_description = value[1] | strip %}
+      {% elsif config contains 'sucesso_titulo' and value[1] %}
+        {% assign success_title = value[1] | strip %}
+      {% elsif config contains 'sucesso_subtitulo' and value[1] %}
+        {% assign success_subtitle = value[1] | strip %}
+      {% elsif config contains 'sucesso_descricao' and value[1] %}
+        {% assign success_description = value[1] | strip %}
+      {% elsif config contains 'cupom' and value[1] %}
+        {% assign coupon = value[1] | strip %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
   {% if banner.file_url != blank %}
     {% assign image_url = banner.file_url | resize: '500x' %}
   {% endif %}
 
   <script>
     window.popupNewsletterSettings = {
-      script: "{{ 'newsletter-popup.v5.js' | component_path }}",
-      styles: "{{ 'newsletter-popup.v5.css' | component_path }}",
-      imageUrl: '{{ image_url }}',
-      title: '{{ banner.subtitle }}',
-      description: '{{ popup_description }}',
-      extraDescription: '{{ popup_extra_description }}',
+      script: "{{ 'newsletter-popup.v6.js' | component_path }}",
+      styles: "{{ 'newsletter-popup.v6.css' | component_path }}",
       subdomain: '{{ current_shop.subdomain }}',
-      success: '{{ success_message }}'
+      imageUrl: '{{ image_url }}',
+      upperTitle: '{{ upper_title }}',
+      title: '{{ title }}',
+      description: '{{ description }}',
+      secondaryDescription: '{{ secondary_description }}',
+      successTitle: '{{ success_title }}',
+      successSubtitle: '{{ success_subtitle }}',
+      successDescription: '{{ success_description }}',
+      coupon: '{{ coupon }}',
     }
   </script>
 

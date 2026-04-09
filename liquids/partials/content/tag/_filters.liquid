@@ -21,6 +21,17 @@
 {% endcomment %}
 {% assign attributes_to_check = aggregations.properties.property1 %}
 
+{% comment %}
+  Adiciona os atributos customizados para verficação de estampas.
+{% endcomment %}
+{% if aggregations.variant_attributes.size > 0 %}
+  {% for custom_attribute in aggregations.variant_attributes %}
+    {% assign custom_attributes = custom_attributes | concat: custom_attribute[1] %}
+  {% endfor %}
+
+  {% assign attributes_to_check = attributes_to_check | concat: custom_attributes %}
+{% endif %}
+
 {% for attribute in attributes_to_check %}
   {% if attribute.value contains '|' %}
     {% unless attribute.value contains '#' %}
@@ -58,7 +69,7 @@
 {% comment %} =============================== {% endcomment %}
 <div id="component-products-filter-root"></div>
 
-{% assign component_version = '17' %}
+{% assign component_version = '19' %}
 {% if current_shop.settings contains 'component_version_products_filter' %}
   {% assign settings_version = current_shop.settings.component_version_products_filter %}
   {% if settings_version != blank %}
@@ -78,7 +89,7 @@
     patterns: {{ patterns_list | to_json }},
     has_sort: {{ has_sort }},
     prices_range: [
-      {% if ranges %}
+      {% if ranges %} 
         {% for range in ranges %}
           {% assign values = range | strip | split: '-' %}
           [{{ values[0] | times: 1.00 }}, {{ values[1] | times: 1.00 }}],

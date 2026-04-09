@@ -1,0 +1,30 @@
+<form class="filter-sort" data-filter-sort name="filters-sort">
+  <button aria-label="Ver opções do filtro Ordenação" class="button-default -outlined" type="button">
+    <svg class="icon">
+      <use xlink:href="#icon-sort"/>
+    </svg>
+    <span class="text">Ordenar</span>
+  </button>
+
+  <ul class="list -sort">
+    {% for option in sort_options %}
+
+      {% assign checked = '' %}
+      {% if params_sort == option.value %}
+        {% assign checked = 'checked' %}
+      {% endif %}
+
+      {% if option.value != blank %}      
+        <li class="item">
+          <input type="radio" name="sort" value="{{ option.value }}" id="sort-{{ forloop.index0 }}" class="input" {{ checked }}/>
+          <label class="label" for="sort-{{ forloop.index0 }}">
+            <span class="custom-check"></span>
+            <span class="text">
+              {{ option.label }}
+            </span>
+          </label>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</form>

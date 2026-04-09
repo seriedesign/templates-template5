@@ -2,9 +2,15 @@ import Swiper from 'swiper';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules'
 
 export default function setBrandsCarousel() {
-  const brandsContainer = document.querySelector("[data-swiper-brands]");
+  const brandsContainers = document.querySelectorAll("[data-swiper-brands]");
 
-  if (brandsContainer) {
+  brandsContainers.forEach((brandsContainer) => {
+    const config = {
+      autoplayActive: brandsContainer.getAttribute('data-autoplay-active') === 'true',
+      autoplayDelay: parseInt(brandsContainer.getAttribute('data-autoplay-delay'), 10) * 1000,
+      transitionSpeed: parseInt(brandsContainer.getAttribute('data-transition-speed'), 10) * 1000
+    };
+
     const brandsSwiper = new Swiper(brandsContainer.querySelector('.swiper'), {
       modules: [Autoplay, Navigation, Pagination],
       slidesPerView: 6,
@@ -12,12 +18,12 @@ export default function setBrandsCarousel() {
       spaceBetween: 16,
       watchOverflow: true,
       preloadImages: false,
-      speed: 1000,
-      autoplay: {
-        delay: 3000,
+      speed: config.transitionSpeed,
+      autoplay: config.autoplayActive ? {
+        delay: config.autoplayDelay,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
-      },
+      } : false,
       navigation: {
         nextEl: brandsContainer.querySelector('.swiper-button-next'),
         prevEl: brandsContainer.querySelector('.swiper-button-prev'),
@@ -37,13 +43,15 @@ export default function setBrandsCarousel() {
       }
     });
 
-    brandsSwiper.autoplay.stop();
+    if (config.autoplayActive) {
+      brandsSwiper.autoplay.stop();
 
-    const initAutoplay = () => {
-      brandsSwiper.autoplay.start();
+      const initAutoplay = () => {
+        brandsSwiper.autoplay.start();
+      }
+
+      const eventType = (window.innerWidth <= 1024) ? 'scroll' : 'mousemove'
+      window.addEventListener(eventType, initAutoplay, { once: true });
     }
-
-    const eventType = (window.innerWidth <= 1024) ? 'scroll' : 'mousemove'
-    window.addEventListener(eventType, initAutoplay, { once: true });
-  }
+  });
 }

@@ -8,26 +8,145 @@
 {% endcomment %}
 <input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
 
+<script>
+  const __product__ = {{ product | to_json }};
+</script>
 
-{% comment %}  
-- Pega o nome dos atributos no array (usar o map evita que o name venha vazio quando um atributo não estiver preenchido)
+{% comment %} 
+- Verifica se o produto está usando os atributos do DEFAULT ou se está na versão LEGACY
 {% endcomment %}
-{% assign attributes_1_name = product.variants | map: 'properties' | map: 'property1' | map: 'name' | uniq %}
-{% assign attributes_2_name = product.variants | map: 'properties' | map: 'property2' | map: 'name' | uniq %}
-{% assign attributes_3_name = product.variants | map: 'properties' | map: 'property3' | map: 'name' | uniq %}
+{% assign has_custom_attributes = false %}
+{% for variant in product.variants %}
+  {% if variant.custom_attributes %}
+    {% assign custom_attr_json = variant.custom_attributes | to_json %}
+    {% if custom_attr_json != '{}' and custom_attr_json != blank %}
+      {% assign has_custom_attributes = true %}
+      {% break %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% if has_custom_attributes %}
+  {% comment %} 
+  - Método Novo Produtos com N atributos
+  {% endcomment %}
+
+  {% comment %} 
+    Objetivo: Mapear todos os custom_attributes unicos de todas as variantes
+  {% endcomment %}
+
+  {% comment %} 
+    PASSO 1: CRIAR UM ARRAY JSON COM TOOS OS PARES DE CHAVExVALOR DE TODAS AS VARIANTES
+    Exemplo: [
+      {"name":"Cor", "value":"Amarelo"},
+      {"name":"Cor","value":"Verde"},
+      ...
+    ] 
+  {% endcomment %}
+  {% for variant in product.variants %}
+    {% if variant.custom_attributes %}
+      {% assign attrs_json = variant.custom_attributes | to_json %}
+      {% assign attrs_json_clean = attrs_json | remove_first: '{' | remove: '}' | remove: '"' %}
+      {% assign attrs_pairs = attrs_json_clean | split: ',' %}
+      {% for pair in attrs_pairs %}
+        {% assign key_value = pair | split: ':' %}
+        {% if key_value.size == 2 %}
+          {% assign attr_key = key_value[0] | strip %}
+          {% assign attr_value = key_value[1] | strip %}
+
+          {% if attr_key != blank and attr_value != blank %}
+            {% capture custom_attrs_json_array %}
+              {{ custom_attrs_json_array }},
+              {
+                "key": "{{ attr_key }}",
+                "value": "{{ attr_value }}"
+              }
+            {% endcapture %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+  {% comment %} 
+    - Converte a string para um array JSON válido
+  {% endcomment %}
+  {% assign custom_attrs_array = custom_attrs_json_array | prepend: '[' | append: ']' | remove_first: ',' | from_json %}
+
+  {% comment %} 
+    PASSO 2: EXTRAIR CHAVES UNICAS
+  {% endcomment %}
+  {% assign custom_attrs_keys = custom_attrs_array | map: 'key' | uniq %}
+
+  {% comment %} 
+    PASSO 3: PARA CADA CHAVE UNICA COLETAR TODOS OS VALORES UNICOS
+  {% endcomment %}
+  <script>
+    console.log('custom_attrs_keys:', {{ custom_attrs_keys | to_json }})
+  </script>
+
+  {% for attr_key in custom_attrs_keys %}
+    {% assign attr_key_clean = attr_key | strip %}
+    {% assign attr_values = '' %}
+
+    {% for attr_item in custom_attrs_array %}
+      {% if attr_item.key == attr_key_clean %}
+        {% assign attr_values = attr_values | append: attr_item.value | append: '|||' %}
+      {% endif %}
+    {% endfor %}
+
+    {% comment %} 
+      - Converte a string de values em array e remove duplicatas
+    {% endcomment %}
+    {% assign attr_values_array = attr_values | split: '|||' | uniq %}
+    {% assign attr_values_array = attr_values_array | where_exp: 'item', 'item != blank' %}
+
+    <script>
+      console.log('attr_values_array:', {{ attr_values_array | to_json }})
+    </script>
+
+    {% comment %} 
+      PASSO 4: RENDERIZA OS ATRIBUTOS
+    {% endcomment %}
+    {% render 'partials/content/product/variants/attributes',
+      has_custom_attributes: has_custom_attributes,
+      subscription: subscription, 
+      attributes: attr_values_array, 
+      attributes_name: attr_key_clean, 
+      attributes_index: forloop.index, 
+      random: random, 
+      product: product, 
+      dropdown: dropdown, 
+      tag_medidas: tag_medidas, 
+      hide_model_attributes: hide_model_attributes 
+    %}
+  {% endfor %}
+
+{% else %}
+  {% comment %} 
+  - Método antigo (LEGACY)
+  {% endcomment %}
+
+  {% comment %}  
+  - Pega o nome dos atributos no array (usar o map evita que o name venha vazio quando um atributo não estiver preenchido)
+  {% endcomment %}
+  {% assign attributes_1_name = product.variants | map: 'properties' | map: 'property1' | map: 'name' | uniq %}
+  {% assign attributes_2_name = product.variants | map: 'properties' | map: 'property2' | map: 'name' | uniq %}
+  {% assign attributes_3_name = product.variants | map: 'properties' | map: 'property3' | map: 'name' | uniq %}
 
 
-{% comment %}  
-- Unifica os atributos
-{% endcomment %}
-{% assign attributes_1 = product.variants | map: 'properties' | map: 'property1' | map: 'value' | uniq %}
-{% assign attributes_2 = product.variants | map: 'properties' | map: 'property2' | map: 'value' | uniq %}
-{% assign attributes_3 = product.variants | map: 'properties' | map: 'property3' | map: 'value' | uniq %}
+  {% comment %}  
+  - Unifica os atributos
+  {% endcomment %}
+  {% assign attributes_1 = product.variants | map: 'properties' | map: 'property1' | map: 'value' | uniq %}
+  {% assign attributes_2 = product.variants | map: 'properties' | map: 'property2' | map: 'value' | uniq %}
+  {% assign attributes_3 = product.variants | map: 'properties' | map: 'property3' | map: 'value' | uniq %}
 
 
-{% comment %}  
-- Monta o html dos atributos
-{% endcomment %}
-{% render 'partials/content/product/variants/attributes', subscription: subscription, attributes: attributes_1, attributes_name: attributes_1_name, attributes_index: 1, random: random, product: product, dropdown: dropdown %}
-{% render 'partials/content/product/variants/attributes', subscription: subscription, attributes: attributes_2, attributes_name: attributes_2_name, attributes_index: 2, random: random, product: product, dropdown: dropdown tag_medidas: tag_medidas %}
-{% render 'partials/content/product/variants/attributes', subscription: subscription, attributes: attributes_3, attributes_name: attributes_3_name, attributes_index: 3, random: random, product: product, dropdown: dropdown %}
+  {% comment %}  
+  - Monta o html dos atributos
+  {% endcomment %}
+  {% render 'partials/content/product/variants/attributes', subscription: subscription, attributes: attributes_1, attributes_name: attributes_1_name, attributes_index: 1, random: random, product: product, dropdown: dropdown, hide_model_attributes: hide_model_attributes %}
+  {% render 'partials/content/product/variants/attributes', subscription: subscription, attributes: attributes_2, attributes_name: attributes_2_name, attributes_index: 2, random: random, product: product, dropdown: dropdown tag_medidas: tag_medidas, hide_model_attributes: hide_model_attributes %}
+  {% render 'partials/content/product/variants/attributes', subscription: subscription, attributes: attributes_3, attributes_name: attributes_3_name, attributes_index: 3, random: random, product: product, dropdown: dropdown, hide_model_attributes: hide_model_attributes %}
+{% endif %}

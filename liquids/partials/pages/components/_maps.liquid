@@ -67,18 +67,18 @@
 </div>
 
 {% body %}
-{% assign api_key_maps = 'AIzaSyAx_HWsg0rU6a9_sx86H4NRlKZIwRKcZxo' %}
+
+{% comment %}
+  - Token de API - Configurar de acordo com a documentação abaixo
+  - Como gerar a chave de API do Google Maps
+  - https://ajuda.vnda.com.br/pt-BR/articles/12159724-como-gerar-a-chave-de-api-do-google-maps
+  - Substitua o XXXXX pela chave de API gerada
+{% endcomment %}
+
+{% assign api_key_maps = 'XXXXX' %}
 
 <script src="{{ 'storeFinder.js' | javascript_path }}"></script>
 <script src="https://maps.googleapis.com/maps/api/js?key={{ api_key_maps }}&libraries=places"></script>
-
-{% assign token_places = '' %}
-
-{% if environment == "production" %}
-  {% assign token_places = 'bc9f500bb66905438365d3e9c7f50779' %}
-{% else %}
-  {% assign token_places = 'fd3ee8a6ecafa27b48cef35d7f159c49' %}
-{% endif %}
 
 <input type="hidden" data-value="{{ environment }}">
 

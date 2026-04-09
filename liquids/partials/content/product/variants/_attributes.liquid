@@ -110,7 +110,9 @@
       {% endif %}
 
       {% comment %} Produtos realcionados pela tag modelo {% endcomment %}
-      {% render 'partials/content/product/variants/related_models', product: product, attributes_name: attributes_name %}
+      {% unless hide_model_attributes %}
+        {% render 'partials/content/product/variants/related_models', product: product, attributes_name: attributes_name %}
+      {% endunless %}
 
       {% for attribute in attributes %}
         {% if attribute != blank %}

@@ -1,24 +1,18 @@
-{% assign cashback_value = 00001 %}
-{% assign position = 'barra-cashback' %}
-  
-{% load_banners position: position %}
+{% assign suggested_name = 'Compre também:' %}
+{% assign suggested_tags = '' %}
+
+{% load_banners position: 'sugestoes-carrinho' %}
 {% for banner in loaded_banners %}
-  {% if banner.subtitle != blank and banner.subtitle != banner.title %}
-    {% assign cashback_value = banner.subtitle | plus: 0 %}
+  {% if banner.subtitle != blank %}
+    {% assign suggested_name = banner.subtitle %}
+  {% endif %}
+  {% if banner.description != blank %}
+    {% assign suggested_tags = banner.description | strip_html | strip_newlines | strip %}
   {% endif %}
 {% endfor %}
-
-{% load_tag name: 'sugestoes-carrinho' %}
-{% assign tag = loaded_tag %}
-
-{% assign suggested_name = 'Compre também:' %}
-{% if tag and tag.title != blank and tag.title != tag.name %}
-  {% assign suggested_name = tag.title %}
-{% endif %}
-
 <div id="component-cart-drawer-root"></div>
 
-{% assign component_version = '30' %}
+{% assign component_version = '34' %}
 {% if current_shop.settings contains 'component_version_cart_drawer' %}
   {% assign settings_version = current_shop.settings.component_version_cart_drawer %}
   {% if settings_version != blank %}
@@ -30,7 +24,11 @@
   window.cartDrawerSettings = {
     script: "{{ 'cart-drawer.v[version].js' | replace: '[version]', component_version | component_path }}",
     styles: "{{ 'cart-drawer.v[version].css' | replace: '[version]', component_version | component_path }}",
-    cashbackValue: {{ cashback_value }},
+    showFreeShippingBar: true,
+    showCashBackBar: true,
+    showBundleItemsDetails: true,
+    showBundleItemsShortName: true,
+    suggestedTags: '{{ suggested_tags }}',
     titleSuggested: '{{ suggested_name }}',
     instance: false
   }

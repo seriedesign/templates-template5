@@ -1,19 +1,21 @@
-{% load_banners position: 'rodape-selos' %}
+{% assign stamps_items = content.stamps.preferences.items %}
 
-<div class="stamps">
-  {% for banner in loaded_banners %}
-
-    {% if banner.url != blank %}
-      <a aria-label="Ir para {{ banner.title }}" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
-    {% endif %}
-
-      <figure class="image -horizontal">
-        <img class="lazy" data-src="{{ banner.file_url | resize: '200x' }}" alt="{{ banner.title }}" loading="lazy"/>
-      </figure>
-
-      {% if banner.url != blank %}
-      </a>
-    {% endif %}
-
-  {% endfor %}
-</div>
+{% if stamps_items.size > 0 %}
+  <div class="stamps">
+    {% for item in stamps_items %}
+  
+      {% if item.link_url != blank %}
+        <a aria-label="Ir para {{ item.alt_text }}" href="{{ item.link_url }}" {% if item.link_external %} target="_blank" {% endif %}>
+      {% endif %}
+  
+        <figure class="image -horizontal">
+          <img class="lazy" data-src="{{ item.image_url | resize: '200x' }}" alt="{{ item.alt_text }}" loading="lazy"/>
+        </figure>
+  
+      {% if item.link_url != blank %}
+        </a>
+      {% endif %}
+  
+    {% endfor %}
+  </div>
+{% endif %}

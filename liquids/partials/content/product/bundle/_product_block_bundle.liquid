@@ -1,0 +1,60 @@
+{% assign image_urls = product.images | map: 'url' | uniq %}
+
+{% assign img_limit = 1 %}
+
+{% assign short_description = product.description %}
+{% if product.description contains '<hr/>' %}
+  {% assign short_description = product.description | split: '<hr/>' | first %}
+{% endif %}
+
+<div class="product-block-bundle" {% unless has_customization %} data-product-box="{{ product.id }}" data-quickview-type="bundle" {% endunless %}>
+  <div class="heading">
+    {% if has_customization %}
+      <a href="{{ product.url }}" aria-label="{{ product.name }}">
+    {% endif %}
+
+    <div class="images">
+      <figure class="image -square">
+        {% for image in image_urls limit: img_limit %}
+          {% capture data_srcset %}
+            {{ image | resize: '350x' }} 350w,
+            {{ image | resize: '420x' }} 420w,
+            {{ image | resize: '480x' }} 480w,
+            {{ image | resize: '767x' }} 767w
+          {% endcapture %}
+    
+          {% capture data_sizes %}
+            (max-width: 350px) 350px,
+            (max-width: 480px) 480px,
+            (max-width: 991px) 350px,
+            (max-width: 1280px) 420px,
+            (max-width: 1440px) 480px,
+            767px
+          {% endcapture %}
+
+          {% if forloop_index <= imgs_without_lazy %}
+            <img srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
+          {% else %}
+            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
+          {% endif %}
+        {% endfor %}
+      </figure>
+    </div>
+
+    <div class="infos">
+      <h3 class="name">
+        {{ product.name }}
+      </h3>
+    </div>
+
+    {% if has_customization %}  
+      </a>
+    {% endif %}
+  </div>
+
+  {% if show_short_description != blank and short_description != blank %}
+    <div class="description">
+      {{ short_description }}
+    </div>
+  {% endif %}
+</div>

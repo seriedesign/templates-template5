@@ -49,38 +49,49 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% load_products q: params_search per_page: 24 type_tags: params_type sort: params_sort property1_values: params_property1 property2_values: params_property2 property3_values: params_property3 min_price: params_min_price max_price: params_max_price %}
+{% if params_search != blank %}
+  {% load_products q: params_search per_page: 24 type_tags: params_type sort: params_sort property1_values: params_property1 property2_values: params_property2 property3_values: params_property3 min_price: params_min_price max_price: params_max_price type_tags_operator: "and" %}
 
-{% capture html_products %}
-  {% for product in products %}
-    {% render 'partials/components/product_block', product: product, lazy: 'lazy', mobile: mobile %}
-  {% endfor %}
-{% endcapture %}
+  {% capture html_products %}
+    {% for product in products %}
+      {% render 'partials/components/product_block', product: product, lazy: 'lazy', mobile: mobile %}
+    {% endfor %}
+  {% endcapture %}
 
-<section class="section section-list-products">
-  {% render 'partials/content/tag/topo_search', params_search: params_search, pagination: pagination %}
-  {% render "partials/content/tag/breadcrumb", params_search: params_search %}
+  <section class="section section-list-products">
+    {% render 'partials/content/tag/topo_search', params_search: params_search, pagination: pagination %}
+    {% render "partials/content/tag/breadcrumb", params_search: params_search %}
 
-  <div class="list-content container">
-    {% if html_products == blank %}
-      {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
-    {% else %}
-      <div class="filter-container">
-        <button aria-label="Abrir filtro" class="button-default -outlined" id="open-filter-mobile">
-          <svg class="icon">
-            <use xlink:href="#icon-filter"/>
-          </svg>
-          FILTROS
-        </button>
-        {% render "partials/content/tag/filters", aggregations: aggregations, template: template, current_shop: current_shop, has_sort: true %}
-      </div>
-      <div class="list-products">
-        {{ html_products }}
-      </div>
+    <div class="list-content container">
+      {% if html_products == blank %}
+        {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
+      {% else %}
+        <div class="filter-container">
+          {% comment %} Elemento de busca customizado, remover se não for utilizado {% endcomment %}
+          {% comment %}
+          {% unless mobile %}
+            {% render "partials/content/tag/sort", sort_options: sort_options, params_sort: params_sort %}
+          {% endunless %}
+          {% endcomment %}
+
+          <button aria-label="Abrir filtro" class="button-default -outlined" id="open-filter-mobile">
+            <svg class="icon">
+              <use xlink:href="#icon-filter"/>
+            </svg>
+            Filtrar {% if mobile %} e ordenar {% endif %}
+          </button>
+          {% render "partials/content/tag/filters", aggregations: aggregations, template: template, current_shop: current_shop, has_sort: true %}
+        </div>
+        <div class="list-products">
+          {{ html_products }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if pagination.total_pages > 1 %}
+      {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, auto_load: false, btn_txt: 'VEJA MAIS +', current_url: current_url, params_search: params_search %}
     {% endif %}
-  </div>
-
-  {% if pagination.total_pages > 1 %}
-    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, auto_load: false, btn_txt: 'VEJA MAIS +', current_url: current_url, params_search: params_search %}
-  {% endif %}
-</section>
+  </section>
+{% else %}
+  {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
+{% endif %}

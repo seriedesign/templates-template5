@@ -1,0 +1,253 @@
+.upper-content-terms {
+  width: 100%;
+ 
+  > .tabs {
+    position: relative;
+    display: flex;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 1;
+
+    @include media("md") {
+      bottom: unset;
+      top: unset;
+      left: unset;
+      height: auto;
+      position: relative;
+      background-color: transparent;
+      z-index: 1;
+
+      &::after {
+        content: "";
+        width: 100%;
+        position: absolute;
+        top: 6.3rem;
+        left: 0;
+        width: 100%;
+        height: 0.2rem;
+        background-color: var(--gray-2);
+      }
+    }
+  }
+
+  > .tabs .tabs-wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include media("md") {
+      margin: 0 auto;
+      width: fit-content;
+      padding-bottom: 0.4rem;
+
+      &::-webkit-scrollbar {
+        display: block;
+        height: 0.2rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--gray-2);
+        border-radius: 0.8rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 0.8rem;
+      }
+    }
+  }
+
+  > .tabs a {
+    position: relative;
+    padding: 0.5rem;
+    cursor: pointer;
+    font-size: var(--font-size-label, var(--font-size-text-medium));
+    font-weight: 700;
+    flex: 1;
+    text-align: center;
+    color: var(--gray-2);
+    transition: var(--transition);
+    background-color: var(--gray-1);
+    height: 6.6rem;
+    min-width: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.-active {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    @include media("md") {
+      white-space: nowrap;
+      background-color: transparent;
+      height: 6.5rem;
+      min-width: unset;
+      padding: 2.4rem 1.6rem;
+      color: var(--label-color, var(--gray-4));
+    }
+  }
+
+  > .tabs a::after {
+    @include media("md") {
+      content: "";
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0.2rem;
+      background-color: var(--border-color, var(--primary-color));
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+      z-index: 1;
+      transition: var(--transition);
+    }
+  }
+
+  > .tabs a.-active,
+  > .tabs a:hover {
+    @include media("md") {
+      color: var(--gray-4);
+      background-color: unset;
+      border-radius: 0;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  > .contents {
+    margin: 4rem auto 0;
+    max-width: 95.1rem;
+  }
+
+  > .contents .content {
+    display: none;
+
+    &.-active {
+      display: block;
+    }
+
+    .title {
+      color: var(--title-color, var(--font-color-title));
+      font-size: var(--font-size-title, var(--font-size-title-medium));
+      text-align: center;
+
+      @include media("md") {
+        text-align: left;
+      }
+    }
+
+    .title:not(:last-child) {
+      margin-bottom: 3.2rem;
+    }
+
+    //Estilo do conteúdo textual
+    h2:not(.title),
+    h3,
+    h4 {
+      font-size: var(--font-size-text, var(--font-size-text-small));
+      font-family: var(--font-family-title);
+      font-weight: var(--font-weight-title);
+      margin-bottom: 1.4rem;
+      color: var(--text-color, var(--gray-3));
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    p,
+    ul,
+    ol {
+      font-size: var(--font-size-text, var(--font-size-text-small));
+      color: var(--text-color, var(--gray-3));
+      font-weight: var(--font-weight-base);
+      margin-bottom: 1.4rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    ul li,
+    ol li {
+      list-style-position: inside;
+      list-style-type: disc;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    hr {
+      border-color: var(--gray-2);
+      margin: 1.4rem 0;
+    }
+
+    table {
+      width: 100%;
+      margin-bottom: 1rem;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: transparent;
+      text-align: center;
+      border-collapse: collapse;
+      font-size: var(--font-size-text, var(--font-size-text-small));
+      color: var(--text-color, var(--gray-3));
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    table td {
+      padding: 1rem 0.5rem;
+    }
+
+    table thead th {
+      padding: 1rem 0.5rem;
+      font-weight: 700;
+      color: var(--gray-4);
+
+      &:first-of-type {
+        text-align: left;
+      }
+    }
+
+    table tbody {
+      border-top: 1px solid var(--gray-2);
+
+      tr:not(:first-child) {
+        border-top: 1px solid var(--gray-2);
+      }
+
+      tr {
+        td:first-child {
+          text-align: left;
+          font-weight: 700;
+          color: var(--gray-4);
+        }
+      }
+    }
+  }
+}
+
+footer {
+  margin-bottom: 6.6rem;
+
+  @include media("md") {
+    margin-bottom: 0;
+  }
+}

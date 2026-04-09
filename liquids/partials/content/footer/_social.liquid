@@ -1,11 +1,13 @@
-{% load_menus position: 'social' %}
+{% assign socials_items = content.socials.preferences.items %}
 
-<nav class="social-icons">
-  {% for menu in loaded_menus %}
-    <a aria-label="Ir para {{ menu.title }}" class="social-icon" aria-label="{{ menu.tooltip | capitalize }}" href="{{ menu.url }}" {% if menu.external %} rel="external" target="_blank" {% endif %}>
-      <svg class="icon">
-        <use xlink:href="#icon-{{ menu.tooltip }}"/>
-      </svg>
-    </a>
-  {% endfor %}
-</nav>
+{% if socials_items.size > 0 %}
+  <nav class="social-icons" style="--icon-color: {{ content.socials.preferences.icon_color }}">
+    {% for item in socials_items %}
+      <a aria-label="Ir para {{ item.icon }}" class="social-icon" aria-label="{{ item.icon | capitalize }}" href="{{ item.link_url }}" {% if item.link_external %} rel="external" target="_blank" {% endif %}>
+        <svg class="icon">
+          <use xlink:href="#icon-{{ item.icon }}"/>
+        </svg>
+      </a>
+    {% endfor %}
+  </nav>
+{% endif %}

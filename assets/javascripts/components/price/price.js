@@ -6,7 +6,7 @@ const Price = {
 
   defaultCheaper: globals.priceDefaultCheaper || true,
 
-  setPrice: async function(element, id, product) {
+  setPrice: async function (element, id, product) {
     const productData = await getProductData(id);
     if (!productData.success) return null
 
@@ -25,15 +25,15 @@ const Price = {
     return Price.updatePrice(element, variants)
   },
 
-  setPreSale: function(product, obj) {
+  setPreSale: function (product, obj) {
     const currentDate = new Date();
     product.classList.remove('-pre-sale');
 
-    if(!obj.data.presale_end_at) return
+    if (!obj.data.presale_end_at) return
 
     const presaleDate = new Date(obj.presale_end_at);
 
-    if(presaleDate <= currentDate) return
+    if (presaleDate <= currentDate) return
     product.classList.add('-pre-sale');
   },
 
@@ -64,7 +64,7 @@ const Price = {
     if (!variant) {
       variant = variants[0];
       for (const v of variants) {
-        if (!v.available || !v.stock > 0) continue;
+        if (!v.available || v.stock <= 0) continue;
 
         if (defaultCheaper && v.sale_price <= variant.sale_price) {
           variant = v;
@@ -84,12 +84,12 @@ const Price = {
     const isMainProduct = element.closest('[data-section-product]');
     const groupShopProductBlock = element.closest('[data-prod-group-shop]');
 
-    
+
     //No produto principal exibe preço + texto "Indisponível"
     //No product block, apenas texto "Indisponível"
     if (isMainProduct) {
       PriceDisplay.productMain(element, variant);
-    } else if(variant.available) {
+    } else if (variant.available) {
       PriceDisplay.productBlock(element, variant);
     }
 
@@ -105,7 +105,7 @@ const Price = {
     element.classList.add('-loaded');
   },
 
-  init: function() {
+  init: function () {
     const products = document.querySelectorAll('[data-product-box]');
     if (products.length === 0) return
 

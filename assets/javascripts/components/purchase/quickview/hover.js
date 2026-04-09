@@ -30,8 +30,10 @@ const QuickviewHover = {
   },
 
   handleForm: async function(product, id, type, markDefaultCheaper) {
+    const hasDropdown = product.hasAttribute('data-attributes-dropdown');
+
     try {
-      const form = await getQuickviewForm(id, type);
+      const form = await getQuickviewForm(id, type, hasDropdown);
 
       if (!form) {
         console.error("QuickviewHover.handleForm: Erro ao carregar o formulário: form vazio")

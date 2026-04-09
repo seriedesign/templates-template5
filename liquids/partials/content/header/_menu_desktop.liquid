@@ -8,7 +8,7 @@
     {% assign banners_class = '-has-banners' %}
   {% endif %}
 
-  <li class="menu-item has-submenu" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
+  <li class="menu-item has-submenu {{ banners_class }}" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
     {% if menu.url == "#" %}
       <h2 class="menu-title -custom">{{ menu.title }}</h2>
     {% else %}
@@ -18,8 +18,8 @@
     {% endif %}
 
     {% comment %} Menus de segundo nível {% endcomment %}
-    <div class="submenu">
-      <div class="content {{ banners_class }}">
+    <div class="submenu {{ banners_class }} {{ alignment }}">
+      <div class="content {{ banners_class }} container">
 
         <ul class="submenu-list">
           {% for submenu in menu.children %}

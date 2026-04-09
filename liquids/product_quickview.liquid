@@ -1,22 +1,59 @@
 {% getparam 'popup_quickview' as params_popup_quickview %}
 {% getparam 'group_shop' as params_group_shop %}
 
+{% getparam 'isBundle' as params_isBundle %}
+{% getparam 'style' as params_style %}
+{% getparam 'dropdown' as params_dropdown %}
+{% getparam 'showButton' as params_showButton %}
+
+{% getparam 'floating_buy' as params_floating_buy %}
+
+{% assign dropdown = false %}
+
+{% if params_dropdown != blank %}
+  {% assign dropdown = params_dropdown %}
+{% endif %}
+
 {% if params_popup_quickview %}
   {% render 'partials/common/popup_quickview', product: product %}
 {% elsif params_group_shop %}
   {% render 'partials/content/product/infos/purchase', product: product, show_button: false, dropdown: true %}
-  
+{% elsif params_floating_buy %}
+  {% render 'partials/content/product/infos/purchase', product: product, show_button: true, dropdown: true %}
+{% elsif params_isBundle %}
+
+  {% assign show_button = true %}
+
+  {% if params_showButton %}
+    {% assign show_button = params_showButton | from_json %}
+  {% endif %}
+
+  {% if params_style != blank %}
+    {% assign bundle_class = params_style %}
+  {% endif %}
+
+  {% render 'partials/content/product/infos/purchase', product: product, show_button: show_button, show_short_desc: false, text_string: 'Comprar', show_qtd_selector: false, show_more_link: false, dropdown: dropdown, bundle_class: bundle_class, hide_model_attributes: true %}
 {% else %}
+  {% assign isBundle = false %}
+  {% if product contains 'product_type' %}
+    {% if product.product_type == 'bundle' %}
+      {% assign isBundle = true %}
+    {% endif %}
+  {% endif %}
 
   {% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
 
-  {% if customs_tag == nil %}
-    {% render 'partials/content/product/infos/purchase', product: product, show_button: true, show_short_desc: false, text_string: 'Comprar', show_qtd_selector: false, show_more_link: false %}
+  {% if customs_tag == nil and isBundle == false %}
+    {% render 'partials/content/product/infos/purchase', product: product, show_button: true, show_short_desc: false, text_string: 'Comprar', show_qtd_selector: false, show_more_link: false, dropdown: dropdown %}
   
   {% else %}
     <div class="add-to-cart">
       <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default add-to-cart-button">
-        Personalize
+        {% if isBundle == false %}
+          Personalize
+        {% else %}
+          Comprar
+        {% endif %}
       </a>
       <a aria-label="Acessar o produto {{ product.name }}" class="more-link" href="{{ product.url }}">Mais detalhes</a>
     </div>

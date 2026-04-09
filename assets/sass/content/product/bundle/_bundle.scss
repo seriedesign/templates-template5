@@ -1,0 +1,21 @@
+
+.bundle{
+  padding: 1.6rem;
+  border-radius: .8rem;
+  border: 1px solid var(--gray-3);
+
+  .custom-message{
+    font-size: 1.4rem;
+    color: var(--black);
+    text-align: center;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    margin-bottom: 1.6rem;
+  }
+
+  > .button-default{
+    width: 100%;
+  }
+}
+
+@import "./product_block_bundle";

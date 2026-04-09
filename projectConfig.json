@@ -6,7 +6,7 @@
   "fontBase": "Inter",
   "fontTitle": "Inter",
   "top_bar": [
-    "top_bar_carousel"
+    "top_bar_fixed"
   ],
   "header": [
     "header5"
@@ -15,27 +15,30 @@
     "footer3"
   ],
   "buttons": "btns_1",
-  "icons": "icons_5",
-  "product_block": "product_block_4",
+  "icons": "heavy_icons",
+  "product_block": "product_block_5",
   "home_sections": [
     "1_fullbanner",
     "5_icons",
+    "banner_grid_alternado",
     "1_products_carousel",
     "5_categories",
     "brands_carousel",
-    "1_fullbanner",
-    "1_products_carousel",
+    "2_banner_horizontal",
     "4_banners_alternados",
+    "depoimentos_grande",
     "1_instagram"
   ],
-  "TagDesktopBloksMumber": "3",
+  "TagDesktopBloksMumber": [
+    4
+  ],
   "TagMobileBloksMumber": "2",
   "tag_filter_desktop": [
     "aba"
   ],
   "TagPaginationMode": "true",
   "product_components": [
-    "compre_junto_finalizar_abaixo",
+    "group_shop",
     "relacionados"
   ],
   "product_main": [
@@ -56,6 +59,7 @@
       "fullbanner",
       "text_content",
       "side_by_side",
+      "text_content",
       "horizontal_banner",
       "depoimentos"
     ],
@@ -65,7 +69,7 @@
       "faq"
     ],
     "termos": [
-      "abas"
+      "abas_superiores"
     ]
   }
 }

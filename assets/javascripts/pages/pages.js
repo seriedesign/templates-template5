@@ -1,7 +1,5 @@
-
-
 import setFaq from './pages/faq';
-import setTabs from './pages/abas';
+import handleTermsTabsTop from './pages/abas_superiores';
 //addImports
 
 import setTopBar from "../components/topBar";
@@ -12,10 +10,8 @@ const Page = {
 
     setTopBar();
 
-    
-		
-		setFaq()
-		setTabs();
+    setFaq()
+handleTermsTabsTop()
 		//calls
 
   },

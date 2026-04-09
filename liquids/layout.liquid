@@ -12,7 +12,8 @@
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" as="style" crossorigin="anonymous">    <link rel="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" media="print" onload="this.media='all'" crossorigin="anonymous">
+    <link rel="preload" href='https://fonts.googleapis.com/css2?family=Inter%3Awght%40300%3B400%3B500%3B600%3B700&display=swap' as="style" crossorigin="anonymous">
+    <link rel="stylesheet" href='https://fonts.googleapis.com/css2?family=Inter%3Awght%40300%3B400%3B500%3B600%3B700&display=swap' media="print" onload="this.media='all'" crossorigin="anonymous">
 
     <meta charset="UTF-8"/>
     <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
@@ -37,14 +38,17 @@
       <link href="/menu_desktop_above.css" inline rel="stylesheet" type="text/css"/>
     {% endif %}
 
+
     {{ content_for_head }}
 
     <script>
       var filterRange = [];
       window.productVariants = {};
-      window.purchaseScript = "{{ 'productPurchase.js' | javascript_path }}";
+      window.purchaseScriptDefault = "{{ 'productPurchaseDefault.js' | javascript_path }}";
+      window.purchaseScriptLegacy = "{{ 'productPurchaseLegacy.js' | javascript_path }}";
       window.speechSearchScript = "{{ 'speechSearch.js' | javascript_path }}"
       window.speechSearchStyle = "{{ 'speechSearch.css' | stylesheet_path }}"
+      window.reactiveSearchScript = "{{ 'reactiveSearch.js' | javascript_path }}";
       window.currentLocal = null;
       window.client = null;
       window.mobile = {{ mobile }};
@@ -56,16 +60,24 @@
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}
 
+  {% load_template_configs %}
+
+  <script>console.log('loaded_template_configs - layout', {{ loaded_template_configs | to_json }})</script>
+
+  {% assign header_config = loaded_template_configs.componentSettings.header.sections[0].component_config | default: blank %}
+  {% assign top_bar_config = loaded_template_configs.componentSettings.top_bar.sections[0].component_config | default: blank %}
+  {% assign footer_config = loaded_template_configs.componentSettings.footer.sections[0].component_config | default: blank %}
+
   <body class="{{ template_class }}" data-page="{{ template }}">
     <div class="wrapper" id="wrapper">
       {% render 'partials/common/icons', template: template %}
-      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, mobile: mobile %}
+      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, mobile: mobile, component_configs: header_config, top_bar_configs: top_bar_config %}
 
       <main>
         {{ yield }}
       </main>
 
-      {% render 'partials/common/footer', current_shop: current_shop, home_url: home_url %}
+      {% render 'partials/common/footer', current_shop: current_shop, home_url: home_url, mobile: mobile, component_configs: footer_config %}
       {% render 'partials/common/popup_newsletter', current_shop: current_shop %}
       {% render 'partials/common/cart_drawer', current_shop: current_shop %}
     </div>

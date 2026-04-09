@@ -1,6 +1,8 @@
 import QuickviewGroupshop from "./quickview/groupshop";
 import QuickviewHover from "./quickview/hover";
 import QuickviewPopup from "./quickview/popup";
+import QuickviewBundle from "./quickview/bundle";
+import QuickviewFloatingBuy from "./quickview/floatingBuy";
 
 const Quickview = {
 
@@ -29,6 +31,16 @@ const Quickview = {
 
     if (type === 'group-shop') {
       QuickviewGroupshop.init(product, id, type, markDefaultCheaper)
+      return
+    }
+
+    if (type === 'bundle') {
+      QuickviewBundle.init(product, id)
+      return
+    }
+
+    if (type === 'floating-buy') {
+      QuickviewFloatingBuy.init(product, id, type, markDefaultCheaper)
       return
     }
   }

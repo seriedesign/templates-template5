@@ -1,0 +1,95 @@
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
+
+{% comment %} LIQUID CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign font_size_text = settings.font_size_text | downcase %}
+{% assign font_size_button = settings.font_size_button | downcase %}
+{% assign button_style = settings.button_style %}
+{% assign text_box_visible = settings.text_box_visible %}
+{% assign text_box_padding = settings.text_box_padding | downcase %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-title-{{ font_size_title }});
+  --font-size-text: var(--font-size-text-{{ font_size_text }});
+  --font-size-button: var(--font-size-button-{{ font_size_button }});
+  --text-box-padding: var(--spacing-{{ text_box_padding }});
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+{% if content.items.size > 0 %}
+  {% for item in content.items %}
+    {% if item.image_url != blank %}
+      {% assign title_color = item.title_color %}
+      {% assign text_color = item.text_color %}
+
+      {% capture css_custom_item_properties %}
+        --title-color: {{ title_color }};
+        --text-color: {{ text_color }};
+      {% endcapture %}
+      {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+
+      {% assign has_cta = false %}
+      {% assign button_text = item.button_text %}
+      {% assign text_position = item.text_position %}
+
+      {% if button_text != blank and item.link_url != blank %}
+        {% assign has_cta = true %}
+      {% endif %}
+
+      <section class="section-banner-horizontal section container {% if text_box_visible %} -background {% endif %}" style="{{ css_custom_properties }}">
+        {% if item.link_url != blank %}
+          <a href="{{ item.link_url }}" {% if item.link_external %} target="_blank" {% endif %}>
+        {% endif %}
+        {% capture data_srcset %}
+          {{ item.image_url | resize: '360x' }} 360w,
+          {{ item.image_url | resize: '412x' }} 412w,
+          {{ item.image_url | resize: '680x' }} 680w,
+          {{ item.image_url | resize: '920x' }} 991w,
+          {{ item.image_url | resize: '1180x' }} 1280w,
+          {{ item.image_url | resize: '1280x' }} 1368w,
+          {{ item.image_url | resize: '1440x' }} 1920w,
+          {{ item.image_url }} 1921w
+        {% endcapture %}
+        
+        {% capture data_sizes %}
+          (max-width: 360px) 360px,
+          (max-width: 412px) 412px,
+          (max-width: 680px) 680px,
+          (max-width: 991px) 991px,
+          (max-width: 1280px) 1280px,
+          (max-width: 1368px) 1368px,
+          (max-width: 1920px) 1920px,
+          (min-width: 1921px) 1921px
+        {% endcapture %}
+
+        <figure class="image">
+          <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ item.alt_text }}" />
+          <div class="overlay"></div>
+        </figure>
+
+        {% if item.description and item.description != blank or has_cta %}  
+          <div class="text {% if text_box_visible %} -background {% endif %}" style="{{ css_custom_item_properties }}">
+            <div class="container {{ text_position }}">
+              <div class="content">
+                {% if item.description != blank %}
+                  {{ item.description | replace: '<h1', '<h1 class="title"' | replace: '<h2', '<h2 class="title"' | replace: '<h3', '<h3 class="upper-title"' | replace: '<p', '<p class="description"' }}
+                {% endif %}
+
+                {% if has_cta %}
+                  <button type="button" class="button-default {{ button_style }}">
+                    {{ button_text }}
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% if item.link_url != blank %}
+          </a>
+        {% endif %}
+      </section>
+    {% endif %}
+  {% endfor %}
+{% endif %}

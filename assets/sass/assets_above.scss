@@ -14,10 +14,10 @@
   }
 }
 
-@import "../../node_modules/swiper/swiper.scss";
-@import "../../node_modules/swiper/modules/navigation.scss";
-@import "../../node_modules/swiper/modules/pagination.scss";
-@import "../../node_modules/swiper/modules/zoom.scss";
+@import "swiper/swiper.scss";
+@import "swiper/modules/navigation.scss";
+@import "swiper/modules/pagination.scss";
+@import "swiper/modules/zoom.scss";
 
 .swiper-button-next,
 .swiper-button-prev {

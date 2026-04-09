@@ -1,54 +1,84 @@
-{% load_banners position: position limit: 1 %}
 
-{% if loaded_banners.size > 0 %}
-  {% for banner in loaded_banners %}
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
+
+{% if mobile %}
+  {% assign settings = component_configs.settings_mobile %}
+  {% assign content = component_configs.content_mobile %}
+{% endif %}
+
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign title_size = settings.font_size_title | downcase %}
+{% assign text_size = settings.font_size_text | downcase %}
+{% assign button_size = settings.font_size_button | downcase %}
+{% assign padding_size = settings.text_box_padding | downcase %}
+{% assign text_box_visible = settings.text_box_visible %}
+{% assign button_style = settings.button_style | default: '' %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-title-{{ title_size }});
+  --font-size-text: var(--font-size-text-{{ text_size }});
+  --font-size-button: var(--font-size-button-{{ button_size }});
+  --text-box-padding: var(--spacing-{{ padding_size }});
+{% endcapture %}
+
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+{% if content.items.size > 0 %}
+  {% for item in content.items %}
+    {% assign title_color = item.title_color %}
+    {% assign text_color = item.text_color %}
+
+    {% capture css_custom_item_properties %}
+      --title-color: {{ title_color }};
+      --text-color: {{ text_color }};
+    {% endcapture %}
+
+    {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+
     {% assign no_image = '' %}
     {% assign show_cta = false %}
 
-    {% if banner.file_url == blank %}
+    {% if item.image_url == blank %}
       {% assign no_image = '-imageless' %}
     {% endif %}
 
     {% comment %} O botão só será exibido se o banner possuír link e o texto do botão for cadastrado {% endcomment %}
     {% assign show_cta = false %}
-    {% if banner.subtitle != blank and banner.url != blank %}
+    {% if item.button_text != blank and item.link_url != blank %}
       {% assign show_cta = true %}
     {% endif %}
 
     {% comment %} Config {% endcomment %}
     {% assign external = '' %}
-    {% assign cta_text = banner.subtitle %}
-    {% assign text_position = 'center' %}
+    {% assign cta_text = item.button_text %}
+    {% assign text_position = item.text_position %}
 
-    {% if banner.subtitle contains '|' %}
-      {% assign cta_text = banner.subtitle | split: '|' | first %}
-      {% assign text_position = banner.subtitle | split: '|' | last %}
-    {% endif %}
-
-    {% if banner.external %}
+    {% if item.link_external %}
       {% assign external = "target='_blank'" %}
     {% endif %}
 
-    <section class="page-fullbanner {{ no_image }} {% if background %} -background {% endif %}">
+    <section class="page-fullbanner {{ no_image }}" style="{{ css_custom_properties }}">
 
-      {% if banner.file_url != blank %}
+      {% if item.image_url != blank %}
 
         {% capture data_srcset %}
-          {{ banner.file_url | resize: '360x' }}
+          {{ item.image_url | resize: '360x' }}
           360w,
-          {{ banner.file_url | resize: '412x' }}
+          {{ item.image_url | resize: '412x' }}
           412w,
-          {{ banner.file_url | resize: '680x' }}
+          {{ item.image_url | resize: '680x' }}
           680w,
-          {{ banner.file_url | resize: '991x' }}
+          {{ item.image_url | resize: '991x' }}
           991w,
-          {{ banner.file_url | resize: '1280x' }}
+          {{ item.image_url | resize: '1280x' }}
           1280w,
-          {{ banner.file_url | resize: '1368x' }}
+          {{ item.image_url | resize: '1368x' }}
           1368w,
-          {{ banner.file_url | resize: '1920x' }}
+          {{ item.image_url | resize: '1920x' }}
           1920w,
-          {{ banner.file_url }}
+          {{ item.image_url }}
           1921w
         {% endcapture %}
 
@@ -64,28 +94,28 @@
         {% endcapture %}
 
         {% head %}
-        <link rel="preload" as="image" href="{{ banner.file_url }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
+        <link rel="preload" as="image" href="{{ item.image_url }}" imagesrcset="{{ data_srcset | strip_newlines | strip }}" imagesizes="{{ data_sizes | strip_newlines | strip }}">
         {% endhead %}
 
         <figure class="image {{ type }}">
-          <img alt="{{ banner.title }}" srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}"/>
+          <img alt="{{ item.alt_text }}" srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}"/>
         </figure>
       {% endif %}
 
 
       {% comment %} Só exibe o conteúdo se tiver texto ou se tiver botão (URL + texto){% endcomment %}
-      {% if banner.description != blank or show_cta %}
+      {% if item.description != blank or show_cta %}
 
-        {% if banner.url != blank %}
-          <a href="{{ banner.url }}" aria-label="Acessar a página {{ banner.url }}" {{ external }} class="text {{ no_image }}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
+        {% if item.link_url != blank %}
+          <a href="{{ item.link_url }}" aria-label="Acessar a página {{ item.link_url }}" {{ external }} class="text {{ no_image }} {{ position_text }} {% if text_box_visible %} -background {% endif %} {% if item.description == blank %} -no-text {% endif %}">
         {% else %}
-          <div class="text {{ no_image }}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
+          <div class="text {{ no_image }} {{ position_text }} {% if text_box_visible %} -background {% endif %} {% if item.description == blank %} -no-text {% endif %}">
         {% endif %}
 
-            <div class="container {{ text_position }}">
+            <div class="container {{ text_position }}" style="{{ css_custom_item_properties }}">
               <div class="content">
-                {% if banner.description != blank %}
-                  {{ banner.description | replate: '<h1', '<h1 class="title"' | replace: '<h2', '<h2 class="title"' | replace: '<h3', '<h3 class="upper-title"' | replace: '<p', '<p class="description"' }}
+                {% if item.description != blank %}
+                  {{ item.description | replace: '<h1', '<h1 class="title"' | replace: '<h2', '<h2 class="title"' | replace: '<h3', '<h3 class="upper-title"' | replace: '<p', '<p class="description"' }}
                 {% endif %}
 
                 {% if show_cta %}
@@ -96,7 +126,7 @@
 
               </div>
             </div>
-        {% if banner.url != blank %}
+        {% if item.link_url != blank %}
           </a>
         {% else %}
           </div>

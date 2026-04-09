@@ -17,6 +17,18 @@
   {% assign relacionado =  product.tags | where: 'type', 'categoria' | first %}
 {% endunless %}
 
+{% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
+
+{% assign isBundle = false %}
+{% if product contains 'product_type' %}
+  {% if product.product_type == 'bundle' %}
+    {% assign isBundle = true %}
+  {% endif %}
+{% endif %}
+
+{% comment %} Define se a faixa de compra flutuante deve ou não ser exibida {% endcomment %}
+{% assign show_floating_buy = true %}
+
 {% comment %} ========== {% endcomment %}
 
 {% head %}
@@ -36,13 +48,33 @@
   </script>
 {% endif %}
 
+{% comment %} Insere o script e estilo da compra flutuante {% endcomment %}
+{% if show_floating_buy %}
+  <script>
+    window.floatingBuyScript = "{{ 'floatingBuy.js' | javascript_path }}"
+    window.floatingBuyStyle = "{{ 'floatingBuy.css' | stylesheet_path }}"
+  </script>
+{% endif %}
+
 {% comment %} ========== {% endcomment %}
 
-{% render 'partials/content/product/product_main', product: product, tag_medidas: tag_medidas, tag_pre_venda: tag_pre_venda, current_shop: current_shop, mobile: mobile %}
+
+{% assign html_content = false %}
+{% if current_shop.settings.product_description_format == 'HTML' %}
+  {% assign html_content = true %}
+{% endif %}
+
+{% render 'partials/content/product/product_main', product: product, tag_medidas: tag_medidas, tag_pre_venda: tag_pre_venda, current_shop: current_shop, mobile: mobile, isBundle: isBundle, html_content: html_content %}
 
 {% if tag_medidas != blank %}
   {% render 'partials/content/product/infos/size_guide', product: product, tag_medidas: tag_medidas %}
 {% endif %}
+
+{% comment %} Exibe faixa de compra quando o produto não tiver personalizacao e kit {% endcomment %}
+{% if show_floating_buy != false and isBundle == false and customs_tag == nil %}
+  {% render 'partials/content/product/floating_buy', product: product, mobile: mobile %}
+{% endif %}
+
 
 {% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
 {% body %}
@@ -50,5 +82,5 @@
     window.mainProduct = {{ product.id }}
   </script>
 {% endbody %}
-{% if group_shop %}  {% render 'partials/content/product/compre_junto_finalizar_abaixo', current_product: product, group_shop: group_shop, mobile: mobile %}{% endif %}
+{% if group_shop %} {% render 'partials/content/product/group_shop', current_product: product, group_shop: group_shop, mobile: mobile %}{% endif %}
 {% if relacionado %}  {% render 'partials/components/carousel', tag_name: relacionado.name, current_product: product, mobile: mobile %}{% endif %}

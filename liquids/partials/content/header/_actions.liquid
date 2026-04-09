@@ -1,32 +1,37 @@
 <div class="actions">
-
+  {% if show_button %}
+    <button aria-label="Abrir campo de busca" class="search-opener" data-action="show-form-reactive-search">
+      <svg class="icon">
+        <use xlink:href="#icon-search"></use>
+      </svg>
+      {% if show_button_text %}
+        <span>Buscar</span>
+      {% endif %}
+    </button>
+  {% endif %}
   <div class="account">
     <a class="account-button" aria-label="Acessar Minha Conta" href="{{ account_url }}">
-
-      {% if show_text %}
-        Minha conta
-      {% endif %}
-
       {% if show_icon %}
         <svg class="icon"><use xlink:href="#icon-account"/></svg>
       {% endif %}
 
+      {% if show_text %}
+        Minha conta
+      {% endif %}
     </a>
   </div>
 
   <div class="cart">
     <button type="button" class="cart-button" aria-label="Abrir carrinho" data-toggle-cart >
-
-      {% if show_text %}
-        Minhas compras
-      {% endif %}
-      
       {% if show_icon %}
         <svg class="icon"><use xlink:href="#icon-cart"/></svg>
       {% endif %}
 
-      <span class="count" data-cart-count >0</span>
+      {% if show_text %}
+        Minhas compras
+      {% endif %}    
 
+      <span class="count" data-cart-count >0</span>
     </button>
   </div>
   

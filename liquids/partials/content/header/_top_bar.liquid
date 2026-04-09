@@ -1,54 +1,40 @@
-{% load_banners position: 'geral-faixa-topo' %}
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
 
-{% if loaded_banners.size > 0 %}
-  {% for banner in loaded_banners %}
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign text_size = settings.font_size_text | downcase %}
+{% assign text_color = settings.text_color %}
+{% assign background_color = settings.background_color %}
 
-    {% comment %} Configuração das cores {% endcomment %}
-    {% assign color = '#FFF' %}
-    {% assign background = '#000' %}
-    {% if banner.color and banner.color contains '|' %}
-    {% assign background = banner.color | split: '|' | first %}
-    {% assign color = banner.color | split: '|' | last %}
-    {% endif %}
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-text: var(--font-size-text-{{ text_size }});
+  --text-color: {{ text_color }};
+  --background-color: {{ background_color }};
+{% endcapture %}
 
-    {% if banner.description != blank %}
-      
-      {% capture top_bar_slides %}
-        {{ top_bar_slides }}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
 
-        <div class="swiper-slide" style="--color: {{ color }}; --background: {{ background }}">
-          
-          {% if banner.url != blank %}
-            <a href="{{ banner.url }}" class="anchor" {% if banner.external %} target="_blank" {% endif %} aria-label="Acessar o conteúdo de {{ banner.title }}">
-          {% endif %}
+{% if content.items.size > 0  %}
+  {% for item in content.items %}
+    {% if item.description != blank %}
+      <div class="top-bar" data-top-bar style="{{ css_custom_properties }}">
+        {% if item.link_url != blank %}
+          <a href="{{ item.link_url }}" class="anchor" {% if item.link_external %} target="_blank" {% endif %} aria-label="{{item.description}}">
+        {% endif %}
 
-          {{ banner.description }}
-          
-          {% if banner.url != blank %}
-            </a>
-          {% endif %}
+        {{ item.description }}
+        
+        {% if item.link_url != blank %}
+          </a>
+        {% endif %}
 
-          <button aria-label="Fechar faixa topo" class="close" onclick="this.closest('.top-bar').remove();" type="button">
-            <svg class="icon">
-              <use xlink:href="#icon-close"/>
-            </svg>
-          </button>
-        </div>
-
-      {% endcapture %}
-    {% endif %}
-
-  {% endfor %}
-
-  {% comment %} HTML {% endcomment %}
-  {% if top_bar_slides != blank %}
-    <div class="top-bar" data-top-bar>
-      <div class="swiper">
-        <div class="swiper-wrapper">
-          {{ top_bar_slides }}
-        </div>      
+        <button type="button" class="close" aria-label="Fechar faixa topo" data-close-topbar>
+          <svg class="icon">
+            <use xlink:href="#icon-close"/>
+          </svg>
+        </button>
       </div>
-    </div>
-  {% endif %}
-
+    {% endif %}
+  {% endfor %}
 {% endif %}
